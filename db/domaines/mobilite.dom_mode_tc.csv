@@ -1,0 +1,8 @@
+code;libelle;description;ordre;couleur
+METRO;Métro;;1;#004DA8
+RER;RER;;2;#004DA8
+TRAIN;Train (Transilien);;3;#004DA8
+TER;TER;;4;#004DA8
+FER;Ferré (RER ou train, non distingué);Valeur rail du référentiel des arrêts IDFM;5;#004DA8
+TRAM;Tramway;;6;#004DA8
+BUS;Bus;;7;#6E6E6E

@@ -1,0 +1,5 @@
+code;libelle;description;ordre;couleur
+Double sens;Double sens;Circulation autorisée dans les deux sens;1;
+Sens direct;Sens direct;Sens unique dans le sens de numérisation;2;
+Sens inverse;Sens inverse;Sens unique dans le sens contraire à la numérisation;3;
+Sans objet;Sans objet;Tronçon non circulé par les véhicules;4;

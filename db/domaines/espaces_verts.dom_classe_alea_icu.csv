@@ -1,0 +1,5 @@
+code;libelle;description;ordre;couleur
+-1;Effet rafraîchissant;Note d'aléa négative ou nulle;1;#2C7BB6
+1;Faible effet d'îlot de chaleur;Note d'aléa de 1 à 6;2;#FFFFB2
+2;Effet d'îlot de chaleur moyen;Note d'aléa de 7 à 12;3;#FD8D3C
+3;Effet d'îlot de chaleur fort;Note d'aléa de 13 et plus;4;#BD0026

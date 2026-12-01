@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Méthode, outils et procédures – Portfolio SIG Montreuil</title>
+<meta name="description" content="Méthode du portfolio SIG Montreuil : chaîne de traitement, modèle de données, modèles QGIS contre-validés, projet QField de relevé terrain, procédures et guide utilisateur. Projet personnel – démonstration.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../vendor/polices/polices.css">
+<link rel="stylesheet" href="../assets/portail.css">
+</head>
+<body>
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <div class="interieur">
+    <a class="marque" href="../" aria-label="Accueil du portfolio SIG Montreuil">
+      <span class="pictogramme" aria-hidden="true">SIG</span>
+      <span class="marque-texte"><strong>Portfolio SIG – Montreuil</strong><span>Projet personnel – démonstration</span></span>
+    </a>
+    <nav aria-label="Menu principal">
+      <ul class="menu">
+        <li><a href="../#cartes">Cartes</a></li>
+        <li><a href="../#tableaux-de-bord">Tableaux de bord</a></li>
+        <li><a href="../#recits">Récits</a></li>
+        <li><a href="./" aria-current="page">Méthode et procédures</a></li>
+        <li><a href="../#donnees">Données</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu">
+  <h1 class="titre-section">Méthode, outils et procédures</h1>
+  <p class="intro">Toute la chaîne est faite de scripts versionnés, rejouables de bout en bout. Les données sont stockées et traitées en
+    Lambert-93 (EPSG:2154), puis publiées en WGS 84 pour le web. L'emprise est Montreuil (INSEE 93048) avec un tampon de 500 m.</p>
+
+  <div class="bloc">
+    <h3>La chaîne de traitement</h3>
+    <div class="tableau-defilant">
+      <table class="donnees">
+        <thead><tr><th scope="col">Étape</th><th scope="col">Ce qui est fait</th><th scope="col">Scripts</th><th scope="col">Équivalent ArcGIS</th></tr></thead>
+        <tbody>
+          <tr><td>1. Collecte</td><td>Téléchargement des jeux ouverts (IGN, INSEE, Ville, APUR, OSM, ONISR…), avec source, licence et date consignées dans un catalogue</td><td><code>scripts/01_collecte</code></td><td>Scripts ArcPy, Data Interoperability</td></tr>
+          <tr><td>2. Intégration</td><td>Base PostgreSQL/PostGIS <code>sig_montreuil</code> : schémas thématiques, domaines de valeurs, métadonnées, journal d'exécution</td><td><code>scripts/02_etl</code></td><td>Géodatabase d'entreprise, domaines, ArcPy</td></tr>
+          <tr><td>3. Qualité</td><td>Contrôles de géométrie, de topologie, de doublons et de complétude, consignés dans le schéma <code>qualite</code> (<a href="../qualite/rapport_qualite.html">rapport de la dernière exécution</a>)</td><td><code>scripts/03_qualite</code></td><td>Data Reviewer, règles d'attribut</td></tr>
+          <tr><td>4. Analyses</td><td>Quatre cas d'usage en SQL et pgRouting, puis 42 contrôles indépendants des chiffres publiés</td><td><code>scripts/04_analyses</code></td><td>Network Analyst, outils de géotraitement</td></tr>
+          <tr><td>5. Rendus</td><td>Cartes QGIS et atlas, finition Inkscape, pages web MapLibre et ECharts, modèle QGIS, projet QField</td><td><code>scripts/05_rendus</code>, <code>qgis/</code>, <code>qfield/</code></td><td>ArcGIS Pro (mises en page, atlas), Dashboards, StoryMaps, Field Maps</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2 class="titre-section" id="modele-donnees" style="font-size:24px">Modèle de données</h2>
+  <div class="deux-colonnes">
+    <figure class="bloc">
+      <a href="../img/mcd_sig_montreuil.svg"><img src="../img/mcd_sig_montreuil.png" alt="Modèle conceptuel de la base sig_montreuil : entités, relations et cardinalités" loading="lazy"></a>
+      <figcaption>Modèle conceptuel de la base <code>sig_montreuil</code> (cliquer pour la version vectorielle).</figcaption>
+    </figure>
+    <div class="bloc">
+      <h3>Base PostGIS sig_montreuil</h3>
+      <p>Un schéma par thème : <code>ref</code>, <code>voirie</code>, <code>mobilite</code>, <code>espaces_verts</code>,
+        <code>equipements</code>, <code>socio</code>, <code>qualite</code>, plus un schéma <code>transit</code> pour le chargement.</p>
+      <p>Les listes de valeurs sont des tables de domaine, comme les domaines d'une géodatabase. Les tables et les colonnes sont commentées dans la base,
+        et le dictionnaire est généré à partir de ces commentaires.</p>
+      <p><a href="../donnees/dictionnaire.html">Dictionnaire des données</a> ·
+        <a href="../metadonnees/">Métadonnées ISO 19139</a> ·
+        schémas physiques : <a href="../img/mpd_ref.png">ref</a>, <a href="../img/mpd_voirie.png">voirie</a>,
+        <a href="../img/mpd_mobilite.png">mobilité</a>, <a href="../img/mpd_espaces_verts.png">espaces verts</a>,
+        <a href="../img/mpd_equipements.png">équipements</a>, <a href="../img/mpd_socio.png">socio</a>,
+        <a href="../img/mpd_qualite.png">qualité</a>.</p>
+    </div>
+  </div>
+
+  <h2 class="titre-section" id="modeles-qgis" style="font-size:24px">Modèles QGIS (équivalents ModelBuilder)</h2>
+  <p class="intro">Les deux modèles sont construits par script, ce qui les rend lisibles dans Git et reproductibles. Ils s'ouvrent ensuite dans le
+    concepteur de modèles de QGIS et s'exécutent en ligne de commande avec <code>qgis_process</code>, comme un modèle ModelBuilder appelé depuis ArcPy.</p>
+
+  <div class="bloc" id="modele-desserte">
+    <h3>Zone de desserte à pied</h3>
+    <div class="deux-colonnes">
+      <figure>
+        <a href="../img/modele_zone_desserte.svg"><img src="../img/modele_zone_desserte.png" alt="Schéma du modèle QGIS : réseau piéton et points de destination, zone de desserte, tampon fusionné, point intérieur des bâtiments, extraction des bâtiments desservis" loading="lazy"></a>
+        <figcaption>Schéma du modèle dans le concepteur de QGIS 3.34. <a href="../telechargements/zone_desserte_a_pied.model3" download>Télécharger le modèle (.model3)</a></figcaption>
+      </figure>
+      <div>
+        <p>Le modèle calcule la zone atteinte à pied depuis des points de destination, <strong>en suivant le réseau piéton</strong> et non à vol d'oiseau.
+          Il sélectionne ensuite les bâtiments desservis. Il reprend le calcul pgRouting du cas d'usage « sport », mais sous une forme qu'un agent
+          relance dans QGIS sur d'autres destinations (écoles, entrées de parcs, arrêts de bus), sans écrire de SQL.</p>
+        <ol>
+          <li>Zone de desserte (Network Analyst : Service Area), 500 m, réseau non orienté</li>
+          <li>Tampon fusionné de 30 m autour des rues atteintes (Buffer, Dissolve)</li>
+          <li>Point intérieur des bâtiments (Feature To Point, Inside)</li>
+          <li>Bâtiments desservis (Select Layer By Location)</li>
+        </ol>
+      </div>
+    </div>
+    <h3 style="margin-top:14px">Contre-validation avec pgRouting</h3>
+    <p>Test sur 43 équipements sportifs en accès libre et 18&nbsp;447 bâtiments d'habitation, avec une distance de 500 m. Détail : <a href="../analyses/contre_validation_desserte.json">contre_validation_desserte.json</a>.</p>
+    <div class="tableau-defilant">
+      <table class="donnees">
+        <thead><tr><th scope="col">Contrôle</th><th scope="col">Question</th><th scope="col" class="nombre">Accord</th><th scope="col">Lecture</th></tr></thead>
+        <tbody>
+          <tr><td>1. Modèle QGIS / analyse publiée</td><td>Le modèle retrouve-t-il le résultat de la Phase 4 ?</td><td class="nombre">85,6&nbsp;%</td>
+            <td>Les écarts viennent des règles, pas des outils. L'analyse publiée compte le trajet complet, de la porte à la rue puis de la rue à l'équipement.
+              Le modèle ne compte que le réseau et retient tout bâtiment à 30 m d'une rue atteinte. Il couvre ainsi 55,2&nbsp;% des 6-17 ans, contre 51,5&nbsp;%.</td></tr>
+          <tr><td>2. Même règle dans PostGIS / pgRouting</td><td>À règle identique, les deux outils concordent-ils ?</td><td class="nombre">99,96&nbsp;%</td>
+            <td>8 bâtiments sur 18&nbsp;447 diffèrent. Tous sont à moins de 0,17&nbsp;m de la limite des 30&nbsp;m : c'est l'approximation du tampon en polygone,
+              pas une erreur de calcul de réseau.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:10px"><strong>Conclusion.</strong> Le modèle est juste. Les chiffres publiés restent ceux de l'analyse pgRouting, qui compte le trajet réel. Les résultats du modèle, plus optimistes de 3,7 points ici, se signalent comme tels.</p>
+  </div>
+
+  <div class="bloc" id="modele-preparation">
+    <h3>Préparation d'une couche collectée</h3>
+    <div class="deux-colonnes">
+      <figure>
+        <a href="../img/modele_preparation_couche.svg"><img src="../img/modele_preparation_couche.png" alt="Schéma du modèle QGIS de préparation : reprojection, réparation des géométries, extraction sur l'emprise, suppression des doublons, champs source et date d'import" loading="lazy"></a>
+        <figcaption><a href="../telechargements/preparation_couche.model3" download>Télécharger le modèle (.model3)</a></figcaption>
+      </figure>
+      <div>
+        <p>Le modèle prépare une couche collectée avant son intégration en six étapes :</p>
+        <ol>
+          <li>reprojeter en Lambert-93 ;</li>
+          <li>réparer les géométries ;</li>
+          <li>extraire sur l'emprise Montreuil + 500 m ;</li>
+          <li>supprimer les doublons géométriques ;</li>
+          <li>ajouter le champ <code>source</code> ;</li>
+          <li>ajouter le champ <code>date_import</code>.</li>
+        </ol>
+        <p><strong>Limite constatée.</strong> Plusieurs arbres de voirie partagent un même point. La suppression générique des doublons ferait passer ce jeu de 505 à 163 objets.
+          Le modèle est donc réservé aux couches où un doublon est une erreur. Pour les arbres, c'est un contrôle de la chaîne SQL qui signale les doublons.</p>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="titre-section" id="qfield" style="font-size:24px">Relevé terrain avec QField</h2>
+  <p class="bandeau-fictif">DONNÉES FICTIVES – démonstration : le formulaire est réel, mais les 12 relevés pré-remplis sont simulés, faute de donnée ouverte sur l'état des chaussées.</p>
+  <div class="deux-colonnes">
+    <figure class="bloc">
+      <img src="../img/qfield_apercu_carte.png" alt="Aperçu du projet QField : relevés fictifs colorés par état de la chaussée sur les tronçons de voie du centre-ville de Montreuil, fond Plan IGN" loading="lazy" style="max-height:640px;width:auto;display:block;margin:0 auto">
+      <figcaption>Aperçu au format téléphone, produit par script avec la légende, l'échelle, le nord et les sources.</figcaption>
+    </figure>
+    <div class="bloc">
+      <h3>Relevé de l'état des chaussées</h3>
+      <p>Le projet se copie tel quel sur un téléphone, ou passe par QFieldSync. Les données sont stockées en Lambert-93 dans un GeoPackage.
+        La couche de relevé est éditable hors ligne, le référentiel des tronçons est en lecture seule, et le fond Plan IGN est en ligne.</p>
+      <ul>
+        <li><strong>Rattachement automatique.</strong> Le point est rattaché au tronçon le plus proche, dans un rayon de 30 m : <code>overlay_nearest</code>, l'équivalent d'une expression Arcade calculée dans Field Maps.</li>
+        <li><strong>Saisie guidée.</strong> État de 1 à 5 (domaine de la base), dégradation principale, mise en sécurité urgente, photo dans <code>DCIM/</code> et commentaire.</li>
+        <li><strong>Contrôles.</strong> L'état et l'agent sont obligatoires. Un avertissement apparaît si le point est à plus de 30 m d'une voie. La mention « DONNÉES FICTIVES » est imposée.</li>
+        <li><strong>Vérification.</strong> 19 contrôles automatiques sur 19 sont conformes : couches valides, chemins relatifs, widgets, valeurs par défaut, contraintes, accrochage, aucun identifiant dans le projet.</li>
+      </ul>
+      <figure style="margin-top:10px">
+        <img src="../img/qfield_formulaire.png" alt="Formulaire du relevé : mention, date et heure, agent, voie, numéro de tronçon, état de la chaussée, dégradation principale, mise en sécurité urgente" loading="lazy">
+        <figcaption>Le formulaire tel que QGIS le construit. QField affiche la même structure avec ses propres composants.</figcaption>
+      </figure>
+      <p style="margin-top:12px"><a class="bouton" href="../telechargements/qfield_releve_voirie_DONNEES_FICTIVES.zip" download>Télécharger le projet QField (.zip)</a></p>
+      <p><strong>Limite.</strong> Le projet a été vérifié dans QGIS 3.34, mais pas encore ouvert dans QField sur un appareil.</p>
+    </div>
+  </div>
+
+  <h2 class="titre-section" id="controles" style="font-size:24px">Contrôle des chiffres publiés</h2>
+  <div class="bloc">
+    <p>Les cartes, le tableau de bord et les pages Données lisent leurs chiffres dans les fichiers produits par la chaîne de traitement.
+      Le récit et cette page citent aussi des chiffres dans leur texte : ceux du récit sont comparés par script aux résultats, ceux de
+      cette page reprennent <a href="../analyses/contre_validation_desserte.json">contre_validation_desserte.json</a>. Les résultats
+      sont recalculés par des scripts indépendants de ceux qui les ont produits :</p>
+    <ul>
+      <li>les 42 contrôles des analyses (<a href="../analyses/verification.json">verification.json</a>) ;</li>
+      <li>la vérification des 45 chiffres du récit ;</li>
+      <li>la contre-validation du modèle QGIS (ci-dessus) ;</li>
+      <li>les 19 contrôles du projet QField.</li>
+    </ul>
+    <p>Les jeux simulés sont étiquetés « DONNÉES FICTIVES – démonstration » dans le nom du fichier, la légende et le titre.</p>
+  </div>
+
+  <h2 class="titre-section" id="procedures" style="font-size:24px">Procédures et accompagnement</h2>
+  <div class="bloc">
+    <p>Ces documents permettent à un collègue de reprendre le travail. La procédure de mise à jour a été rejouée le 01/12/2026
+      sur les données déjà collectées.</p>
+    <ul>
+      <li><a href="../procedures/01_mise_a_jour_couche.html">Procédure 01 – Mettre à jour une couche</a>, de la source à la publication ;</li>
+      <li><a href="../procedures/02_controle_qualite.html">Procédure 02 – Contrôler la qualité des données</a>, avec le
+        <a href="../qualite/rapport_qualite.html">rapport qualité</a> de la dernière exécution ;</li>
+      <li><a href="../procedures/03_gouvernance.html">Fiche 03 – Gouvernance de la donnée</a> : rôles, cycle de vie, conventions ;</li>
+      <li><a href="../procedures/04_equivalences_arcgis.html">Fiche 04 – Équivalences ArcGIS ↔ open source</a> ;</li>
+      <li><a href="../guide/">Guide utilisateur</a> de la carte vélo et du tableau de bord, pour un agent non géomaticien
+        (2 pages, <a href="../guide/guide_utilisateur.pdf">PDF</a>).</li>
+    </ul>
+    <p><a class="bouton bouton-secondaire" href="../procedures/">Toutes les procédures</a></p>
+  </div>
+</main>
+
+<footer class="pied">
+  <div class="interieur">
+    <span><strong>Projet personnel – démonstration</strong> : ni la Ville de Montreuil ni Est Ensemble n'ont produit ces pages.</span>
+    <span>Code : licence MIT, <a href="https://github.com/jauresmas/montreuil-sig-portfolio">dépôt GitHub</a>.</span>
+    <span>Données : Licence Ouverte 2.0 et ODbL (© les contributeurs d'OpenStreetMap), détail dans le <a href="../couches/">catalogue des couches</a>.</span>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{"type":"FeatureCollection","name":"gares","titre":"Gares et stations de métro","licence":"Licence Ouverte 2.0 (Etalab)","url_licence":"https://www.etalab.gouv.fr/licence-ouverte-open-licence/","attribution":"Île-de-France Mobilités","mention":"Projet personnel – démonstration","features":[
+{"type":"Feature","properties":{"nom":"Bérault","ligne":"METRO 1","mode":"METRO"},"geometry":{"type":"Point","coordinates":[2.429205,48.845471]}},
+{"type":"Feature","properties":{"nom":"Coteaux Beauclair","ligne":"METRO 11","mode":"METRO"},"geometry":{"type":"Point","coordinates":[2.467356,48.882244]}},
+{"type":"Feature","properties":{"nom":"Croix de Chavaux","ligne":"METRO 9","mode":"METRO"},"geometry":{"type":"Point","coordinates":[2.434538,48.857784]}},
+{"type":"Feature","properties":{"nom":"La Dhuys","ligne":"METRO 11","mode":"METRO"},"geometry":{"type":"Point","coordinates":[2.465472,48.877993]}},
+{"type":"Feature","properties":{"nom":"Mairie de Montreuil","ligne":"METRO 9","mode":"METRO"},"geometry":{"type":"Point","coordinates":[2.441522,48.862299]}},
+{"type":"Feature","properties":{"nom":"Montreuil - Hôpital","ligne":"METRO 11","mode":"METRO"},"geometry":{"type":"Point","coordinates":[2.454714,48.878337]}},
+{"type":"Feature","properties":{"nom":"Porte de Montreuil","ligne":"METRO 9","mode":"METRO"},"geometry":{"type":"Point","coordinates":[2.411895,48.853773]}},
+{"type":"Feature","properties":{"nom":"Porte de Montreuil","ligne":"TRAM 3b","mode":"TRAM"},"geometry":{"type":"Point","coordinates":[2.410741,48.852987]}},
+{"type":"Feature","properties":{"nom":"Robespierre","ligne":"METRO 9","mode":"METRO"},"geometry":{"type":"Point","coordinates":[2.422983,48.855726]}},
+{"type":"Feature","properties":{"nom":"Rosny-sous-Bois","ligne":"RER E","mode":"RER"},"geometry":{"type":"Point","coordinates":[2.485761,48.869912]}},
+{"type":"Feature","properties":{"nom":"Saint-Mandé","ligne":"METRO 1","mode":"METRO"},"geometry":{"type":"Point","coordinates":[2.41876,48.846423]}},
+{"type":"Feature","properties":{"nom":"Vincennes","ligne":"RER A","mode":"RER"},"geometry":{"type":"Point","coordinates":[2.432435,48.84734]}}
+]}

@@ -1,0 +1,6 @@
+code;libelle;description;ordre;couleur
+1;Très bon état;Aucune dégradation visible;1;#1A9641
+2;Bon état;Dégradations superficielles ponctuelles;2;#A6D96A
+3;État moyen;Fissures et usure de la couche de roulement;3;#FFFFBF
+4;État dégradé;Faïençage, nids-de-poule, déformations;4;#FDAE61
+5;Très dégradé;Dégradation structurelle, reprise lourde nécessaire;5;#D7191C

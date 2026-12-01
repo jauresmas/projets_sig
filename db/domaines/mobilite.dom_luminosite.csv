@@ -1,0 +1,6 @@
+code;libelle;description;ordre;couleur
+1;Plein jour;;1;
+2;Crépuscule ou aube;;2;
+3;Nuit sans éclairage public;;3;
+4;Nuit avec éclairage public non allumé;;4;
+5;Nuit avec éclairage public allumé;;5;

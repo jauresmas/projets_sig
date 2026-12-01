@@ -1,0 +1,11 @@
+code;libelle;description;ordre;couleur
+Type autoroutier;Type autoroutier;Voie à chaussées séparées sans croisement à niveau;1;
+Bretelle;Bretelle;Liaison entre une voie de type autoroutier et le réseau;2;
+Route à 2 chaussées;Route à 2 chaussées;Route à chaussées séparées par un terre-plein;3;
+Route à 1 chaussée;Route à 1 chaussée;Route ou rue à chaussée unique;4;
+Rond-point;Rond-point;Carrefour giratoire;5;
+Route empierrée;Route empierrée;Voie carrossable non revêtue;6;
+Chemin;Chemin;Voie non revêtue de faible largeur;7;
+Sentier;Sentier;Cheminement piéton (allées, passages);8;
+Escalier;Escalier;Escalier de voirie;9;
+Piste cyclable;Piste cyclable;Voie réservée aux cycles;10;

@@ -1,0 +1,5 @@
+code;libelle;description;ordre;couleur
+CONFORME;Conforme;Taux d'anomalies inférieur ou égal au seuil;1;#1A9641
+ALERTE;Alerte;Taux d'anomalies supérieur au seuil;2;#FDAE61
+ECHEC;Échec;Contrôle bloquant au-dessus du seuil;3;#D7191C
+INFO;Information;Indicateur sans seuil;4;#2B83BA

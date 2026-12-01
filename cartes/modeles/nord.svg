@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Flèche du nord discrète des cartes imprimées (Projet personnel – démonstration). Licence MIT, comme le code du dépôt. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="60" height="90" viewBox="0 0 60 90">
+  <text x="30" y="22" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="bold" fill="#000000">N</text>
+  <path d="M30 28 L44 84 L30 72 L16 84 Z" fill="#ffffff" stroke="#000000" stroke-width="2.5" stroke-linejoin="miter"/>
+  <path d="M30 28 L30 72 L16 84 Z" fill="#000000"/>
+</svg>

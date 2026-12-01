@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="635" viewBox="0 0 1100 635" font-family="Arial, Helvetica, sans-serif">
+<title>MPD sig_montreuil – schéma socio</title>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="0" y="0" width="1100" height="64" fill="#244BB9"/>
+<text x="24.0" y="30.0" font-size="22" fill="#fff" font-weight="bold" text-anchor="start">Modèle physique de données – schéma socio</text>
+<text x="24.0" y="52.0" font-size="13" fill="#e5e9f7" text-anchor="start">Socio-démographie · base sig_montreuil · PostgreSQL 15 / PostGIS 3.5 · stockage en Lambert-93 (EPSG:2154)</text>
+<rect x="850" y="18" width="226" height="26" rx="3" fill="none" stroke="#fff" stroke-opacity=".75"/>
+<text x="963.0" y="36.0" font-size="12" fill="#fff" text-anchor="middle">Projet personnel – démonstration</text>
+<line x1="24" y1="605" x2="1076" y2="605" stroke="#d1d5db"/>
+<text x="24.0" y="623.0" font-size="11" fill="#6b7280" text-anchor="start">Source : catalogue PostgreSQL de la base sig_montreuil (PostgreSQL 15 / PostGIS 3.5), généré par scripts/02_etl/schemas_modele.py le 01/12/2026. Code sous licence MIT ; données sous Licence Ouverte 2.0 et ODbL (voir le dictionnaire).</text>
+<text x="30.0" y="100.0" font-size="14" fill="#B85F00" font-weight="bold" text-anchor="start">Tables et clés</text>
+<g id="socio.population_iris">
+<rect x="30" y="140" width="248" height="425" rx="4" fill="#fff" stroke="#B85F00" stroke-width="1.2"/>
+<path d="M30,166 v-22 a4,4 0 0 1 4,-4 h240 a4,4 0 0 1 4,4 v22 z" fill="#B85F00"/>
+<text x="40.0" y="157.5" font-size="12.5" fill="#fff" font-weight="bold" text-anchor="start">population_iris</text>
+<rect x="35" y="169" width="18" height="11" rx="2" fill="#B85F00"/><text x="44.0" y="177.0" font-size="8" fill="#fff" font-weight="bold" text-anchor="middle">PK</text>
+<text x="56.0" y="178.5" font-size="11" fill="#1f2430" font-weight="bold" text-anchor="start">code_iris</text>
+<text x="136.0" y="178.5" font-size="10" fill="#6b7280" text-anchor="start">character(9)</text>
+<text x="211.0" y="178.5" font-size="10" fill="#244BB9" text-anchor="start">→ ref.iris</text>
+<rect x="31" y="183" width="246" height="17" fill="#f6f7f9"/>
+<text x="56.0" y="195.5" font-size="11" fill="#1f2430" text-anchor="start">annee</text>
+<text x="88.0" y="192.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="136.0" y="195.5" font-size="10" fill="#6b7280" text-anchor="start">smallint</text>
+<text x="56.0" y="212.5" font-size="11" fill="#1f2430" text-anchor="start">population</text>
+<text x="108.0" y="209.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="136.0" y="212.5" font-size="10" fill="#6b7280" text-anchor="start">numeric(10,2)</text>
+<rect x="31" y="217" width="246" height="17" fill="#f6f7f9"/>
+<text x="56.0" y="229.5" font-size="11" fill="#1f2430" text-anchor="start">pop_moins_2</text>
+<text x="136.0" y="229.5" font-size="10" fill="#6b7280" text-anchor="start">numeric(10,2)</text>
+<text x="56.0" y="246.5" font-size="11" fill="#1f2430" text-anchor="start">pop_2_5</text>
+<text x="136.0" y="246.5" font-size="10" fill="#6b7280" text-anchor="start">numeric(10,2)</text>
+<rect x="31" y="251" width="246" height="17" fill="#f6f7f9"/>
+<text x="56.0" y="263.5" font-size="11" fill="#1f2430" text-anchor="start">pop_6_10</text>
+<text x="136.0" y="263.5" font-size="10" fill="#6b7280" text-anchor="start">numeric(10,2)</text>
+<text x="56.0" y="280.5" font-size="11" fill="#1f2430" text-anchor="start">pop_11_14</text>
+<text x="136.0" y="280.5" font-size="10" fill="#6b7280" text-anchor="start">numeric(10,2)</text>
+<rect x="31" y="285" width="246" height="17" fill="#f6f7f9"/>
+<text x="56.0" y="297.5" font-size="11" fill="#1f2430" text-anchor="start">pop_15_17</text>
+<text x="136.0" y="297.5" font-size="10" fill="#6b7280" text-anchor="start">numeric(10,2)</text>
+<text x="56.0" y="314.5" font-size="11" fill="#1f2430" text-anchor="start">pop_18_24</text>
+<text x="136.0" y="314.5" font-size="10" fill="#6b7280" text-anchor="start">numeric(10,2)</text>
+<rect x="31" y="319" width="246" height="17" fill="#f6f7f9"/>
+<text x="56.0" y="331.5" font-size="11" fill="#1f2430" text-anchor="start">pop_25_39</text>
+<text x="136.0" y="331.5" font-size="10" fill="#6b7280" text-anchor="start">numeric(10,2)</text>
+<text x="56.0" y="348.5" font-size="11" fill="#1f2430" text-anchor="start">pop_40_54</text>
+<text x="136.0" y="348.5" font-size="10" fill="#6b7280" text-anchor="start">numeric(10,2)</text>
+<rect x="31" y="353" width="246" height="17" fill="#f6f7f9"/>
+<text x="56.0" y="365.5" font-size="11" fill="#1f2430" text-anchor="start">pop_55_64</text>
+<text x="136.0" y="365.5" font-size="10" fill="#6b7280" text-anchor="start">numeric(10,2)</text>
+<text x="56.0" y="382.5" font-size="11" fill="#1f2430" text-anchor="start">pop_65_79</text>
+<text x="136.0" y="382.5" font-size="10" fill="#6b7280" text-anchor="start">numeric(10,2)</text>
+<rect x="31" y="387" width="246" height="17" fill="#f6f7f9"/>
+<text x="56.0" y="399.5" font-size="11" fill="#1f2430" text-anchor="start">pop_80_plus</text>
+<text x="136.0" y="399.5" font-size="10" fill="#6b7280" text-anchor="start">numeric(10,2)</text>
+<text x="56.0" y="416.5" font-size="11" fill="#1f2430" text-anchor="start">pop_0_19</text>
+<text x="136.0" y="416.5" font-size="10" fill="#6b7280" text-anchor="start">numeric(10,2)</text>
+<rect x="31" y="421" width="246" height="17" fill="#f6f7f9"/>
+<text x="56.0" y="433.5" font-size="11" fill="#1f2430" text-anchor="start">pop_20_64</text>
+<text x="136.0" y="433.5" font-size="10" fill="#6b7280" text-anchor="start">numeric(10,2)</text>
+<text x="56.0" y="450.5" font-size="11" fill="#1f2430" text-anchor="start">pop_65_plus</text>
+<text x="136.0" y="450.5" font-size="10" fill="#6b7280" text-anchor="start">numeric(10,2)</text>
+<rect x="31" y="455" width="246" height="17" fill="#f6f7f9"/>
+<text x="56.0" y="467.5" font-size="11" fill="#1f2430" text-anchor="start">pop_hommes</text>
+<text x="136.0" y="467.5" font-size="10" fill="#6b7280" text-anchor="start">numeric(10,2)</text>
+<text x="56.0" y="484.5" font-size="11" fill="#1f2430" text-anchor="start">pop_femmes</text>
+<text x="136.0" y="484.5" font-size="10" fill="#6b7280" text-anchor="start">numeric(10,2)</text>
+<rect x="31" y="489" width="246" height="17" fill="#f6f7f9"/>
+<text x="56.0" y="501.5" font-size="11" fill="#1f2430" text-anchor="start">pop_15_plus</text>
+<text x="136.0" y="501.5" font-size="10" fill="#6b7280" text-anchor="start">numeric(10,2)</text>
+<rect x="35" y="509" width="18" height="11" rx="2" fill="none" stroke="#B85F00"/><text x="44.0" y="517.0" font-size="8" fill="#B85F00" font-weight="bold" text-anchor="middle">FK</text>
+<text x="56.0" y="518.5" font-size="11" fill="#1f2430" text-anchor="start">source</text>
+<text x="90.8" y="515.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="136.0" y="518.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="211.0" y="518.5" font-size="10" fill="#244BB9" text-anchor="start">→ ref.source</text>
+<text x="56.0" y="535.5" font-size="10" fill="#6b7280" font-style="italic" text-anchor="start">… 14 autres colonnes (voir le dictionnaire)</text>
+<line x1="30" y1="546" x2="278" y2="546" stroke="#d1d5db"/>
+<text x="38.0" y="559.0" font-size="9.5" fill="#6b7280" font-style="italic" text-anchor="start">1 CHECK</text>
+</g>
+<g id="socio.carreau_filosofi">
+<rect x="355.75" y="140" width="289" height="425" rx="4" fill="#fff" stroke="#B85F00" stroke-width="1.2"/>
+<path d="M355.75,166 v-22 a4,4 0 0 1 4,-4 h281 a4,4 0 0 1 4,4 v22 z" fill="#B85F00"/>
+<text x="365.8" y="157.5" font-size="12.5" fill="#fff" font-weight="bold" text-anchor="start">carreau_filosofi</text>
+<text x="634.8" y="157.0" font-size="10" fill="#fff" text-anchor="end" fill-opacity=".85">Polygon</text>
+<rect x="360.75" y="169" width="18" height="11" rx="2" fill="#B85F00"/><text x="369.8" y="177.0" font-size="8" fill="#fff" font-weight="bold" text-anchor="middle">PK</text>
+<text x="381.8" y="178.5" font-size="11" fill="#1f2430" font-weight="bold" text-anchor="start">idcar_200m</text>
+<text x="455.5" y="178.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<rect x="356.75" y="183" width="287" height="17" fill="#f6f7f9"/>
+<text x="381.8" y="195.5" font-size="11" fill="#1f2430" text-anchor="start">idcar_1km</text>
+<text x="434.2" y="192.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="455.5" y="195.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="381.8" y="212.5" font-size="11" fill="#1f2430" text-anchor="start">idcar_nat</text>
+<text x="455.5" y="212.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<rect x="356.75" y="217" width="287" height="17" fill="#f6f7f9"/>
+<text x="381.8" y="229.5" font-size="11" fill="#1f2430" text-anchor="start">est_impute</text>
+<text x="437.0" y="226.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="455.5" y="229.5" font-size="10" fill="#6b7280" text-anchor="start">boolean</text>
+<text x="381.8" y="246.5" font-size="11" fill="#1f2430" text-anchor="start">lcog_geo</text>
+<text x="427.8" y="243.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="455.5" y="246.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<rect x="356.75" y="251" width="287" height="17" fill="#f6f7f9"/>
+<text x="381.8" y="263.5" font-size="11" fill="#1f2430" text-anchor="start">ind</text>
+<text x="398.2" y="260.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="455.5" y="263.5" font-size="10" fill="#6b7280" text-anchor="start">numeric(10,1)</text>
+<text x="381.8" y="280.5" font-size="11" fill="#1f2430" text-anchor="start">men</text>
+<text x="455.5" y="280.5" font-size="10" fill="#6b7280" text-anchor="start">numeric(10,1)</text>
+<rect x="356.75" y="285" width="287" height="17" fill="#f6f7f9"/>
+<text x="381.8" y="297.5" font-size="11" fill="#1f2430" text-anchor="start">men_pauv</text>
+<text x="455.5" y="297.5" font-size="10" fill="#6b7280" text-anchor="start">numeric(10,1)</text>
+<text x="381.8" y="314.5" font-size="11" fill="#1f2430" text-anchor="start">men_1ind</text>
+<text x="455.5" y="314.5" font-size="10" fill="#6b7280" text-anchor="start">numeric(10,1)</text>
+<rect x="356.75" y="319" width="287" height="17" fill="#f6f7f9"/>
+<text x="381.8" y="331.5" font-size="11" fill="#1f2430" text-anchor="start">men_5ind</text>
+<text x="455.5" y="331.5" font-size="10" fill="#6b7280" text-anchor="start">numeric(10,1)</text>
+<text x="381.8" y="348.5" font-size="11" fill="#1f2430" text-anchor="start">men_prop</text>
+<text x="455.5" y="348.5" font-size="10" fill="#6b7280" text-anchor="start">numeric(10,1)</text>
+<rect x="356.75" y="353" width="287" height="17" fill="#f6f7f9"/>
+<text x="381.8" y="365.5" font-size="11" fill="#1f2430" text-anchor="start">men_fmp</text>
+<text x="455.5" y="365.5" font-size="10" fill="#6b7280" text-anchor="start">numeric(10,1)</text>
+<text x="381.8" y="382.5" font-size="11" fill="#1f2430" text-anchor="start">ind_snv</text>
+<text x="455.5" y="382.5" font-size="10" fill="#6b7280" text-anchor="start">numeric(14,1)</text>
+<rect x="356.75" y="387" width="287" height="17" fill="#f6f7f9"/>
+<text x="381.8" y="399.5" font-size="11" fill="#1f2430" text-anchor="start">men_surf</text>
+<text x="455.5" y="399.5" font-size="10" fill="#6b7280" text-anchor="start">numeric(12,1)</text>
+<text x="381.8" y="416.5" font-size="11" fill="#1f2430" text-anchor="start">men_coll</text>
+<text x="455.5" y="416.5" font-size="10" fill="#6b7280" text-anchor="start">numeric(10,1)</text>
+<rect x="356.75" y="421" width="287" height="17" fill="#f6f7f9"/>
+<text x="381.8" y="433.5" font-size="11" fill="#1f2430" text-anchor="start">men_mais</text>
+<text x="455.5" y="433.5" font-size="10" fill="#6b7280" text-anchor="start">numeric(10,1)</text>
+<text x="381.8" y="450.5" font-size="11" fill="#1f2430" text-anchor="start">log_av45</text>
+<text x="455.5" y="450.5" font-size="10" fill="#6b7280" text-anchor="start">numeric(10,1)</text>
+<rect x="356.75" y="455" width="287" height="17" fill="#f6f7f9"/>
+<text x="381.8" y="467.5" font-size="11" fill="#1f2430" text-anchor="start">log_45_70</text>
+<text x="455.5" y="467.5" font-size="10" fill="#6b7280" text-anchor="start">numeric(10,1)</text>
+<text x="381.8" y="484.5" font-size="11" fill="#1f2430" text-anchor="start">log_70_90</text>
+<text x="455.5" y="484.5" font-size="10" fill="#6b7280" text-anchor="start">numeric(10,1)</text>
+<rect x="356.75" y="489" width="287" height="17" fill="#f6f7f9"/>
+<text x="381.8" y="501.5" font-size="11" fill="#1f2430" text-anchor="start">geom</text>
+<text x="411.0" y="498.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="455.5" y="501.5" font-size="10" fill="#6b7280" text-anchor="start">geometry(Polygon,2154)</text>
+<rect x="360.75" y="509" width="18" height="11" rx="2" fill="none" stroke="#B85F00"/><text x="369.8" y="517.0" font-size="8" fill="#B85F00" font-weight="bold" text-anchor="middle">FK</text>
+<text x="381.8" y="518.5" font-size="11" fill="#1f2430" text-anchor="start">source</text>
+<text x="416.5" y="515.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="455.5" y="518.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="578.0" y="518.5" font-size="10" fill="#244BB9" text-anchor="start">→ ref.source</text>
+<text x="381.8" y="535.5" font-size="10" fill="#6b7280" font-style="italic" text-anchor="start">… 18 autres colonnes (voir le dictionnaire)</text>
+<line x1="355.75" y1="546" x2="645" y2="546" stroke="#d1d5db"/>
+<text x="363.8" y="559.0" font-size="9.5" fill="#6b7280" font-style="italic" text-anchor="start">GiST (geom) · géom. valide · 2 CHECK</text>
+</g>
+<rect x="722.75" y="140" width="224" height="46" rx="4" fill="#f6f7f9" stroke="#d1d5db"/>
+<text x="734.8" y="160.0" font-size="12" fill="#B85F00" font-weight="bold" text-anchor="start">Domaines de valeurs (0)</text>
+<text x="734.8" y="176.0" font-size="9.5" fill="#6b7280" font-style="italic" text-anchor="start">code, libellé, description, ordre, couleur, actif</text>
+<text x="734.8" y="196.0" font-size="10.5" fill="#6b7280" font-style="italic" text-anchor="start">aucun (codes partagés avec ref ou INSEE)</text>
+<text x="722.8" y="210.0" font-size="12" fill="#1f2430" font-weight="bold" text-anchor="start">Légende</text>
+<rect x="722.75" y="221" width="18" height="11" rx="2" fill="#B85F00"/><text x="731.8" y="229.5" font-size="8" fill="#fff" font-weight="bold" text-anchor="middle">PK</text>
+<text x="750.8" y="230.0" font-size="10.5" fill="#1f2430" text-anchor="start">clé primaire</text>
+<rect x="722.75" y="241" width="18" height="11" rx="2" fill="none" stroke="#B85F00"/><text x="731.8" y="249.5" font-size="8" fill="#B85F00" font-weight="bold" text-anchor="middle">FK</text>
+<text x="750.8" y="250.0" font-size="10.5" fill="#1f2430" text-anchor="start">clé étrangère (→ table ou domaine visé)</text>
+<text x="731.8" y="272.0" font-size="13" fill="#C84F44" font-weight="bold" text-anchor="middle">*</text>
+<text x="750.8" y="270.0" font-size="10.5" fill="#1f2430" text-anchor="start">* saisie obligatoire (NOT NULL)</text>
+<path d="M722.75,287 H744.75" stroke="#B85F00" stroke-width="1.3"/><path d="M732.75,287 L722.75,282 M732.75,287 L722.75,292 M732.75,287 L722.75,287" stroke="#B85F00" stroke-width="1.4" fill="none"/><path d="M738.75,282 v10 M734.75,282 v10" stroke="#B85F00" stroke-width="1.4" fill="none"/>
+<text x="750.8" y="290.0" font-size="10.5" fill="#1f2430" text-anchor="start">un (barre) – plusieurs (patte d&#x27;oie)</text>
+<path d="M732.75,307 L722.75,302 M732.75,307 L722.75,312 M732.75,307 L722.75,307" stroke="#B85F00" stroke-width="1.4" fill="none"/><circle cx="737.75" cy="307" r="3.2" fill="#fff" stroke="#B85F00" stroke-width="1.3"/>
+<text x="750.8" y="310.0" font-size="10.5" fill="#1f2430" text-anchor="start">rond : référence facultative</text>
+</svg>

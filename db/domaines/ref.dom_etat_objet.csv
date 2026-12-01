@@ -1,0 +1,5 @@
+code;libelle;description;ordre;couleur
+En service;En service;Objet existant et utilisé;1;
+En construction;En construction;Objet en cours de réalisation;2;
+En projet;En projet;Objet projeté;3;
+Non exploité;Non exploité;Objet existant mais hors d'usage;4;

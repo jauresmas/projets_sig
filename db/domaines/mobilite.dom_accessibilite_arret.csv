@@ -1,0 +1,5 @@
+code;libelle;description;ordre;couleur
+true;Accessible;Arrêt accessible aux usagers en fauteuil roulant;1;#1A9641
+partial;Partiellement accessible;;2;#FDAE61
+false;Non accessible;;3;#D7191C
+unknown;Accessibilité inconnue;;4;#BDBDBD

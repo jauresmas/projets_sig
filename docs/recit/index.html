@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Montreuil à hauteur de piéton – récit cartographique</title>
+<meta name="description" content="Récit cartographique : accès aux espaces verts, chaleur nocturne, sport en accès libre, réseau cyclable, accidents et voirie à Montreuil (93), d'après les données ouvertes. Projet personnel – démonstration.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../vendor/maplibre-gl/maplibre-gl.css">
+<link rel="stylesheet" href="../vendor/polices/polices.css">
+<link rel="stylesheet" href="../assets/recit.css">
+</head>
+<body>
+<header class="barre">
+  <div class="nom">Montreuil à hauteur de piéton<span>Projet personnel – démonstration</span></div>
+  <nav aria-label="Navigation"><a href="../">Portail</a><a href="../tableau-de-bord/">Tableau de bord</a></nav>
+  <div class="progression" id="progression" aria-hidden="true"></div>
+</header>
+
+<main>
+<section class="couverture" aria-labelledby="titre-recit">
+  <p class="surtitre">Récit cartographique · Montreuil (93)</p>
+  <h1 id="titre-recit">Montreuil à hauteur de piéton</h1>
+  <p class="chapeau">Espaces verts, chaleur, sport, vélo, sécurité et voirie : ce que disent les données ouvertes de la ville vécue à pied, quartier par quartier.</p>
+  <p class="meta"><strong>Projet personnel – démonstration.</strong> Décembre 2026 · Données ouvertes de l'INSEE, de l'IGN, de L'Institut Paris Region,
+    du ministère chargé des Sports, de l'ONISR, de la Ville de Montreuil et d'OpenStreetMap · Lecture : 6 minutes.</p>
+  <a class="defiler" href="#debut">Faire défiler</a>
+</section>
+
+<div class="recit" id="debut">
+  <div class="cadre-carte" aria-label="Carte du récit, mise à jour au fil des chapitres" role="region">
+    <div id="carte"></div>
+    <div class="chargement-carte" id="chargement-carte">Chargement de la carte…</div>
+    <div class="nord" aria-hidden="true"><svg width="26" height="34" viewBox="0 0 26 34"><path d="M13 3 L20 24 L13 19 L6 24 Z" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/><text x="13" y="33" text-anchor="middle" font-size="10" font-weight="800" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="2.5" paint-order="stroke" font-family="Nunito Sans, sans-serif">N</text></svg></div>
+    <p class="titre-carte" id="titre-carte"></p>
+    <div class="legende" id="legende" hidden></div>
+  </div>
+
+  <div class="texte">
+    <section class="chapitre" data-chapitre="intro">
+      <div class="carton">
+        <p class="numero">Le terrain</p>
+        <h2>111 934 habitants sur 891 hectares</h2>
+        <p>Montreuil, à l'est de Paris, compte 14 quartiers. Pour mesurer ce que vivent ses habitants, la population du recensement 2023
+          a été répartie sur les 18 447 bâtiments d'habitation de la ville, au prorata de leur surface de plancher.</p>
+        <p>Les indicateurs qui suivent comptent donc des habitants, et les distances sont parcourues à pied sur le réseau des rues et chemins,
+          pas à vol d'oiseau.</p>
+        <p class="source">Sources : INSEE, recensement 2023 ; IGN, BD TOPO et Admin Express ; Ville de Montreuil, quartiers. Licence Ouverte 2.0.</p>
+      </div>
+    </section>
+
+    <section class="chapitre" data-chapitre="respirer">
+      <div class="carton">
+        <p class="numero">1 · Respirer</p>
+        <h2>Un espace vert à moins de 300 m ?</h2>
+        <p>L'OMS Europe propose un repère simple : un espace vert public à 300 m au plus du logement. La distance est mesurée ici depuis chaque
+          bâtiment, sur le réseau piéton d'OpenStreetMap.</p>
+        <div class="chiffre"><strong>71,4 %</strong><span>des habitants ont un espace vert public à 300 m ou moins à pied</span></div>
+        <p>Le repère devient exigeant pour un espace vert d'au moins un hectare, assez grand pour s'y promener ou y courir :
+          20,5 % des habitants seulement en ont un à 300 m.</p>
+        <p class="explorer"><a href="../cartes/fraicheur/">Explorer la carte interactive « Espaces verts et fraîcheur » →</a></p>
+        <p class="source">Sources : L'Institut Paris Region, espaces verts ouverts au public (Licence Ouverte 2.0) ; © contributeurs OpenStreetMap (ODbL) ;
+          INSEE ; IGN. Calcul du projet, novembre 2026.</p>
+      </div>
+    </section>
+
+    <section class="chapitre" data-chapitre="villiers">
+      <div class="carton">
+        <p class="numero">1 · Respirer</p>
+        <h2>Villiers-Barbusse, le quartier le moins bien servi</h2>
+        <div class="chiffre"><strong>29,1 %</strong><span>des habitants du quartier ont un espace vert public à 300 m, contre 71,4 % dans la commune</span></div>
+        <p>Les bâtiments en jaune et en orange sont à plus de 300 m à pied du premier espace vert ouvert au public.</p>
+        <p>Une limite à garder en tête : les entrées des parcs ne sont pas publiées. Tout le contour d'un espace vert compte donc comme
+          un accès, ce qui flatte un peu les résultats.</p>
+        <p class="source">Sources : L'Institut Paris Region ; © contributeurs OpenStreetMap (ODbL) ; INSEE ; IGN. Calcul du projet.</p>
+      </div>
+    </section>
+
+    <section class="chapitre" data-chapitre="chaleur">
+      <div class="carton">
+        <p class="numero">2 · Les nuits chaudes</p>
+        <h2>Quand la ville ne refroidit plus la nuit</h2>
+        <p>Pendant une canicule, c'est la chaleur de la nuit qui pèse le plus : le corps récupère mal. L'Institut Paris Region classe chaque
+          îlot selon son effet de chaleur nocturne.</p>
+        <div class="chiffre"><strong>78,1 %</strong><span>des habitants vivent dans un îlot où l'effet de chaleur la nuit est moyen ou fort</span></div>
+        <p>22 848 habitants cumulent les deux handicaps : pas d'espace vert à 300 m et des nuits chaudes. Bobillot, cerclé de rouge,
+          est le seul quartier à la fois moins bien desservi en espaces verts et plus exposé à la chaleur que la moyenne communale.</p>
+        <p class="source">Source : L'Institut Paris Region, îlots de chaleur urbains (Licence Ouverte 2.0). Croisement avec l'accès aux espaces verts : calcul du projet.</p>
+      </div>
+    </section>
+
+    <section class="chapitre" data-chapitre="sport">
+      <div class="carton">
+        <p class="numero">3 · Bouger</p>
+        <h2>Un terrain de sport en accès libre à 500 m</h2>
+        <p>City-stades, terrains de basket et de football, aires de fitness, skatepark : 43 équipements de plein air sont ouverts à tous,
+          à Montreuil ou à moins de 500 m de ses limites. Les gymnases et les piscines, dont l'accès est encadré, ne sont pas comptés.</p>
+        <div class="chiffre"><strong>51,5 %</strong><span>des 6-17 ans ont un de ces équipements à 500 m ou moins, soit 7 à 10 minutes de marche</span></div>
+        <p>Les écarts sont forts : 87,5 % à Ramenas – Léo-Lagrange, 6,3 % à Montreau – Le Morillon. À l'échelle des 41 IRIS,
+          les secteurs où le taux de pauvreté est le plus élevé sont plutôt mieux desservis (corrélation de rang de Spearman ρ = +0,36, p = 0,02).</p>
+        <p class="source">Sources : ministère chargé des Sports, Data ES ; INSEE, recensement 2023 et Filosofi 2019 (Licence Ouverte 2.0) ;
+          © contributeurs OpenStreetMap (ODbL). Calcul du projet.</p>
+      </div>
+    </section>
+
+    <section class="chapitre" data-chapitre="velo">
+      <div class="carton">
+        <p class="numero">4 · Circuler à vélo</p>
+        <h2>Un réseau cyclable en morceaux</h2>
+        <p>À Montreuil et dans une bande de 500 m autour, on compte 53,3 km d'aménagements cyclables structurants : pistes, bandes,
+          voies vertes, couloirs bus-vélo, vélorues. Mis bout à bout, ils forment pourtant 59 réseaux séparés.</p>
+        <div class="chiffre"><strong>46,3 %</strong><span>du linéaire seulement appartient au plus grand réseau continu</span></div>
+        <p>Entre ces réseaux, l'analyse repère 64 chaînons manquants, 5,5 km au total. 26 d'entre eux sont de simples coupures en carrefour,
+          de moins de 30 m.</p>
+        <p class="explorer"><a href="../cartes/velo/">Explorer la carte interactive « Le vélo à Montreuil » →</a></p>
+        <p class="source">Source : Geovelo, base nationale des aménagements cyclables d'après OpenStreetMap (ODbL), extraction du 03/11/2026. Calcul du projet.</p>
+      </div>
+    </section>
+
+    <section class="chapitre" data-chapitre="parmentier">
+      <div class="carton">
+        <p class="numero">4 · Circuler à vélo</p>
+        <h2>10 mètres pour raccorder 1,5 km</h2>
+        <p>Chaque chaînon est classé selon son gain : la longueur de réseau qu'il raccorde, par mètre à aménager.</p>
+        <p>En tête, une coupure de 10 m rue Parmentier, dans le quartier Etienne-Marcel – Chanzy, relierait 1,5 km de réseau,
+          soit 148 m raccordés par mètre aménagé. Suivent des coupures du centre-ville, boulevard Henri-Barbusse et place François-Mitterrand.</p>
+        <p>Ce classement sert de base à un programme de résorption des discontinuités, à discuter avec les services.</p>
+        <p class="source">Source : Geovelo d'après OpenStreetMap (ODbL) ; chaînons tracés sur le réseau routier de la BD TOPO (IGN). Calcul du projet.</p>
+      </div>
+    </section>
+
+    <section class="chapitre" data-chapitre="accidents">
+      <div class="carton">
+        <p class="numero">5 · Se déplacer en sécurité</p>
+        <h2>296 accidents en cinq ans</h2>
+        <p>De 2021 à 2025, les forces de l'ordre ont enregistré à Montreuil 296 accidents corporels impliquant un piéton ou un cycliste :
+          191 avec au moins un piéton, 111 avec au moins un cycliste.</p>
+        <div class="chiffre"><strong>40</strong><span>piétons et cyclistes tués ou hospitalisés</span></div>
+        <p>25 zones regroupent au moins 3 accidents à moins de 50 m les uns des autres. La plus chargée, rue de Paris, en compte 14.
+          Ces zones ne sont pas des zones d'accumulation au sens réglementaire, et les BAAC sous-déclarent les chutes de cyclistes seuls.</p>
+        <p class="explorer"><a href="../cartes/velo/">Voir les accidents sur la carte interactive →</a></p>
+        <p class="source">Source : ONISR, bases annuelles des accidents corporels (BAAC) 2021-2025, Licence Ouverte 2.0. Mise en forme du projet.</p>
+      </div>
+    </section>
+
+    <section class="chapitre" data-chapitre="voirie">
+      <div class="carton">
+        <p class="bandeau-fictif">DONNÉES FICTIVES – démonstration</p>
+        <p class="numero">6 · Entretenir</p>
+        <h2>Prioriser les travaux de voirie</h2>
+        <p>L'état des chaussées n'est pas publié en données ouvertes. Pour démontrer la méthode, un état a été simulé sur les 1 637 tronçons
+          de voie de la Ville, puis croisé avec des enjeux réels : hiérarchie des voies, écoles, arrêts de bus et gares, itinéraires cyclables, accidents.</p>
+        <div class="chiffre"><strong>22</strong><span>tronçons en priorité 1, soit 3,2 km (DONNÉES FICTIVES – démonstration)</span></div>
+        <p>Ces chiffres ne décrivent pas la voirie de Montreuil. Ils montrent ce que produirait la chaîne de traitement avec un vrai relevé
+          de l'état des chaussées.</p>
+        <p class="source">Géométries : Ville de Montreuil d'après l'APUR (Licence Ouverte 2.0). État, interventions et priorités : DONNÉES FICTIVES – démonstration, simulées par le projet.</p>
+      </div>
+    </section>
+  </div>
+</div>
+
+<section class="suite" aria-labelledby="titre-suite">
+  <div>
+    <h2 id="titre-suite">Et ensuite ?</h2>
+    <p>Chaque étape est scriptée, de la collecte des données à la mise en page. Quand une source est mise à jour, on relance la chaîne :
+      les cartes imprimées, les cartes interactives, le tableau de bord et ce récit utilisent les mêmes couches.</p>
+    <ul class="cartes-liens">
+      <li><a href="../tableau-de-bord/"><strong>Tableau de bord</strong><span>Les indicateurs des 14 quartiers, comparés à la commune.</span></a></li>
+      <li><a href="../cartes/velo/"><strong>Carte « Le vélo à Montreuil »</strong><span>Aménagements, chaînons manquants, desserte des gares et des écoles, accidents.</span></a></li>
+      <li><a href="../cartes/fraicheur/"><strong>Carte « Espaces verts et fraîcheur »</strong><span>Îlots de chaleur et distance à pied aux espaces verts.</span></a></li>
+      <li><a href="../#cartes-imprimees"><strong>Cartes imprimées</strong><span>Quatre cartes A4 et un atlas des 14 quartiers, en PDF.</span></a></li>
+      <li><a href="../opendata/"><strong>Données ouvertes</strong><span>Les accidents de piétons et de cyclistes 2021-2025, documentés et réutilisables.</span></a></li>
+      <li><a href="../couches/"><strong>Couches du projet</strong><span>Toutes les couches GeoJSON, avec leur source et leur licence.</span></a></li>
+    </ul>
+    <footer class="pied">
+      <p class="mention">Projet personnel – démonstration. Ni la Ville de Montreuil ni Est Ensemble ne sont à l'origine de ce récit.</p>
+      <p>Sources : INSEE (recensement 2023, Filosofi 2019), IGN (BD TOPO, Admin Express, Plan IGN), L'Institut Paris Region, ministère chargé des Sports (Data ES),
+        ONISR (BAAC), Geovelo et contributeurs OpenStreetMap, Ville de Montreuil (quartiers, tronçons de voie). Licence Ouverte 2.0 ou ODbL selon les jeux,
+        détaillées dans le <a href="../couches/catalogue.json">catalogue des couches</a>. Code sous licence MIT.</p>
+      <p>Données téléchargées le 30/11/2026 ; indicateurs calculés le 30/11/2026 ; récit publié le 1er décembre 2026.</p>
+    </footer>
+  </div>
+</section>
+</main>
+
+<script src="../vendor/maplibre-gl/maplibre-gl.js"></script>
+<script src="../assets/commun.js"></script>
+<script src="../assets/recit.js"></script>
+</body>
+</html>

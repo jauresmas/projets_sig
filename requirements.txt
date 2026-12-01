@@ -1,0 +1,33 @@
+# Environnement Python du projet (Python 3.12, .venv local)
+# Versions exactes figées dans requirements.lock.txt (pip freeze).
+# PyQGIS reste exécuté par le Python de QGIS (python-qgis-ltr.bat / qgis_process).
+
+# Données géographiques
+geopandas>=1.0
+pyogrio>=0.10
+shapely>=2.0
+pyproj>=3.6
+osmnx>=2.0
+networkx>=3.3
+mapclassify>=2.8
+
+# Données et accès aux services
+pandas>=2.2
+requests>=2.32
+owslib>=0.31
+openpyxl>=3.1
+
+# Base PostGIS
+psycopg[binary]>=3.2
+sqlalchemy>=2.0
+geoalchemy2>=0.15
+
+# Rendus, rapports et présentation
+matplotlib>=3.9
+plotly>=5.24
+jinja2>=3.1
+python-pptx>=1.0
+pillow>=10.4
+
+# Tests des pages web et captures (utilise le Chrome installé, channel="chrome")
+playwright>=1.47

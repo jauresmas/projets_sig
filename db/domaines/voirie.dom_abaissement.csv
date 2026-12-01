@@ -1,0 +1,4 @@
+code;libelle;description;ordre;couleur
+Oui;Abaissé des deux côtés;Bordure abaissée de part et d'autre de la traversée;1;
+Un côté;Abaissé d'un seul côté;;2;
+Non;Non abaissé;;3;

@@ -1,0 +1,9 @@
+code;libelle;description;ordre;couleur
+1;Domicile – travail;;1;
+2;Domicile – école;;2;
+3;Courses – achats;;3;
+4;Utilisation professionnelle;;4;
+5;Promenade – loisirs;;5;
+9;Autre;;6;
+0;Non renseigné (code 0);;7;
+-1;Non renseigné;;8;

@@ -1,0 +1,391 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" font-family="Arial, Helvetica, sans-serif">
+<title>MCD sig_montreuil</title>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="0" y="0" width="1920" height="64" fill="#244BB9"/>
+<text x="24.0" y="30.0" font-size="22" fill="#fff" font-weight="bold" text-anchor="start">Modèle conceptuel de données – base sig_montreuil</text>
+<text x="24.0" y="52.0" font-size="13" fill="#e5e9f7" text-anchor="start">Entités et associations des schémas thématiques · notation Merise · Montreuil (93048) + 500 m, contexte Est Ensemble</text>
+<rect x="1670" y="18" width="226" height="26" rx="3" fill="none" stroke="#fff" stroke-opacity=".75"/>
+<text x="1783.0" y="36.0" font-size="12" fill="#fff" text-anchor="middle">Projet personnel – démonstration</text>
+<line x1="24" y1="1050" x2="1896" y2="1050" stroke="#d1d5db"/>
+<text x="24.0" y="1068.0" font-size="11" fill="#6b7280" text-anchor="start">Source : catalogue PostgreSQL de la base sig_montreuil (PostgreSQL 15 / PostGIS 3.5), généré par scripts/02_etl/schemas_modele.py le 01/12/2026. Code sous licence MIT ; données sous Licence Ouverte 2.0 et ODbL (voir le dictionnaire).</text>
+<rect x="20" y="84" width="608" height="550" rx="8" fill="#244BB9" fill-opacity=".06" stroke="#244BB9" stroke-opacity=".35"/>
+<text x="32.0" y="104.0" font-size="13" fill="#244BB9" font-weight="bold" text-anchor="start">Voirie</text><text x="76.0" y="104.0" font-size="11" fill="#6b7280" text-anchor="start">schéma voirie</text>
+<rect x="20" y="664" width="608" height="290" rx="8" fill="#2E8B57" fill-opacity=".06" stroke="#2E8B57" stroke-opacity=".35"/>
+<text x="32.0" y="684.0" font-size="13" fill="#2E8B57" font-weight="bold" text-anchor="start">Espaces verts</text><text x="127.5" y="684.0" font-size="11" fill="#6b7280" text-anchor="start">schéma espaces_verts</text>
+<rect x="660" y="84" width="608" height="420" rx="8" fill="#1F2937" fill-opacity=".06" stroke="#1F2937" stroke-opacity=".35"/>
+<text x="672.0" y="104.0" font-size="13" fill="#1F2937" font-weight="bold" text-anchor="start">Référentiels</text><text x="754.2" y="104.0" font-size="11" fill="#6b7280" text-anchor="start">schéma ref</text>
+<rect x="660" y="534" width="608" height="160" rx="8" fill="#B85F00" fill-opacity=".06" stroke="#B85F00" stroke-opacity=".35"/>
+<text x="672.0" y="554.0" font-size="13" fill="#B85F00" font-weight="bold" text-anchor="start">Socio-démographie</text><text x="801.5" y="554.0" font-size="11" fill="#6b7280" text-anchor="start">schéma socio</text>
+<rect x="660" y="724" width="608" height="290" rx="8" fill="#8E5DB5" fill-opacity=".06" stroke="#8E5DB5" stroke-opacity=".35"/>
+<text x="672.0" y="744.0" font-size="13" fill="#8E5DB5" font-weight="bold" text-anchor="start">Équipements</text><text x="761.8" y="744.0" font-size="11" fill="#6b7280" text-anchor="start">schéma equipements</text>
+<rect x="1300" y="84" width="608" height="680" rx="8" fill="#C84F44" fill-opacity=".06" stroke="#C84F44" stroke-opacity=".35"/>
+<text x="1312.0" y="104.0" font-size="13" fill="#C84F44" font-weight="bold" text-anchor="start">Mobilités</text><text x="1376.0" y="104.0" font-size="11" fill="#6b7280" text-anchor="start">schéma mobilite</text>
+<line x1="811.7" y1="210.0" x2="847.4" y2="233.2" stroke="#1F2937" stroke-width="1.3"/>
+<text x="821.3" y="231.7" font-size="10" fill="#1f2430" font-weight="bold" text-anchor="middle">1,1</text>
+<line x1="916.3" y1="278.0" x2="880.6" y2="254.8" stroke="#1F2937" stroke-width="1.3"/>
+<text x="906.7" y="263.3" font-size="10" fill="#1f2430" font-weight="bold" text-anchor="middle">0,n</text>
+<ellipse cx="864.0" cy="244.0" rx="37.5" ry="12" fill="#fff" stroke="#1F2937" stroke-width="1.3"/>
+<text x="864.0" y="247.6" font-size="10.5" fill="#1f2430" font-style="italic" text-anchor="middle">appartient à</text>
+<line x1="1116.3" y1="408.0" x2="1079.7" y2="384.2" stroke="#1F2937" stroke-width="1.3"/>
+<text x="1106.7" y="393.3" font-size="10" fill="#1f2430" font-weight="bold" text-anchor="middle">1,1</text>
+<line x1="1011.7" y1="340.0" x2="1048.3" y2="363.8" stroke="#1F2937" stroke-width="1.3"/>
+<text x="1021.3" y="361.7" font-size="10" fill="#1f2430" font-weight="bold" text-anchor="middle">0,n</text>
+<ellipse cx="1064.0" cy="374.0" rx="29.9" ry="12" fill="#fff" stroke="#1F2937" stroke-width="1.3"/>
+<text x="1064.0" y="377.6" font-size="10.5" fill="#1f2430" font-style="italic" text-anchor="middle">découpe</text>
+<line x1="811.7" y1="408.0" x2="846.9" y2="385.1" stroke="#1F2937" stroke-width="1.3"/>
+<text x="821.3" y="393.3" font-size="10" fill="#1f2430" font-weight="bold" text-anchor="middle">1,1</text>
+<line x1="916.3" y1="340.0" x2="881.1" y2="362.9" stroke="#1F2937" stroke-width="1.3"/>
+<text x="906.7" y="361.7" font-size="10" fill="#1f2430" font-weight="bold" text-anchor="middle">0,n</text>
+<ellipse cx="864.0" cy="374.0" rx="45.1" ry="12" fill="#fff" stroke="#1F2937" stroke-width="1.3"/>
+<text x="864.0" y="377.6" font-size="10.5" fill="#1f2430" font-style="italic" text-anchor="middle">est située dans</text>
+<line x1="1116.3" y1="210.0" x2="1079.9" y2="233.7" stroke="#1F2937" stroke-width="1.3"/>
+<text x="1106.7" y="231.7" font-size="10" fill="#1f2430" font-weight="bold" text-anchor="middle">1,1</text>
+<line x1="1011.7" y1="278.0" x2="1048.1" y2="254.3" stroke="#1F2937" stroke-width="1.3"/>
+<text x="1021.3" y="263.3" font-size="10" fill="#1f2430" font-weight="bold" text-anchor="middle">0,n</text>
+<ellipse cx="1064.0" cy="244.0" rx="31.4" ry="12" fill="#fff" stroke="#1F2937" stroke-width="1.3"/>
+<text x="1064.0" y="247.6" font-size="10.5" fill="#1f2430" font-style="italic" text-anchor="middle">concerne</text>
+<line x1="1164.0" y1="598.0" x2="1164.0" y2="546.0" stroke="#B85F00" stroke-width="1.3"/>
+<text x="1174.0" y="583.5" font-size="10" fill="#1f2430" font-weight="bold" text-anchor="middle">1,1</text>
+<line x1="1164.0" y1="470.0" x2="1164.0" y2="522.0" stroke="#B85F00" stroke-width="1.3"/>
+<text x="1154.0" y="491.5" font-size="10" fill="#1f2430" font-weight="bold" text-anchor="middle">0,n</text>
+<ellipse cx="1164.0" cy="534.0" rx="22.8" ry="12" fill="#fff" stroke="#B85F00" stroke-width="1.3"/>
+<text x="1164.0" y="537.6" font-size="10.5" fill="#1f2430" font-style="italic" text-anchor="middle">décrit</text>
+<line x1="446.0" y1="171.6" x2="353.4" y2="162.8" stroke="#244BB9" stroke-width="1.3"/>
+<text x="428.1" y="163.4" font-size="10" fill="#1f2430" font-weight="bold" text-anchor="middle">0,1</text>
+<line x1="202.0" y1="171.6" x2="294.6" y2="162.8" stroke="#244BB9" stroke-width="1.3"/>
+<text x="219.9" y="163.4" font-size="10" fill="#1f2430" font-weight="bold" text-anchor="middle">0,n</text>
+<ellipse cx="324.0" cy="160.0" rx="30.2" ry="12" fill="#fff" stroke="#244BB9" stroke-width="1.3"/>
+<text x="324.0" y="163.6" font-size="10.5" fill="#1f2430" font-style="italic" text-anchor="middle">débute à</text>
+<line x1="446.0" y1="186.4" x2="346.2" y2="195.9" stroke="#244BB9" stroke-width="1.3"/>
+<text x="428.1" y="201.6" font-size="10" fill="#1f2430" font-weight="bold" text-anchor="middle">0,1</text>
+<line x1="202.0" y1="186.4" x2="301.8" y2="195.9" stroke="#244BB9" stroke-width="1.3"/>
+<text x="219.9" y="201.6" font-size="10" fill="#1f2430" font-weight="bold" text-anchor="middle">0,n</text>
+<ellipse cx="324.0" cy="198.0" rx="22.5" ry="12" fill="#fff" stroke="#244BB9" stroke-width="1.3"/>
+<text x="324.0" y="201.6" font-size="10.5" fill="#1f2430" font-style="italic" text-anchor="middle">finit à</text>
+<line x1="171.7" y1="408.0" x2="209.1" y2="383.7" stroke="#244BB9" stroke-width="1.3"/>
+<text x="181.3" y="393.3" font-size="10" fill="#1f2430" font-weight="bold" text-anchor="middle">1,1</text>
+<line x1="276.3" y1="340.0" x2="238.9" y2="364.3" stroke="#244BB9" stroke-width="1.3"/>
+<text x="266.7" y="361.7" font-size="10" fill="#1f2430" font-weight="bold" text-anchor="middle">0,n</text>
+<ellipse cx="224.0" cy="374.0" rx="25.2" ry="12" fill="#fff" stroke="#244BB9" stroke-width="1.3"/>
+<text x="224.0" y="377.6" font-size="10.5" fill="#1f2430" font-style="italic" text-anchor="middle">évalue</text>
+<line x1="476.3" y1="408.0" x2="439.8" y2="384.3" stroke="#244BB9" stroke-width="1.3"/>
+<text x="466.7" y="393.3" font-size="10" fill="#1f2430" font-weight="bold" text-anchor="middle">1,1</text>
+<line x1="371.7" y1="340.0" x2="408.2" y2="363.7" stroke="#244BB9" stroke-width="1.3"/>
+<text x="381.3" y="361.7" font-size="10" fill="#1f2430" font-weight="bold" text-anchor="middle">0,n</text>
+<ellipse cx="424.0" cy="374.0" rx="30.6" ry="12" fill="#fff" stroke="#244BB9" stroke-width="1.3"/>
+<text x="424.0" y="377.6" font-size="10.5" fill="#1f2430" font-style="italic" text-anchor="middle">porte sur</text>
+<line x1="1451.7" y1="278.0" x2="1487.8" y2="254.5" stroke="#C84F44" stroke-width="1.3"/>
+<text x="1461.3" y="263.3" font-size="10" fill="#1f2430" font-weight="bold" text-anchor="middle">1,1</text>
+<line x1="1556.3" y1="210.0" x2="1520.2" y2="233.5" stroke="#C84F44" stroke-width="1.3"/>
+<text x="1546.7" y="231.7" font-size="10" fill="#1f2430" font-weight="bold" text-anchor="middle">0,n</text>
+<ellipse cx="1504.0" cy="244.0" rx="34.0" ry="12" fill="#fff" stroke="#C84F44" stroke-width="1.3"/>
+<text x="1504.0" y="247.6" font-size="10.5" fill="#1f2430" font-style="italic" text-anchor="middle">participe à</text>
+<line x1="1756.3" y1="278.0" x2="1720.2" y2="254.5" stroke="#C84F44" stroke-width="1.3"/>
+<text x="1746.7" y="263.3" font-size="10" fill="#1f2430" font-weight="bold" text-anchor="middle">1,1</text>
+<line x1="1651.7" y1="210.0" x2="1687.8" y2="233.5" stroke="#C84F44" stroke-width="1.3"/>
+<text x="1661.3" y="231.7" font-size="10" fill="#1f2430" font-weight="bold" text-anchor="middle">0,n</text>
+<ellipse cx="1704.0" cy="244.0" rx="34.0" ry="12" fill="#fff" stroke="#C84F44" stroke-width="1.3"/>
+<text x="1704.0" y="247.6" font-size="10.5" fill="#1f2430" font-style="italic" text-anchor="middle">participe à</text>
+<line x1="1726.0" y1="309.0" x2="1645.8" y2="309.0" stroke="#C84F44" stroke-width="1.3"/>
+<text x="1708.0" y="302.5" font-size="10" fill="#1f2430" font-weight="bold" text-anchor="middle">0,1</text>
+<line x1="1482.0" y1="309.0" x2="1562.2" y2="309.0" stroke="#C84F44" stroke-width="1.3"/>
+<text x="1500.0" y="322.5" font-size="10" fill="#1f2430" font-weight="bold" text-anchor="middle">0,n</text>
+<ellipse cx="1604.0" cy="309.0" rx="41.8" ry="12" fill="#fff" stroke="#C84F44" stroke-width="1.3"/>
+<text x="1604.0" y="312.6" font-size="10.5" fill="#1f2430" font-style="italic" text-anchor="middle">est rattaché à</text>
+<line x1="1726.0" y1="431.6" x2="1629.7" y2="422.4" stroke="#C84F44" stroke-width="1.3"/>
+<text x="1708.1" y="423.4" font-size="10" fill="#1f2430" font-weight="bold" text-anchor="middle">1,1</text>
+<line x1="1482.0" y1="431.6" x2="1578.3" y2="422.4" stroke="#C84F44" stroke-width="1.3"/>
+<text x="1499.9" y="423.4" font-size="10" fill="#1f2430" font-weight="bold" text-anchor="middle">0,n</text>
+<ellipse cx="1604.0" cy="420.0" rx="26.2" ry="12" fill="#fff" stroke="#C84F44" stroke-width="1.3"/>
+<text x="1604.0" y="423.6" font-size="10.5" fill="#1f2430" font-style="italic" text-anchor="middle">part de</text>
+<line x1="1726.0" y1="446.4" x2="1630.8" y2="455.5" stroke="#C84F44" stroke-width="1.3"/>
+<text x="1708.1" y="461.6" font-size="10" fill="#1f2430" font-weight="bold" text-anchor="middle">1,1</text>
+<line x1="1482.0" y1="446.4" x2="1577.2" y2="455.5" stroke="#C84F44" stroke-width="1.3"/>
+<text x="1499.9" y="461.6" font-size="10" fill="#1f2430" font-weight="bold" text-anchor="middle">0,n</text>
+<ellipse cx="1604.0" cy="458.0" rx="27.4" ry="12" fill="#fff" stroke="#C84F44" stroke-width="1.3"/>
+<text x="1604.0" y="461.6" font-size="10.5" fill="#1f2430" font-style="italic" text-anchor="middle">arrive à</text>
+<rect x="46.0" y="148.0" width="156" height="62" rx="4" fill="#fff" stroke="#244BB9" stroke-width="1.2"/>
+<path d="M46.0,169.0 v-17 a4,4 0 0 1 4,-4 h148 a4,4 0 0 1 4,4 v17 z" fill="#244BB9"/>
+<text x="124.0" y="163.0" font-size="11.5" fill="#fff" font-weight="bold" text-anchor="middle">Nœud routier</text>
+<text x="54.0" y="184.0" font-size="10.5" fill="#1f2430" text-anchor="start" text-decoration="underline">id</text>
+<text x="54.0" y="200.0" font-size="9" fill="#6b7280" text-anchor="start">voirie.troncon_route_noeud</text>
+<circle cx="186.0" cy="181.0" r="3.6" fill="#244BB9"/>
+<rect x="446.0" y="148.0" width="156" height="62" rx="4" fill="#fff" stroke="#244BB9" stroke-width="1.2"/>
+<path d="M446.0,169.0 v-17 a4,4 0 0 1 4,-4 h148 a4,4 0 0 1 4,4 v17 z" fill="#244BB9"/>
+<text x="524.0" y="163.0" font-size="11.5" fill="#fff" font-weight="bold" text-anchor="middle">Tronçon de route</text>
+<text x="454.0" y="184.0" font-size="10.5" fill="#1f2430" text-anchor="start" text-decoration="underline">cleabs</text>
+<text x="454.0" y="200.0" font-size="9" fill="#6b7280" text-anchor="start">voirie.troncon_route</text>
+<path d="M580.0,185.0 L585.0,178.0 L588.0,183.0 L593.0,177.0" fill="none" stroke="#244BB9" stroke-width="1.8"/>
+<circle cx="566.0" cy="181.0" r="6.5" fill="#fff" stroke="#1F2937" stroke-width="1.1"/><text x="566.0" y="184.3" font-size="8.5" fill="#1F2937" font-weight="bold" text-anchor="middle">C</text>
+<rect x="46.0" y="278.0" width="156" height="62" rx="4" fill="#fff" stroke="#244BB9" stroke-width="1.2"/>
+<path d="M46.0,299.0 v-17 a4,4 0 0 1 4,-4 h148 a4,4 0 0 1 4,4 v17 z" fill="#244BB9"/>
+<text x="124.0" y="293.0" font-size="11.5" fill="#fff" font-weight="bold" text-anchor="middle">Trottoir</text>
+<text x="54.0" y="314.0" font-size="10.5" fill="#1f2430" text-anchor="start" text-decoration="underline">objectid</text>
+<text x="54.0" y="330.0" font-size="9" fill="#6b7280" text-anchor="start">voirie.trottoir</text>
+<path d="M180.0,315.0 L185.0,308.0 L188.0,313.0 L193.0,307.0" fill="none" stroke="#244BB9" stroke-width="1.8"/>
+<rect x="246.0" y="278.0" width="156" height="62" rx="4" fill="#fff" stroke="#244BB9" stroke-width="1.2"/>
+<path d="M246.0,299.0 v-17 a4,4 0 0 1 4,-4 h148 a4,4 0 0 1 4,4 v17 z" fill="#244BB9"/>
+<text x="324.0" y="293.0" font-size="11.5" fill="#fff" font-weight="bold" text-anchor="middle">Tronçon de voie</text>
+<text x="254.0" y="314.0" font-size="10.5" fill="#1f2430" text-anchor="start" text-decoration="underline">n_sq_tv</text>
+<text x="254.0" y="330.0" font-size="9" fill="#6b7280" text-anchor="start">voirie.troncon_voie</text>
+<path d="M380.0,315.0 L385.0,308.0 L388.0,313.0 L393.0,307.0" fill="none" stroke="#244BB9" stroke-width="1.8"/>
+<circle cx="366.0" cy="311.0" r="6.5" fill="#fff" stroke="#1F2937" stroke-width="1.1"/><text x="366.0" y="314.3" font-size="8.5" fill="#1F2937" font-weight="bold" text-anchor="middle">Q</text>
+<circle cx="350.0" cy="311.0" r="6.5" fill="#1F2937" stroke="#1F2937" stroke-width="1.1"/><text x="350.0" y="314.3" font-size="8.5" fill="#fff" font-weight="bold" text-anchor="middle">C</text>
+<rect x="446.0" y="278.0" width="156" height="62" rx="4" fill="#fff" stroke="#244BB9" stroke-width="1.2"/>
+<path d="M446.0,299.0 v-17 a4,4 0 0 1 4,-4 h148 a4,4 0 0 1 4,4 v17 z" fill="#244BB9"/>
+<text x="524.0" y="293.0" font-size="11.5" fill="#fff" font-weight="bold" text-anchor="middle">Passage piéton</text>
+<text x="454.0" y="314.0" font-size="10.5" fill="#1f2430" text-anchor="start" text-decoration="underline">id</text>
+<text x="454.0" y="330.0" font-size="9" fill="#6b7280" text-anchor="start">voirie.passage_pieton</text>
+<circle cx="586.0" cy="311.0" r="3.6" fill="#244BB9"/>
+<circle cx="566.0" cy="311.0" r="6.5" fill="#fff" stroke="#1F2937" stroke-width="1.1"/><text x="566.0" y="314.3" font-size="8.5" fill="#1F2937" font-weight="bold" text-anchor="middle">Q</text>
+<rect x="46.0" y="408.0" width="156" height="62" rx="4" fill="#fff" stroke="#C84F44" stroke-width="1.6" stroke-dasharray="6 3"/>
+<path d="M46.0,429.0 v-17 a4,4 0 0 1 4,-4 h148 a4,4 0 0 1 4,4 v17 z" fill="#C84F44"/>
+<text x="124.0" y="423.0" font-size="11.5" fill="#fff" font-weight="bold" text-anchor="middle">Relevé d&#x27;état FICTIF</text>
+<text x="54.0" y="444.0" font-size="10.5" fill="#1f2430" text-anchor="start" text-decoration="underline">id</text>
+<text x="54.0" y="460.0" font-size="9" fill="#6b7280" text-anchor="start">voirie.releve_etat_fictif</text>
+<path d="M181.0,437.0 h11 M181.0,441.0 h11 M181.0,445.0 h11" stroke="#244BB9" stroke-width="1.2"/>
+<rect x="446.0" y="408.0" width="156" height="62" rx="4" fill="#fff" stroke="#C84F44" stroke-width="1.6" stroke-dasharray="6 3"/>
+<path d="M446.0,429.0 v-17 a4,4 0 0 1 4,-4 h148 a4,4 0 0 1 4,4 v17 z" fill="#C84F44"/>
+<text x="524.0" y="423.0" font-size="11.5" fill="#fff" font-weight="bold" text-anchor="middle">Intervention FICTIVE</text>
+<text x="454.0" y="444.0" font-size="10.5" fill="#1f2430" text-anchor="start" text-decoration="underline">id</text>
+<text x="454.0" y="460.0" font-size="9" fill="#6b7280" text-anchor="start">voirie.intervention_fictif</text>
+<path d="M581.0,437.0 h11 M581.0,441.0 h11 M581.0,445.0 h11" stroke="#244BB9" stroke-width="1.2"/>
+<rect x="46.0" y="538.0" width="156" height="62" rx="4" fill="#fff" stroke="#244BB9" stroke-width="1.2"/>
+<path d="M46.0,559.0 v-17 a4,4 0 0 1 4,-4 h148 a4,4 0 0 1 4,4 v17 z" fill="#244BB9"/>
+<text x="124.0" y="553.0" font-size="11.5" fill="#fff" font-weight="bold" text-anchor="middle">Place PMR</text>
+<text x="54.0" y="574.0" font-size="10.5" fill="#1f2430" text-anchor="start" text-decoration="underline">id</text>
+<text x="54.0" y="590.0" font-size="9" fill="#6b7280" text-anchor="start">voirie.place_pmr</text>
+<circle cx="186.0" cy="571.0" r="3.6" fill="#244BB9"/>
+<circle cx="166.0" cy="571.0" r="6.5" fill="#fff" stroke="#1F2937" stroke-width="1.1"/><text x="166.0" y="574.3" font-size="8.5" fill="#1F2937" font-weight="bold" text-anchor="middle">Q</text>
+<rect x="246.0" y="538.0" width="156" height="62" rx="4" fill="#fff" stroke="#244BB9" stroke-width="1.2"/>
+<path d="M246.0,559.0 v-17 a4,4 0 0 1 4,-4 h148 a4,4 0 0 1 4,4 v17 z" fill="#244BB9"/>
+<text x="324.0" y="553.0" font-size="11.5" fill="#fff" font-weight="bold" text-anchor="middle">Stationnement payant</text>
+<text x="254.0" y="574.0" font-size="10.5" fill="#1f2430" text-anchor="start" text-decoration="underline">id</text>
+<text x="254.0" y="590.0" font-size="9" fill="#6b7280" text-anchor="start">voirie.stationnement_payant</text>
+<path d="M380.0,575.0 L385.0,568.0 L388.0,573.0 L393.0,567.0" fill="none" stroke="#244BB9" stroke-width="1.8"/>
+<rect x="446.0" y="538.0" width="156" height="62" rx="4" fill="#fff" stroke="#244BB9" stroke-width="1.2"/>
+<path d="M446.0,559.0 v-17 a4,4 0 0 1 4,-4 h148 a4,4 0 0 1 4,4 v17 z" fill="#244BB9"/>
+<text x="524.0" y="553.0" font-size="11.5" fill="#fff" font-weight="bold" text-anchor="middle">Mobilier urbain</text>
+<text x="454.0" y="574.0" font-size="10.5" fill="#1f2430" text-anchor="start" text-decoration="underline">osm_id</text>
+<text x="454.0" y="590.0" font-size="9" fill="#6b7280" text-anchor="start">voirie.mobilier_urbain</text>
+<circle cx="586.0" cy="571.0" r="3.6" fill="#244BB9"/>
+<rect x="46.0" y="728.0" width="156" height="62" rx="4" fill="#fff" stroke="#2E8B57" stroke-width="1.2"/>
+<path d="M46.0,749.0 v-17 a4,4 0 0 1 4,-4 h148 a4,4 0 0 1 4,4 v17 z" fill="#2E8B57"/>
+<text x="124.0" y="743.0" font-size="11.5" fill="#fff" font-weight="bold" text-anchor="middle">Espace vert</text>
+<text x="54.0" y="764.0" font-size="10.5" fill="#1f2430" text-anchor="start" text-decoration="underline">id_bev</text>
+<text x="54.0" y="780.0" font-size="9" fill="#6b7280" text-anchor="start">espaces_verts.espace_vert</text>
+<path d="M180.0,765.0 L182.0,757.0 L191.0,756.0 L193.0,764.0 Z" fill="#2E8B57" fill-opacity=".35" stroke="#2E8B57" stroke-width="1.2"/>
+<circle cx="166.0" cy="761.0" r="6.5" fill="#1F2937" stroke="#1F2937" stroke-width="1.1"/><text x="166.0" y="764.3" font-size="8.5" fill="#fff" font-weight="bold" text-anchor="middle">C</text>
+<rect x="246.0" y="728.0" width="156" height="62" rx="4" fill="#fff" stroke="#2E8B57" stroke-width="1.2"/>
+<path d="M246.0,749.0 v-17 a4,4 0 0 1 4,-4 h148 a4,4 0 0 1 4,4 v17 z" fill="#2E8B57"/>
+<text x="324.0" y="743.0" font-size="11.5" fill="#fff" font-weight="bold" text-anchor="middle">Arbre</text>
+<text x="254.0" y="764.0" font-size="10.5" fill="#1f2430" text-anchor="start" text-decoration="underline">id</text>
+<text x="254.0" y="780.0" font-size="9" fill="#6b7280" text-anchor="start">espaces_verts.arbre</text>
+<circle cx="386.0" cy="761.0" r="3.6" fill="#2E8B57"/>
+<circle cx="366.0" cy="761.0" r="6.5" fill="#fff" stroke="#1F2937" stroke-width="1.1"/><text x="366.0" y="764.3" font-size="8.5" fill="#1F2937" font-weight="bold" text-anchor="middle">Q</text>
+<rect x="446.0" y="728.0" width="156" height="62" rx="4" fill="#fff" stroke="#2E8B57" stroke-width="1.2"/>
+<path d="M446.0,749.0 v-17 a4,4 0 0 1 4,-4 h148 a4,4 0 0 1 4,4 v17 z" fill="#2E8B57"/>
+<text x="524.0" y="743.0" font-size="11.5" fill="#fff" font-weight="bold" text-anchor="middle">Aire de jeux</text>
+<text x="454.0" y="764.0" font-size="10.5" fill="#1f2430" text-anchor="start" text-decoration="underline">id</text>
+<text x="454.0" y="780.0" font-size="9" fill="#6b7280" text-anchor="start">espaces_verts.aire_jeux</text>
+<circle cx="586.0" cy="761.0" r="3.6" fill="#2E8B57"/>
+<circle cx="566.0" cy="761.0" r="6.5" fill="#fff" stroke="#1F2937" stroke-width="1.1"/><text x="566.0" y="764.3" font-size="8.5" fill="#1F2937" font-weight="bold" text-anchor="middle">Q</text>
+<rect x="46.0" y="858.0" width="156" height="62" rx="4" fill="#fff" stroke="#2E8B57" stroke-width="1.2"/>
+<path d="M46.0,879.0 v-17 a4,4 0 0 1 4,-4 h148 a4,4 0 0 1 4,4 v17 z" fill="#2E8B57"/>
+<text x="124.0" y="873.0" font-size="11.5" fill="#fff" font-weight="bold" text-anchor="middle">Îlot climatique</text>
+<text x="54.0" y="894.0" font-size="10.5" fill="#1f2430" text-anchor="start" text-decoration="underline">code_imu</text>
+<text x="54.0" y="910.0" font-size="9" fill="#6b7280" text-anchor="start">espaces_verts.ilot_climatique</text>
+<path d="M180.0,895.0 L182.0,887.0 L191.0,886.0 L193.0,894.0 Z" fill="#2E8B57" fill-opacity=".35" stroke="#2E8B57" stroke-width="1.2"/>
+<rect x="686.0" y="148.0" width="156" height="62" rx="4" fill="#fff" stroke="#1F2937" stroke-width="1.2"/>
+<path d="M686.0,169.0 v-17 a4,4 0 0 1 4,-4 h148 a4,4 0 0 1 4,4 v17 z" fill="#1F2937"/>
+<text x="764.0" y="163.0" font-size="11.5" fill="#fff" font-weight="bold" text-anchor="middle">Quartier</text>
+<text x="694.0" y="184.0" font-size="10.5" fill="#1f2430" text-anchor="start" text-decoration="underline">id</text>
+<text x="694.0" y="200.0" font-size="9" fill="#6b7280" text-anchor="start">ref.quartier</text>
+<path d="M820.0,185.0 L822.0,177.0 L831.0,176.0 L833.0,184.0 Z" fill="#1F2937" fill-opacity=".35" stroke="#1F2937" stroke-width="1.2"/>
+<rect x="886.0" y="148.0" width="156" height="62" rx="4" fill="#fff" stroke="#1F2937" stroke-width="1.2"/>
+<path d="M886.0,169.0 v-17 a4,4 0 0 1 4,-4 h148 a4,4 0 0 1 4,4 v17 z" fill="#1F2937"/>
+<text x="964.0" y="163.0" font-size="11.5" fill="#fff" font-weight="bold" text-anchor="middle">Bâtiment</text>
+<text x="894.0" y="184.0" font-size="10.5" fill="#1f2430" text-anchor="start" text-decoration="underline">cleabs</text>
+<text x="894.0" y="200.0" font-size="9" fill="#6b7280" text-anchor="start">ref.batiment</text>
+<path d="M1020.0,185.0 L1022.0,177.0 L1031.0,176.0 L1033.0,184.0 Z" fill="#1F2937" fill-opacity=".35" stroke="#1F2937" stroke-width="1.2"/>
+<rect x="1086.0" y="148.0" width="156" height="62" rx="4" fill="#fff" stroke="#1F2937" stroke-width="1.2"/>
+<path d="M1086.0,169.0 v-17 a4,4 0 0 1 4,-4 h148 a4,4 0 0 1 4,4 v17 z" fill="#1F2937"/>
+<text x="1164.0" y="163.0" font-size="11.5" fill="#fff" font-weight="bold" text-anchor="middle">Risque recensé</text>
+<text x="1094.0" y="184.0" font-size="10.5" fill="#1f2430" text-anchor="start" text-decoration="underline">code_insee, num_risque</text>
+<text x="1094.0" y="200.0" font-size="9" fill="#6b7280" text-anchor="start">ref.risque_commune</text>
+<path d="M1221.0,177.0 h11 M1221.0,181.0 h11 M1221.0,185.0 h11" stroke="#1F2937" stroke-width="1.2"/>
+<rect x="686.0" y="278.0" width="156" height="62" rx="4" fill="#fff" stroke="#1F2937" stroke-width="1.2"/>
+<path d="M686.0,299.0 v-17 a4,4 0 0 1 4,-4 h148 a4,4 0 0 1 4,4 v17 z" fill="#1F2937"/>
+<text x="764.0" y="293.0" font-size="11.5" fill="#fff" font-weight="bold" text-anchor="middle">Emprise d&#x27;étude</text>
+<text x="694.0" y="314.0" font-size="10.5" fill="#1f2430" text-anchor="start" text-decoration="underline">code</text>
+<text x="694.0" y="330.0" font-size="9" fill="#6b7280" text-anchor="start">ref.emprise</text>
+<path d="M820.0,315.0 L822.0,307.0 L831.0,306.0 L833.0,314.0 Z" fill="#1F2937" fill-opacity=".35" stroke="#1F2937" stroke-width="1.2"/>
+<rect x="886.0" y="278.0" width="156" height="62" rx="4" fill="#fff" stroke="#1F2937" stroke-width="1.2"/>
+<path d="M886.0,299.0 v-17 a4,4 0 0 1 4,-4 h148 a4,4 0 0 1 4,4 v17 z" fill="#1F2937"/>
+<text x="964.0" y="293.0" font-size="11.5" fill="#fff" font-weight="bold" text-anchor="middle">Commune</text>
+<text x="894.0" y="314.0" font-size="10.5" fill="#1f2430" text-anchor="start" text-decoration="underline">code_insee</text>
+<text x="894.0" y="330.0" font-size="9" fill="#6b7280" text-anchor="start">ref.commune</text>
+<path d="M1020.0,315.0 L1022.0,307.0 L1031.0,306.0 L1033.0,314.0 Z" fill="#1F2937" fill-opacity=".35" stroke="#1F2937" stroke-width="1.2"/>
+<rect x="1086.0" y="278.0" width="156" height="62" rx="4" fill="#fff" stroke="#1F2937" stroke-width="1.2"/>
+<path d="M1086.0,299.0 v-17 a4,4 0 0 1 4,-4 h148 a4,4 0 0 1 4,4 v17 z" fill="#1F2937"/>
+<text x="1164.0" y="293.0" font-size="11.5" fill="#fff" font-weight="bold" text-anchor="middle">QPV</text>
+<text x="1094.0" y="314.0" font-size="10.5" fill="#1f2430" text-anchor="start" text-decoration="underline">code_qp</text>
+<text x="1094.0" y="330.0" font-size="9" fill="#6b7280" text-anchor="start">ref.qpv</text>
+<path d="M1220.0,315.0 L1222.0,307.0 L1231.0,306.0 L1233.0,314.0 Z" fill="#1F2937" fill-opacity=".35" stroke="#1F2937" stroke-width="1.2"/>
+<rect x="686.0" y="408.0" width="156" height="62" rx="4" fill="#fff" stroke="#1F2937" stroke-width="1.2"/>
+<path d="M686.0,429.0 v-17 a4,4 0 0 1 4,-4 h148 a4,4 0 0 1 4,4 v17 z" fill="#1F2937"/>
+<text x="764.0" y="423.0" font-size="11.5" fill="#fff" font-weight="bold" text-anchor="middle">Adresse</text>
+<text x="694.0" y="444.0" font-size="10.5" fill="#1f2430" text-anchor="start" text-decoration="underline">id_ban</text>
+<text x="694.0" y="460.0" font-size="9" fill="#6b7280" text-anchor="start">ref.adresse</text>
+<circle cx="826.0" cy="441.0" r="3.6" fill="#1F2937"/>
+<rect x="1086.0" y="408.0" width="156" height="62" rx="4" fill="#fff" stroke="#1F2937" stroke-width="1.2"/>
+<path d="M1086.0,429.0 v-17 a4,4 0 0 1 4,-4 h148 a4,4 0 0 1 4,4 v17 z" fill="#1F2937"/>
+<text x="1164.0" y="423.0" font-size="11.5" fill="#fff" font-weight="bold" text-anchor="middle">IRIS</text>
+<text x="1094.0" y="444.0" font-size="10.5" fill="#1f2430" text-anchor="start" text-decoration="underline">code_iris</text>
+<text x="1094.0" y="460.0" font-size="9" fill="#6b7280" text-anchor="start">ref.iris</text>
+<path d="M1220.0,445.0 L1222.0,437.0 L1231.0,436.0 L1233.0,444.0 Z" fill="#1F2937" fill-opacity=".35" stroke="#1F2937" stroke-width="1.2"/>
+<rect x="886.0" y="598.0" width="156" height="62" rx="4" fill="#fff" stroke="#B85F00" stroke-width="1.2"/>
+<path d="M886.0,619.0 v-17 a4,4 0 0 1 4,-4 h148 a4,4 0 0 1 4,4 v17 z" fill="#B85F00"/>
+<text x="964.0" y="613.0" font-size="11.5" fill="#fff" font-weight="bold" text-anchor="middle">Carreau Filosofi</text>
+<text x="894.0" y="634.0" font-size="10.5" fill="#1f2430" text-anchor="start" text-decoration="underline">idcar_200m</text>
+<text x="894.0" y="650.0" font-size="9" fill="#6b7280" text-anchor="start">socio.carreau_filosofi</text>
+<path d="M1020.0,635.0 L1022.0,627.0 L1031.0,626.0 L1033.0,634.0 Z" fill="#B85F00" fill-opacity=".35" stroke="#B85F00" stroke-width="1.2"/>
+<rect x="1086.0" y="598.0" width="156" height="62" rx="4" fill="#fff" stroke="#B85F00" stroke-width="1.2"/>
+<path d="M1086.0,619.0 v-17 a4,4 0 0 1 4,-4 h148 a4,4 0 0 1 4,4 v17 z" fill="#B85F00"/>
+<text x="1164.0" y="613.0" font-size="11.5" fill="#fff" font-weight="bold" text-anchor="middle">Population IRIS</text>
+<text x="1094.0" y="634.0" font-size="10.5" fill="#1f2430" text-anchor="start" text-decoration="underline">code_iris</text>
+<text x="1094.0" y="650.0" font-size="9" fill="#6b7280" text-anchor="start">socio.population_iris</text>
+<path d="M1221.0,627.0 h11 M1221.0,631.0 h11 M1221.0,635.0 h11" stroke="#B85F00" stroke-width="1.2"/>
+<rect x="686.0" y="788.0" width="156" height="62" rx="4" fill="#fff" stroke="#8E5DB5" stroke-width="1.2"/>
+<path d="M686.0,809.0 v-17 a4,4 0 0 1 4,-4 h148 a4,4 0 0 1 4,4 v17 z" fill="#8E5DB5"/>
+<text x="764.0" y="803.0" font-size="11.5" fill="#fff" font-weight="bold" text-anchor="middle">Équipement sportif</text>
+<text x="694.0" y="824.0" font-size="10.5" fill="#1f2430" text-anchor="start" text-decoration="underline">equip_numero</text>
+<text x="694.0" y="840.0" font-size="9" fill="#6b7280" text-anchor="start">equipements.equipement_sportif</text>
+<circle cx="826.0" cy="821.0" r="3.6" fill="#8E5DB5"/>
+<circle cx="806.0" cy="821.0" r="6.5" fill="#1F2937" stroke="#1F2937" stroke-width="1.1"/><text x="806.0" y="824.3" font-size="8.5" fill="#fff" font-weight="bold" text-anchor="middle">C</text>
+<rect x="886.0" y="788.0" width="156" height="62" rx="4" fill="#fff" stroke="#8E5DB5" stroke-width="1.2"/>
+<path d="M886.0,809.0 v-17 a4,4 0 0 1 4,-4 h148 a4,4 0 0 1 4,4 v17 z" fill="#8E5DB5"/>
+<text x="964.0" y="803.0" font-size="11.5" fill="#fff" font-weight="bold" text-anchor="middle">Équipement BPE</text>
+<text x="894.0" y="824.0" font-size="10.5" fill="#1f2430" text-anchor="start" text-decoration="underline">id</text>
+<text x="894.0" y="840.0" font-size="9" fill="#6b7280" text-anchor="start">equipements.equipement_bpe</text>
+<circle cx="1026.0" cy="821.0" r="3.6" fill="#8E5DB5"/>
+<circle cx="1006.0" cy="821.0" r="6.5" fill="#1F2937" stroke="#1F2937" stroke-width="1.1"/><text x="1006.0" y="824.3" font-size="8.5" fill="#fff" font-weight="bold" text-anchor="middle">C</text>
+<rect x="1086.0" y="788.0" width="156" height="62" rx="4" fill="#fff" stroke="#8E5DB5" stroke-width="1.2"/>
+<path d="M1086.0,809.0 v-17 a4,4 0 0 1 4,-4 h148 a4,4 0 0 1 4,4 v17 z" fill="#8E5DB5"/>
+<text x="1164.0" y="803.0" font-size="11.5" fill="#fff" font-weight="bold" text-anchor="middle">Établissement scolaire</text>
+<text x="1094.0" y="824.0" font-size="10.5" fill="#1f2430" text-anchor="start" text-decoration="underline">uai</text>
+<text x="1094.0" y="840.0" font-size="8" fill="#6b7280" text-anchor="start">equipements.etablissement_scolaire</text>
+<circle cx="1226.0" cy="821.0" r="3.6" fill="#8E5DB5"/>
+<circle cx="1206.0" cy="821.0" r="6.5" fill="#fff" stroke="#1F2937" stroke-width="1.1"/><text x="1206.0" y="824.3" font-size="8.5" fill="#1F2937" font-weight="bold" text-anchor="middle">Q</text>
+<circle cx="1190.0" cy="821.0" r="6.5" fill="#1F2937" stroke="#1F2937" stroke-width="1.1"/><text x="1190.0" y="824.3" font-size="8.5" fill="#fff" font-weight="bold" text-anchor="middle">C</text>
+<rect x="686.0" y="918.0" width="156" height="62" rx="4" fill="#fff" stroke="#8E5DB5" stroke-width="1.2"/>
+<path d="M686.0,939.0 v-17 a4,4 0 0 1 4,-4 h148 a4,4 0 0 1 4,4 v17 z" fill="#8E5DB5"/>
+<text x="764.0" y="933.0" font-size="11.5" fill="#fff" font-weight="bold" text-anchor="middle">Centre de santé</text>
+<text x="694.0" y="954.0" font-size="10.5" fill="#1f2430" text-anchor="start" text-decoration="underline">num_finess</text>
+<text x="694.0" y="970.0" font-size="9" fill="#6b7280" text-anchor="start">equipements.centre_sante</text>
+<circle cx="826.0" cy="951.0" r="3.6" fill="#8E5DB5"/>
+<circle cx="806.0" cy="951.0" r="6.5" fill="#fff" stroke="#1F2937" stroke-width="1.1"/><text x="806.0" y="954.3" font-size="8.5" fill="#1F2937" font-weight="bold" text-anchor="middle">Q</text>
+<rect x="1326.0" y="148.0" width="156" height="62" rx="4" fill="#fff" stroke="#C84F44" stroke-width="1.2"/>
+<path d="M1326.0,169.0 v-17 a4,4 0 0 1 4,-4 h148 a4,4 0 0 1 4,4 v17 z" fill="#C84F44"/>
+<text x="1404.0" y="163.0" font-size="11.5" fill="#fff" font-weight="bold" text-anchor="middle">Ligne ferrée</text>
+<text x="1334.0" y="184.0" font-size="10.5" fill="#1f2430" text-anchor="start" text-decoration="underline">id</text>
+<text x="1334.0" y="200.0" font-size="9" fill="#6b7280" text-anchor="start">mobilite.ligne_tc</text>
+<path d="M1460.0,185.0 L1465.0,178.0 L1468.0,183.0 L1473.0,177.0" fill="none" stroke="#C84F44" stroke-width="1.8"/>
+<rect x="1526.0" y="148.0" width="156" height="62" rx="4" fill="#fff" stroke="#C84F44" stroke-width="1.2"/>
+<path d="M1526.0,169.0 v-17 a4,4 0 0 1 4,-4 h148 a4,4 0 0 1 4,4 v17 z" fill="#C84F44"/>
+<text x="1604.0" y="163.0" font-size="11.5" fill="#fff" font-weight="bold" text-anchor="middle">Accident</text>
+<text x="1534.0" y="184.0" font-size="10.5" fill="#1f2430" text-anchor="start" text-decoration="underline">num_acc</text>
+<text x="1534.0" y="200.0" font-size="9" fill="#6b7280" text-anchor="start">mobilite.accident</text>
+<circle cx="1666.0" cy="181.0" r="3.6" fill="#C84F44"/>
+<circle cx="1646.0" cy="181.0" r="6.5" fill="#fff" stroke="#1F2937" stroke-width="1.1"/><text x="1646.0" y="184.3" font-size="8.5" fill="#1F2937" font-weight="bold" text-anchor="middle">Q</text>
+<circle cx="1630.0" cy="181.0" r="6.5" fill="#1F2937" stroke="#1F2937" stroke-width="1.1"/><text x="1630.0" y="184.3" font-size="8.5" fill="#fff" font-weight="bold" text-anchor="middle">C</text>
+<rect x="1726.0" y="148.0" width="156" height="62" rx="4" fill="#fff" stroke="#C84F44" stroke-width="1.2"/>
+<path d="M1726.0,169.0 v-17 a4,4 0 0 1 4,-4 h148 a4,4 0 0 1 4,4 v17 z" fill="#C84F44"/>
+<text x="1804.0" y="163.0" font-size="11.5" fill="#fff" font-weight="bold" text-anchor="middle">Point de recharge</text>
+<text x="1734.0" y="184.0" font-size="10.5" fill="#1f2430" text-anchor="start" text-decoration="underline">id_pdc_itinerance</text>
+<text x="1734.0" y="200.0" font-size="9" fill="#6b7280" text-anchor="start">mobilite.point_recharge</text>
+<circle cx="1866.0" cy="181.0" r="3.6" fill="#C84F44"/>
+<circle cx="1846.0" cy="181.0" r="6.5" fill="#fff" stroke="#1F2937" stroke-width="1.1"/><text x="1846.0" y="184.3" font-size="8.5" fill="#1F2937" font-weight="bold" text-anchor="middle">C</text>
+<rect x="1326.0" y="278.0" width="156" height="62" rx="4" fill="#fff" stroke="#C84F44" stroke-width="1.2"/>
+<path d="M1326.0,299.0 v-17 a4,4 0 0 1 4,-4 h148 a4,4 0 0 1 4,4 v17 z" fill="#C84F44"/>
+<text x="1404.0" y="293.0" font-size="11.5" fill="#fff" font-weight="bold" text-anchor="middle">Véhicule impliqué</text>
+<text x="1334.0" y="314.0" font-size="10.5" fill="#1f2430" text-anchor="start" text-decoration="underline">id_vehicule</text>
+<text x="1334.0" y="330.0" font-size="9" fill="#6b7280" text-anchor="start">mobilite.accident_vehicule</text>
+<path d="M1461.0,307.0 h11 M1461.0,311.0 h11 M1461.0,315.0 h11" stroke="#C84F44" stroke-width="1.2"/>
+<rect x="1726.0" y="278.0" width="156" height="62" rx="4" fill="#fff" stroke="#C84F44" stroke-width="1.2"/>
+<path d="M1726.0,299.0 v-17 a4,4 0 0 1 4,-4 h148 a4,4 0 0 1 4,4 v17 z" fill="#C84F44"/>
+<text x="1804.0" y="293.0" font-size="11.5" fill="#fff" font-weight="bold" text-anchor="middle">Usager impliqué</text>
+<text x="1734.0" y="314.0" font-size="10.5" fill="#1f2430" text-anchor="start" text-decoration="underline">id_usager</text>
+<text x="1734.0" y="330.0" font-size="9" fill="#6b7280" text-anchor="start">mobilite.accident_usager</text>
+<path d="M1861.0,307.0 h11 M1861.0,311.0 h11 M1861.0,315.0 h11" stroke="#C84F44" stroke-width="1.2"/>
+<rect x="1326.0" y="408.0" width="156" height="62" rx="4" fill="#fff" stroke="#C84F44" stroke-width="1.2"/>
+<path d="M1326.0,429.0 v-17 a4,4 0 0 1 4,-4 h148 a4,4 0 0 1 4,4 v17 z" fill="#C84F44"/>
+<text x="1404.0" y="423.0" font-size="11.5" fill="#fff" font-weight="bold" text-anchor="middle">Nœud piéton</text>
+<text x="1334.0" y="444.0" font-size="10.5" fill="#1f2430" text-anchor="start" text-decoration="underline">osm_id</text>
+<text x="1334.0" y="460.0" font-size="9" fill="#6b7280" text-anchor="start">mobilite.reseau_pieton_noeud</text>
+<circle cx="1466.0" cy="441.0" r="3.6" fill="#C84F44"/>
+<rect x="1726.0" y="408.0" width="156" height="62" rx="4" fill="#fff" stroke="#C84F44" stroke-width="1.2"/>
+<path d="M1726.0,429.0 v-17 a4,4 0 0 1 4,-4 h148 a4,4 0 0 1 4,4 v17 z" fill="#C84F44"/>
+<text x="1804.0" y="423.0" font-size="11.5" fill="#fff" font-weight="bold" text-anchor="middle">Arc piéton</text>
+<text x="1734.0" y="444.0" font-size="10.5" fill="#1f2430" text-anchor="start" text-decoration="underline">id</text>
+<text x="1734.0" y="460.0" font-size="9" fill="#6b7280" text-anchor="start">mobilite.reseau_pieton_arc</text>
+<path d="M1860.0,445.0 L1865.0,438.0 L1868.0,443.0 L1873.0,437.0" fill="none" stroke="#C84F44" stroke-width="1.8"/>
+<rect x="1326.0" y="538.0" width="156" height="62" rx="4" fill="#fff" stroke="#C84F44" stroke-width="1.2"/>
+<path d="M1326.0,559.0 v-17 a4,4 0 0 1 4,-4 h148 a4,4 0 0 1 4,4 v17 z" fill="#C84F44"/>
+<text x="1404.0" y="553.0" font-size="11.5" fill="#fff" font-weight="bold" text-anchor="middle">Aménagement cyclable</text>
+<text x="1334.0" y="574.0" font-size="10.5" fill="#1f2430" text-anchor="start" text-decoration="underline">id_local</text>
+<text x="1334.0" y="590.0" font-size="9" fill="#6b7280" text-anchor="start">mobilite.amenagement_cyclable</text>
+<path d="M1460.0,575.0 L1465.0,568.0 L1468.0,573.0 L1473.0,567.0" fill="none" stroke="#C84F44" stroke-width="1.8"/>
+<circle cx="1446.0" cy="571.0" r="6.5" fill="#fff" stroke="#1F2937" stroke-width="1.1"/><text x="1446.0" y="574.3" font-size="8.5" fill="#1F2937" font-weight="bold" text-anchor="middle">Q</text>
+<circle cx="1430.0" cy="571.0" r="6.5" fill="#1F2937" stroke="#1F2937" stroke-width="1.1"/><text x="1430.0" y="574.3" font-size="8.5" fill="#fff" font-weight="bold" text-anchor="middle">C</text>
+<rect x="1526.0" y="538.0" width="156" height="62" rx="4" fill="#fff" stroke="#C84F44" stroke-width="1.2"/>
+<path d="M1526.0,559.0 v-17 a4,4 0 0 1 4,-4 h148 a4,4 0 0 1 4,4 v17 z" fill="#C84F44"/>
+<text x="1604.0" y="553.0" font-size="11.5" fill="#fff" font-weight="bold" text-anchor="middle">Itinéraire VIF</text>
+<text x="1534.0" y="574.0" font-size="10.5" fill="#1f2430" text-anchor="start" text-decoration="underline">gidtroncon</text>
+<text x="1534.0" y="590.0" font-size="9" fill="#6b7280" text-anchor="start">mobilite.itineraire_vif</text>
+<path d="M1660.0,575.0 L1665.0,568.0 L1668.0,573.0 L1673.0,567.0" fill="none" stroke="#C84F44" stroke-width="1.8"/>
+<rect x="1726.0" y="538.0" width="156" height="62" rx="4" fill="#fff" stroke="#C84F44" stroke-width="1.2"/>
+<path d="M1726.0,559.0 v-17 a4,4 0 0 1 4,-4 h148 a4,4 0 0 1 4,4 v17 z" fill="#C84F44"/>
+<text x="1804.0" y="553.0" font-size="11.5" fill="#fff" font-weight="bold" text-anchor="middle">Stationnement vélo</text>
+<text x="1734.0" y="574.0" font-size="10.5" fill="#1f2430" text-anchor="start" text-decoration="underline">id</text>
+<text x="1734.0" y="590.0" font-size="9" fill="#6b7280" text-anchor="start">mobilite.stationnement_velo</text>
+<circle cx="1866.0" cy="571.0" r="3.6" fill="#C84F44"/>
+<circle cx="1846.0" cy="571.0" r="6.5" fill="#fff" stroke="#1F2937" stroke-width="1.1"/><text x="1846.0" y="574.3" font-size="8.5" fill="#1F2937" font-weight="bold" text-anchor="middle">Q</text>
+<rect x="1326.0" y="668.0" width="156" height="62" rx="4" fill="#fff" stroke="#C84F44" stroke-width="1.2"/>
+<path d="M1326.0,689.0 v-17 a4,4 0 0 1 4,-4 h148 a4,4 0 0 1 4,4 v17 z" fill="#C84F44"/>
+<text x="1404.0" y="683.0" font-size="11.5" fill="#fff" font-weight="bold" text-anchor="middle">Arrêt TC</text>
+<text x="1334.0" y="704.0" font-size="10.5" fill="#1f2430" text-anchor="start" text-decoration="underline">arrid</text>
+<text x="1334.0" y="720.0" font-size="9" fill="#6b7280" text-anchor="start">mobilite.arret_tc</text>
+<circle cx="1466.0" cy="701.0" r="3.6" fill="#C84F44"/>
+<circle cx="1446.0" cy="701.0" r="6.5" fill="#fff" stroke="#1F2937" stroke-width="1.1"/><text x="1446.0" y="704.3" font-size="8.5" fill="#1F2937" font-weight="bold" text-anchor="middle">C</text>
+<rect x="1526.0" y="668.0" width="156" height="62" rx="4" fill="#fff" stroke="#C84F44" stroke-width="1.2"/>
+<path d="M1526.0,689.0 v-17 a4,4 0 0 1 4,-4 h148 a4,4 0 0 1 4,4 v17 z" fill="#C84F44"/>
+<text x="1604.0" y="683.0" font-size="11.5" fill="#fff" font-weight="bold" text-anchor="middle">Gare</text>
+<text x="1534.0" y="704.0" font-size="10.5" fill="#1f2430" text-anchor="start" text-decoration="underline">id_gare</text>
+<text x="1534.0" y="720.0" font-size="9" fill="#6b7280" text-anchor="start">mobilite.gare</text>
+<circle cx="1666.0" cy="701.0" r="3.6" fill="#C84F44"/>
+<rect x="1726.0" y="668.0" width="156" height="62" rx="4" fill="#fff" stroke="#C84F44" stroke-width="1.2"/>
+<path d="M1726.0,689.0 v-17 a4,4 0 0 1 4,-4 h148 a4,4 0 0 1 4,4 v17 z" fill="#C84F44"/>
+<text x="1804.0" y="683.0" font-size="11.5" fill="#fff" font-weight="bold" text-anchor="middle">Station Vélib&#x27;</text>
+<text x="1734.0" y="704.0" font-size="10.5" fill="#1f2430" text-anchor="start" text-decoration="underline">stationcode</text>
+<text x="1734.0" y="720.0" font-size="9" fill="#6b7280" text-anchor="start">mobilite.station_velib</text>
+<circle cx="1866.0" cy="701.0" r="3.6" fill="#C84F44"/>
+<rect x="1300" y="774" width="608" height="232" rx="8" fill="#f6f7f9" stroke="#d1d5db"/>
+<text x="1314.0" y="796.0" font-size="13" fill="#1f2430" font-weight="bold" text-anchor="start">Lecture</text>
+<rect x="1314" y="807" width="44" height="20" rx="3" fill="#fff" stroke="#244BB9"/><rect x="1314" y="807" width="44" height="6" fill="#244BB9"/>
+<text x="1368.0" y="822.0" font-size="10.5" fill="#1f2430" text-anchor="start">Entité = table métier : identifiant souligné, nom de la table PostGIS, type de géométrie</text>
+<ellipse cx="1336" cy="843" rx="22" ry="9" fill="#fff" stroke="#244BB9"/>
+<text x="1368.0" y="847.0" font-size="10.5" fill="#1f2430" text-anchor="start">Association (clé étrangère) ; cardinalités min,max côté entité, ex. 1,1 – 0,n</text>
+<circle cx="1322" cy="867" r="3.6" fill="#244BB9"/><text x="1334.0" y="871.0" font-size="10.5" fill="#1f2430" text-anchor="start">point</text>
+<path d="M1412,871 L1417,864 L1420,869 L1425,863" fill="none" stroke="#244BB9" stroke-width="1.8"/><text x="1430.0" y="871.0" font-size="10.5" fill="#1f2430" text-anchor="start">ligne</text>
+<path d="M1508,871 L1510,863 L1519,862 L1521,870 Z" fill="#244BB9" fill-opacity=".35" stroke="#244BB9" stroke-width="1.2"/><text x="1526.0" y="871.0" font-size="10.5" fill="#1f2430" text-anchor="start">surface</text>
+<path d="M1605,863 h11 M1605,867 h11 M1605,871 h11" stroke="#244BB9" stroke-width="1.2"/><text x="1622.0" y="871.0" font-size="10.5" fill="#1f2430" text-anchor="start">sans géométrie</text>
+<circle cx="1322" cy="892" r="6.5" fill="#1F2937"/><text x="1322.0" y="895.3" font-size="8.5" fill="#fff" font-weight="bold" text-anchor="middle">C</text>
+<circle cx="1340" cy="892" r="6.5" fill="#fff" stroke="#1F2937"/><text x="1340.0" y="895.3" font-size="8.5" fill="#1F2937" font-weight="bold" text-anchor="middle">Q</text>
+<text x="1354.0" y="896.0" font-size="10.5" fill="#1f2430" text-anchor="start">Rattachement à la Commune (C) ou au Quartier (Q) : plein = obligatoire (1,1), vide = facultatif (0,1)</text>
+<rect x="1314" y="910" width="44" height="16" rx="3" fill="none" stroke="#C84F44" stroke-dasharray="5 2" stroke-width="1.5"/>
+<text x="1368.0" y="922.0" font-size="10.5" fill="#C84F44" font-weight="bold" text-anchor="start">DONNÉES FICTIVES – démonstration (jeu simulé en Phase 4)</text>
+<text x="1314.0" y="950.0" font-size="10.5" fill="#6b7280" text-anchor="start">Non représentés : les 72 domaines de valeurs (tables dom_*), le catalogue des sources (ref.source,</text>
+<text x="1314.0" y="966.0" font-size="10.5" fill="#6b7280" text-anchor="start">référencé par chaque entité), les schémas qualite et opendata, et les relations spatiales calculées</text>
+<text x="1314.0" y="982.0" font-size="10.5" fill="#6b7280" text-anchor="start">à la demande (ST_Intersects, ST_DWithin). Détail : MPD par schéma et dictionnaire de données.</text>
+</svg>

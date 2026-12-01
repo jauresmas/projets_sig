@@ -1,0 +1,33 @@
+code;libelle;description;ordre;couleur;groupe
+1;Bicyclette;;1;;Vélo
+80;Vélo à assistance électrique (VAE);;2;;Vélo
+50;EDP à moteur;Engin de déplacement personnel motorisé (trottinette…);3;;EDP
+60;EDP sans moteur;Engin de déplacement personnel non motorisé;4;;EDP
+2;Cyclomoteur < 50 cm3;;5;;Deux-roues motorisé
+30;Scooter < 50 cm3;;6;;Deux-roues motorisé
+31;Motocyclette > 50 cm3 et <= 125 cm3;;7;;Deux-roues motorisé
+32;Scooter > 50 cm3 et <= 125 cm3;;8;;Deux-roues motorisé
+33;Motocyclette > 125 cm3;;9;;Deux-roues motorisé
+34;Scooter > 125 cm3;;10;;Deux-roues motorisé
+41;3RM <= 50 cm3;Tricycle à moteur;11;;Deux-roues motorisé
+42;3RM > 50 cm3 et <= 125 cm3;Tricycle à moteur;12;;Deux-roues motorisé
+43;3RM > 125 cm3;Tricycle à moteur;13;;Deux-roues motorisé
+35;Quad léger <= 50 cm3;Quadricycle à moteur non carrossé;14;;Deux-roues motorisé
+36;Quad lourd > 50 cm3;Quadricycle à moteur non carrossé;15;;Deux-roues motorisé
+3;Voiturette;Quadricycle à moteur carrossé;16;;VL
+7;VL seul;Véhicule léger;17;;VL
+10;VU seul 1,5 T <= PTAC <= 3,5 T;Véhicule utilitaire, avec ou sans remorque;18;;VU-PL
+13;PL seul 3,5 T < PTCA <= 7,5 T;;19;;VU-PL
+14;PL seul > 7,5 T;;20;;VU-PL
+15;PL > 3,5 T + remorque;;21;;VU-PL
+16;Tracteur routier seul;;22;;VU-PL
+17;Tracteur routier + semi-remorque;;23;;VU-PL
+20;Engin spécial;;24;;Autre
+21;Tracteur agricole;;25;;Autre
+37;Autobus;;26;;TC
+38;Autocar;;27;;TC
+39;Train;;28;;TC
+40;Tramway;;29;;TC
+99;Autre véhicule;;30;;Autre
+0;Indéterminable;;31;;Autre
+-1;Non renseigné;;32;;Autre

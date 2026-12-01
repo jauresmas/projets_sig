@@ -1,0 +1,5 @@
+code;libelle;description;ordre;couleur
+MORTEL;Accident mortel;Au moins un usager tué (décès dans les 30 jours);1;#67001F
+GRAVE;Accident grave non mortel;Au moins un blessé hospitalisé plus de 24 h, aucun tué;2;#D6604D
+LEGER;Accident léger;Uniquement des blessés légers;3;#F4A582
+INDEMNE;Sans victime enregistrée;Aucun blessé ni tué dans les fichiers usagers (cas résiduel);4;#BDBDBD

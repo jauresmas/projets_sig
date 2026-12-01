@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio SIG Montreuil</title>
+<meta name="description" content="Portfolio SIG sur Montreuil (93) : cartes imprimées et web, tableau de bord, récit cartographique, modèle QGIS, projet QField et données ouvertes. Projet personnel – démonstration.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="vendor/polices/polices.css">
+<link rel="stylesheet" href="assets/portail.css">
+</head>
+<body>
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <div class="interieur">
+    <a class="marque" href="./" aria-label="Accueil du portfolio SIG Montreuil">
+      <span class="pictogramme" aria-hidden="true">SIG</span>
+      <span class="marque-texte"><strong>Portfolio SIG – Montreuil</strong><span>Projet personnel – démonstration</span></span>
+    </a>
+    <nav aria-label="Menu principal">
+      <ul class="menu">
+        <li><a href="#cartes">Cartes</a></li>
+        <li><a href="#tableaux-de-bord">Tableaux de bord</a></li>
+        <li><a href="#recits">Récits</a></li>
+        <li><a href="methode/">Méthode et procédures</a></li>
+        <li><a href="#donnees">Données</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu">
+  <h1 class="titre-section" id="catalogue">Catalogue des rendus</h1>
+  <p class="intro">Cartes, tableau de bord, récit et outils de terrain produits sur Montreuil (93) avec les seules <strong>données ouvertes</strong>
+    et des <strong>logiciels libres</strong> : PostgreSQL/PostGIS, pgRouting, QGIS, QField, Python, MapLibre et ECharts. Chaque fiche
+    indique ses sources et licences. Les jeux simulés portent la mention <span class="pastille fictif">DONNÉES FICTIVES – démonstration</span>.</p>
+  <!-- cibles des ancres du menu (sans JavaScript, elles mènent au catalogue ; avec, portail.js applique le filtre Type) -->
+  <div aria-hidden="true"><span id="cartes"></span><span id="cartes-imprimees"></span><span id="cartes-web"></span><span
+    id="tableaux-de-bord"></span><span id="recits"></span><span id="donnees"></span><span id="outils"></span></div>
+
+  <div class="catalogue">
+    <form class="filtres" role="search" aria-label="Filtrer le catalogue" onsubmit="return false">
+      <div>
+        <label for="recherche">Recherche</label>
+        <input id="recherche" type="search" placeholder="vélo, chaleur, QField…" autocomplete="off">
+      </div>
+      <div>
+        <label for="filtre-theme">Thématique</label>
+        <select id="filtre-theme">
+          <option value="">Toutes</option>
+          <option value="voirie">Voirie</option>
+          <option value="velo">Vélo et sécurité routière</option>
+          <option value="espaces-verts">Espaces verts et chaleur</option>
+          <option value="equipements">Équipements sportifs</option>
+          <option value="transversal">Transversal</option>
+        </select>
+      </div>
+      <div>
+        <label for="filtre-type">Type</label>
+        <select id="filtre-type">
+          <option value="">Tous</option>
+          <option value="cartes">Toutes les cartes</option>
+          <option value="carte-imprimee">Carte imprimée</option>
+          <option value="carte-web">Carte web</option>
+          <option value="tableau-de-bord">Tableau de bord</option>
+          <option value="recit">Récit</option>
+          <option value="outil">Outil (QGIS, QField)</option>
+          <option value="donnees">Données</option>
+        </select>
+      </div>
+      <button type="button" class="reinitialiser" id="reinitialiser">Effacer les filtres</button>
+    </form>
+
+    <section aria-labelledby="titre-resultats">
+      <h2 id="titre-resultats" class="visuellement-masque">Résultats</h2>
+      <div class="barre-resultats">
+        <p class="compte" id="compte" aria-live="polite">15 rendus</p>
+        <div class="tri"><label for="tri">Trier</label>
+          <select id="tri"><option value="date">Du plus récent</option><option value="titre">Par titre</option></select></div>
+      </div>
+      <ul class="fiches" id="fiches">
+        <li class="fiche" data-type="tableau-de-bord" data-theme="transversal" data-date="2026-12-01">
+          <img class="fiche-vignette" src="img/miniatures/tableau-de-bord.jpg" alt="" width="245" height="200" loading="lazy">
+          <div class="fiche-corps">
+            <p class="fiche-surtitre">Tableau de bord · Transversal</p>
+            <h3><a href="tableau-de-bord/">Tableau de bord des 14 quartiers</a></h3>
+            <p class="fiche-resume">Accès aux espaces verts, chaleur nocturne, sport en accès libre, accidents et réseau cyclable : un quartier en un clic, tableau triable et export CSV.</p>
+            <p class="fiche-maj">Mise à jour : décembre 2026</p>
+            <div class="fiche-actions"><a class="bouton" href="tableau-de-bord/">Consulter</a>
+              <span class="pastille ouverte">Données ouvertes</span><span class="pastille fictif" title="Volet voirie uniquement">Voirie : DONNÉES FICTIVES – démonstration</span></div>
+          </div>
+        </li>
+        <li class="fiche" data-type="recit" data-theme="transversal" data-date="2026-12-01">
+          <img class="fiche-vignette" src="img/miniatures/recit.jpg" alt="" width="245" height="200" loading="lazy">
+          <div class="fiche-corps">
+            <p class="fiche-surtitre">Récit · Transversal</p>
+            <h3><a href="recit/">Montreuil à hauteur de piéton</a></h3>
+            <p class="fiche-resume">Récit cartographique en neuf étapes : respirer, avoir frais la nuit, bouger, circuler à vélo, traverser en sécurité, entretenir la voirie.</p>
+            <p class="fiche-maj">Mise à jour : décembre 2026</p>
+            <div class="fiche-actions"><a class="bouton" href="recit/">Consulter</a>
+              <span class="pastille ouverte">Données ouvertes</span><span class="pastille fictif" title="Dernier chapitre uniquement">Voirie : DONNÉES FICTIVES – démonstration</span></div>
+          </div>
+        </li>
+        <li class="fiche" data-type="carte-web" data-theme="velo" data-date="2026-12-01">
+          <img class="fiche-vignette" src="img/miniatures/carte-velo.jpg" alt="" width="245" height="200" loading="lazy">
+          <div class="fiche-corps">
+            <p class="fiche-surtitre">Carte web · Vélo et sécurité routière</p>
+            <h3><a href="cartes/velo/">Le vélo à Montreuil</a></h3>
+            <p class="fiche-resume">Aménagements cyclables, chaînons manquants du réseau structurant, desserte des gares et des établissements scolaires, accidents 2021-2025.</p>
+            <p class="fiche-maj">Mise à jour : décembre 2026</p>
+            <div class="fiche-actions"><a class="bouton" href="cartes/velo/">Consulter</a><span class="pastille ouverte">Données ouvertes</span></div>
+          </div>
+        </li>
+        <li class="fiche" data-type="carte-web" data-theme="espaces-verts" data-date="2026-12-01">
+          <img class="fiche-vignette" src="img/miniatures/carte-fraicheur.jpg" alt="" width="245" height="200" loading="lazy">
+          <div class="fiche-corps">
+            <p class="fiche-surtitre">Carte web · Espaces verts et chaleur</p>
+            <h3><a href="cartes/fraicheur/">Espaces verts et fraîcheur</a></h3>
+            <p class="fiche-resume">Îlots de chaleur nocturne, espaces verts publics et distance à pied de chaque logement à l'espace vert le plus proche.</p>
+            <p class="fiche-maj">Mise à jour : décembre 2026</p>
+            <div class="fiche-actions"><a class="bouton" href="cartes/fraicheur/">Consulter</a><span class="pastille ouverte">Données ouvertes</span></div>
+          </div>
+        </li>
+        <li class="fiche" data-type="carte-imprimee" data-theme="velo" data-date="2026-12-01">
+          <img class="fiche-vignette" src="img/miniatures/carte-imprimee-velo.jpg" alt="" width="245" height="200" loading="lazy">
+          <div class="fiche-corps">
+            <p class="fiche-surtitre">Carte imprimée A4 · Vélo et sécurité routière</p>
+            <h3><a href="cartes-imprimees/velo_amenagements_chainons.pdf">Aménagements cyclables et chaînons manquants</a></h3>
+            <p class="fiche-resume">Carte du réseau cyclable aux couleurs du service, avec les chaînons manquants à traiter en priorité. Mise en page QGIS, finition Inkscape.</p>
+            <p class="fiche-maj">Mise à jour : décembre 2026</p>
+            <div class="fiche-actions"><a class="bouton" href="cartes-imprimees/velo_amenagements_chainons.pdf">Consulter (PDF)</a>
+              <a class="lien-annexe" href="cartes-imprimees/velo_amenagements_chainons.png">Image PNG</a><span class="pastille ouverte">Données ouvertes</span></div>
+          </div>
+        </li>
+        <li class="fiche" data-type="carte-imprimee" data-theme="velo" data-date="2026-12-01">
+          <img class="fiche-vignette" src="img/miniatures/atlas-quartiers.jpg" alt="" width="245" height="200" loading="lazy">
+          <div class="fiche-corps">
+            <p class="fiche-surtitre">Atlas QGIS · Vélo et sécurité routière</p>
+            <h3><a href="cartes-imprimees/atlas_quartiers_velo_accidents.pdf">Atlas des 14 quartiers : vélo et accidents</a></h3>
+            <p class="fiche-resume">Une page par quartier, générée par l'atlas QGIS : aménagements, chaînons manquants, accidents et chiffres clés du quartier.</p>
+            <p class="fiche-maj">Mise à jour : décembre 2026</p>
+            <div class="fiche-actions"><a class="bouton" href="cartes-imprimees/atlas_quartiers_velo_accidents.pdf">Consulter (PDF)</a><span class="pastille ouverte">Données ouvertes</span></div>
+          </div>
+        </li>
+        <li class="fiche" data-type="carte-imprimee" data-theme="espaces-verts" data-date="2026-12-01">
+          <img class="fiche-vignette" src="img/miniatures/carte-imprimee-espaces-verts.jpg" alt="" width="245" height="200" loading="lazy">
+          <div class="fiche-corps">
+            <p class="fiche-surtitre">Carte imprimée A4 · Espaces verts et chaleur</p>
+            <h3><a href="cartes-imprimees/espaces_verts_acces_a_pied.pdf">Accès à pied aux espaces verts</a></h3>
+            <p class="fiche-resume">Distance à pied, sur le réseau piéton, de chaque logement à l'espace vert public le plus proche (seuils 150, 300 et 600 m).</p>
+            <p class="fiche-maj">Mise à jour : décembre 2026</p>
+            <div class="fiche-actions"><a class="bouton" href="cartes-imprimees/espaces_verts_acces_a_pied.pdf">Consulter (PDF)</a>
+              <a class="lien-annexe" href="cartes-imprimees/espaces_verts_acces_a_pied.png">Image PNG</a><span class="pastille ouverte">Données ouvertes</span></div>
+          </div>
+        </li>
+        <li class="fiche" data-type="carte-imprimee" data-theme="equipements" data-date="2026-12-01">
+          <img class="fiche-vignette" src="img/miniatures/carte-imprimee-sport.jpg" alt="" width="245" height="200" loading="lazy">
+          <div class="fiche-corps">
+            <p class="fiche-surtitre">Carte imprimée A4 · Équipements sportifs</p>
+            <h3><a href="cartes-imprimees/sport_desserte_pauvrete.pdf">Sport en accès libre et pauvreté</a></h3>
+            <p class="fiche-resume">Carte bivariée par IRIS : desserte des 6-17 ans à 500 m à pied d'un équipement en accès libre, croisée avec le taux de pauvreté.</p>
+            <p class="fiche-maj">Mise à jour : décembre 2026</p>
+            <div class="fiche-actions"><a class="bouton" href="cartes-imprimees/sport_desserte_pauvrete.pdf">Consulter (PDF)</a>
+              <a class="lien-annexe" href="cartes-imprimees/sport_desserte_pauvrete.png">Image PNG</a><span class="pastille ouverte">Données ouvertes</span></div>
+          </div>
+        </li>
+        <li class="fiche" data-type="carte-imprimee" data-theme="voirie" data-date="2026-12-01">
+          <img class="fiche-vignette" src="img/miniatures/carte-imprimee-voirie.jpg" alt="" width="245" height="200" loading="lazy">
+          <div class="fiche-corps">
+            <p class="fiche-surtitre">Carte imprimée A4 · Voirie</p>
+            <h3><a href="cartes-imprimees/voirie_priorites_DONNEES_FICTIVES.pdf">Priorités de travaux de voirie</a></h3>
+            <p class="fiche-resume">Méthode de priorisation des tronçons (état, hiérarchie, usages) appliquée à un état des chaussées simulé, faute de donnée ouverte.</p>
+            <p class="fiche-maj">Mise à jour : décembre 2026</p>
+            <div class="fiche-actions"><a class="bouton" href="cartes-imprimees/voirie_priorites_DONNEES_FICTIVES.pdf">Consulter (PDF)</a>
+              <a class="lien-annexe" href="cartes-imprimees/voirie_priorites_DONNEES_FICTIVES.png">Image PNG</a><span class="pastille fictif">DONNÉES FICTIVES – démonstration</span></div>
+          </div>
+        </li>
+        <li class="fiche" data-type="outil" data-theme="equipements" data-date="2026-12-01">
+          <img class="fiche-vignette" src="img/miniatures/modele-desserte.jpg" alt="" width="245" height="200" loading="lazy">
+          <div class="fiche-corps">
+            <p class="fiche-surtitre">Outil QGIS · Équipements sportifs</p>
+            <h3><a href="methode/#modele-desserte">Modèle QGIS : zone de desserte à pied</a></h3>
+            <p class="fiche-resume">Modèle graphique (l'équivalent de ModelBuilder + Network Analyst) contre-validé avec pgRouting : 99,96 % des bâtiments classés à l'identique à règle égale.</p>
+            <p class="fiche-maj">Mise à jour : décembre 2026</p>
+            <div class="fiche-actions"><a class="bouton" href="methode/#modele-desserte">Consulter</a>
+              <a class="lien-annexe" href="telechargements/zone_desserte_a_pied.model3" download>Modèle .model3</a><span class="pastille ouverte">Données ouvertes</span></div>
+          </div>
+        </li>
+        <li class="fiche" data-type="outil" data-theme="voirie" data-date="2026-12-01">
+          <img class="fiche-vignette" src="img/miniatures/qfield.jpg" alt="" width="245" height="200" loading="lazy">
+          <div class="fiche-corps">
+            <p class="fiche-surtitre">Outil de terrain QField · Voirie</p>
+            <h3><a href="methode/#qfield">Projet QField : relevé de l'état des chaussées</a></h3>
+            <p class="fiche-resume">Formulaire de terrain prêt à copier sur un téléphone : rattachement automatique au tronçon, photo, liste d'états, contrôles de saisie.</p>
+            <p class="fiche-maj">Mise à jour : décembre 2026</p>
+            <div class="fiche-actions"><a class="bouton" href="methode/#qfield">Consulter</a>
+              <a class="lien-annexe" href="telechargements/qfield_releve_voirie_DONNEES_FICTIVES.zip" download>Projet (.zip)</a><span class="pastille fictif">DONNÉES FICTIVES – démonstration</span></div>
+          </div>
+        </li>
+        <li class="fiche" data-type="donnees" data-theme="velo" data-date="2026-12-01">
+          <img class="fiche-vignette" src="img/miniatures/opendata.jpg" alt="" width="245" height="200" loading="lazy">
+          <div class="fiche-corps">
+            <p class="fiche-surtitre">Données ouvertes · Vélo et sécurité routière</p>
+            <h3><a href="opendata/">Accidents de piétons et de cyclistes 2021-2025</a></h3>
+            <p class="fiche-resume">296 accidents géolocalisés à Montreuil, en CSV et GeoJSON, avec schéma Table Schema, Data Package et fiche ISO 19139, prêts pour un portail open data.</p>
+            <p class="fiche-maj">Mise à jour : décembre 2026</p>
+            <div class="fiche-actions"><a class="bouton" href="opendata/">Consulter</a><span class="pastille ouverte">Licence Ouverte 2.0</span></div>
+          </div>
+        </li>
+        <li class="fiche" data-type="donnees" data-theme="transversal" data-date="2026-12-01">
+          <img class="fiche-vignette" src="img/miniatures/couches.jpg" alt="" width="245" height="200" loading="lazy">
+          <div class="fiche-corps">
+            <p class="fiche-surtitre">Données · Transversal</p>
+            <h3><a href="couches/">Couches des cartes web (GeoJSON)</a></h3>
+            <p class="fiche-resume">Toutes les couches servies par les cartes, le tableau de bord et le récit, avec producteur, millésime, licence et empreinte SHA-256.</p>
+            <p class="fiche-maj">Mise à jour : décembre 2026</p>
+            <div class="fiche-actions"><a class="bouton" href="couches/">Consulter</a>
+              <span class="pastille ouverte">Données ouvertes</span><span class="pastille fictif" title="Une couche sur seize">1 couche : DONNÉES FICTIVES – démonstration</span></div>
+          </div>
+        </li>
+        <li class="fiche" data-type="donnees" data-theme="transversal" data-date="2026-11-30">
+          <img class="fiche-vignette" src="img/miniatures/modele-donnees.jpg" alt="" width="245" height="200" loading="lazy">
+          <div class="fiche-corps">
+            <p class="fiche-surtitre">Données · Transversal</p>
+            <h3><a href="methode/#modele-donnees">Modèle de données et dictionnaire</a></h3>
+            <p class="fiche-resume">Base PostGIS sig_montreuil : modèle conceptuel, schémas physiques par thème, dictionnaire des colonnes et domaines de valeurs.</p>
+            <p class="fiche-maj">Mise à jour : novembre 2026</p>
+            <div class="fiche-actions"><a class="bouton" href="methode/#modele-donnees">Consulter</a>
+              <a class="lien-annexe" href="donnees/dictionnaire.html">Dictionnaire</a><span class="pastille ouverte">Données ouvertes</span></div>
+          </div>
+        </li>
+        <li class="fiche" data-type="donnees" data-theme="transversal" data-date="2026-11-30">
+          <img class="fiche-vignette" src="img/miniatures/metadonnees.jpg" alt="" width="245" height="200" loading="lazy">
+          <div class="fiche-corps">
+            <p class="fiche-surtitre">Données · Transversal</p>
+            <h3><a href="metadonnees/">Catalogue de métadonnées ISO 19139</a></h3>
+            <p class="fiche-resume">Une fiche de métadonnées par jeu de la base (profil INSPIRE) : résumé, emprise, système de coordonnées, lignage, licence.</p>
+            <p class="fiche-maj">Mise à jour : novembre 2026</p>
+            <div class="fiche-actions"><a class="bouton" href="metadonnees/">Consulter</a><span class="pastille ouverte">Données ouvertes</span></div>
+          </div>
+        </li>
+      </ul>
+      <p class="aucun-resultat" id="aucun-resultat" hidden>Aucun rendu ne correspond à ces critères. <button type="button" class="reinitialiser" data-reinitialiser>Effacer les filtres</button></p>
+      <nav aria-label="Pages du catalogue"><ul class="pagination" id="pagination"></ul></nav>
+    </section>
+  </div>
+
+  <h2 class="titre-section" id="gabarits">D'où viennent les mises en page</h2>
+  <div class="bloc">
+    <p>Chaque type de rendu reprend la <strong>structure</strong> d'un rendu existant du territoire : carte imprimée du service vélo, application
+      web de la Ville, tableau de bord, récit et portail cartographique de l'intercommunalité. Seules l'organisation et les conventions
+      cartographiques sont reprises. Il n'y a ni logo ni charte officielle, et l'accent rouge est volontairement voisin, sans être identique.</p>
+    <p><a class="bouton bouton-secondaire" href="gabarits/">Voir les planches « gabarit d'origine | notre version »</a></p>
+  </div>
+
+  <h2 class="titre-section" id="methode">Méthode et procédures</h2>
+  <div class="bloc">
+    <p>Chaîne complète et reproductible : collecte des jeux ouverts, base PostGIS en Lambert-93, contrôles qualité, analyses SQL et pgRouting,
+      cartes QGIS, pages web statiques. Toutes les étapes sont des scripts versionnés.</p>
+    <p>Procédures écrites pour reprendre le travail : mise à jour d'une couche, contrôle qualité, gouvernance de la donnée,
+      équivalences ArcGIS ↔ open source, et un guide de deux pages pour les agents qui consultent les cartes.</p>
+    <p><a class="bouton bouton-secondaire" href="methode/">Méthode, modèles et outils de terrain</a>
+      <a class="bouton bouton-secondaire" href="procedures/">Procédures</a>
+      <a class="bouton bouton-secondaire" href="guide/">Guide utilisateur</a></p>
+  </div>
+</main>
+
+<footer class="pied">
+  <div class="interieur">
+    <span><strong>Projet personnel – démonstration</strong> : ni la Ville de Montreuil ni Est Ensemble n'ont produit ces pages.</span>
+    <span>Code : licence MIT, <a href="https://github.com/jauresmas/montreuil-sig-portfolio">dépôt GitHub</a>.</span>
+    <span>Données : Licence Ouverte 2.0 et ODbL (© les contributeurs d'OpenStreetMap), détail dans le <a href="couches/">catalogue des couches</a>.</span>
+  </div>
+</footer>
+<script src="assets/portail.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+code;libelle;description;ordre;couleur
+ARCEAU;Arceaux;Arceaux en U inversé (OSM stands, wide_stands, arceaux de la Ville);1;#244BB9
+RATELIER;Râtelier ou pince-roue;OSM rack, two-tier, wall_loops, bollard;2;#5CAECA
+ABRI;Abri ou local vélo;OSM shed, building, arceaux sous abri de la Ville;3;#8E5DB5
+BOX;Box ou casier sécurisé;Vélobox de la Ville, OSM lockers;4;#C84F44
+AUTRE;Autre dispositif;OSM smart_dock et autres valeurs;5;#A0A0A0
+NON_PRECISE;Non précisé;Type non renseigné dans la source;6;#D9D9D9

@@ -1,0 +1,1215 @@
+﻿schema;table;colonne;type;obligatoire;cle_primaire;reference;defaut;description
+equipements;ana_acces_sport_batiment;cleabs;text;oui;oui;;;Bâtiment BD TOPO (socio.ana_population_batiment)
+equipements;ana_acces_sport_batiment;code_iris;character(9);non;;;;IRIS (ref.iris)
+equipements;ana_acces_sport_batiment;id_quartier;smallint;non;;;;Quartier (ref.quartier)
+equipements;ana_acces_sport_batiment;population;numeric(10,3);non;;;;Population estimée du bâtiment
+equipements;ana_acces_sport_batiment;pop_6_17;numeric(10,3);non;;;;Population estimée de 6 à 17 ans
+equipements;ana_acces_sport_batiment;dist_sport_m;integer;non;;;;Distance à pied à l'équipement en accès libre le plus proche, m (NULL au-delà de 2 000 m)
+equipements;ana_acces_sport_batiment;acces_500m;boolean;non;;;;Équipement en accès libre à 500 m à pied ou moins
+equipements;ana_acces_sport_batiment;classe;text;non;;;;Classe de distance (seuils 250, 500, 800 m)
+equipements;ana_acces_sport_batiment;taux_pauvrete_carreau;numeric;non;;;;Part des ménages pauvres du carreau Filosofi 2019 de 200 m contenant le bâtiment, %
+equipements;ana_acces_sport_batiment;en_qpv;boolean;non;;;;Bâtiment situé dans un quartier prioritaire (QPV 2024)
+equipements;ana_acces_sport_batiment;geom;geometry(Point,2154);non;;;;Point représentatif du bâtiment (Lambert-93)
+equipements;ana_sport_iris;code_iris;character(9);oui;oui;;;Code IRIS
+equipements;ana_sport_iris;nom_iris;text;non;;;;Nom de l'IRIS
+equipements;ana_sport_iris;id_quartier;smallint;non;;;;Quartier recouvrant la plus grande partie de l'IRIS (ref.quartier)
+equipements;ana_sport_iris;population;integer;non;;;;Population estimée 2023
+equipements;ana_sport_iris;pop_6_17;integer;non;;;;Population estimée de 6 à 17 ans
+equipements;ana_sport_iris;part_6_17_acces_500m;numeric;non;;;;Part des 6-17 ans à 500 m à pied ou moins d'un équipement en accès libre, %
+equipements;ana_sport_iris;dist_mediane_m;integer;non;;;;Distance médiane à pied (bâtiments) à l'équipement le plus proche, m
+equipements;ana_sport_iris;taux_pauvrete;numeric;non;;;;Part des ménages pauvres, %, Filosofi 2019 ramené à l'IRIS par la population des bâtiments
+equipements;ana_sport_iris;part_pop_qpv;numeric;non;;;;Part de la population estimée résidant en QPV 2024, %
+equipements;ana_sport_iris;nb_equipements_libre;integer;non;;;;Équipements en accès libre retenus situés dans l'IRIS
+equipements;ana_sport_iris;tercile_acces;integer;non;;;;Tercile de desserte : 1 meilleure, 3 plus faible
+equipements;ana_sport_iris;tercile_pauvrete;integer;non;;;;Tercile de pauvreté : 1 plus faible, 3 plus élevée
+equipements;ana_sport_iris;classe_bivariee;text;non;;;;Classe bivariée « tercile pauvreté-tercile desserte » (1-1 à 3-3)
+equipements;ana_sport_iris;lecture;text;non;;;;Lecture des classes extrêmes de la carte bivariée
+equipements;ana_sport_iris;geom;geometry(MultiPolygon,2154);non;;;;Contour de l'IRIS (Lambert-93)
+equipements;ana_sport_quartier;id_quartier;smallint;oui;oui;;;Quartier (ref.quartier)
+equipements;ana_sport_quartier;quartier;text;non;;;;Nom du quartier
+equipements;ana_sport_quartier;population;integer;non;;;;Population estimée 2023
+equipements;ana_sport_quartier;pop_6_17;integer;non;;;;Population estimée de 6 à 17 ans
+equipements;ana_sport_quartier;nb_equipements_libre;integer;non;;;;Équipements de proximité en accès libre retenus dans le quartier
+equipements;ana_sport_quartier;nb_equipements_tous;integer;non;;;;Équipements sportifs recensés par Data ES dans le quartier (tous types)
+equipements;ana_sport_quartier;libre_pour_10000_hab;numeric;non;;;;Équipements en accès libre pour 10 000 habitants
+equipements;ana_sport_quartier;part_6_17_acces_500m;numeric;non;;;;Part des 6-17 ans à 500 m à pied ou moins d'un équipement en accès libre, %
+equipements;ana_sport_quartier;taux_pauvrete;numeric;non;;;;Part des ménages pauvres, %, Filosofi 2019 pondéré par la population
+equipements;ana_sport_quartier;part_pop_qpv;numeric;non;;;;Part de la population estimée résidant en QPV 2024, %
+equipements;ana_sport_quartier;geom;geometry(MultiPolygon,2154);non;;;;Contour du quartier (Lambert-93)
+equipements;centre_sante;num_finess;character(9);oui;oui;;;Numéro FINESS de l'établissement
+equipements;centre_sante;nom;text;oui;;;;Nom du centre
+equipements;centre_sante;adresse;text;oui;;;;Adresse
+equipements;centre_sante;id_quartier;smallint;non;;ref.quartier;;Quartier (ref.quartier), calculé par l'ETL
+equipements;centre_sante;geom;geometry(Point,2154);oui;;;;Position (Point, Lambert-93)
+equipements;centre_sante;source;text;oui;;ref.source;;Source (ref.source)
+equipements;centre_sante;date_import;timestamp with time zone;oui;;;now();Date de chargement dans la base
+equipements;dom_domaine_bpe;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+equipements;dom_domaine_bpe;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+equipements;dom_domaine_bpe;description;text;non;;;;Définition détaillée de la valeur
+equipements;dom_domaine_bpe;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+equipements;dom_domaine_bpe;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+equipements;dom_domaine_bpe;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+equipements;dom_education_prioritaire;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+equipements;dom_education_prioritaire;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+equipements;dom_education_prioritaire;description;text;non;;;;Définition détaillée de la valeur
+equipements;dom_education_prioritaire;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+equipements;dom_education_prioritaire;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+equipements;dom_education_prioritaire;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+equipements;dom_famille_equipement_sportif;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+equipements;dom_famille_equipement_sportif;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+equipements;dom_famille_equipement_sportif;description;text;non;;;;Définition détaillée de la valeur
+equipements;dom_famille_equipement_sportif;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+equipements;dom_famille_equipement_sportif;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+equipements;dom_famille_equipement_sportif;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+equipements;dom_nature_equipement_sportif;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+equipements;dom_nature_equipement_sportif;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+equipements;dom_nature_equipement_sportif;description;text;non;;;;Définition détaillée de la valeur
+equipements;dom_nature_equipement_sportif;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+equipements;dom_nature_equipement_sportif;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+equipements;dom_nature_equipement_sportif;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+equipements;dom_nature_uai;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+equipements;dom_nature_uai;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+equipements;dom_nature_uai;description;text;non;;;;Définition détaillée de la valeur
+equipements;dom_nature_uai;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+equipements;dom_nature_uai;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+equipements;dom_nature_uai;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+equipements;dom_qualite_xy_bpe;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+equipements;dom_qualite_xy_bpe;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+equipements;dom_qualite_xy_bpe;description;text;non;;;;Définition détaillée de la valeur
+equipements;dom_qualite_xy_bpe;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+equipements;dom_qualite_xy_bpe;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+equipements;dom_qualite_xy_bpe;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+equipements;dom_secteur_enseignement;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+equipements;dom_secteur_enseignement;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+equipements;dom_secteur_enseignement;description;text;non;;;;Définition détaillée de la valeur
+equipements;dom_secteur_enseignement;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+equipements;dom_secteur_enseignement;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+equipements;dom_secteur_enseignement;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+equipements;dom_sous_domaine_bpe;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+equipements;dom_sous_domaine_bpe;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+equipements;dom_sous_domaine_bpe;description;text;non;;;;Définition détaillée de la valeur
+equipements;dom_sous_domaine_bpe;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+equipements;dom_sous_domaine_bpe;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+equipements;dom_sous_domaine_bpe;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+equipements;dom_sous_domaine_bpe;domaine;text;non;;equipements.dom_domaine_bpe;;Domaine de rattachement (equipements.dom_domaine_bpe)
+equipements;dom_type_equipement_bpe;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+equipements;dom_type_equipement_bpe;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+equipements;dom_type_equipement_bpe;description;text;non;;;;Définition détaillée de la valeur
+equipements;dom_type_equipement_bpe;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+equipements;dom_type_equipement_bpe;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+equipements;dom_type_equipement_bpe;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+equipements;dom_type_equipement_bpe;sous_domaine;text;non;;equipements.dom_sous_domaine_bpe;;Sous-domaine de rattachement (equipements.dom_sous_domaine_bpe)
+equipements;dom_type_equipement_sportif;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+equipements;dom_type_equipement_sportif;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+equipements;dom_type_equipement_sportif;description;text;non;;;;Définition détaillée de la valeur
+equipements;dom_type_equipement_sportif;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+equipements;dom_type_equipement_sportif;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+equipements;dom_type_equipement_sportif;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+equipements;dom_type_equipement_sportif;famille;text;non;;equipements.dom_famille_equipement_sportif;;Famille de rattachement (equipements.dom_famille_equipement_sportif)
+equipements;dom_type_etablissement_scolaire;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+equipements;dom_type_etablissement_scolaire;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+equipements;dom_type_etablissement_scolaire;description;text;non;;;;Définition détaillée de la valeur
+equipements;dom_type_etablissement_scolaire;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+equipements;dom_type_etablissement_scolaire;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+equipements;dom_type_etablissement_scolaire;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+equipements;dom_type_proprietaire;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+equipements;dom_type_proprietaire;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+equipements;dom_type_proprietaire;description;text;non;;;;Définition détaillée de la valeur
+equipements;dom_type_proprietaire;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+equipements;dom_type_proprietaire;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+equipements;dom_type_proprietaire;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+equipements;equipement_bpe;id;integer;oui;oui;;;Identifiant technique (la BPE diffusée n'a pas d'identifiant)
+equipements;equipement_bpe;type_equipement;text;oui;;equipements.dom_type_equipement_bpe;;Type d'équipement TYPEQU (domaine equipements.dom_type_equipement_bpe)
+equipements;equipement_bpe;nom;text;non;;;;Raison sociale ou nom de l'équipement (NOMRS)
+equipements;equipement_bpe;siret;character(14);non;;;;SIRET de l'établissement, si diffusable
+equipements;equipement_bpe;code_insee;character(5);oui;;ref.commune;;Commune (ref.commune)
+equipements;equipement_bpe;code_iris;character(9);non;;;;IRIS d'affectation INSEE (non contraint : les IRIS parisiens hors contexte ne sont pas chargés)
+equipements;equipement_bpe;qualite_xy;text;oui;;equipements.dom_qualite_xy_bpe;;Qualité de géolocalisation (domaine equipements.dom_qualite_xy_bpe)
+equipements;equipement_bpe;annee;smallint;oui;;;;Millésime de la BPE
+equipements;equipement_bpe;geom;geometry(Point,2154);oui;;;;Position (Point, Lambert-93)
+equipements;equipement_bpe;source;text;oui;;ref.source;;Source (ref.source)
+equipements;equipement_bpe;date_import;timestamp with time zone;oui;;;now();Date de chargement dans la base
+equipements;equipement_sportif;equip_numero;text;oui;oui;;;Numéro national de l'équipement
+equipements;equipement_sportif;inst_numero;text;oui;;;;Numéro de l'installation sportive de rattachement
+equipements;equipement_sportif;inst_nom;text;oui;;;;Nom de l'installation
+equipements;equipement_sportif;equip_nom;text;oui;;;;Nom de l'équipement
+equipements;equipement_sportif;type_equipement;text;oui;;equipements.dom_type_equipement_sportif;;Type d'équipement (domaine equipements.dom_type_equipement_sportif)
+equipements;equipement_sportif;nature;text;non;;equipements.dom_nature_equipement_sportif;;Nature : intérieur, découvert… (domaine equipements.dom_nature_equipement_sportif)
+equipements;equipement_sportif;type_proprietaire;text;non;;equipements.dom_type_proprietaire;;Type de propriétaire (domaine equipements.dom_type_proprietaire)
+equipements;equipement_sportif;type_gestionnaire;text;non;;equipements.dom_type_proprietaire;;Type de gestionnaire (domaine equipements.dom_type_proprietaire)
+equipements;equipement_sportif;acces_libre;boolean;non;;;;Équipement en accès libre
+equipements;equipement_sportif;ouvert_public;boolean;non;;;;Ouvert au public
+equipements;equipement_sportif;accessible_handicap;boolean;non;;;;Installation déclarée accessible aux personnes handicapées
+equipements;equipement_sportif;surface_m2;numeric(10,1);non;;;;Surface de l'aire d'évolution (m²)
+equipements;equipement_sportif;annee_service;smallint;non;;;;Année de mise en service
+equipements;equipement_sportif;code_insee;character(5);oui;;ref.commune;;Commune (ref.commune)
+equipements;equipement_sportif;date_maj_source;date;non;;;;Date de mise à jour de la fiche
+equipements;equipement_sportif;geom;geometry(Point,2154);oui;;;;Position (Point, Lambert-93)
+equipements;equipement_sportif;source;text;oui;;ref.source;;Source (ref.source)
+equipements;equipement_sportif;date_import;timestamp with time zone;oui;;;now();Date de chargement dans la base
+equipements;etablissement_scolaire;uai;character(8);oui;oui;;;Unité administrative immatriculée (identifiant national)
+equipements;etablissement_scolaire;nom;text;oui;;;;Nom de l'établissement
+equipements;etablissement_scolaire;type_etablissement;text;oui;;equipements.dom_type_etablissement_scolaire;;Type (domaine equipements.dom_type_etablissement_scolaire)
+equipements;etablissement_scolaire;nature_uai;text;oui;;equipements.dom_nature_uai;;Nature (domaine equipements.dom_nature_uai)
+equipements;etablissement_scolaire;secteur;text;non;;equipements.dom_secteur_enseignement;;Public ou privé (domaine equipements.dom_secteur_enseignement)
+equipements;etablissement_scolaire;education_prioritaire;text;non;;equipements.dom_education_prioritaire;;REP ou REP+ (domaine equipements.dom_education_prioritaire)
+equipements;etablissement_scolaire;ecole_maternelle;boolean;non;;;;Comporte des classes maternelles
+equipements;etablissement_scolaire;ecole_elementaire;boolean;non;;;;Comporte des classes élémentaires
+equipements;etablissement_scolaire;restauration;boolean;non;;;;Restauration scolaire
+equipements;etablissement_scolaire;date_ouverture;date;non;;;;Date d'ouverture
+equipements;etablissement_scolaire;precision_localisation;text;non;;;;Précision de la localisation déclarée par l'annuaire
+equipements;etablissement_scolaire;code_insee;character(5);oui;;ref.commune;;Commune (ref.commune)
+equipements;etablissement_scolaire;id_quartier;smallint;non;;ref.quartier;;Quartier (ref.quartier), calculé par l'ETL
+equipements;etablissement_scolaire;geom;geometry(Point,2154);oui;;;;Position (Point, Lambert-93)
+equipements;etablissement_scolaire;source;text;oui;;ref.source;;Source (ref.source)
+equipements;etablissement_scolaire;date_import;timestamp with time zone;oui;;;now();Date de chargement dans la base
+espaces_verts;aire_jeux;id;integer;oui;oui;;;Identifiant technique
+espaces_verts;aire_jeux;nom;text;oui;;;;Nom du site
+espaces_verts;aire_jeux;categorie;text;oui;;espaces_verts.dom_categorie_aire_jeux;;Catégorie (domaine espaces_verts.dom_categorie_aire_jeux)
+espaces_verts;aire_jeux;annee_creation;smallint;non;;;;Année d'installation
+espaces_verts;aire_jeux;tranche_age;text;non;;;;Tranche d'âge (ex. 3/6 ans)
+espaces_verts;aire_jeux;adresse;text;non;;;;Adresse
+espaces_verts;aire_jeux;id_quartier;smallint;non;;ref.quartier;;Quartier (ref.quartier), calculé par l'ETL
+espaces_verts;aire_jeux;geom;geometry(Point,2154);oui;;;;Position (Point, Lambert-93)
+espaces_verts;aire_jeux;source;text;oui;;ref.source;;Source (ref.source)
+espaces_verts;aire_jeux;date_import;timestamp with time zone;oui;;;now();Date de chargement dans la base
+espaces_verts;ana_acces_ev_batiment;cleabs;text;oui;oui;;;Bâtiment BD TOPO (socio.ana_population_batiment)
+espaces_verts;ana_acces_ev_batiment;id_quartier;smallint;non;;;;Quartier (ref.quartier)
+espaces_verts;ana_acces_ev_batiment;population;numeric(10,3);non;;;;Population estimée du bâtiment
+espaces_verts;ana_acces_ev_batiment;pop_65_plus;numeric(10,3);non;;;;Population estimée de 65 ans et plus
+espaces_verts;ana_acces_ev_batiment;accroche_m;numeric;non;;;;Distance du bâtiment à l'arc piéton le plus proche, m
+espaces_verts;ana_acces_ev_batiment;dist_ev_m;integer;non;;;;Distance à pied à l'espace vert ouvert le plus proche, m (NULL au-delà de 1 200 m)
+espaces_verts;ana_acces_ev_batiment;dist_ev_1ha_m;integer;non;;;;Distance à pied à l'espace vert ouvert de 1 ha ou plus le plus proche, m
+espaces_verts;ana_acces_ev_batiment;acces_300m;boolean;non;;;;Espace vert ouvert à 300 m à pied ou moins
+espaces_verts;ana_acces_ev_batiment;acces_1ha_300m;boolean;non;;;;Espace vert ouvert de 1 ha ou plus à 300 m à pied ou moins
+espaces_verts;ana_acces_ev_batiment;classe;text;non;;;;Classe de distance (seuils 150, 300, 600 m)
+espaces_verts;ana_acces_ev_batiment;alea_jour;text;non;;;;Aléa îlot de chaleur de jour (espaces_verts.dom_classe_alea_icu)
+espaces_verts;ana_acces_ev_batiment;alea_nuit;text;non;;;;Aléa îlot de chaleur de nuit (espaces_verts.dom_classe_alea_icu)
+espaces_verts;ana_acces_ev_batiment;vulnerabilite_nuit;smallint;non;;;;Vulnérabilité de nuit de l'îlot (IPR)
+espaces_verts;ana_acces_ev_batiment;geom;geometry(Point,2154);non;;;;Point représentatif du bâtiment (Lambert-93)
+espaces_verts;ana_quartier_ev_chaleur;id_quartier;smallint;oui;oui;;;Quartier (ref.quartier)
+espaces_verts;ana_quartier_ev_chaleur;quartier;text;non;;;;Nom du quartier
+espaces_verts;ana_quartier_ev_chaleur;population;integer;non;;;;Population estimée 2023
+espaces_verts;ana_quartier_ev_chaleur;part_sans_acces_300m;numeric;non;;;;Part des habitants sans espace vert ouvert à 300 m à pied, %
+espaces_verts;ana_quartier_ev_chaleur;part_sans_acces_1ha_300m;numeric;non;;;;Part des habitants sans espace vert ouvert de 1 ha ou plus à 300 m à pied, %
+espaces_verts;ana_quartier_ev_chaleur;part_chaleur_nuit;numeric;non;;;;Part des habitants dans un îlot d'aléa de chaleur nocturne moyen ou fort, %
+espaces_verts;ana_quartier_ev_chaleur;part_chaleur_nuit_forte;numeric;non;;;;Part des habitants dans un îlot d'aléa de chaleur nocturne fort, %
+espaces_verts;ana_quartier_ev_chaleur;population_cumul;integer;non;;;;Habitants cumulant absence d'espace vert à 300 m et aléa nocturne moyen ou fort
+espaces_verts;ana_quartier_ev_chaleur;pop_65_plus_cumul;integer;non;;;;Dont 65 ans et plus
+espaces_verts;ana_quartier_ev_chaleur;ev_m2_par_habitant;numeric;non;;;;Surface d'espaces verts ouverts retenus située dans le quartier, m² par habitant
+espaces_verts;ana_quartier_ev_chaleur;typologie;text;non;;;;Carence cumulée, Carence d'accès, Exposition à la chaleur ou Situation plus favorable (référence : moyenne communale)
+espaces_verts;ana_quartier_ev_chaleur;geom;geometry(MultiPolygon,2154);non;;;;Contour du quartier (Lambert-93)
+espaces_verts;arbre;id;integer;oui;oui;;;Identifiant technique
+espaces_verts;arbre;id_source;text;oui;;;;Identifiant dans la source (OSM préfixé, rang de la ligne pour la Ville qui n'en fournit pas)
+espaces_verts;arbre;essence;text;non;;;;Nom scientifique (genre, espèce, cultivar)
+espaces_verts;arbre;nom_vernaculaire;text;non;;;;Nom français
+espaces_verts;arbre;annee_plantation;smallint;non;;;;Année de plantation
+espaces_verts;arbre;domanialite;text;non;;espaces_verts.dom_domanialite_arbre;;Domanialité (domaine espaces_verts.dom_domanialite_arbre)
+espaces_verts;arbre;nb_sujets;smallint;oui;;;1;Nombre d'arbres représentés par le point (alignements de la Ville)
+espaces_verts;arbre;type_feuillage;text;non;;espaces_verts.dom_type_feuillage;;Type de feuillage (domaine espaces_verts.dom_type_feuillage)
+espaces_verts;arbre;hauteur_m;numeric(5,1);non;;;;Hauteur en mètres
+espaces_verts;arbre;id_quartier;smallint;non;;ref.quartier;;Quartier (ref.quartier), calculé par l'ETL
+espaces_verts;arbre;geom;geometry(Point,2154);oui;;;;Position (Point, Lambert-93)
+espaces_verts;arbre;source;text;oui;;ref.source;;Source (ref.source)
+espaces_verts;arbre;date_import;timestamp with time zone;oui;;;now();Date de chargement dans la base
+espaces_verts;dom_categorie_aire_jeux;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+espaces_verts;dom_categorie_aire_jeux;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+espaces_verts;dom_categorie_aire_jeux;description;text;non;;;;Définition détaillée de la valeur
+espaces_verts;dom_categorie_aire_jeux;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+espaces_verts;dom_categorie_aire_jeux;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+espaces_verts;dom_categorie_aire_jeux;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+espaces_verts;dom_categorie_ev;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+espaces_verts;dom_categorie_ev;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+espaces_verts;dom_categorie_ev;description;text;non;;;;Définition détaillée de la valeur
+espaces_verts;dom_categorie_ev;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+espaces_verts;dom_categorie_ev;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+espaces_verts;dom_categorie_ev;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+espaces_verts;dom_categorie_ev;categorie_generale;text;non;;espaces_verts.dom_categorie_generale_ev;;Catégorie générale de rattachement (espaces_verts.dom_categorie_generale_ev)
+espaces_verts;dom_categorie_generale_ev;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+espaces_verts;dom_categorie_generale_ev;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+espaces_verts;dom_categorie_generale_ev;description;text;non;;;;Définition détaillée de la valeur
+espaces_verts;dom_categorie_generale_ev;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+espaces_verts;dom_categorie_generale_ev;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+espaces_verts;dom_categorie_generale_ev;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+espaces_verts;dom_classe_alea_icu;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+espaces_verts;dom_classe_alea_icu;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+espaces_verts;dom_classe_alea_icu;description;text;non;;;;Définition détaillée de la valeur
+espaces_verts;dom_classe_alea_icu;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+espaces_verts;dom_classe_alea_icu;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+espaces_verts;dom_classe_alea_icu;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+espaces_verts;dom_classe_intensite;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+espaces_verts;dom_classe_intensite;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+espaces_verts;dom_classe_intensite;description;text;non;;;;Définition détaillée de la valeur
+espaces_verts;dom_classe_intensite;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+espaces_verts;dom_classe_intensite;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+espaces_verts;dom_classe_intensite;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+espaces_verts;dom_domanialite_arbre;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+espaces_verts;dom_domanialite_arbre;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+espaces_verts;dom_domanialite_arbre;description;text;non;;;;Définition détaillée de la valeur
+espaces_verts;dom_domanialite_arbre;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+espaces_verts;dom_domanialite_arbre;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+espaces_verts;dom_domanialite_arbre;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+espaces_verts;dom_lcz;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+espaces_verts;dom_lcz;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+espaces_verts;dom_lcz;description;text;non;;;;Définition détaillée de la valeur
+espaces_verts;dom_lcz;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+espaces_verts;dom_lcz;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+espaces_verts;dom_lcz;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+espaces_verts;dom_proprietaire_ev;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+espaces_verts;dom_proprietaire_ev;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+espaces_verts;dom_proprietaire_ev;description;text;non;;;;Définition détaillée de la valeur
+espaces_verts;dom_proprietaire_ev;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+espaces_verts;dom_proprietaire_ev;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+espaces_verts;dom_proprietaire_ev;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+espaces_verts;dom_statut_ouverture_ev;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+espaces_verts;dom_statut_ouverture_ev;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+espaces_verts;dom_statut_ouverture_ev;description;text;non;;;;Définition détaillée de la valeur
+espaces_verts;dom_statut_ouverture_ev;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+espaces_verts;dom_statut_ouverture_ev;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+espaces_verts;dom_statut_ouverture_ev;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+espaces_verts;dom_type_feuillage;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+espaces_verts;dom_type_feuillage;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+espaces_verts;dom_type_feuillage;description;text;non;;;;Définition détaillée de la valeur
+espaces_verts;dom_type_feuillage;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+espaces_verts;dom_type_feuillage;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+espaces_verts;dom_type_feuillage;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+espaces_verts;espace_vert;id_bev;integer;oui;oui;;;Identifiant IPR de l'espace vert
+espaces_verts;espace_vert;nom;text;oui;;;;Nom de l'espace vert
+espaces_verts;espace_vert;categorie;text;oui;;espaces_verts.dom_categorie_ev;;Catégorie (domaine espaces_verts.dom_categorie_ev)
+espaces_verts;espace_vert;statut_ouverture;text;oui;;espaces_verts.dom_statut_ouverture_ev;;Statut d'ouverture (domaine espaces_verts.dom_statut_ouverture_ev)
+espaces_verts;espace_vert;proprietaire;text;non;;espaces_verts.dom_proprietaire_ev;;Propriétaire (domaine espaces_verts.dom_proprietaire_ev)
+espaces_verts;espace_vert;entree_payante;boolean;oui;;;false;Entrée payante
+espaces_verts;espace_vert;annee_ouverture;smallint;non;;;;"Année d'ouverture (1970 = 1970 ou avant ; vide si inconnue ou en projet)"
+espaces_verts;espace_vert;code_insee;character(5);oui;;ref.commune;;Commune (ref.commune)
+espaces_verts;espace_vert;surface_ha;numeric(10,2);non;;;round(((st_area(geom) / (10000)::double precision))::numeric, 2);Surface en hectares (calculée)
+espaces_verts;espace_vert;geom;geometry(MultiPolygon,2154);oui;;;;Géométrie (MultiPolygon, Lambert-93)
+espaces_verts;espace_vert;source;text;oui;;ref.source;;Source (ref.source)
+espaces_verts;espace_vert;date_import;timestamp with time zone;oui;;;now();Date de chargement dans la base
+espaces_verts;ilot_climatique;code_imu;bigint;oui;oui;;;Identifiant de l'îlot morphologique urbain (IMU)
+espaces_verts;ilot_climatique;lcz_dominante;text;oui;;espaces_verts.dom_lcz;;LCZ dominante (domaine espaces_verts.dom_lcz)
+espaces_verts;ilot_climatique;lcz_secondaire;text;non;;espaces_verts.dom_lcz;;LCZ secondaire, si représentative (domaine espaces_verts.dom_lcz)
+espaces_verts;ilot_climatique;type_lcz;text;oui;;;;Type LCZ cartographiable (dominante.secondaire, ex. 6.5)
+espaces_verts;ilot_climatique;facteur_vue_ciel;numeric(4,2);non;;;;Facteur de vue du ciel (SVF), de 0 à 1
+espaces_verts;ilot_climatique;rapport_aspect;numeric(5,2);non;;;;Indice rue canyon (aspect ratio hauteur / largeur)
+espaces_verts;ilot_climatique;hauteur_moyenne_m;numeric(6,1);non;;;;Hauteur moyenne du bâti et des arbres (m)
+espaces_verts;ilot_climatique;part_permeable_pct;numeric(5,1);non;;;;Part de surface perméable (%)
+espaces_verts;ilot_climatique;part_voirie_pct;numeric(5,1);non;;;;Part de voirie revêtue (%)
+espaces_verts;ilot_climatique;part_bati_pct;numeric(5,1);non;;;;Part de surface bâtie (%)
+espaces_verts;ilot_climatique;albedo;numeric(5,3);non;;;;Albédo moyen
+espaces_verts;ilot_climatique;flux_chaleur_wm2;smallint;non;;;;Flux de chaleur anthropique (W/m²)
+espaces_verts;ilot_climatique;note_alea_jour;smallint;non;;;;Note d'effet d'îlot de chaleur diurne (-5 à 18)
+espaces_verts;ilot_climatique;note_alea_nuit;smallint;non;;;;Note d'effet d'îlot de chaleur nocturne (-4 à 23)
+espaces_verts;ilot_climatique;alea_jour;text;oui;;espaces_verts.dom_classe_alea_icu;;Classe d'effet d'îlot de chaleur de jour (domaine espaces_verts.dom_classe_alea_icu)
+espaces_verts;ilot_climatique;alea_nuit;text;oui;;espaces_verts.dom_classe_alea_icu;;Classe d'effet d'îlot de chaleur de nuit (domaine espaces_verts.dom_classe_alea_icu)
+espaces_verts;ilot_climatique;sensibilite_jour;text;non;;espaces_verts.dom_classe_intensite;;Sensibilité des personnes et du lieu de vie, jour (domaine espaces_verts.dom_classe_intensite)
+espaces_verts;ilot_climatique;sensibilite_nuit;text;non;;espaces_verts.dom_classe_intensite;;Sensibilité des personnes et du lieu de vie, nuit (domaine espaces_verts.dom_classe_intensite)
+espaces_verts;ilot_climatique;incapacite_jour;text;non;;espaces_verts.dom_classe_intensite;;Incapacité à faire face, jour (domaine espaces_verts.dom_classe_intensite)
+espaces_verts;ilot_climatique;incapacite_nuit;text;non;;espaces_verts.dom_classe_intensite;;Incapacité à faire face, nuit (domaine espaces_verts.dom_classe_intensite)
+espaces_verts;ilot_climatique;vulnerabilite_jour;smallint;non;;;;Vulnérabilité de jour : somme des classes aléa + sensibilité + incapacité (1 à 8 selon la notice)
+espaces_verts;ilot_climatique;vulnerabilite_nuit;smallint;non;;;;Vulnérabilité de nuit : somme des classes aléa + sensibilité + incapacité (1 à 8 selon la notice)
+espaces_verts;ilot_climatique;surface_ha;numeric(10,2);non;;;round(((st_area(geom) / (10000)::double precision))::numeric, 2);Surface en hectares (calculée)
+espaces_verts;ilot_climatique;geom;geometry(MultiPolygon,2154);oui;;;;Géométrie (MultiPolygon, Lambert-93)
+espaces_verts;ilot_climatique;source;text;oui;;ref.source;;Source (ref.source)
+espaces_verts;ilot_climatique;date_import;timestamp with time zone;oui;;;now();Date de chargement dans la base
+mobilite;accident;num_acc;text;oui;oui;;;Numéro d'accident (identifiant BAAC)
+mobilite;accident;date_accident;date;oui;;;;Date de l'accident
+mobilite;accident;heure;time without time zone;non;;;;Heure de l'accident
+mobilite;accident;annee;smallint;oui;;;;Année
+mobilite;accident;code_insee;character(5);oui;;ref.commune;;Commune (ref.commune)
+mobilite;accident;agglomeration;text;non;;mobilite.dom_agglomeration;;En ou hors agglomération (domaine mobilite.dom_agglomeration)
+mobilite;accident;luminosite;text;non;;mobilite.dom_luminosite;;Éclairage (domaine mobilite.dom_luminosite)
+mobilite;accident;intersection;text;non;;mobilite.dom_intersection;;Type d'intersection (domaine mobilite.dom_intersection)
+mobilite;accident;conditions_atmo;text;non;;mobilite.dom_conditions_atmo;;Conditions atmosphériques (domaine mobilite.dom_conditions_atmo)
+mobilite;accident;type_collision;text;non;;mobilite.dom_type_collision;;Type de collision (domaine mobilite.dom_type_collision)
+mobilite;accident;adresse;text;non;;;;Adresse saisie par les forces de l'ordre
+mobilite;accident;nb_usagers;smallint;oui;;;;Nombre d'usagers impliqués
+mobilite;accident;nb_tues;smallint;oui;;;;Nombre de tués (décès à 30 jours)
+mobilite;accident;nb_hospitalises;smallint;oui;;;;Nombre de blessés hospitalisés plus de 24 h
+mobilite;accident;nb_blesses_legers;smallint;oui;;;;Nombre de blessés légers
+mobilite;accident;nb_vehicules;smallint;oui;;;;Nombre de véhicules impliqués
+mobilite;accident;pieton_implique;boolean;oui;;;;Au moins un piéton impliqué
+mobilite;accident;velo_implique;boolean;oui;;;;Au moins une bicyclette ou un VAE impliqué
+mobilite;accident;edp_implique;boolean;oui;;;;Au moins un engin de déplacement personnel impliqué
+mobilite;accident;gravite;text;oui;;mobilite.dom_gravite_accident;;Gravité de l'accident (domaine mobilite.dom_gravite_accident), calculée par l'ETL
+mobilite;accident;id_quartier;smallint;non;;ref.quartier;;Quartier (ref.quartier), calculé par l'ETL
+mobilite;accident;geom;geometry(Point,2154);oui;;;;Position déclarée (Point, Lambert-93)
+mobilite;accident;source;text;oui;;ref.source;;Source (ref.source)
+mobilite;accident;date_import;timestamp with time zone;oui;;;now();Date de chargement dans la base
+mobilite;accident_usager;id_usager;text;oui;oui;;;Identifiant BAAC de l'usager
+mobilite;accident_usager;num_acc;text;oui;;mobilite.accident;;Accident (mobilite.accident)
+mobilite;accident_usager;id_vehicule;text;non;;mobilite.accident_vehicule;;Véhicule de l'usager ou ayant heurté le piéton (mobilite.accident_vehicule)
+mobilite;accident_usager;categorie_usager;text;oui;;mobilite.dom_categorie_usager;;Conducteur, passager ou piéton (domaine mobilite.dom_categorie_usager)
+mobilite;accident_usager;gravite;text;oui;;mobilite.dom_gravite_usager;;Gravité (domaine mobilite.dom_gravite_usager)
+mobilite;accident_usager;sexe;text;non;;mobilite.dom_sexe;;Sexe (domaine mobilite.dom_sexe)
+mobilite;accident_usager;annee_naissance;smallint;non;;;;Année de naissance
+mobilite;accident_usager;motif_trajet;text;non;;mobilite.dom_motif_trajet;;Motif du déplacement (domaine mobilite.dom_motif_trajet)
+mobilite;accident_usager;date_import;timestamp with time zone;oui;;;now();Date de chargement dans la base
+mobilite;accident_vehicule;id_vehicule;text;oui;oui;;;Identifiant BAAC du véhicule
+mobilite;accident_vehicule;num_acc;text;oui;;mobilite.accident;;Accident (mobilite.accident)
+mobilite;accident_vehicule;num_veh;text;oui;;;;Lettre du véhicule dans l'accident (A01, B01…)
+mobilite;accident_vehicule;categorie_vehicule;text;non;;mobilite.dom_categorie_vehicule;;Catégorie du véhicule (domaine mobilite.dom_categorie_vehicule)
+mobilite;accident_vehicule;date_import;timestamp with time zone;oui;;;now();Date de chargement dans la base
+mobilite;amenagement_cyclable;id_local;text;oui;oui;;;Identifiant BNAC du tronçon
+mobilite;amenagement_cyclable;id_osm;text;non;;;;Identifiant du chemin OpenStreetMap d'origine
+mobilite;amenagement_cyclable;code_insee;character(5);oui;;ref.commune;;Commune (ref.commune)
+mobilite;amenagement_cyclable;amenagement_droit;text;oui;;mobilite.dom_amenagement_cyclable;;Aménagement côté droit (domaine mobilite.dom_amenagement_cyclable)
+mobilite;amenagement_cyclable;amenagement_gauche;text;oui;;mobilite.dom_amenagement_cyclable;;Aménagement côté gauche (domaine mobilite.dom_amenagement_cyclable)
+mobilite;amenagement_cyclable;regime_droit;text;non;;mobilite.dom_regime_circulation;;Régime de circulation côté droit (domaine mobilite.dom_regime_circulation)
+mobilite;amenagement_cyclable;regime_gauche;text;non;;mobilite.dom_regime_circulation;;Régime de circulation côté gauche (domaine mobilite.dom_regime_circulation)
+mobilite;amenagement_cyclable;sens_droit;text;non;;mobilite.dom_sens_amenagement;;Sens de l'aménagement droit (domaine mobilite.dom_sens_amenagement)
+mobilite;amenagement_cyclable;sens_gauche;text;non;;mobilite.dom_sens_amenagement;;Sens de l'aménagement gauche (domaine mobilite.dom_sens_amenagement)
+mobilite;amenagement_cyclable;localisation_droit;text;non;;mobilite.dom_localisation_amenagement;;Position de l'aménagement droit (domaine mobilite.dom_localisation_amenagement)
+mobilite;amenagement_cyclable;localisation_gauche;text;non;;mobilite.dom_localisation_amenagement;;Position de l'aménagement gauche (domaine mobilite.dom_localisation_amenagement)
+mobilite;amenagement_cyclable;revetement_droit;text;non;;mobilite.dom_revetement_cyclable;;Revêtement côté droit (domaine mobilite.dom_revetement_cyclable)
+mobilite;amenagement_cyclable;revetement_gauche;text;non;;mobilite.dom_revetement_cyclable;;Revêtement côté gauche (domaine mobilite.dom_revetement_cyclable)
+mobilite;amenagement_cyclable;numero_itineraire;text;non;;;;Numéro d'itinéraire (ex. RCO, V9)
+mobilite;amenagement_cyclable;vitesse_trafic;smallint;non;;;;Vitesse maximale autorisée de la voie support (km/h)
+mobilite;amenagement_cyclable;eclairage;boolean;non;;;;Voie éclairée
+mobilite;amenagement_cyclable;categorie;text;oui;;mobilite.dom_categorie_cyclable;;Catégorie cartographique retenue pour le tronçon (aménagement le plus protecteur des deux côtés), calculée par l'ETL (domaine mobilite.dom_categorie_cyclable)
+mobilite;amenagement_cyclable;nb_cotes_amenages;smallint;oui;;;;Nombre de côtés aménagés (0, 1 ou 2), pour le calcul du linéaire cyclable
+mobilite;amenagement_cyclable;date_maj_source;date;non;;;;Date de mise à jour déclarée par la source
+mobilite;amenagement_cyclable;id_quartier;smallint;non;;ref.quartier;;Quartier contenant le milieu du tronçon (ref.quartier), calculé par l'ETL
+mobilite;amenagement_cyclable;longueur_m;numeric(10,2);non;;;round((st_length(geom))::numeric, 2);Longueur de voirie en mètres (calculée)
+mobilite;amenagement_cyclable;geom;geometry(LineString,2154);oui;;;;Géométrie (LineString, Lambert-93)
+mobilite;amenagement_cyclable;source;text;oui;;ref.source;;Source (ref.source)
+mobilite;amenagement_cyclable;date_import;timestamp with time zone;oui;;;now();Date de chargement dans la base
+mobilite;ana_accident_mode_actif;num_acc;text;oui;oui;;;Identifiant BAAC de l'accident
+mobilite;ana_accident_mode_actif;date_accident;date;non;;;;Date
+mobilite;ana_accident_mode_actif;annee;smallint;non;;;;Année
+mobilite;ana_accident_mode_actif;heure;time without time zone;non;;;;Heure
+mobilite;ana_accident_mode_actif;luminosite;text;non;;;;Conditions d'éclairage (mobilite.dom_luminosite)
+mobilite;ana_accident_mode_actif;intersection;text;non;;;;Type d'intersection (mobilite.dom_intersection)
+mobilite;ana_accident_mode_actif;gravite;text;non;;;;Gravité de l'accident (mobilite.dom_gravite_accident)
+mobilite;ana_accident_mode_actif;mode_actif;text;non;;;;Piéton, Cycliste, ou Piéton et cycliste
+mobilite;ana_accident_mode_actif;nb_pietons;integer;non;;;;Piétons impliqués
+mobilite;ana_accident_mode_actif;nb_pietons_tues_hospitalises;integer;non;;;;Piétons tués ou hospitalisés
+mobilite;ana_accident_mode_actif;nb_cyclistes;integer;non;;;;Cyclistes impliqués (bicyclette ou VAE)
+mobilite;ana_accident_mode_actif;nb_cyclistes_tues_hospitalises;integer;non;;;;Cyclistes tués ou hospitalisés
+mobilite;ana_accident_mode_actif;cycliste_sur_amenagement;boolean;non;;;;Accident impliquant un vélo à moins de 15 m d'un aménagement structurant (Geovelo, ODbL)
+mobilite;ana_accident_mode_actif;id_quartier;smallint;non;;;;Quartier (ref.quartier)
+mobilite;ana_accident_mode_actif;geom;geometry(Point,2154);non;;;;Localisation déclarée (Lambert-93), précision variable
+mobilite;ana_accident_mode_actif;zone_accumulation;integer;non;;;;Zone d'accumulation (au moins 3 accidents à moins de 50 m), NULL si isolé
+mobilite;ana_accident_quartier;id_quartier;smallint;oui;oui;;;Quartier (ref.quartier)
+mobilite;ana_accident_quartier;quartier;text;non;;;;Nom du quartier
+mobilite;ana_accident_quartier;population;integer;non;;;;Population estimée 2023 (socio.ana_population_batiment)
+mobilite;ana_accident_quartier;accidents_pieton;integer;non;;;;Accidents impliquant un piéton, 2021-2025
+mobilite;ana_accident_quartier;accidents_cycliste;integer;non;;;;Accidents impliquant un vélo, 2021-2025
+mobilite;ana_accident_quartier;tues_hospitalises;integer;non;;;;Piétons et cyclistes tués ou hospitalisés, 2021-2025
+mobilite;ana_accident_quartier;accidents_par_10000_hab_an;numeric;non;;;;Accidents piéton ou vélo par an pour 10 000 habitants (moyenne 2021-2025)
+mobilite;ana_accident_quartier;geom;geometry(MultiPolygon,2154);non;;;;Contour du quartier (Lambert-93)
+mobilite;ana_continuite_cyclable;id_local;text;oui;oui;;;Identifiant BNAC du tronçon aménagé
+mobilite;ana_continuite_cyclable;categorie;text;non;;;;Catégorie la plus protectrice (mobilite.dom_categorie_cyclable)
+mobilite;ana_continuite_cyclable;longueur_m;numeric(10,2);non;;;;Longueur du tronçon, m
+mobilite;ana_continuite_cyclable;composante;integer;non;;;;Identifiant du réseau connexe (tronçons qui se touchent à 1 m près)
+mobilite;ana_continuite_cyclable;longueur_composante_km;numeric;non;;;;Longueur totale du réseau connexe, km
+mobilite;ana_continuite_cyclable;a_montreuil;boolean;non;;;;Vrai si le tronçon touche le territoire de Montreuil
+mobilite;ana_continuite_cyclable;geom;geometry(LineString,2154);non;;;;Géométrie (Lambert-93)
+mobilite;ana_continuite_cyclable;rang_composante;integer;non;;;;Rang du réseau connexe par longueur (1 = le plus long)
+mobilite;ana_desserte_pole;type_pole;text;non;;;;Gare, École, Collège ou Lycée
+mobilite;ana_desserte_pole;id_pole;text;oui;oui;;;Identifiant : gare:<nom> ou uai:<UAI>
+mobilite;ana_desserte_pole;nom;text;non;;;;Nom de la gare ou de l'établissement
+mobilite;ana_desserte_pole;detail;text;non;;;;Lignes desservies (gare) ou secteur public / privé (établissement)
+mobilite;ana_desserte_pole;rayon_m;integer;non;;;;Rayon de recherche du stationnement vélo, m
+mobilite;ana_desserte_pole;dist_structurant_m;numeric;non;;;;Distance à l'aménagement cyclable structurant le plus proche, m
+mobilite;ana_desserte_pole;dist_amenagement_m;numeric;non;;;;Distance à l'aménagement cyclable le plus proche, toutes catégories, m
+mobilite;ana_desserte_pole;places_velo;integer;non;;;;"Places de stationnement vélo dans le rayon (OSM + Ville dédoublonnés ; places inconnues comptées 0)"
+mobilite;ana_desserte_pole;points_stationnement;integer;non;;;;Points de stationnement vélo dans le rayon
+mobilite;ana_desserte_pole;stations_velib_300m;integer;non;;;;Stations Vélib' à moins de 300 m
+mobilite;ana_desserte_pole;desserte;text;non;;;;Bonne, Partielle ou Insuffisante (règle dans le commentaire de table)
+mobilite;ana_desserte_pole;id_quartier;smallint;non;;;;Quartier (NULL hors Montreuil)
+mobilite;ana_desserte_pole;geom;geometry(Point,2154);non;;;;Position (centroïde des quais pour une gare), Lambert-93
+mobilite;ana_discontinuite_cyclable;id;integer;oui;oui;;;Rang du chaînon (1 = meilleur gain)
+mobilite;ana_discontinuite_cyclable;comp_a;integer;non;;;;Premier réseau connexe (ana_continuite_cyclable.composante)
+mobilite;ana_discontinuite_cyclable;comp_b;integer;non;;;;Second réseau connexe
+mobilite;ana_discontinuite_cyclable;ecart_m;numeric;non;;;;Écart à vol d'oiseau entre les deux réseaux, m
+mobilite;ana_discontinuite_cyclable;longueur_chainon_m;numeric;non;;;;Longueur du chaînon à aménager le long des voies, m
+mobilite;ana_discontinuite_cyclable;type_chainon;text;non;;;;Coupure en carrefour (moins de 30 m : l'aménagement s'interrompt au croisement) ou liaison à créer (30 à 300 m)
+mobilite;ana_discontinuite_cyclable;km_raccordes;numeric;non;;;;Longueur du plus petit des deux réseaux, km (linéaire gagné en continuité)
+mobilite;ana_discontinuite_cyclable;gain_par_metre;numeric;non;;;;Mètres de réseau raccordés par mètre de chaînon
+mobilite;ana_discontinuite_cyclable;voie;text;non;;;;Voie BD TOPO la plus proche du milieu du chaînon
+mobilite;ana_discontinuite_cyclable;id_quartier;smallint;non;;;;Quartier du milieu du chaînon (NULL hors Montreuil)
+mobilite;ana_discontinuite_cyclable;trace_sur_reseau;boolean;non;;;;"Vrai si le chaînon suit le réseau routier ; faux = segment direct (nœuds confondus)"
+mobilite;ana_discontinuite_cyclable;geom;geometry(Geometry,2154);non;;;;Tracé du chaînon (Lambert-93)
+mobilite;ana_zone_accumulation;id;integer;oui;oui;;;Identifiant de la zone
+mobilite;ana_zone_accumulation;nb_accidents;integer;non;;;;Accidents de la zone
+mobilite;ana_zone_accumulation;nb_avec_pieton;integer;non;;;;Accidents impliquant un piéton
+mobilite;ana_zone_accumulation;nb_avec_cycliste;integer;non;;;;Accidents impliquant un vélo
+mobilite;ana_zone_accumulation;nb_tues_hospitalises;integer;non;;;;Piétons et cyclistes tués ou hospitalisés
+mobilite;ana_zone_accumulation;voie;text;non;;;;Voie BD TOPO la plus proche du centre de la zone
+mobilite;ana_zone_accumulation;id_quartier;smallint;non;;;;Quartier du centre de la zone
+mobilite;ana_zone_accumulation;geom;geometry(Point,2154);non;;;;Centre de la zone (Lambert-93)
+mobilite;ana_zone_accumulation;emprise;geometry(Polygon,2154);non;;;;Enveloppe des accidents élargie de 25 m (Lambert-93)
+mobilite;arret_tc;arrid;text;oui;oui;;;Identifiant IDFM de l'arrêt
+mobilite;arret_tc;nom;text;oui;;;;Nom de l'arrêt
+mobilite;arret_tc;mode;text;oui;;mobilite.dom_mode_tc;;Mode (domaine mobilite.dom_mode_tc)
+mobilite;arret_tc;id_zone_arret;text;non;;;;Zone d'arrêt (ZdA) de rattachement
+mobilite;arret_tc;code_insee;character(5);non;;ref.commune;;Commune (ref.commune)
+mobilite;arret_tc;accessibilite;text;non;;mobilite.dom_accessibilite_arret;;Accessibilité UFR (domaine mobilite.dom_accessibilite_arret)
+mobilite;arret_tc;geom;geometry(Point,2154);oui;;;;Position (Point, Lambert-93)
+mobilite;arret_tc;source;text;oui;;ref.source;;Source (ref.source)
+mobilite;arret_tc;date_import;timestamp with time zone;oui;;;now();Date de chargement dans la base
+mobilite;dom_accessibilite_arret;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+mobilite;dom_accessibilite_arret;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+mobilite;dom_accessibilite_arret;description;text;non;;;;Définition détaillée de la valeur
+mobilite;dom_accessibilite_arret;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+mobilite;dom_accessibilite_arret;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+mobilite;dom_accessibilite_arret;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+mobilite;dom_accessibilite_pmr_irve;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+mobilite;dom_accessibilite_pmr_irve;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+mobilite;dom_accessibilite_pmr_irve;description;text;non;;;;Définition détaillée de la valeur
+mobilite;dom_accessibilite_pmr_irve;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+mobilite;dom_accessibilite_pmr_irve;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+mobilite;dom_accessibilite_pmr_irve;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+mobilite;dom_agglomeration;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+mobilite;dom_agglomeration;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+mobilite;dom_agglomeration;description;text;non;;;;Définition détaillée de la valeur
+mobilite;dom_agglomeration;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+mobilite;dom_agglomeration;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+mobilite;dom_agglomeration;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+mobilite;dom_amenagement_cyclable;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+mobilite;dom_amenagement_cyclable;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+mobilite;dom_amenagement_cyclable;description;text;non;;;;Définition détaillée de la valeur
+mobilite;dom_amenagement_cyclable;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+mobilite;dom_amenagement_cyclable;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+mobilite;dom_amenagement_cyclable;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+mobilite;dom_amenagement_cyclable;categorie;text;non;;mobilite.dom_categorie_cyclable;;Regroupement cartographique (mobilite.dom_categorie_cyclable), équivalent d'un sous-type Esri
+mobilite;dom_avancement_vif;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+mobilite;dom_avancement_vif;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+mobilite;dom_avancement_vif;description;text;non;;;;Définition détaillée de la valeur
+mobilite;dom_avancement_vif;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+mobilite;dom_avancement_vif;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+mobilite;dom_avancement_vif;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+mobilite;dom_categorie_cyclable;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+mobilite;dom_categorie_cyclable;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+mobilite;dom_categorie_cyclable;description;text;non;;;;Définition détaillée de la valeur
+mobilite;dom_categorie_cyclable;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+mobilite;dom_categorie_cyclable;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+mobilite;dom_categorie_cyclable;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+mobilite;dom_categorie_usager;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+mobilite;dom_categorie_usager;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+mobilite;dom_categorie_usager;description;text;non;;;;Définition détaillée de la valeur
+mobilite;dom_categorie_usager;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+mobilite;dom_categorie_usager;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+mobilite;dom_categorie_usager;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+mobilite;dom_categorie_vehicule;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+mobilite;dom_categorie_vehicule;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+mobilite;dom_categorie_vehicule;description;text;non;;;;Définition détaillée de la valeur
+mobilite;dom_categorie_vehicule;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+mobilite;dom_categorie_vehicule;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+mobilite;dom_categorie_vehicule;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+mobilite;dom_categorie_vehicule;groupe;text;non;;;;Regroupement d'analyse du projet (vélo, EDP, deux-roues motorisé, VL, VU-PL, TC, autre)
+mobilite;dom_condition_acces_irve;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+mobilite;dom_condition_acces_irve;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+mobilite;dom_condition_acces_irve;description;text;non;;;;Définition détaillée de la valeur
+mobilite;dom_condition_acces_irve;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+mobilite;dom_condition_acces_irve;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+mobilite;dom_condition_acces_irve;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+mobilite;dom_conditions_atmo;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+mobilite;dom_conditions_atmo;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+mobilite;dom_conditions_atmo;description;text;non;;;;Définition détaillée de la valeur
+mobilite;dom_conditions_atmo;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+mobilite;dom_conditions_atmo;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+mobilite;dom_conditions_atmo;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+mobilite;dom_gravite_accident;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+mobilite;dom_gravite_accident;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+mobilite;dom_gravite_accident;description;text;non;;;;Définition détaillée de la valeur
+mobilite;dom_gravite_accident;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+mobilite;dom_gravite_accident;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+mobilite;dom_gravite_accident;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+mobilite;dom_gravite_usager;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+mobilite;dom_gravite_usager;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+mobilite;dom_gravite_usager;description;text;non;;;;Définition détaillée de la valeur
+mobilite;dom_gravite_usager;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+mobilite;dom_gravite_usager;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+mobilite;dom_gravite_usager;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+mobilite;dom_implantation_irve;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+mobilite;dom_implantation_irve;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+mobilite;dom_implantation_irve;description;text;non;;;;Définition détaillée de la valeur
+mobilite;dom_implantation_irve;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+mobilite;dom_implantation_irve;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+mobilite;dom_implantation_irve;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+mobilite;dom_intersection;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+mobilite;dom_intersection;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+mobilite;dom_intersection;description;text;non;;;;Définition détaillée de la valeur
+mobilite;dom_intersection;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+mobilite;dom_intersection;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+mobilite;dom_intersection;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+mobilite;dom_localisation_amenagement;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+mobilite;dom_localisation_amenagement;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+mobilite;dom_localisation_amenagement;description;text;non;;;;Définition détaillée de la valeur
+mobilite;dom_localisation_amenagement;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+mobilite;dom_localisation_amenagement;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+mobilite;dom_localisation_amenagement;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+mobilite;dom_luminosite;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+mobilite;dom_luminosite;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+mobilite;dom_luminosite;description;text;non;;;;Définition détaillée de la valeur
+mobilite;dom_luminosite;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+mobilite;dom_luminosite;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+mobilite;dom_luminosite;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+mobilite;dom_mode_tc;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+mobilite;dom_mode_tc;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+mobilite;dom_mode_tc;description;text;non;;;;Définition détaillée de la valeur
+mobilite;dom_mode_tc;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+mobilite;dom_mode_tc;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+mobilite;dom_mode_tc;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+mobilite;dom_motif_trajet;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+mobilite;dom_motif_trajet;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+mobilite;dom_motif_trajet;description;text;non;;;;Définition détaillée de la valeur
+mobilite;dom_motif_trajet;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+mobilite;dom_motif_trajet;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+mobilite;dom_motif_trajet;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+mobilite;dom_regime_circulation;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+mobilite;dom_regime_circulation;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+mobilite;dom_regime_circulation;description;text;non;;;;Définition détaillée de la valeur
+mobilite;dom_regime_circulation;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+mobilite;dom_regime_circulation;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+mobilite;dom_regime_circulation;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+mobilite;dom_revetement_cyclable;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+mobilite;dom_revetement_cyclable;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+mobilite;dom_revetement_cyclable;description;text;non;;;;Définition détaillée de la valeur
+mobilite;dom_revetement_cyclable;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+mobilite;dom_revetement_cyclable;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+mobilite;dom_revetement_cyclable;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+mobilite;dom_sens_amenagement;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+mobilite;dom_sens_amenagement;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+mobilite;dom_sens_amenagement;description;text;non;;;;Définition détaillée de la valeur
+mobilite;dom_sens_amenagement;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+mobilite;dom_sens_amenagement;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+mobilite;dom_sens_amenagement;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+mobilite;dom_sexe;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+mobilite;dom_sexe;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+mobilite;dom_sexe;description;text;non;;;;Définition détaillée de la valeur
+mobilite;dom_sexe;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+mobilite;dom_sexe;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+mobilite;dom_sexe;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+mobilite;dom_type_collision;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+mobilite;dom_type_collision;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+mobilite;dom_type_collision;description;text;non;;;;Définition détaillée de la valeur
+mobilite;dom_type_collision;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+mobilite;dom_type_collision;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+mobilite;dom_type_collision;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+mobilite;dom_type_stationnement_velo;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+mobilite;dom_type_stationnement_velo;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+mobilite;dom_type_stationnement_velo;description;text;non;;;;Définition détaillée de la valeur
+mobilite;dom_type_stationnement_velo;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+mobilite;dom_type_stationnement_velo;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+mobilite;dom_type_stationnement_velo;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+mobilite;gare;id_gare;integer;oui;oui;;;Identifiant IDFM du couple gare × ligne
+mobilite;gare;nom;text;oui;;;;Nom de la gare
+mobilite;gare;ligne;text;oui;;;;Ligne desservie (ex. METRO 9)
+mobilite;gare;mode;text;oui;;mobilite.dom_mode_tc;;Mode (domaine mobilite.dom_mode_tc)
+mobilite;gare;exploitant;text;non;;;;Exploitant
+mobilite;gare;date_mise_service;date;non;;;;Date de mise en service
+mobilite;gare;geom;geometry(Point,2154);oui;;;;Position (Point, Lambert-93)
+mobilite;gare;source;text;oui;;ref.source;;Source (ref.source)
+mobilite;gare;date_import;timestamp with time zone;oui;;;now();Date de chargement dans la base
+mobilite;itineraire_vif;gidtroncon;text;oui;oui;;;Identifiant régional du tronçon
+mobilite;itineraire_vif;lignes;text;oui;;;;Lignes VIF empruntant le tronçon (ex. V4, V9)
+mobilite;itineraire_vif;avancement;text;oui;;mobilite.dom_avancement_vif;;État d'avancement (domaine mobilite.dom_avancement_vif)
+mobilite;itineraire_vif;type_amenagement;text;non;;;;Type d'aménagement déclaré
+mobilite;itineraire_vif;longueur_m;numeric(10,2);non;;;round((st_length(geom))::numeric, 2);Longueur en mètres (calculée)
+mobilite;itineraire_vif;geom;geometry(MultiLineString,2154);oui;;;;Géométrie (MultiLineString, Lambert-93)
+mobilite;itineraire_vif;source;text;oui;;ref.source;;Source (ref.source)
+mobilite;itineraire_vif;date_import;timestamp with time zone;oui;;;now();Date de chargement dans la base
+mobilite;ligne_tc;id;integer;oui;oui;;;Identifiant technique (une ligne peut avoir plusieurs tracés)
+mobilite;ligne_tc;id_ligne;text;oui;;;;Identifiant IDFM de la ligne commerciale
+mobilite;ligne_tc;ligne;text;oui;;;;Nom commercial (ex. METRO 9)
+mobilite;ligne_tc;mode;text;oui;;mobilite.dom_mode_tc;;Mode (domaine mobilite.dom_mode_tc)
+mobilite;ligne_tc;exploitant;text;non;;;;Exploitant
+mobilite;ligne_tc;couleur;character(7);non;;;;Couleur web officielle de la ligne (#RRGGBB)
+mobilite;ligne_tc;geom;geometry(MultiLineString,2154);oui;;;;Géométrie (MultiLineString, Lambert-93)
+mobilite;ligne_tc;source;text;oui;;ref.source;;Source (ref.source)
+mobilite;ligne_tc;date_import;timestamp with time zone;oui;;;now();Date de chargement dans la base
+mobilite;point_recharge;id_pdc_itinerance;text;oui;oui;;;Identifiant national du point de charge
+mobilite;point_recharge;id_station_itinerance;text;oui;;;;Identifiant national de la station
+mobilite;point_recharge;nom_station;text;oui;;;;Nom de la station
+mobilite;point_recharge;nom_amenageur;text;non;;;;Aménageur
+mobilite;point_recharge;nom_operateur;text;non;;;;Opérateur
+mobilite;point_recharge;implantation;text;oui;;mobilite.dom_implantation_irve;;Implantation (domaine mobilite.dom_implantation_irve)
+mobilite;point_recharge;puissance_kw;numeric(7,2);oui;;;;Puissance nominale en kW
+mobilite;point_recharge;condition_acces;text;oui;;mobilite.dom_condition_acces_irve;;Condition d'accès (domaine mobilite.dom_condition_acces_irve)
+mobilite;point_recharge;accessibilite_pmr;text;oui;;mobilite.dom_accessibilite_pmr_irve;;Accessibilité PMR (domaine mobilite.dom_accessibilite_pmr_irve)
+mobilite;point_recharge;date_mise_service;date;non;;;;Date de mise en service
+mobilite;point_recharge;date_maj_source;date;non;;;;Date de mise à jour dans la base nationale
+mobilite;point_recharge;code_insee;character(5);non;;ref.commune;;Commune déclarée (ref.commune)
+mobilite;point_recharge;geom;geometry(Point,2154);oui;;;;Position (Point, Lambert-93), coordonnées consolidées par Etalab
+mobilite;point_recharge;source;text;oui;;ref.source;;Source (ref.source)
+mobilite;point_recharge;date_import;timestamp with time zone;oui;;;now();Date de chargement dans la base
+mobilite;reseau_pieton_arc;id;integer;oui;oui;;;Identifiant technique de l'arc
+mobilite;reseau_pieton_arc;noeud_debut;bigint;oui;;mobilite.reseau_pieton_noeud;;Nœud de départ (mobilite.reseau_pieton_noeud)
+mobilite;reseau_pieton_arc;noeud_fin;bigint;oui;;mobilite.reseau_pieton_noeud;;Nœud d'arrivée (mobilite.reseau_pieton_noeud)
+mobilite;reseau_pieton_arc;osm_id;text;oui;;;;Identifiant(s) du ou des chemins OSM fusionnés
+mobilite;reseau_pieton_arc;type_voie;text;oui;;;;Valeur highway OSM (footway, residential…)
+mobilite;reseau_pieton_arc;nom;text;non;;;;Nom de la voie
+mobilite;reseau_pieton_arc;longueur_m;numeric(10,2);non;;;round((st_length(geom))::numeric, 2);Longueur en mètres (calculée), coût de déplacement
+mobilite;reseau_pieton_arc;geom;geometry(LineString,2154);oui;;;;Géométrie (LineString, Lambert-93)
+mobilite;reseau_pieton_arc;source;text;oui;;ref.source;;Source (ref.source)
+mobilite;reseau_pieton_arc;date_import;timestamp with time zone;oui;;;now();Date de chargement dans la base
+mobilite;reseau_pieton_noeud;osm_id;bigint;oui;oui;;;Identifiant du nœud OSM
+mobilite;reseau_pieton_noeud;nb_rues;smallint;oui;;;;Nombre de rues physiques connectées (OSMnx street_count)
+mobilite;reseau_pieton_noeud;type_noeud;text;non;;;;Valeur highway du nœud (crossing, traffic_signals, elevator…)
+mobilite;reseau_pieton_noeud;geom;geometry(Point,2154);oui;;;;Position (Point, Lambert-93)
+mobilite;reseau_pieton_noeud;source;text;oui;;ref.source;;Source (ref.source)
+mobilite;reseau_pieton_noeud;date_import;timestamp with time zone;oui;;;now();Date de chargement dans la base
+mobilite;station_velib;stationcode;text;oui;oui;;;Code de la station
+mobilite;station_velib;nom;text;oui;;;;Nom de la station
+mobilite;station_velib;capacite;integer;non;;;;Nombre de bornettes
+mobilite;station_velib;geom;geometry(Point,2154);oui;;;;Position (Point, Lambert-93)
+mobilite;station_velib;source;text;oui;;ref.source;;Source (ref.source)
+mobilite;station_velib;date_import;timestamp with time zone;oui;;;now();Date de chargement dans la base
+mobilite;stationnement_velo;id;integer;oui;oui;;;Identifiant technique
+mobilite;stationnement_velo;id_source;text;oui;;;;Identifiant dans la source (OSM préfixé, n° Ville)
+mobilite;stationnement_velo;type_stationnement;text;oui;;mobilite.dom_type_stationnement_velo;;Type de stationnement (domaine mobilite.dom_type_stationnement_velo)
+mobilite;stationnement_velo;nb_places;integer;non;;;;Nombre de places vélo
+mobilite;stationnement_velo;couvert;boolean;non;;;;Stationnement abrité
+mobilite;stationnement_velo;acces_public;boolean;non;;;;Ouvert au public (faux : clients, résidents, privé)
+mobilite;stationnement_velo;date_maj_source;date;non;;;;Date de mise à jour dans la source
+mobilite;stationnement_velo;id_quartier;smallint;non;;ref.quartier;;Quartier (ref.quartier), calculé par l'ETL
+mobilite;stationnement_velo;geom;geometry(Point,2154);oui;;;;Position (Point, Lambert-93)
+mobilite;stationnement_velo;source;text;oui;;ref.source;;Source (ref.source)
+mobilite;stationnement_velo;date_import;timestamp with time zone;oui;;;now();Date de chargement dans la base
+opendata;jeu_publie;id;text;oui;oui;;;Identifiant du jeu publié
+opendata;jeu_publie;titre;text;oui;;;;Titre
+opendata;jeu_publie;description;text;oui;;;;Description
+opendata;jeu_publie;vue_source;text;oui;;;;Vue du schéma opendata qui produit le jeu
+opendata;jeu_publie;code_licence;text;oui;;ref.dom_licence;;Licence du jeu publié (ref.dom_licence), compatible avec celle des sources
+opendata;jeu_publie;attribution;text;oui;;;;Mention d'attribution obligatoire
+opendata;jeu_publie;formats;text[];oui;;;;Formats diffusés (GeoJSON, CSV…)
+opendata;jeu_publie;frequence_maj;text;non;;;;Fréquence de mise à jour
+opendata;jeu_publie;date_publication;date;non;;;;Date de publication
+opendata;jeu_publie;mots_cles;text[];non;;;;Mots-clés
+opendata;v_accident_pieton_cycliste;id_accident;text;non;;;;Identifiant BAAC de l'accident (Num_Acc)
+opendata;v_accident_pieton_cycliste;date_accident;date;non;;;;Date de l'accident (AAAA-MM-JJ)
+opendata;v_accident_pieton_cycliste;annee;smallint;non;;;;Année
+opendata;v_accident_pieton_cycliste;heure;text;non;;;;Heure de l'accident (HH:MM)
+opendata;v_accident_pieton_cycliste;usagers_vulnerables;text;non;;;;Piéton, Cycliste, ou Piéton et cycliste
+opendata;v_accident_pieton_cycliste;code_gravite;text;non;;;;Gravité de l'accident : MORTEL, GRAVE (au moins un hospitalisé), LEGER
+opendata;v_accident_pieton_cycliste;gravite;text;non;;;;Libellé de la gravité
+opendata;v_accident_pieton_cycliste;nb_pietons;integer;non;;;;Nombre de piétons impliqués
+opendata;v_accident_pieton_cycliste;nb_pietons_tues_hospitalises;integer;non;;;;Piétons tués ou blessés hospitalisés
+opendata;v_accident_pieton_cycliste;nb_cyclistes;integer;non;;;;Cyclistes impliqués (bicyclette ou vélo à assistance électrique)
+opendata;v_accident_pieton_cycliste;nb_cyclistes_tues_hospitalises;integer;non;;;;Cyclistes tués ou blessés hospitalisés
+opendata;v_accident_pieton_cycliste;code_luminosite;text;non;;;;Code BAAC des conditions d'éclairage (lum, 1 à 5)
+opendata;v_accident_pieton_cycliste;luminosite;text;non;;;;Libellé des conditions d'éclairage
+opendata;v_accident_pieton_cycliste;code_intersection;text;non;;;;Code BAAC du type d'intersection (int, 1 à 9)
+opendata;v_accident_pieton_cycliste;intersection;text;non;;;;Libellé du type d'intersection
+opendata;v_accident_pieton_cycliste;quartier;text;non;;;;Quartier de Montreuil contenant le point
+opendata;v_accident_pieton_cycliste;zone_accumulation;integer;non;;;;Numéro de zone d'accumulation (au moins 3 accidents du jeu à moins de 50 m les uns des autres), vide si isolé. Ce n'est pas une ZAAC réglementaire
+opendata;v_accident_pieton_cycliste;longitude;numeric;non;;;;Longitude WGS84, degrés décimaux
+opendata;v_accident_pieton_cycliste;latitude;numeric;non;;;;Latitude WGS84, degrés décimaux
+opendata;v_accident_pieton_cycliste;geom;geometry(Point,4326);non;;;;Localisation déclarée par les forces de l'ordre (WGS84), précision variable
+qualite;anomalie;id;bigint;oui;oui;;;Identifiant de l'anomalie
+qualite;anomalie;id_execution;integer;oui;;qualite.execution;;Exécution (qualite.execution)
+qualite;anomalie;code_controle;text;oui;;qualite.controle;;Contrôle (qualite.controle)
+qualite;anomalie;table_cible;text;oui;;;;Table de l'objet
+qualite;anomalie;id_objet;text;non;;;;Clé de l'objet dans sa table
+qualite;anomalie;description;text;oui;;;;Description de l'anomalie
+qualite;anomalie;geom;geometry(Point,2154);non;;;;Localisation (Point, Lambert-93)
+qualite;controle;code;text;oui;oui;;;Code du contrôle (famille en 3 lettres + numéro, ex. GEO_01)
+qualite;controle;libelle;text;oui;;;;Intitulé court
+qualite;controle;famille;text;oui;;qualite.dom_famille_controle;;Famille (domaine qualite.dom_famille_controle)
+qualite;controle;severite;text;oui;;qualite.dom_severite;;Sévérité (domaine qualite.dom_severite)
+qualite;controle;table_cible;text;oui;;;;Table ou couple de tables contrôlé
+qualite;controle;description;text;oui;;;;Règle contrôlée et méthode
+qualite;controle;seuil_pct;numeric(6,2);oui;;;0;Taux d'anomalies toléré (%) au-delà duquel le contrôle passe en alerte
+qualite;controle;actif;boolean;oui;;;true;Contrôle exécuté par défaut
+qualite;dom_famille_controle;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+qualite;dom_famille_controle;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+qualite;dom_famille_controle;description;text;non;;;;Définition détaillée de la valeur
+qualite;dom_famille_controle;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+qualite;dom_famille_controle;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+qualite;dom_famille_controle;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+qualite;dom_severite;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+qualite;dom_severite;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+qualite;dom_severite;description;text;non;;;;Définition détaillée de la valeur
+qualite;dom_severite;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+qualite;dom_severite;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+qualite;dom_severite;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+qualite;dom_statut_controle;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+qualite;dom_statut_controle;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+qualite;dom_statut_controle;description;text;non;;;;Définition détaillée de la valeur
+qualite;dom_statut_controle;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+qualite;dom_statut_controle;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+qualite;dom_statut_controle;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+qualite;execution;id;integer;oui;oui;;;Identifiant de l'exécution
+qualite;execution;debut;timestamp with time zone;oui;;;now();Début
+qualite;execution;fin;timestamp with time zone;non;;;;Fin
+qualite;execution;utilisateur;text;oui;;;CURRENT_USER;Rôle PostgreSQL ayant lancé les contrôles
+qualite;execution;commentaire;text;non;;;;Commentaire libre
+qualite;journal_etl;id;bigint;oui;oui;;;Identifiant
+qualite;journal_etl;lancement;timestamp with time zone;oui;;;;Horodatage du lancement de la chaîne (regroupe les opérations d'une exécution)
+qualite;journal_etl;etape;text;oui;;;;Étape (base, domaines, transit, transformation, topologie)
+qualite;journal_etl;objet;text;oui;;;;Table ou script concerné
+qualite;journal_etl;debut;timestamp with time zone;oui;;;;Début de l'opération
+qualite;journal_etl;fin;timestamp with time zone;oui;;;;Fin de l'opération
+qualite;journal_etl;nb_lignes;integer;non;;;;Nombre de lignes chargées ou produites
+qualite;journal_etl;statut;text;oui;;;;OK, AVERTISSEMENT ou ERREUR
+qualite;journal_etl;message;text;non;;;;Détail (lignes écartées, corrections appliquées…)
+qualite;resultat;id_execution;integer;oui;oui;qualite.execution;;Exécution (qualite.execution)
+qualite;resultat;code_controle;text;oui;oui;qualite.controle;;Contrôle (qualite.controle)
+qualite;resultat;nb_controles;integer;oui;;;;Nombre d'objets contrôlés
+qualite;resultat;nb_anomalies;integer;oui;;;;Nombre d'objets en anomalie
+qualite;resultat;taux_pct;numeric(7,3);non;;;round(((100.0 * (nb_anomalies)::numeric) / (NULLIF(nb_controles, 0))::numeric), 3);Taux d'anomalies en % (calculé)
+qualite;resultat;statut;text;oui;;qualite.dom_statut_controle;;Statut (domaine qualite.dom_statut_controle)
+qualite;resultat;indicateur;text;non;;;;Indicateur complémentaire lisible (ex. « 3 composantes connexes »)
+qualite;resultat;duree_s;numeric(8,2);non;;;;Durée du contrôle en secondes
+ref;adresse;id_ban;text;oui;oui;;;Clé d'interopérabilité BAN (commune_voie_numéro_suffixe)
+ref;adresse;id_voie;text;non;;;;Identifiant de la voie (code commune + code FANTOIR ou BAN), lien avec la BD TOPO
+ref;adresse;numero;integer;non;;;;Numéro dans la voie
+ref;adresse;suffixe;text;non;;;;Indice de répétition (bis, ter, a…)
+ref;adresse;nom_voie;text;oui;;;;Nom de la voie
+ref;adresse;code_postal;character(5);non;;;;Code postal
+ref;adresse;code_insee;character(5);oui;;ref.commune;;Commune (ref.commune)
+ref;adresse;type_position;text;non;;ref.dom_type_position_adresse;;Type de position (domaine ref.dom_type_position_adresse)
+ref;adresse;source_position;text;non;;;;Origine de la position (commune, cadastre, arcep, inconnue)
+ref;adresse;certifiee;boolean;oui;;;false;Adresse certifiée par la commune
+ref;adresse;geom;geometry(Point,2154);oui;;;;Position (Point, Lambert-93)
+ref;adresse;source;text;oui;;ref.source;;Source (ref.source)
+ref;adresse;date_import;timestamp with time zone;oui;;;now();Date de chargement dans la base
+ref;batiment;cleabs;text;oui;oui;;;Identifiant IGN de l'objet
+ref;batiment;nature;text;oui;;ref.dom_nature_batiment;;Nature du bâtiment (domaine ref.dom_nature_batiment)
+ref;batiment;usage_1;text;non;;ref.dom_usage_batiment;;Usage principal (domaine ref.dom_usage_batiment)
+ref;batiment;usage_2;text;non;;ref.dom_usage_batiment;;Usage secondaire (domaine ref.dom_usage_batiment)
+ref;batiment;nb_logements;integer;non;;;;Nombre de logements (fichiers fonciers, quand apparié)
+ref;batiment;nb_etages;integer;non;;;;Nombre d'étages
+ref;batiment;hauteur_m;numeric(6,1);non;;;;Hauteur du bâtiment en mètres
+ref;batiment;etat_objet;text;oui;;ref.dom_etat_objet;;État de l'objet (domaine ref.dom_etat_objet)
+ref;batiment;id_rnb;text;non;;;;Identifiant(s) du Référentiel national des bâtiments
+ref;batiment;surface_m2;numeric(12,1);non;;;round((st_area(geom))::numeric, 1);Emprise au sol en m² (calculée)
+ref;batiment;geom;geometry(MultiPolygon,2154);oui;;;;Géométrie 2D (MultiPolygon, Lambert-93), Z de la BD TOPO supprimé
+ref;batiment;source;text;oui;;ref.source;;Source (ref.source)
+ref;batiment;date_import;timestamp with time zone;oui;;;now();Date de chargement dans la base
+ref;commune;code_insee;character(5);oui;oui;;;Code officiel géographique (COG) de la commune ou de l'arrondissement
+ref;commune;nom;text;oui;;;;Nom officiel
+ref;commune;population;integer;non;;;;Population municipale (ADMIN EXPRESS, recensement 2023)
+ref;commune;est_arrondissement;boolean;oui;;;false;Vrai pour un arrondissement municipal de Paris
+ref;commune;est_ensemble;boolean;oui;;;false;Vrai si la commune appartient à l'EPT Est Ensemble
+ref;commune;dans_emprise;boolean;oui;;;false;Vrai si la commune touche l'emprise d'étude (Montreuil + 500 m)
+ref;commune;surface_ha;numeric(10,1);non;;;round(((st_area(geom) / (10000)::double precision))::numeric, 1);Surface en hectares (calculée)
+ref;commune;geom;geometry(MultiPolygon,2154);oui;;;;Géométrie (MultiPolygon, Lambert-93)
+ref;commune;source;text;oui;;ref.source;;Source (ref.source)
+ref;commune;date_import;timestamp with time zone;oui;;;now();Date de chargement dans la base
+ref;dom_etat_objet;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+ref;dom_etat_objet;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+ref;dom_etat_objet;description;text;non;;;;Définition détaillée de la valeur
+ref;dom_etat_objet;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+ref;dom_etat_objet;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+ref;dom_etat_objet;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+ref;dom_licence;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+ref;dom_licence;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+ref;dom_licence;description;text;non;;;;Définition détaillée de la valeur
+ref;dom_licence;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+ref;dom_licence;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+ref;dom_licence;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+ref;dom_nature_batiment;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+ref;dom_nature_batiment;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+ref;dom_nature_batiment;description;text;non;;;;Définition détaillée de la valeur
+ref;dom_nature_batiment;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+ref;dom_nature_batiment;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+ref;dom_nature_batiment;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+ref;dom_type_iris;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+ref;dom_type_iris;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+ref;dom_type_iris;description;text;non;;;;Définition détaillée de la valeur
+ref;dom_type_iris;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+ref;dom_type_iris;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+ref;dom_type_iris;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+ref;dom_type_position_adresse;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+ref;dom_type_position_adresse;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+ref;dom_type_position_adresse;description;text;non;;;;Définition détaillée de la valeur
+ref;dom_type_position_adresse;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+ref;dom_type_position_adresse;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+ref;dom_type_position_adresse;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+ref;dom_usage_batiment;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+ref;dom_usage_batiment;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+ref;dom_usage_batiment;description;text;non;;;;Définition détaillée de la valeur
+ref;dom_usage_batiment;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+ref;dom_usage_batiment;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+ref;dom_usage_batiment;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+ref;emprise;code;text;oui;oui;;;Code de l'emprise
+ref;emprise;libelle;text;oui;;;;Libellé
+ref;emprise;surface_ha;numeric(10,1);non;;;round(((st_area(geom) / (10000)::double precision))::numeric, 1);Surface en hectares (calculée)
+ref;emprise;geom;geometry(MultiPolygon,2154);oui;;;;Géométrie (MultiPolygon, Lambert-93)
+ref;emprise;source;text;oui;;ref.source;;Source (ref.source)
+ref;emprise;date_import;timestamp with time zone;oui;;;now();Date de chargement dans la base
+ref;iris;code_iris;character(9);oui;oui;;;Code IRIS à 9 caractères (code commune + 4 chiffres)
+ref;iris;code_insee;character(5);oui;;ref.commune;;Commune (ref.commune)
+ref;iris;nom_iris;text;oui;;;;Nom de l'IRIS
+ref;iris;type_iris;text;oui;;ref.dom_type_iris;;Type d'IRIS (domaine ref.dom_type_iris)
+ref;iris;surface_ha;numeric(10,1);non;;;round(((st_area(geom) / (10000)::double precision))::numeric, 1);Surface en hectares (calculée)
+ref;iris;geom;geometry(MultiPolygon,2154);oui;;;;Géométrie (MultiPolygon, Lambert-93)
+ref;iris;source;text;oui;;ref.source;;Source (ref.source)
+ref;iris;date_import;timestamp with time zone;oui;;;now();Date de chargement dans la base
+ref;nomenclature;id;text;oui;oui;;;Identifiant de la nomenclature dans le projet
+ref;nomenclature;titre;text;oui;;;;Intitulé du document
+ref;nomenclature;producteur;text;oui;;;;Organisme producteur
+ref;nomenclature;url;text;oui;;;;Adresse de téléchargement
+ref;nomenclature;code_licence;text;oui;;ref.dom_licence;;Licence codée (domaine ref.dom_licence)
+ref;nomenclature;date_telechargement;date;non;;;;Date de téléchargement
+ref;nomenclature;fichier_local;text;non;;;;Chemin relatif du fichier (non versionné)
+ref;nomenclature;sha256;character(64);non;;;;Empreinte du fichier, pour détecter un changement de version
+ref;nomenclature;usage;text;non;;;;Domaines alimentés par ce document
+ref;qpv;code_qp;text;oui;oui;;;Code du quartier prioritaire (QNxxxxx)
+ref;qpv;nom;text;oui;;;;Nom du quartier prioritaire
+ref;qpv;codes_insee;text[];oui;;;;Communes concernées (un QPV peut être intercommunal)
+ref;qpv;surface_ha;numeric(10,1);non;;;round(((st_area(geom) / (10000)::double precision))::numeric, 1);Surface en hectares (calculée)
+ref;qpv;geom;geometry(MultiPolygon,2154);oui;;;;Géométrie (MultiPolygon, Lambert-93)
+ref;qpv;source;text;oui;;ref.source;;Source (ref.source)
+ref;qpv;date_import;timestamp with time zone;oui;;;now();Date de chargement dans la base
+ref;quartier;id;smallint;oui;oui;;;Identifiant technique
+ref;quartier;nom;text;oui;;;;Nom du quartier
+ref;quartier;antenne;text;non;;;;Antenne vie de quartier de rattachement
+ref;quartier;code_insee;character(5);oui;;ref.commune;'93048'::bpchar;Commune (ref.commune)
+ref;quartier;surface_ha;numeric(10,1);non;;;round(((st_area(geom) / (10000)::double precision))::numeric, 1);Surface en hectares (calculée)
+ref;quartier;geom;geometry(MultiPolygon,2154);oui;;;;Géométrie (MultiPolygon, Lambert-93)
+ref;quartier;source;text;oui;;ref.source;;Source (ref.source)
+ref;quartier;date_import;timestamp with time zone;oui;;;now();Date de chargement dans la base
+ref;risque_commune;code_insee;character(5);oui;oui;ref.commune;;Commune (ref.commune)
+ref;risque_commune;num_risque;text;oui;oui;;;Code du risque (nomenclature GASPAR)
+ref;risque_commune;libelle_risque;text;oui;;;;Libellé du risque
+ref;risque_commune;source;text;oui;;ref.source;;Source (ref.source)
+ref;risque_commune;date_import;timestamp with time zone;oui;;;now();Date de chargement dans la base
+ref;source;id;text;oui;oui;;;Identifiant de la source dans le projet (ex. ign_bdtopo_troncon_route)
+ref;source;theme;text;oui;;;;Thème de rattachement (ref, voirie, mobilite, espaces_verts, equipements, socio)
+ref;source;nom;text;oui;;;;Intitulé du jeu de données
+ref;source;producteur;text;oui;;;;Organisme producteur
+ref;source;url;text;oui;;;;Page ou service de diffusion
+ref;source;licence;text;oui;;;;Licence telle qu'écrite dans le catalogue (avec mention d'attribution)
+ref;source;code_licence;text;oui;;ref.dom_licence;;Licence codée (domaine ref.dom_licence)
+ref;source;date_telechargement;date;non;;;;Date de la dernière collecte
+ref;source;millesime;text;non;;;;Millésime ou date de mise à jour déclarée par le producteur
+ref;source;format;text;non;;;;Format ou protocole de collecte
+ref;source;nb_objets;integer;non;;;;Nombre d'objets collectés dans l'emprise
+ref;source;remarques_qualite;text;non;;;;Remarques qualité relevées à la collecte
+ref;source;fichier_local;text;non;;;;Chemin relatif de la couche normalisée (non versionnée)
+ref;source;statut;text;non;;;;Statut de la dernière collecte
+socio;ana_population_batiment;cleabs;text;oui;oui;;;Identifiant du bâtiment BD TOPO
+socio;ana_population_batiment;code_iris;character(9);non;;;;IRIS contenant le point du bâtiment
+socio;ana_population_batiment;id_quartier;smallint;non;;;;"Quartier (point représentatif ; quartier le plus proche en limite de commune)"
+socio;ana_population_batiment;niveaux;integer;non;;;;Nombre de niveaux retenu : nb_etages, sinon hauteur / 3 m, sinon 1
+socio;ana_population_batiment;surface_plancher_m2;numeric;non;;;;Surface de plancher estimée (emprise × niveaux), m²
+socio;ana_population_batiment;population;numeric(10,3);non;;;;Population estimée (habitants, décimale)
+socio;ana_population_batiment;pop_6_17;numeric(10,3);non;;;;Population estimée de 6 à 17 ans
+socio;ana_population_batiment;pop_65_plus;numeric(10,3);non;;;;Population estimée de 65 ans et plus
+socio;ana_population_batiment;geom;geometry(Point,2154);non;;;;Point représentatif du bâtiment (Lambert-93)
+socio;carreau_filosofi;idcar_200m;text;oui;oui;;;Identifiant INSPIRE du carreau de 200 m
+socio;carreau_filosofi;idcar_1km;text;oui;;;;Identifiant du carreau de 1 km contenant
+socio;carreau_filosofi;idcar_nat;text;non;;;;Identifiant du carreau naturel (agrégat de carreaux respectant le secret statistique)
+socio;carreau_filosofi;est_impute;boolean;oui;;;;Vrai si les valeurs du carreau ont été imputées (secret statistique, i_est_200 = 1)
+socio;carreau_filosofi;lcog_geo;text;oui;;;;Code(s) commune(s) recouvertes par le carreau, concaténés
+socio;carreau_filosofi;ind;numeric(10,1);oui;;;;Nombre d'individus
+socio;carreau_filosofi;men;numeric(10,1);non;;;;Nombre de ménages
+socio;carreau_filosofi;men_pauv;numeric(10,1);non;;;;Nombre de ménages pauvres (sous le seuil de 60 % du niveau de vie médian)
+socio;carreau_filosofi;men_1ind;numeric(10,1);non;;;;Nombre de ménages d'un seul individu
+socio;carreau_filosofi;men_5ind;numeric(10,1);non;;;;Nombre de ménages de 5 individus ou plus
+socio;carreau_filosofi;men_prop;numeric(10,1);non;;;;Nombre de ménages propriétaires
+socio;carreau_filosofi;men_fmp;numeric(10,1);non;;;;Nombre de ménages monoparentaux
+socio;carreau_filosofi;ind_snv;numeric(14,1);non;;;;Somme des niveaux de vie winsorisés des individus (€)
+socio;carreau_filosofi;men_surf;numeric(12,1);non;;;;Somme des surfaces des logements du carreau (m²)
+socio;carreau_filosofi;men_coll;numeric(10,1);non;;;;Nombre de ménages en logement collectif
+socio;carreau_filosofi;men_mais;numeric(10,1);non;;;;Nombre de ménages en maison
+socio;carreau_filosofi;log_av45;numeric(10,1);non;;;;Nombre de logements construits avant 1945
+socio;carreau_filosofi;log_45_70;numeric(10,1);non;;;;Nombre de logements construits entre 1945 et 1969
+socio;carreau_filosofi;log_70_90;numeric(10,1);non;;;;Nombre de logements construits entre 1970 et 1989
+socio;carreau_filosofi;log_ap90;numeric(10,1);non;;;;Nombre de logements construits depuis 1990
+socio;carreau_filosofi;log_inc;numeric(10,1);non;;;;Nombre de logements de date de construction inconnue
+socio;carreau_filosofi;log_soc;numeric(10,1);non;;;;Nombre de logements sociaux
+socio;carreau_filosofi;ind_0_3;numeric(10,1);non;;;;Nombre d'individus de 0 à 3 ans
+socio;carreau_filosofi;ind_4_5;numeric(10,1);non;;;;Nombre d'individus de 4 à 5 ans
+socio;carreau_filosofi;ind_6_10;numeric(10,1);non;;;;Nombre d'individus de 6 à 10 ans
+socio;carreau_filosofi;ind_11_17;numeric(10,1);non;;;;Nombre d'individus de 11 à 17 ans
+socio;carreau_filosofi;ind_18_24;numeric(10,1);non;;;;Nombre d'individus de 18 à 24 ans
+socio;carreau_filosofi;ind_25_39;numeric(10,1);non;;;;Nombre d'individus de 25 à 39 ans
+socio;carreau_filosofi;ind_40_54;numeric(10,1);non;;;;Nombre d'individus de 40 à 54 ans
+socio;carreau_filosofi;ind_55_64;numeric(10,1);non;;;;Nombre d'individus de 55 à 64 ans
+socio;carreau_filosofi;ind_65_79;numeric(10,1);non;;;;Nombre d'individus de 65 à 79 ans
+socio;carreau_filosofi;ind_80p;numeric(10,1);non;;;;Nombre d'individus de 80 ans ou plus
+socio;carreau_filosofi;ind_inc;numeric(10,1);non;;;;Nombre d'individus d'âge inconnu
+socio;carreau_filosofi;niveau_vie_moyen;numeric(10,0);non;;;round((ind_snv / NULLIF(ind, (0)::numeric)));Niveau de vie moyen par individu (€/an) = ind_snv / ind (calculé)
+socio;carreau_filosofi;part_menages_pauvres;numeric(5,1);non;;;round((((100)::numeric * men_pauv) / NULLIF(men, (0)::numeric)), 1);Part des ménages pauvres (%) = men_pauv / men (calculée)
+socio;carreau_filosofi;part_logements_sociaux;numeric(5,1);non;;;round((((100)::numeric * log_soc) / NULLIF(men, (0)::numeric)), 1);Logements sociaux rapportés aux ménages (%) = log_soc / men (calculée, approximation)
+socio;carreau_filosofi;geom;geometry(Polygon,2154);oui;;;;Carreau (Polygon, Lambert-93)
+socio;carreau_filosofi;source;text;oui;;ref.source;;Source (ref.source)
+socio;carreau_filosofi;date_import;timestamp with time zone;oui;;;now();Date de chargement dans la base
+socio;population_iris;code_iris;character(9);oui;oui;ref.iris;;IRIS (ref.iris)
+socio;population_iris;annee;smallint;oui;;;2023;Millésime du recensement
+socio;population_iris;population;numeric(10,2);oui;;;;Population (exploitation principale) – « Population (princ) »
+socio;population_iris;pop_moins_2;numeric(10,2);non;;;;Population de moins de 2 ans
+socio;population_iris;pop_2_5;numeric(10,2);non;;;;Population de 2 à 5 ans
+socio;population_iris;pop_6_10;numeric(10,2);non;;;;Population de 6 à 10 ans
+socio;population_iris;pop_11_14;numeric(10,2);non;;;;Population de 11 à 14 ans
+socio;population_iris;pop_15_17;numeric(10,2);non;;;;Population de 15 à 17 ans
+socio;population_iris;pop_18_24;numeric(10,2);non;;;;Population de 18 à 24 ans
+socio;population_iris;pop_25_39;numeric(10,2);non;;;;Population de 25 à 39 ans
+socio;population_iris;pop_40_54;numeric(10,2);non;;;;Population de 40 à 54 ans
+socio;population_iris;pop_55_64;numeric(10,2);non;;;;Population de 55 à 64 ans
+socio;population_iris;pop_65_79;numeric(10,2);non;;;;Population de 65 à 79 ans
+socio;population_iris;pop_80_plus;numeric(10,2);non;;;;Population de 80 ans ou plus
+socio;population_iris;pop_0_19;numeric(10,2);non;;;;Population de 0 à 19 ans
+socio;population_iris;pop_20_64;numeric(10,2);non;;;;Population de 20 à 64 ans
+socio;population_iris;pop_65_plus;numeric(10,2);non;;;;Population de 65 ans ou plus
+socio;population_iris;pop_hommes;numeric(10,2);non;;;;Hommes
+socio;population_iris;pop_femmes;numeric(10,2);non;;;;Femmes
+socio;population_iris;pop_15_plus;numeric(10,2);non;;;;Population de 15 ans ou plus (exploitation complémentaire)
+socio;population_iris;pop_15p_agriculteurs;numeric(10,2);non;;;;15 ans ou plus : agriculteurs exploitants
+socio;population_iris;pop_15p_artisans_commercants;numeric(10,2);non;;;;15 ans ou plus : artisans, commerçants, chefs d'entreprise
+socio;population_iris;pop_15p_cadres;numeric(10,2);non;;;;15 ans ou plus : cadres et professions intellectuelles supérieures
+socio;population_iris;pop_15p_prof_intermediaires;numeric(10,2);non;;;;15 ans ou plus : professions intermédiaires
+socio;population_iris;pop_15p_employes;numeric(10,2);non;;;;15 ans ou plus : employés
+socio;population_iris;pop_15p_ouvriers;numeric(10,2);non;;;;15 ans ou plus : ouvriers
+socio;population_iris;pop_15p_retraites;numeric(10,2);non;;;;15 ans ou plus : retraités
+socio;population_iris;pop_15p_autres_inactifs;numeric(10,2);non;;;;15 ans ou plus : autres personnes sans activité professionnelle
+socio;population_iris;pop_francais;numeric(10,2);non;;;;Population de nationalité française
+socio;population_iris;pop_etrangers;numeric(10,2);non;;;;Population étrangère
+socio;population_iris;pop_immigres;numeric(10,2);non;;;;Population immigrée
+socio;population_iris;pop_menages;numeric(10,2);non;;;;Population des ménages
+socio;population_iris;pop_hors_menages;numeric(10,2);non;;;;Population hors ménages (communautés)
+socio;population_iris;source;text;oui;;ref.source;;Source (ref.source)
+socio;population_iris;date_import;timestamp with time zone;oui;;;now();Date de chargement dans la base
+voirie;ana_lineaire_voirie;id_quartier;smallint;oui;oui;;;Quartier (ref.quartier) contenant le milieu du tronçon, ou le plus proche en limite de commune
+voirie;ana_lineaire_voirie;quartier;text;non;;;;Nom du quartier
+voirie;ana_lineaire_voirie;hierarchie_voie;text;oui;oui;;;Hiérarchie de la voie (voirie.dom_hierarchie_voie)
+voirie;ana_lineaire_voirie;hierarchie_libelle;text;non;;;;Libellé de la hiérarchie
+voirie;ana_lineaire_voirie;domanialite;text;oui;oui;;;Classement administratif du tronçon BD TOPO le plus proche (5 m) : Départementale, Autoroute, Non classée (voie communale ou privée)
+voirie;ana_lineaire_voirie;nb_troncons;integer;non;;;;Nombre de tronçons de voie
+voirie;ana_lineaire_voirie;longueur_km;numeric;non;;;;Linéaire, km
+voirie;ana_priorite_quartier_fictif;id_quartier;smallint;oui;oui;;;Quartier (ref.quartier)
+voirie;ana_priorite_quartier_fictif;quartier;text;non;;;;Nom du quartier
+voirie;ana_priorite_quartier_fictif;longueur_km;numeric;non;;;;Linéaire étudié (VSS et VLQ au sol ou en ouvrage), km
+voirie;ana_priorite_quartier_fictif;p1_km;numeric;non;;;;FICTIF – linéaire en priorité 1, km
+voirie;ana_priorite_quartier_fictif;p2_km;numeric;non;;;;FICTIF – linéaire en priorité 2, km
+voirie;ana_priorite_quartier_fictif;p3_km;numeric;non;;;;FICTIF – linéaire en priorité 3, km
+voirie;ana_priorite_quartier_fictif;p1_nb_troncons;integer;non;;;;FICTIF – nombre de tronçons en priorité 1
+voirie;ana_priorite_quartier_fictif;p1_pct_lineaire_communal;numeric;non;;;;FICTIF – part du linéaire communal du quartier en priorité 1, %
+voirie;ana_priorite_quartier_fictif;etat_moyen_fictif;numeric;non;;;;FICTIF – état moyen pondéré par la longueur (1 à 5)
+voirie;ana_priorite_quartier_fictif;donnee_fictive;boolean;non;;;;Toujours vrai
+voirie;ana_priorite_quartier_fictif;mention;text;non;;;;Mention obligatoire « DONNÉES FICTIVES – démonstration »
+voirie;ana_priorite_quartier_fictif;geom;geometry(MultiPolygon,2154);non;;;;Contour du quartier (Lambert-93)
+voirie;ana_priorite_troncon_fictif;n_sq_tv;bigint;oui;oui;;;Identifiant du tronçon de voie (voirie.troncon_voie)
+voirie;ana_priorite_troncon_fictif;nom_voie;text;non;;;;Nom de voie
+voirie;ana_priorite_troncon_fictif;hierarchie_voie;text;non;;;;Hiérarchie de la voie (VSS structurante, VLQ locale)
+voirie;ana_priorite_troncon_fictif;domanialite;text;non;;;;Classement administratif BD TOPO (Départementale, Autoroute, Non classée)
+voirie;ana_priorite_troncon_fictif;id_quartier;smallint;non;;;;Quartier (ref.quartier)
+voirie;ana_priorite_troncon_fictif;longueur_m;numeric(10,2);non;;;;Longueur du tronçon, m
+voirie;ana_priorite_troncon_fictif;etat_chaussee_fictif;integer;non;;;;FICTIF – état de chaussée simulé, 1 très bon à 5 très dégradé (voirie.dom_etat_chaussee)
+voirie;ana_priorite_troncon_fictif;date_releve;date;non;;;;FICTIF – date du relevé simulé
+voirie;ana_priorite_troncon_fictif;nb_ecoles_100m;integer;non;;;;Écoles, collèges et lycées à moins de 100 m (annuaire de l'Éducation nationale)
+voirie;ana_priorite_troncon_fictif;desserte_tc;boolean;non;;;;Arrêt de transport collectif à moins de 30 m ou gare à moins de 100 m (IDFM)
+voirie;ana_priorite_troncon_fictif;amenagement_cyclable;boolean;non;;;;Aménagement cyclable structurant (piste, bande, couloir bus-vélo, voie verte, vélorue) à moins de 10 m du milieu du tronçon
+voirie;ana_priorite_troncon_fictif;nb_accidents_20m;integer;non;;;;Accidents corporels 2021-2025 à moins de 20 m (BAAC)
+voirie;ana_priorite_troncon_fictif;enjeu;numeric;non;;;;Indice d'enjeu 0-1 (données réelles, pondération dans l'en-tête du script)
+voirie;ana_priorite_troncon_fictif;score;smallint;non;;;;FICTIF – score 0-100 = 60 % besoin (état simulé) + 40 % enjeu
+voirie;ana_priorite_troncon_fictif;priorite;text;non;;;;FICTIF – classe de priorité (matrice état × enjeu)
+voirie;ana_priorite_troncon_fictif;statut_intervention;text;non;;;;FICTIF – intervention déjà programmée ou en cours
+voirie;ana_priorite_troncon_fictif;type_intervention;text;non;;;;FICTIF – type de cette intervention
+voirie;ana_priorite_troncon_fictif;date_intervention;date;non;;;;FICTIF – date de début de cette intervention
+voirie;ana_priorite_troncon_fictif;donnee_fictive;boolean;non;;;;Toujours vrai : table construite sur des données simulées
+voirie;ana_priorite_troncon_fictif;mention;text;non;;;;Mention obligatoire « DONNÉES FICTIVES – démonstration »
+voirie;ana_priorite_troncon_fictif;geom;geometry(LineString,2154);non;;;;Géométrie du tronçon (Lambert-93)
+voirie;dom_abaissement;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+voirie;dom_abaissement;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+voirie;dom_abaissement;description;text;non;;;;Définition détaillée de la valeur
+voirie;dom_abaissement;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+voirie;dom_abaissement;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+voirie;dom_abaissement;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+voirie;dom_acces_vl;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+voirie;dom_acces_vl;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+voirie;dom_acces_vl;description;text;non;;;;Définition détaillée de la valeur
+voirie;dom_acces_vl;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+voirie;dom_acces_vl;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+voirie;dom_acces_vl;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+voirie;dom_bande_guidage;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+voirie;dom_bande_guidage;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+voirie;dom_bande_guidage;description;text;non;;;;Définition détaillée de la valeur
+voirie;dom_bande_guidage;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+voirie;dom_bande_guidage;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+voirie;dom_bande_guidage;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+voirie;dom_bande_podotactile;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+voirie;dom_bande_podotactile;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+voirie;dom_bande_podotactile;description;text;non;;;;Définition détaillée de la valeur
+voirie;dom_bande_podotactile;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+voirie;dom_bande_podotactile;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+voirie;dom_bande_podotactile;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+voirie;dom_classe_voie;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+voirie;dom_classe_voie;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+voirie;dom_classe_voie;description;text;non;;;;Définition détaillée de la valeur
+voirie;dom_classe_voie;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+voirie;dom_classe_voie;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+voirie;dom_classe_voie;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+voirie;dom_etat_chaussee;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+voirie;dom_etat_chaussee;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+voirie;dom_etat_chaussee;description;text;non;;;;Définition détaillée de la valeur
+voirie;dom_etat_chaussee;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+voirie;dom_etat_chaussee;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+voirie;dom_etat_chaussee;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+voirie;dom_etat_marquage;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+voirie;dom_etat_marquage;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+voirie;dom_etat_marquage;description;text;non;;;;Définition détaillée de la valeur
+voirie;dom_etat_marquage;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+voirie;dom_etat_marquage;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+voirie;dom_etat_marquage;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+voirie;dom_hierarchie_voie;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+voirie;dom_hierarchie_voie;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+voirie;dom_hierarchie_voie;description;text;non;;;;Définition détaillée de la valeur
+voirie;dom_hierarchie_voie;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+voirie;dom_hierarchie_voie;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+voirie;dom_hierarchie_voie;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+voirie;dom_importance_troncon;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+voirie;dom_importance_troncon;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+voirie;dom_importance_troncon;description;text;non;;;;Définition détaillée de la valeur
+voirie;dom_importance_troncon;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+voirie;dom_importance_troncon;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+voirie;dom_importance_troncon;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+voirie;dom_nature_troncon;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+voirie;dom_nature_troncon;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+voirie;dom_nature_troncon;description;text;non;;;;Définition détaillée de la valeur
+voirie;dom_nature_troncon;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+voirie;dom_nature_troncon;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+voirie;dom_nature_troncon;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+voirie;dom_niveau_voie;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+voirie;dom_niveau_voie;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+voirie;dom_niveau_voie;description;text;non;;;;Définition détaillée de la valeur
+voirie;dom_niveau_voie;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+voirie;dom_niveau_voie;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+voirie;dom_niveau_voie;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+voirie;dom_potelet;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+voirie;dom_potelet;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+voirie;dom_potelet;description;text;non;;;;Définition détaillée de la valeur
+voirie;dom_potelet;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+voirie;dom_potelet;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+voirie;dom_potelet;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+voirie;dom_sens_circulation;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+voirie;dom_sens_circulation;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+voirie;dom_sens_circulation;description;text;non;;;;Définition détaillée de la valeur
+voirie;dom_sens_circulation;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+voirie;dom_sens_circulation;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+voirie;dom_sens_circulation;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+voirie;dom_statut_intervention;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+voirie;dom_statut_intervention;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+voirie;dom_statut_intervention;description;text;non;;;;Définition détaillée de la valeur
+voirie;dom_statut_intervention;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+voirie;dom_statut_intervention;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+voirie;dom_statut_intervention;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+voirie;dom_type_intervention;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+voirie;dom_type_intervention;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+voirie;dom_type_intervention;description;text;non;;;;Définition détaillée de la valeur
+voirie;dom_type_intervention;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+voirie;dom_type_intervention;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+voirie;dom_type_intervention;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+voirie;dom_type_mobilier;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+voirie;dom_type_mobilier;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+voirie;dom_type_mobilier;description;text;non;;;;Définition détaillée de la valeur
+voirie;dom_type_mobilier;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+voirie;dom_type_mobilier;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+voirie;dom_type_mobilier;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+voirie;dom_zone_stationnement;code;text;oui;oui;;;Code stocké dans les tables métier (valeur officielle du producteur quand elle existe)
+voirie;dom_zone_stationnement;libelle;text;oui;;;;Libellé affiché (légendes, filtres, fenêtres)
+voirie;dom_zone_stationnement;description;text;non;;;;Définition détaillée de la valeur
+voirie;dom_zone_stationnement;ordre;smallint;non;;;;Ordre d'affichage dans les légendes et listes
+voirie;dom_zone_stationnement;couleur;character(7);non;;;;Couleur de symbologie de référence (#RRGGBB), reprise par les styles QGIS et web
+voirie;dom_zone_stationnement;actif;boolean;oui;;;true;Faux si la valeur est conservée pour l'historique mais ne doit plus être saisie
+voirie;intervention_fictif;id;integer;oui;oui;;;Identifiant technique
+voirie;intervention_fictif;n_sq_tv;bigint;oui;;voirie.troncon_voie;;Tronçon de voie concerné (voirie.troncon_voie)
+voirie;intervention_fictif;type_intervention;text;oui;;voirie.dom_type_intervention;;Type d'intervention (domaine voirie.dom_type_intervention)
+voirie;intervention_fictif;statut;text;oui;;voirie.dom_statut_intervention;;Statut (domaine voirie.dom_statut_intervention)
+voirie;intervention_fictif;date_debut;date;oui;;;;Date de début – simulée
+voirie;intervention_fictif;date_fin;date;non;;;;Date de fin – simulée
+voirie;intervention_fictif;cout_estime_eur;numeric(12,2);non;;;;Coût estimé en euros – simulé
+voirie;intervention_fictif;donnee_fictive;boolean;oui;;;true;Toujours vrai : la contrainte interdit d'y stocker des données présentées comme réelles
+voirie;intervention_fictif;mention;text;oui;;;'DONNÉES FICTIVES – démonstration'::text;Mention obligatoire reprise dans les légendes et exports
+voirie;intervention_fictif;date_import;timestamp with time zone;oui;;;now();Date de chargement dans la base
+voirie;mobilier_urbain;osm_id;text;oui;oui;;;Identifiant OSM préfixé par le type d'objet (n nœud, w chemin, r relation)
+voirie;mobilier_urbain;type_mobilier;text;oui;;voirie.dom_type_mobilier;;Type de mobilier (domaine voirie.dom_type_mobilier)
+voirie;mobilier_urbain;geom;geometry(Point,2154);oui;;;;"Position (Point, Lambert-93) ; point intérieur pour les objets surfaciques"
+voirie;mobilier_urbain;source;text;oui;;ref.source;;Source (ref.source)
+voirie;mobilier_urbain;date_import;timestamp with time zone;oui;;;now();Date de chargement dans la base
+voirie;passage_pieton;id;integer;oui;oui;;;Identifiant technique (la source n'en fournit pas)
+voirie;passage_pieton;numero_adresse;text;non;;;;Numéro d'adresse le plus proche
+voirie;passage_pieton;nom_voie;text;oui;;;;Voie traversée
+voirie;passage_pieton;longueur_m;numeric(5,1);non;;;;Longueur de la traversée en mètres
+voirie;passage_pieton;largeur_m;numeric(5,1);non;;;;Largeur du passage en mètres
+voirie;passage_pieton;potelet;text;non;;voirie.dom_potelet;;Potelets en approche (domaine voirie.dom_potelet)
+voirie;passage_pieton;bande_podotactile;text;non;;voirie.dom_bande_podotactile;;Bande d'éveil de vigilance (domaine voirie.dom_bande_podotactile)
+voirie;passage_pieton;conforme_pmr;boolean;non;;;;Conforme aux normes d'accessibilité selon la Ville
+voirie;passage_pieton;abaissement;text;non;;voirie.dom_abaissement;;Abaissement de bordure (domaine voirie.dom_abaissement)
+voirie;passage_pieton;bande_guidage;text;non;;voirie.dom_bande_guidage;;Bande de guidage (domaine voirie.dom_bande_guidage)
+voirie;passage_pieton;etat_marquage;text;non;;voirie.dom_etat_marquage;;État du marquage au sol (domaine voirie.dom_etat_marquage) – donnée réelle de la Ville
+voirie;passage_pieton;id_quartier;smallint;non;;ref.quartier;;Quartier (ref.quartier), calculé par l'ETL
+voirie;passage_pieton;geom;geometry(Point,2154);oui;;;;Position (Point, Lambert-93)
+voirie;passage_pieton;source;text;oui;;ref.source;;Source (ref.source)
+voirie;passage_pieton;date_import;timestamp with time zone;oui;;;now();Date de chargement dans la base
+voirie;place_pmr;id;integer;oui;oui;;;Identifiant technique
+voirie;place_pmr;numero_arrete;text;non;;;;Référence de l'arrêté municipal
+voirie;place_pmr;adresse;text;oui;;;;Adresse de la place
+voirie;place_pmr;id_quartier;smallint;non;;ref.quartier;;Quartier (ref.quartier), calculé par l'ETL
+voirie;place_pmr;geom;geometry(Point,2154);oui;;;;Position (Point, Lambert-93)
+voirie;place_pmr;source;text;oui;;ref.source;;Source (ref.source)
+voirie;place_pmr;date_import;timestamp with time zone;oui;;;now();Date de chargement dans la base
+voirie;releve_etat_fictif;id;integer;oui;oui;;;Identifiant technique
+voirie;releve_etat_fictif;n_sq_tv;bigint;oui;;voirie.troncon_voie;;Tronçon de voie relevé (voirie.troncon_voie)
+voirie;releve_etat_fictif;date_releve;date;oui;;;;Date du relevé (simulée)
+voirie;releve_etat_fictif;etat_chaussee;text;oui;;voirie.dom_etat_chaussee;;Note d'état (domaine voirie.dom_etat_chaussee) – simulée
+voirie;releve_etat_fictif;observation;text;non;;;;Observation libre – simulée
+voirie;releve_etat_fictif;donnee_fictive;boolean;oui;;;true;Toujours vrai : la contrainte interdit d'y stocker des données présentées comme réelles
+voirie;releve_etat_fictif;mention;text;oui;;;'DONNÉES FICTIVES – démonstration'::text;Mention obligatoire reprise dans les légendes et exports
+voirie;releve_etat_fictif;date_import;timestamp with time zone;oui;;;now();Date de chargement dans la base
+voirie;stationnement_payant;id;integer;oui;oui;;;Identifiant technique
+voirie;stationnement_payant;cleabs_troncon;text;oui;;;;Tronçon BD TOPO d'origine. Référence non contrainte (millésime BD TOPO de la Ville différent) : sa résolution dans voirie.troncon_route est mesurée par le contrôle qualité.
+voirie;stationnement_payant;nom_voie;text;oui;;;;Nom de voie (forme abrégée BD TOPO)
+voirie;stationnement_payant;zone;text;oui;;voirie.dom_zone_stationnement;;Zone tarifaire (domaine voirie.dom_zone_stationnement)
+voirie;stationnement_payant;longueur_m;numeric(10,2);non;;;round((st_length(geom))::numeric, 2);Longueur en mètres (calculée)
+voirie;stationnement_payant;geom;geometry(MultiLineString,2154);oui;;;;Géométrie 2D (MultiLineString, Lambert-93)
+voirie;stationnement_payant;source;text;oui;;ref.source;;Source (ref.source)
+voirie;stationnement_payant;date_import;timestamp with time zone;oui;;;now();Date de chargement dans la base
+voirie;troncon_route;cleabs;text;oui;oui;;;Identifiant IGN du tronçon
+voirie;troncon_route;nature;text;oui;;voirie.dom_nature_troncon;;Nature du tronçon (domaine voirie.dom_nature_troncon)
+voirie;troncon_route;importance;text;oui;;voirie.dom_importance_troncon;;Importance dans le réseau, 1 à 6 (domaine voirie.dom_importance_troncon)
+voirie;troncon_route;nom_voie_gauche;text;non;;;;Nom de voie BAN côté gauche
+voirie;troncon_route;nom_voie_droite;text;non;;;;Nom de voie BAN côté droit
+voirie;troncon_route;id_voie_ban_gauche;text;non;;;;Identifiant de voie BAN côté gauche (lien avec ref.adresse.id_voie)
+voirie;troncon_route;id_voie_ban_droite;text;non;;;;Identifiant de voie BAN côté droit (lien avec ref.adresse.id_voie)
+voirie;troncon_route;nom_collaboratif;text;non;;;;Nom collaboratif (abrégé) côté gauche
+voirie;troncon_route;code_insee_gauche;character(5);non;;ref.commune;;Commune côté gauche (ref.commune)
+voirie;troncon_route;code_insee_droite;character(5);non;;ref.commune;;Commune côté droit (ref.commune)
+voirie;troncon_route;sens_circulation;text;non;;voirie.dom_sens_circulation;;Sens de circulation (domaine voirie.dom_sens_circulation)
+voirie;troncon_route;nb_voies;smallint;non;;;;Nombre de voies de circulation
+voirie;troncon_route;largeur_chaussee_m;numeric(5,1);non;;;;Largeur de chaussée en mètres
+voirie;troncon_route;vitesse_moyenne_vl;smallint;non;;;;Vitesse moyenne des véhicules légers (km/h, modélisée par l'IGN)
+voirie;troncon_route;acces_vl;text;non;;voirie.dom_acces_vl;;Accès des véhicules légers (domaine voirie.dom_acces_vl)
+voirie;troncon_route;prive;boolean;non;;;;Voie privée
+voirie;troncon_route;urbain;boolean;non;;;;Tronçon en milieu urbain
+voirie;troncon_route;fictif;boolean;oui;;;false;Tronçon fictif de l'IGN (raccord topologique, ex. traversée de place)
+voirie;troncon_route;position_sol;smallint;oui;;;0;Position par rapport au sol (0 au sol, 1 pont, -1 souterrain…)
+voirie;troncon_route;etat_objet;text;oui;;ref.dom_etat_objet;;État de l'objet (domaine ref.dom_etat_objet)
+voirie;troncon_route;numero_route;text;non;;;;Numéro de route (ex. D37)
+voirie;troncon_route;classement_administratif;text;non;;;;Classement administratif (départementale, autoroute…)
+voirie;troncon_route;gestionnaire;text;non;;;;Gestionnaire de la route classée
+voirie;troncon_route;noeud_debut;bigint;non;;voirie.troncon_route_noeud;;Nœud de début (voirie.troncon_route_noeud), calculé par l'ETL – équivalent de source pour pgRouting
+voirie;troncon_route;noeud_fin;bigint;non;;voirie.troncon_route_noeud;;Nœud de fin (voirie.troncon_route_noeud), calculé par l'ETL – équivalent de target pour pgRouting
+voirie;troncon_route;longueur_m;numeric(10,2);non;;;round((st_length(geom))::numeric, 2);Longueur 2D en mètres (calculée)
+voirie;troncon_route;geom;geometry(LineString,2154);oui;;;;Géométrie 2D (LineString, Lambert-93), Z de la BD TOPO supprimé
+voirie;troncon_route;source;text;oui;;ref.source;;Source (ref.source)
+voirie;troncon_route;date_import;timestamp with time zone;oui;;;now();Date de chargement dans la base
+voirie;troncon_route_noeud;id;bigint;oui;oui;;;Identifiant du nœud
+voirie;troncon_route_noeud;degre;smallint;oui;;;;Nombre de tronçons incidents (1 = impasse ou extrémité pendante)
+voirie;troncon_route_noeud;geom;geometry(Point,2154);oui;;;;Position du nœud (Point, Lambert-93)
+voirie;troncon_voie;n_sq_tv;bigint;oui;oui;;;Identifiant du tronçon de voie (APUR)
+voirie;troncon_voie;n_sq_vo;bigint;non;;;;Identifiant de la voie (APUR)
+voirie;troncon_voie;nom_voie;text;non;;;;Nom de voie déduit par appariement géométrique avec la BD TOPO (tronçon le plus recouvrant à 5 m)
+voirie;troncon_voie;classe_voie;text;oui;;voirie.dom_classe_voie;;Classe de voie (domaine voirie.dom_classe_voie)
+voirie;troncon_voie;hierarchie_voie;text;oui;;voirie.dom_hierarchie_voie;;Hiérarchie de voie (domaine voirie.dom_hierarchie_voie)
+voirie;troncon_voie;niveau;text;oui;;voirie.dom_niveau_voie;;Position par rapport au sol (domaine voirie.dom_niveau_voie)
+voirie;troncon_voie;pente_pct;numeric(6,2);non;;;;Pente moyenne en %
+voirie;troncon_voie;id_quartier;smallint;non;;ref.quartier;;Quartier contenant le milieu du tronçon (ref.quartier), calculé par l'ETL
+voirie;troncon_voie;code_insee;character(5);oui;;ref.commune;'93048'::bpchar;Commune (ref.commune)
+voirie;troncon_voie;longueur_m;numeric(10,2);non;;;round((st_length(geom))::numeric, 2);Longueur en mètres (calculée)
+voirie;troncon_voie;geom;geometry(LineString,2154);oui;;;;Géométrie (LineString, Lambert-93)
+voirie;troncon_voie;source;text;oui;;ref.source;;Source (ref.source)
+voirie;troncon_voie;date_import;timestamp with time zone;oui;;;now();Date de chargement dans la base
+voirie;trottoir;objectid;integer;oui;oui;;;Identifiant APUR du segment
+voirie;trottoir;largeur_m;numeric(6,2);oui;;;;Largeur de trottoir en mètres (0 = non mesurée)
+voirie;trottoir;potelets;boolean;non;;;;Présence de potelets
+voirie;trottoir;largeur_reduite;boolean;non;;;((largeur_m > (0)::numeric) AND (largeur_m < 1.40));Largeur mesurée inférieure à 1,40 m, seuil du cheminement accessible (arrêté du 15 janvier 2007)
+voirie;trottoir;longueur_m;numeric(10,2);non;;;round((st_length(geom))::numeric, 2);Longueur du segment en mètres (calculée)
+voirie;trottoir;geom;geometry(LineString,2154);oui;;;;Géométrie (LineString, Lambert-93)
+voirie;trottoir;source;text;oui;;ref.source;;Source (ref.source)
+voirie;trottoir;date_import;timestamp with time zone;oui;;;now();Date de chargement dans la base

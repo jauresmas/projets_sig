@@ -1,0 +1,136 @@
+/* Applications cartographiques web (MapLibre GL) – organisation du gabarit « bandeau + outils repliables ».
+   Projet personnel – démonstration. Code sous licence MIT. */
+:root {
+  --theme: #F0E68C;            /* couleur du bandeau, fixée par chaque application */
+  --texte: #1A1A1A;            /* texte sombre sur le bandeau : contraste AA quelle que soit la couleur claire */
+  --texte-doux: #4A4A4A;
+  --bouton: #606060;
+  --bouton-actif: #2F2F2F;
+  --fond-panneau: #FFFFFF;
+  --bord: #CECECE;
+  --focus: #005FCC;
+  --bandeau-h: 40px;
+  --police: "Nunito Sans", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { font-family: var(--police); color: var(--texte); background: #F0F0F0; font-size: 14px; line-height: 1.4; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
+.visuellement-cache { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Bandeau */
+.bandeau { position: fixed; inset: 0 0 auto 0; height: var(--bandeau-h); background: var(--theme); display: flex;
+  align-items: center; gap: 12px; padding: 0 8px 0 14px; z-index: 20; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); }
+.bandeau h1 { font-size: 17px; font-weight: 800; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bandeau .sous-titre { font-size: 13px; color: var(--texte); opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bandeau .mention { margin-left: auto; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.bandeau a, .bandeau button.lien { color: var(--texte); font-size: 13px; font-weight: 700; text-decoration: underline;
+  text-underline-offset: 2px; background: none; border: 0; padding: 4px 6px; cursor: pointer; white-space: nowrap; }
+
+#carte { position: fixed; inset: var(--bandeau-h) 0 0 0; }
+
+/* Recherche d'adresse */
+.recherche { position: absolute; top: calc(var(--bandeau-h) + 10px); left: 10px; z-index: 10; width: min(320px, calc(100vw - 80px)); }
+.recherche input { width: 100%; height: 36px; padding: 0 34px 0 10px; border: 1px solid var(--bord); border-radius: 2px;
+  background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .25); }
+.recherche svg { position: absolute; right: 10px; top: 10px; pointer-events: none; }
+.recherche ul { list-style: none; margin: 2px 0 0; padding: 0; background: #fff; border: 1px solid var(--bord);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .2); max-height: 260px; overflow: auto; }
+.recherche li { padding: 7px 10px; cursor: pointer; border-top: 1px solid #EEE; }
+.recherche li:first-child { border-top: 0; }
+.recherche li[aria-selected="true"], .recherche li:hover { background: #F2F2F2; }
+.recherche .vide { color: var(--texte-doux); cursor: default; }
+
+/* Barre d'outils : boutons carrés gris de 40 px */
+.outils { position: absolute; top: calc(var(--bandeau-h) + 10px); right: 10px; z-index: 12; display: flex; gap: 2px; }
+.outils button { width: 40px; height: 40px; border: 0; border-radius: 0; background: var(--bouton); color: #fff;
+  display: grid; place-items: center; cursor: pointer; }
+.outils button:hover { background: #4D4D4D; }
+.outils button[aria-pressed="true"] { background: var(--bouton-actif); box-shadow: inset 0 -3px 0 var(--theme); }
+
+/* Panneaux repliables */
+.panneau { position: absolute; top: calc(var(--bandeau-h) + 56px); right: 10px; z-index: 11; width: 320px;
+  max-height: calc(100vh - var(--bandeau-h) - 120px); display: flex; flex-direction: column; background: var(--fond-panneau);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .3); }
+.panneau[hidden] { display: none; }
+.panneau > header { background: var(--theme); display: flex; align-items: center; padding: 0 4px 0 12px; height: 36px; flex: none; }
+.panneau > header h2 { font-size: 14px; font-weight: 800; margin: 0; flex: 1; }
+.panneau > header button { width: 32px; height: 32px; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.panneau .contenu { padding: 10px 12px 12px; overflow: auto; }
+.panneau h3 { font-size: 13px; margin: 12px 0 6px; font-weight: 800; }
+.panneau h3:first-child { margin-top: 0; }
+.panneau p { margin: 6px 0; }
+.note { font-size: 12px; color: var(--texte-doux); }
+.fictif { color: #B2182B; font-weight: 800; }
+
+/* Légende */
+.legende-couche { margin-bottom: 10px; }
+.legende-couche h3 { margin: 0 0 4px; }
+.legende-entree { display: flex; align-items: center; gap: 8px; margin: 3px 0; font-size: 13px; }
+.legende-entree svg { flex: none; }
+
+/* Couches */
+.couche { border-top: 1px solid #EEE; padding: 7px 0; }
+.couche:first-of-type { border-top: 0; }
+.couche label { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; font-weight: 700; }
+.couche input[type="checkbox"], .fonds input { margin-top: 3px; accent-color: #333; width: 16px; height: 16px; flex: none; }
+.couche .meta { margin: 2px 0 0 24px; font-size: 12px; color: var(--texte-doux); }
+.couche .meta a { color: inherit; }
+.fonds label { display: flex; gap: 8px; align-items: center; margin: 4px 0; cursor: pointer; }
+
+/* Mesure et export */
+.boutons { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+.btn { border: 1px solid #8A8A8A; background: #fff; padding: 6px 10px; cursor: pointer; border-radius: 2px; font-weight: 700; }
+.btn[aria-pressed="true"], .btn.principal { background: var(--bouton-actif); border-color: var(--bouton-actif); color: #fff; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.resultat { font-size: 20px; font-weight: 800; margin: 8px 0 2px; font-variant-numeric: tabular-nums; }
+.champ { display: block; margin: 8px 0; }
+.champ span { display: block; font-size: 12px; font-weight: 700; margin-bottom: 3px; }
+.champ input[type="text"] { width: 100%; padding: 6px 8px; border: 1px solid #8A8A8A; border-radius: 2px; }
+.case { display: flex; gap: 8px; align-items: center; margin: 6px 0; }
+
+/* Carte de situation */
+.situation { position: absolute; right: 10px; bottom: 34px; z-index: 9; width: 190px; height: 130px;
+  border: 2px solid #fff; box-shadow: 0 1px 5px rgba(0, 0, 0, .35); background: #fff; }
+.situation.repliee { width: 28px; height: 28px; }
+.situation.repliee > div { display: none; }
+.situation > div { position: absolute; inset: 0; }
+.situation button { position: absolute; left: 0; top: 0; z-index: 2; width: 26px; height: 26px; border: 0; background: rgba(255, 255, 255, .9);
+  cursor: pointer; display: grid; place-items: center; }
+
+/* Fenêtre d'accueil */
+dialog.accueil { border: 0; padding: 0; width: min(560px, calc(100vw - 24px)); box-shadow: 0 6px 30px rgba(0, 0, 0, .4); }
+dialog.accueil::backdrop { background: rgba(0, 0, 0, .45); }
+dialog.accueil header { background: var(--theme); padding: 14px 18px; }
+dialog.accueil header h2 { margin: 0; font-size: 20px; font-weight: 800; }
+dialog.accueil header p { margin: 2px 0 0; font-weight: 700; }
+dialog.accueil .contenu { padding: 12px 18px 4px; max-height: 60vh; overflow: auto; }
+dialog.accueil ul { padding-left: 18px; margin: 6px 0; }
+dialog.accueil footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 18px 16px; flex-wrap: wrap; }
+
+/* Fenêtres d'information MapLibre */
+.maplibregl-popup-content { font-family: var(--police); padding: 0; border-radius: 2px; min-width: 220px; max-width: 300px; }
+.maplibregl-popup-close-button { font-size: 18px; width: 28px; height: 28px; }
+.info h3 { margin: 0; padding: 8px 30px 8px 10px; font-size: 14px; background: var(--theme); }
+.info table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+.info th, .info td { text-align: left; vertical-align: top; padding: 4px 10px; border-top: 1px solid #EEE; }
+.info th { font-weight: 700; color: var(--texte-doux); width: 45%; }
+.info .source { font-size: 11px; color: var(--texte-doux); padding: 5px 10px 7px; border-top: 1px solid #EEE; }
+.maplibregl-ctrl-attrib { font-family: var(--police); font-size: 11px; }
+.maplibregl-ctrl-scale { font-family: var(--police); }
+.maplibregl-ctrl-top-left { top: 46px; }   /* sous le champ de recherche */
+.chargement { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 5; background: #fff;
+  padding: 8px 14px; box-shadow: 0 1px 4px rgba(0, 0, 0, .3); font-weight: 700; }
+.chargement[hidden] { display: none; }
+
+@media (max-width: 720px) {
+  .bandeau .sous-titre, .bandeau .mention { display: none; }
+  .bandeau h1 { font-size: 15px; }
+  .recherche { width: calc(100vw - 196px); min-width: 140px; }
+  .panneau { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-height: 55vh; }
+  .situation { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+@media print { .outils, .recherche, .panneau, .situation { display: none !important; } }

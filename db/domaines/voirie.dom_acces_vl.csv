@@ -1,0 +1,5 @@
+code;libelle;description;ordre;couleur
+Libre;Libre;Accès libre aux véhicules légers;1;
+Restreint aux ayants droit;Restreint aux ayants droit;Accès réservé (riverains, services…);2;
+A péage;À péage;Accès payant;3;
+Physiquement impossible;Physiquement impossible;Voie non carrossable;4;

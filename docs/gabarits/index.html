@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gabarits et rendus – Portfolio SIG Montreuil</title>
+<meta name="description" content="Planches « gabarit d'origine | notre version » : la structure des rendus du territoire, redessinée en schéma, à côté des rendus du portfolio. Projet personnel – démonstration.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../vendor/polices/polices.css">
+<link rel="stylesheet" href="../assets/portail.css">
+<style>
+  .schema svg text { font-family: "Nunito Sans", Arial, sans-serif; fill: #374151; }
+  .schema svg .clair { fill: #FFFFFF; }
+  .schema svg .bloc-s { fill: #E5E7EB; stroke: #9CA3AF; stroke-width: 1; }
+  .schema svg .carte-s { fill: #D1D5DB; stroke: #9CA3AF; stroke-width: 1; }
+  .schema svg .sombre { fill: #374151; }
+  .schema svg .accent { fill: #B3123C; }
+  .schema svg .trait { stroke: #6B7280; stroke-width: 1; fill: none; }
+  .schema svg .cote { font-size: 11px; fill: #6B7280; }
+</style>
+</head>
+<body>
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <div class="interieur">
+    <a class="marque" href="../" aria-label="Accueil du portfolio SIG Montreuil">
+      <span class="pictogramme" aria-hidden="true">SIG</span>
+      <span class="marque-texte"><strong>Portfolio SIG – Montreuil</strong><span>Projet personnel – démonstration</span></span>
+    </a>
+    <nav aria-label="Menu principal">
+      <ul class="menu">
+        <li><a href="../#cartes">Cartes</a></li>
+        <li><a href="../#tableaux-de-bord">Tableaux de bord</a></li>
+        <li><a href="../#recits">Récits</a></li>
+        <li><a href="../methode/">Méthode et procédures</a></li>
+        <li><a href="../#donnees">Données</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu">
+  <h1 class="titre-section">Gabarit d'origine | notre version</h1>
+  <p class="intro">Pour chaque type de rendu, nous avons choisi un rendu réel du territoire, puis mesuré sa grille. À gauche, cette grille est
+    <strong>redessinée en schéma</strong> : pas de capture, pas de logo, pas de charte. À droite figure notre rendu. Les conventions cartographiques
+    (couleurs des aménagements cyclables, palette des espaces verts…) sont reprises pour rester familières aux équipes. L'accent d'identité
+    <code>#B3123C</code> est voisin du rouge d'origine, sans lui être identique.</p>
+
+  <!-- 1. Carte imprimée ------------------------------------------------------------------------------------------ -->
+  <section class="planche" id="planche-carte-imprimee" aria-labelledby="t1">
+    <h3 id="t1">1. Carte imprimée A4 paysage</h3>
+    <p class="reference">Gabarit de référence : carte des aménagements cyclables 2022 de la Ville (direction de l'espace public, service aménagement et mobilités durables), réalisée sous QGIS.</p>
+    <div class="planche-panneaux">
+      <div>
+        <p class="panneau-titre">Gabarit d'origine (structure redessinée)</p>
+        <div class="schema">
+          <svg viewBox="0 0 297 210" role="img" aria-label="Schéma A4 paysage : commune pleine page à gauche, légende sans cadre à droite, barre d'échelle en bas au centre, cartouche encadré en bas à droite">
+            <rect width="297" height="210" class="clair"/>
+            <path class="carte-s" d="M40 40 L150 22 L205 48 L215 120 L170 170 L80 178 L30 130 Z"/>
+            <text x="120" y="100" font-size="12" text-anchor="middle" font-weight="800">COMMUNE</text>
+            <text x="120" y="114" font-size="8" text-anchor="middle">pleine page, nord en haut</text>
+            <text x="100" y="14" font-size="7" font-weight="700">COMMUNE VOISINE</text>
+            <text x="6" y="100" font-size="7" font-weight="700">VOISINE</text>
+            <text x="230" y="40" font-size="7" font-weight="700">VOISINE</text>
+            <g><rect x="253" y="155" width="9" height="2.5" class="sombre"/><rect x="253" y="162" width="9" height="2.5" class="sombre"/><rect x="253" y="169" width="9" height="2.5" class="sombre"/>
+              <text x="265" y="158" font-size="5">Légende</text><text x="265" y="165" font-size="5">sans cadre</text><text x="265" y="172" font-size="5">ni titre</text></g>
+            <rect x="125" y="192" width="28" height="3" class="sombre"/><text x="139" y="202" font-size="5" text-anchor="middle">0 – 250 – 500 m</text>
+            <rect x="177" y="185" width="110" height="18" class="bloc-s" stroke="#111827" stroke-width=".6"/>
+            <text x="181" y="191" font-size="4.5">date</text><text x="232" y="191" font-size="4.5" text-anchor="middle" font-weight="700">DIRECTION · SERVICE</text>
+            <text x="232" y="199" font-size="6.5" text-anchor="middle" font-weight="800">Titre 14 pt</text><rect x="270" y="188" width="13" height="12" fill="#FFFFFF" stroke="#9CA3AF" stroke-dasharray="2 1"/>
+            <text x="276.5" y="196" font-size="3.5" text-anchor="middle">logo</text>
+            <text x="148" y="207" font-size="4" text-anchor="middle" class="cote">marges ≈ 8 mm · pas de cadre général · Arial</text>
+          </svg>
+        </div>
+      </div>
+      <div>
+        <p class="panneau-titre">Notre version</p>
+        <div class="rendu"><img src="../cartes-imprimees/velo_amenagements_chainons.png" alt="Notre carte imprimée des aménagements cyclables et chaînons manquants" style="object-fit:contain;background:#FFFFFF" loading="lazy"></div>
+      </div>
+    </div>
+    <ul>
+      <li><strong>Gardé</strong> : commune pleine page, bords de chaussée en filaire, couleurs des aménagements cyclables du service, légende sans cadre, cartouche en bas à droite.</li>
+      <li><strong>Changé</strong> : « Projet personnel – démonstration » à la place de la direction et du service ; pas de logo ; flèche du nord ajoutée près de l'échelle ; bloc Sources et licences.</li>
+    </ul>
+  </section>
+
+  <!-- 2. Carte web ----------------------------------------------------------------------------------------------- -->
+  <section class="planche" id="planche-carte-web" aria-labelledby="t2">
+    <h3 id="t2">2. Application cartographique web</h3>
+    <p class="reference">Gabarit de référence : application « Plan canicule » de la Ville (Web AppBuilder, thème Foldable), sur le SIG mutualisé.</p>
+    <div class="planche-panneaux">
+      <div>
+        <p class="panneau-titre">Gabarit d'origine (structure redessinée)</p>
+        <div class="schema">
+          <svg viewBox="0 0 1600 1000" role="img" aria-label="Schéma d'application web : bandeau de 40 pixels, recherche en haut à gauche, colonne de boutons, carte plein écran, échelle et carte de situation en bas">
+            <rect width="1600" height="1000" class="carte-s"/>
+            <rect width="1600" height="40" class="sombre"/><text x="60" y="27" font-size="20" font-weight="800" class="clair" style="fill:#FFF">Titre de l'application</text>
+            <text x="420" y="27" font-size="13" style="fill:#E5E7EB">Sous-titre</text>
+            <rect x="55" y="50" width="270" height="33" class="bloc-s"/><text x="65" y="72" font-size="14">Rechercher une adresse…</text>
+            <g><rect x="7" y="50" width="34" height="60" class="bloc-s"/><rect x="7" y="120" width="34" height="34" class="bloc-s"/><rect x="7" y="160" width="34" height="34" class="bloc-s"/><rect x="7" y="200" width="34" height="34" class="bloc-s"/></g>
+            <g><rect x="345" y="50" width="40" height="40" class="sombre"/><rect x="390" y="50" width="40" height="40" class="sombre"/><rect x="435" y="50" width="40" height="40" class="sombre"/><rect x="480" y="50" width="40" height="40" class="sombre"/><rect x="525" y="50" width="40" height="40" class="sombre"/></g>
+            <text x="590" y="76" font-size="14">Légende · Couches · Sélection · Dessin · Mesure</text>
+            <text x="800" y="520" font-size="44" text-anchor="middle" font-weight="800">CARTE PLEIN ÉCRAN</text>
+            <rect x="12" y="940" width="120" height="8" class="sombre"/><text x="12" y="970" font-size="14">échelle · coordonnées</text>
+            <rect x="1390" y="820" width="190" height="150" class="bloc-s"/><text x="1485" y="900" font-size="16" text-anchor="middle">situation</text>
+            <text x="800" y="985" font-size="13" text-anchor="middle" class="cote">attributions</text>
+          </svg>
+        </div>
+      </div>
+      <div>
+        <p class="panneau-titre">Notre version</p>
+        <div class="rendu"><img src="../img/captures/carte-velo.jpg" alt="Notre application web « Le vélo à Montreuil »" loading="lazy"></div>
+      </div>
+    </div>
+    <ul>
+      <li><strong>Gardé</strong> : bandeau coloré par application, recherche d'adresse en haut à gauche, boutons d'outils, carte plein écran, quartiers en aplat orangé à 25 %.</li>
+      <li><strong>Changé</strong> : fond Plan IGN v2, recherche par l'API de géocodage de la Géoplateforme, fenêtres d'information en clair (libellés, unités, dates en français, source), export, filtre attributaire.</li>
+    </ul>
+  </section>
+
+  <!-- 3. Tableau de bord ----------------------------------------------------------------------------------------- -->
+  <section class="planche" id="planche-tableau-de-bord" aria-labelledby="t3">
+    <h3 id="t3">3. Tableau de bord</h3>
+    <p class="reference">Gabarit de référence : tableau de bord « Évolution de l'occupation du sol » de l'intercommunalité (ArcGIS Dashboards, thème sombre).</p>
+    <div class="planche-panneaux">
+      <div>
+        <p class="panneau-titre">Gabarit d'origine (structure redessinée)</p>
+        <div class="schema">
+          <svg viewBox="0 0 1600 1000" role="img" aria-label="Schéma de tableau de bord : en-tête sombre avec sélecteur d'entités, trois colonnes de 23, 47 et 28 pour cent avec chiffre clé et anneau, carte, barres divergentes">
+            <rect width="1600" height="1000" fill="#D6D6D6"/>
+            <rect width="1600" height="62" fill="#1A1A1A"/><text x="20" y="42" font-size="28" font-weight="800" style="fill:#FFF">Titre</text>
+            <text x="560" y="38" font-size="15" style="fill:#E5E7EB">Sélectionner une entité</text>
+            <rect x="760" y="16" width="80" height="30" fill="#009AEB"/><rect x="850" y="16" width="80" height="30" fill="none" stroke="#009AEB" stroke-width="2"/><rect x="940" y="16" width="80" height="30" fill="none" stroke="#009AEB" stroke-width="2"/><rect x="1030" y="16" width="80" height="30" fill="none" stroke="#009AEB" stroke-width="2"/>
+            <rect x="10" y="72" width="358" height="300" fill="#2B2B2B"/><text x="189" y="160" font-size="26" text-anchor="middle" style="fill:#BDBDBD">Entité</text><text x="189" y="250" font-size="64" text-anchor="middle" font-weight="800" style="fill:#FFF">3 919 ha</text>
+            <rect x="10" y="382" width="358" height="520" fill="#2B2B2B"/><circle cx="189" cy="600" r="110" fill="none" stroke="#9CA3AF" stroke-width="40"/><text x="189" y="430" font-size="16" text-anchor="middle" style="fill:#FFF">Répartition (anneau)</text>
+            <rect x="378" y="72" width="744" height="830" fill="#2B2B2B"/><rect x="388" y="82" width="724" height="770" fill="#6B7280"/><text x="750" y="470" font-size="36" text-anchor="middle" font-weight="800" style="fill:#FFF">CARTE</text>
+            <rect x="1132" y="72" width="458" height="830" fill="#2B2B2B"/><text x="1361" y="110" font-size="16" text-anchor="middle" style="fill:#FFF">Barres divergentes</text>
+            <g fill="#9CA3AF"><rect x="1361" y="150" width="150" height="26"/><rect x="1251" y="190" width="110" height="26"/><rect x="1361" y="230" width="90" height="26"/><rect x="1301" y="270" width="60" height="26"/><rect x="1361" y="310" width="180" height="26"/></g>
+            <rect x="10" y="912" width="1580" height="78" fill="#2B2B2B"/><text x="800" y="958" font-size="18" text-anchor="middle" style="fill:#FFF">◄ onglets temporels ►</text>
+            <text x="189" y="890" font-size="13" text-anchor="middle" style="fill:#BDBDBD">23 %</text><text x="750" y="890" font-size="13" text-anchor="middle" style="fill:#E5E7EB">47 %</text><text x="1361" y="890" font-size="13" text-anchor="middle" style="fill:#BDBDBD">28 %</text>
+          </svg>
+        </div>
+      </div>
+      <div>
+        <p class="panneau-titre">Notre version</p>
+        <div class="rendu"><img src="../img/captures/tableau-de-bord.jpg" alt="Notre tableau de bord des 14 quartiers de Montreuil" loading="lazy"></div>
+      </div>
+    </div>
+    <ul>
+      <li><strong>Gardé</strong> : thème sombre (en-tête <code>#1A1A1A</code>, panneaux <code>#2B2B2B</code>, fond <code>#D6D6D6</code>), sélecteur d'entités dont l'actif est plein bleu, chiffre clé, carte centrale.</li>
+      <li><strong>Changé</strong> : 14 quartiers et la commune, graphiques de distribution avec repère de la commune, vue tableau sous chaque graphique, tableau triable et export CSV, volet voirie étiqueté DONNÉES FICTIVES.</li>
+    </ul>
+  </section>
+
+  <!-- 4. Récit --------------------------------------------------------------------------------------------------- -->
+  <section class="planche" id="planche-recit" aria-labelledby="t4">
+    <h3 id="t4">4. Récit cartographique</h3>
+    <p class="reference">Gabarit de référence : récit « Eau dans la ville » de l'intercommunalité (ArcGIS StoryMaps, thème « slate »).</p>
+    <div class="planche-panneaux">
+      <div>
+        <p class="panneau-titre">Gabarit d'origine (structure redessinée)</p>
+        <div class="schema">
+          <svg viewBox="0 0 1600 1000" role="img" aria-label="Schéma de récit : barre noire de 63 pixels, couverture côte à côte avec titre à gauche et visuel pleine hauteur à droite, puis visite guidée carte au premier plan">
+            <rect width="1600" height="1000" fill="#F7F7F7"/>
+            <rect width="1600" height="63" fill="#000000"/><text x="800" y="40" font-size="15" text-anchor="middle" style="fill:#FFF">Titre du récit</text>
+            <text x="90" y="330" font-size="56" font-weight="800" style="fill:#001C1B">Titre</text><text x="90" y="395" font-size="56" font-weight="800" style="fill:#001C1B">du récit</text>
+            <rect x="90" y="440" width="520" height="16" class="bloc-s"/><rect x="90" y="470" width="460" height="16" class="bloc-s"/><text x="90" y="530" font-size="18">chapô (serif)</text>
+            <text x="90" y="700" font-size="30">↓</text>
+            <rect x="800" y="63" width="800" height="937" class="carte-s"/><text x="1200" y="530" font-size="30" text-anchor="middle" font-weight="800">VISUEL PLEINE HAUTEUR</text>
+            <text x="400" y="960" font-size="14" text-anchor="middle" class="cote">puis : colonne de texte, carrousels, visite guidée carte au premier plan, crédits</text>
+          </svg>
+        </div>
+      </div>
+      <div>
+        <p class="panneau-titre">Notre version</p>
+        <div class="rendu"><img src="../img/captures/recit.jpg" alt="Notre récit « Montreuil à hauteur de piéton »" loading="lazy"></div>
+      </div>
+    </div>
+    <ul>
+      <li><strong>Gardé</strong> : barre noire, couverture côte à côte, titres très gras sur fond clair, corps en Noto Serif, carte qui se déplace d'une étape à l'autre.</li>
+      <li><strong>Changé</strong> : défilement natif (IntersectionObserver) plutôt qu'un éditeur en ligne, chiffres vérifiés par script, légende repliable sur mobile, sources et licences à chaque chapitre.</li>
+    </ul>
+  </section>
+
+  <!-- 5. Portail ------------------------------------------------------------------------------------------------- -->
+  <section class="planche" id="planche-portail" aria-labelledby="t5">
+    <h3 id="t5">5. Page portail</h3>
+    <p class="reference">Gabarit de référence : page « Applications » de l'observatoire du territoire de l'intercommunalité (Experience Builder).</p>
+    <div class="planche-panneaux">
+      <div>
+        <p class="panneau-titre">Gabarit d'origine (structure redessinée)</p>
+        <div class="schema">
+          <svg viewBox="0 0 1600 1000" role="img" aria-label="Schéma de portail : en-tête de 73 pixels, titre de section avec filet vertical, colonne de filtres de 280 pixels, fiches avec miniature et bouton Consulter, pagination, pied de page">
+            <rect width="1600" height="1000" fill="#F0F0F0"/>
+            <rect width="1600" height="73" fill="#1F2937"/><rect x="190" y="16" width="42" height="42" fill="none" stroke="#FFF" stroke-width="2"/><text x="245" y="44" font-size="18" font-weight="800" style="fill:#FFF">Nom du portail</text>
+            <text x="1100" y="44" font-size="16" style="fill:#FFF">Menu ▾   Études   Aide</text>
+            <rect x="190" y="105" width="8" height="40" class="accent"/><text x="215" y="137" font-size="30" font-weight="800" style="fill:#B3123C">Titre de section</text><rect x="190" y="150" width="1220" height="3" class="accent"/>
+            <rect x="190" y="200" width="280" height="300" fill="#FFF" stroke="#CECECE"/><text x="205" y="235" font-size="15">Recherche</text><text x="205" y="320" font-size="15">Thématique ▾</text><text x="205" y="400" font-size="15">Accès ▾</text>
+            <g><rect x="498" y="200" width="912" height="200" fill="#FFF" stroke="#CECECE" rx="6"/><rect x="498" y="200" width="245" height="200" class="carte-s"/><text x="770" y="240" font-size="18" font-weight="800">Titre de la fiche</text><text x="770" y="275" font-size="14">Résumé</text><text x="770" y="305" font-size="13" font-style="italic">Mise à jour : mois AAAA</text><rect x="770" y="340" width="172" height="37" class="accent"/><text x="856" y="364" font-size="15" text-anchor="middle" style="fill:#FFF">Consulter</text></g>
+            <g><rect x="498" y="410" width="912" height="200" fill="#FFF" stroke="#CECECE" rx="6"/><rect x="498" y="410" width="245" height="200" class="carte-s"/><text x="770" y="450" font-size="18" font-weight="800">Titre de la fiche</text><rect x="770" y="550" width="172" height="37" class="accent"/></g>
+            <g><rect x="498" y="620" width="912" height="200" fill="#FFF" stroke="#CECECE" rx="6"/><rect x="498" y="620" width="245" height="200" class="carte-s"/><text x="770" y="660" font-size="18" font-weight="800">Titre de la fiche</text><rect x="770" y="760" width="172" height="37" class="accent"/></g>
+            <g><rect x="1250" y="840" width="34" height="34" class="accent"/><rect x="1290" y="840" width="34" height="34" fill="#FFF" stroke="#CECECE"/><rect x="1330" y="840" width="34" height="34" fill="#FFF" stroke="#CECECE"/><text x="1240" y="862" font-size="14" text-anchor="end">pagination</text></g>
+            <rect y="965" width="1600" height="35" fill="#1F2937"/><text x="800" y="988" font-size="14" text-anchor="middle" style="fill:#E5E7EB">adresse · contact · mentions légales</text>
+          </svg>
+        </div>
+      </div>
+      <div>
+        <p class="panneau-titre">Notre version</p>
+        <div class="rendu"><img src="../img/captures/portail.jpg" alt="Notre page portail : catalogue des rendus du portfolio" loading="lazy"></div>
+      </div>
+    </div>
+    <ul>
+      <li><strong>Gardé</strong> : en-tête <code>#1F2937</code> de 73 px, fond <code>#F0F0F0</code>, titre de section à filet vertical, filtres à gauche, fiches avec miniature et bouton « Consulter », pagination.</li>
+      <li><strong>Changé</strong> : filtres Thématique et Type, pastilles « Données ouvertes » ou « DONNÉES FICTIVES » à la place du cadenas, menu propre au portfolio, pas de logo.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="pied">
+  <div class="interieur">
+    <span><strong>Projet personnel – démonstration</strong> : ni la Ville de Montreuil ni Est Ensemble n'ont produit ces pages.</span>
+    <span>Code : licence MIT.</span>
+    <span>Schémas redessinés par le projet ; aucune capture d'écran ni aucun logo de tiers n'est publié.</span>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,571 @@
+{
+ "mention": "Projet personnel – démonstration",
+ "couches": [
+  {
+   "id": "commune_montreuil",
+   "fichier": "couches/commune_montreuil.geojson",
+   "theme": "Référentiel",
+   "titre": "Limite communale de Montreuil",
+   "description": "Contour de la commune (code INSEE 93048).",
+   "champs": null,
+   "licence": "Licence Ouverte 2.0 (Etalab)",
+   "code_licence": "LO2",
+   "url_licence": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+   "attribution": "IGN",
+   "sources": [
+    {
+     "id": "ign_admin_express_communes",
+     "producteur": "IGN",
+     "jeu": "Communes et arrondissements municipaux (ADMIN EXPRESS COG)",
+     "url": "https://data.geopf.fr/wfs/ows  (couches ADMINEXPRESS-COG.LATEST:commune et :arrondissement_municipal)",
+     "millesime": "ADMIN EXPRESS COG, édition LATEST",
+     "date_telechargement": "2026-11-30"
+    }
+   ],
+   "nb_objets": 1,
+   "octets": 5749,
+   "sha256": "14edb7a27656fa35fbbce38780ab5064aeb755b4c3053045824ad95a0408c493",
+   "fictif": false,
+   "mention": "Projet personnel – démonstration"
+  },
+  {
+   "id": "masque_montreuil",
+   "fichier": "couches/masque_montreuil.geojson",
+   "theme": "Référentiel",
+   "titre": "Masque hors commune",
+   "description": "Tout ce qui est à moins de 6 km de Montreuil sans être dans la commune, pour estomper le fond.",
+   "champs": null,
+   "licence": "Licence Ouverte 2.0 (Etalab)",
+   "code_licence": "LO2",
+   "url_licence": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+   "attribution": "IGN",
+   "sources": [
+    {
+     "id": "ign_admin_express_communes",
+     "producteur": "IGN",
+     "jeu": "Communes et arrondissements municipaux (ADMIN EXPRESS COG)",
+     "url": "https://data.geopf.fr/wfs/ows  (couches ADMINEXPRESS-COG.LATEST:commune et :arrondissement_municipal)",
+     "millesime": "ADMIN EXPRESS COG, édition LATEST",
+     "date_telechargement": "2026-11-30"
+    }
+   ],
+   "nb_objets": 1,
+   "octets": 5943,
+   "sha256": "30a8664b5daaf61274bed6531c7cb93131263945496117cf6f70c4fc73e15dba",
+   "fictif": false,
+   "mention": "Projet personnel – démonstration"
+  },
+  {
+   "id": "quartiers",
+   "fichier": "couches/quartiers.geojson",
+   "theme": "Référentiel",
+   "titre": "Quartiers de Montreuil",
+   "description": "Les 14 quartiers de la Ville (Montreuil Data).",
+   "champs": null,
+   "licence": "Licence Ouverte 2.0 (Etalab)",
+   "code_licence": "LO2",
+   "url_licence": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+   "attribution": "Ville de Montreuil",
+   "sources": [
+    {
+     "id": "montreuil_quartiers",
+     "producteur": "Ville de Montreuil",
+     "jeu": "Secteurs et quartiers de Montreuil",
+     "url": "https://data.montreuil.fr/explore/dataset/quartiers/",
+     "millesime": "Mise à jour sur le portail : 2019-04-29",
+     "date_telechargement": "2026-11-30"
+    }
+   ],
+   "nb_objets": 14,
+   "octets": 14997,
+   "sha256": "fd70de7040eeca8781bf06b9bef57ac548d4562fd77e6137360fa90ff5892ed6",
+   "fictif": false,
+   "mention": "Projet personnel – démonstration"
+  },
+  {
+   "id": "gares",
+   "fichier": "couches/gares.geojson",
+   "theme": "Référentiel",
+   "titre": "Gares et stations de métro",
+   "description": "Gares et stations ferrées de l'emprise d'étude (Montreuil et 500 m autour).",
+   "champs": null,
+   "licence": "Licence Ouverte 2.0 (Etalab)",
+   "code_licence": "LO2",
+   "url_licence": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+   "attribution": "Île-de-France Mobilités",
+   "sources": [
+    {
+     "id": "idfm_gares",
+     "producteur": "Île-de-France Mobilités",
+     "jeu": "Gares et stations du réseau ferré",
+     "url": "https://data.iledefrance-mobilites.fr/explore/dataset/emplacement-des-gares-idf/",
+     "millesime": "Mise à jour sur le portail : 2026-10-21",
+     "date_telechargement": "2026-11-30"
+    }
+   ],
+   "nb_objets": 12,
+   "octets": 2143,
+   "sha256": "7fd73919a7b31de2cf213c94b2ac152b927d3ad0c1c524bfb47fe3c85499b0a0",
+   "fictif": false,
+   "mention": "Projet personnel – démonstration"
+  },
+  {
+   "id": "amenagements_cyclables",
+   "fichier": "couches/amenagements_cyclables.geojson",
+   "theme": "Vélo",
+   "titre": "Aménagements cyclables",
+   "description": "Aménagements cyclables de l'emprise d'étude, par catégorie (couleurs de la carte du service).",
+   "champs": null,
+   "licence": "Open Database License (ODbL) 1.0",
+   "code_licence": "ODBL",
+   "url_licence": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "attribution": "Geovelo, © les contributeurs d'OpenStreetMap",
+   "sources": [
+    {
+     "id": "geovelo_amenagements_cyclables",
+     "producteur": "Geovelo (d'après OpenStreetMap)",
+     "jeu": "Aménagements cyclables (base nationale, schéma BNAC)",
+     "url": "https://static.data.gouv.fr/resources/amenagements-cyclables-france-metropolitaine/20261103-150259/france-20261103.geojson",
+     "millesime": "Extraction du 03/11/2026",
+     "date_telechargement": "2026-11-30"
+    }
+   ],
+   "nb_objets": 1189,
+   "octets": 421422,
+   "sha256": "a2e36e61943aabf57b489c3c2c4030cc8941654d6e698afc9fea06ebe6628613",
+   "fictif": false,
+   "mention": "Projet personnel – démonstration"
+  },
+  {
+   "id": "chainons_manquants",
+   "fichier": "couches/chainons_manquants.geojson",
+   "theme": "Vélo",
+   "titre": "Chaînons manquants du réseau cyclable",
+   "description": "Liaisons à créer entre réseaux cyclables disjoints (cas d'usage 2), classées par gain de continuité.",
+   "champs": null,
+   "licence": "Open Database License (ODbL) 1.0",
+   "code_licence": "ODBL",
+   "url_licence": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "attribution": "Calcul du projet d'après Geovelo et © les contributeurs d'OpenStreetMap",
+   "sources": [
+    {
+     "id": "geovelo_amenagements_cyclables",
+     "producteur": "Geovelo (d'après OpenStreetMap)",
+     "jeu": "Aménagements cyclables (base nationale, schéma BNAC)",
+     "url": "https://static.data.gouv.fr/resources/amenagements-cyclables-france-metropolitaine/20261103-150259/france-20261103.geojson",
+     "millesime": "Extraction du 03/11/2026",
+     "date_telechargement": "2026-11-30"
+    },
+    {
+     "id": "osm_reseau_pieton",
+     "producteur": "OpenStreetMap (Overpass API)",
+     "jeu": "Réseau piéton routable (osmnx, network_type=walk)",
+     "url": "https://overpass-api.de/api/interpreter (osmnx graph_from_polygon, network_type=walk)",
+     "millesime": "Extraction OSM du 2026-11-30",
+     "date_telechargement": "2026-11-30"
+    }
+   ],
+   "nb_objets": 64,
+   "octets": 24318,
+   "sha256": "b1f5a5b469d66d263ced04f8a2c3507685e1c909153d8ad8dce7aad71be365a0",
+   "fictif": false,
+   "mention": "Projet personnel – démonstration"
+  },
+  {
+   "id": "zones_accumulation",
+   "fichier": "couches/zones_accumulation.geojson",
+   "theme": "Vélo",
+   "titre": "Zones d'accumulation d'accidents piéton ou vélo",
+   "description": "Regroupements d'au moins 3 accidents à moins de 50 m les uns des autres (DBSCAN), 2021-2025. Ce ne sont pas des zones d'accumulation réglementaires.",
+   "champs": null,
+   "licence": "Licence Ouverte 2.0 (Etalab)",
+   "code_licence": "LO2",
+   "url_licence": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+   "attribution": "ONISR (BAAC), calcul du projet",
+   "sources": [
+    {
+     "id": "baac_accidents",
+     "producteur": "Ministère de l'Intérieur (ONISR)",
+     "jeu": "Accidents corporels de la circulation (BAAC) 2021-2025",
+     "url": "https://static.data.gouv.fr/resources/bases-de-donnees-annuelles-des-accidents-corporels-de-la-circulation-routiere-annees-de-2005-a-2020/20221024-113743/carcteristiques-2021.csv; https://static.data.gouv.fr/resources/bases-de-donnees-annuelles-des-accidents-corporels-de-la-circulation-routiere-annees-de-2005-a-2020/20221024-113901/lieux-2021.csv … (20 fichiers, voir data/raw/baac_accidents)",
+     "millesime": "Accidents 2021-2025",
+     "date_telechargement": "2026-11-30"
+    }
+   ],
+   "nb_objets": 25,
+   "octets": 18432,
+   "sha256": "07b09ecc3c1456762edfa818f0c29164a87504696bdb6902a6fa180b8b34e4b9",
+   "fictif": false,
+   "mention": "Projet personnel – démonstration"
+  },
+  {
+   "id": "poles_desserte_cyclable",
+   "fichier": "couches/poles_desserte_cyclable.geojson",
+   "theme": "Vélo",
+   "titre": "Desserte cyclable des écoles, collèges, lycées et gares",
+   "description": "Distance au réseau structurant et stationnement vélo autour de chaque pôle (cas d'usage 2).",
+   "champs": null,
+   "licence": "Open Database License (ODbL) 1.0",
+   "code_licence": "ODBL",
+   "url_licence": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "attribution": "Éducation nationale, IDFM, Geovelo, Vélib', © les contributeurs d'OpenStreetMap",
+   "sources": [
+    {
+     "id": "education_annuaire",
+     "producteur": "Ministère de l'Éducation nationale",
+     "jeu": "Annuaire de l'éducation (écoles, collèges, lycées)",
+     "url": "https://data.education.gouv.fr/explore/dataset/fr-en-annuaire-education/",
+     "millesime": "Mise à jour sur le portail : 2026-11-30",
+     "date_telechargement": "2026-11-30"
+    },
+    {
+     "id": "idfm_gares",
+     "producteur": "Île-de-France Mobilités",
+     "jeu": "Gares et stations du réseau ferré",
+     "url": "https://data.iledefrance-mobilites.fr/explore/dataset/emplacement-des-gares-idf/",
+     "millesime": "Mise à jour sur le portail : 2026-10-21",
+     "date_telechargement": "2026-11-30"
+    },
+    {
+     "id": "geovelo_amenagements_cyclables",
+     "producteur": "Geovelo (d'après OpenStreetMap)",
+     "jeu": "Aménagements cyclables (base nationale, schéma BNAC)",
+     "url": "https://static.data.gouv.fr/resources/amenagements-cyclables-france-metropolitaine/20261103-150259/france-20261103.geojson",
+     "millesime": "Extraction du 03/11/2026",
+     "date_telechargement": "2026-11-30"
+    },
+    {
+     "id": "osm_stationnement_velo",
+     "producteur": "OpenStreetMap (Overpass API)",
+     "jeu": "Stationnement vélo (amenity=bicycle_parking)",
+     "url": "https://overpass-api.de/api/interpreter (requête osmnx, tags {'amenity': 'bicycle_parking'})",
+     "millesime": "Extraction OSM du 2026-11-30",
+     "date_telechargement": "2026-11-30"
+    },
+    {
+     "id": "velib_stations",
+     "producteur": "Vélib' Métropole",
+     "jeu": "Stations Vélib' (localisation et caractéristiques)",
+     "url": "https://opendata.paris.fr/explore/dataset/velib-emplacement-des-stations/",
+     "millesime": "Mise à jour sur le portail : 2026-11-30",
+     "date_telechargement": "2026-11-30"
+    }
+   ],
+   "nb_objets": 93,
+   "octets": 31677,
+   "sha256": "288869b4ebce7822d6cdbc20a879444e92b83ae48cfcaddc0aeda8d3dde1c402",
+   "fictif": false,
+   "mention": "Projet personnel – démonstration"
+  },
+  {
+   "id": "espaces_verts",
+   "fichier": "couches/espaces_verts.geojson",
+   "theme": "Espaces verts",
+   "titre": "Espaces verts publics",
+   "description": "Espaces verts de l'emprise d'étude ; « retenu » = ouvert, en accès libre et de catégorie parc, square, jardin, espace boisé ou plaine de jeux (critères du cas d'usage 3).",
+   "champs": null,
+   "licence": "Licence Ouverte 2.0 (Etalab)",
+   "code_licence": "LO2",
+   "url_licence": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+   "attribution": "L'Institut Paris Region",
+   "sources": [
+    {
+     "id": "ipr_espaces_verts_publics",
+     "producteur": "L'Institut Paris Region",
+     "jeu": "Espaces verts et boisés surfaciques ouverts au public",
+     "url": "https://data.iledefrance.fr/explore/dataset/espaces-verts-et-boises-surfaciques-ouverts-ou-en-projets-douverture-au-public/",
+     "millesime": "Mise à jour sur le portail : 2026-11-30",
+     "date_telechargement": "2026-11-30"
+    }
+   ],
+   "nb_objets": 206,
+   "octets": 106548,
+   "sha256": "910adb24a2bdfe8ccd989b5b9723840a682d5b34f2b4e313294824e1e223ab49",
+   "fictif": false,
+   "mention": "Projet personnel – démonstration"
+  },
+  {
+   "id": "acces_espaces_verts_batiments",
+   "fichier": "couches/acces_espaces_verts_batiments.geojson",
+   "theme": "Espaces verts",
+   "titre": "Distance à pied du logement à l'espace vert public le plus proche",
+   "description": "Bâtiments d'habitation regroupés quand ils se touchent, dans un même quartier et une même classe de distance (1 = 150 m ou moins, 2 = 150 à 300 m, 3 = 300 à 600 m, 4 = plus de 600 m) : nombre de bâtiments, population estimée, distance à pied minimale et maximale (cas d'usage 3). Le regroupement divise le poids du fichier par deux sans changer la carte.",
+   "champs": {
+    "classe": "classe de distance (1 à 4)",
+    "nb_batiments": "nombre de bâtiments regroupés",
+    "pop": "population estimée 2023",
+    "dist_min": "distance à pied minimale (m)",
+    "dist_max": "distance à pied maximale (m)"
+   },
+   "licence": "Open Database License (ODbL) 1.0",
+   "code_licence": "ODBL",
+   "url_licence": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "attribution": "IGN, INSEE, L'Institut Paris Region, © les contributeurs d'OpenStreetMap ; calcul du projet",
+   "sources": [
+    {
+     "id": "ign_bdtopo_batiment",
+     "producteur": "IGN",
+     "jeu": "Bâtiments (BD TOPO)",
+     "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&REQUEST=GetCapabilities  (couche BDTOPO_V3:batiment)",
+     "millesime": "Édition en cours (flux LATEST) ; dernière modification d'objet : 2026-09-15",
+     "date_telechargement": "2026-11-30"
+    },
+    {
+     "id": "insee_rp2023_iris_population",
+     "producteur": "INSEE",
+     "jeu": "Recensement 2023 : population par IRIS",
+     "url": "https://www.insee.fr/fr/statistiques/fichier/9054332/base_ic_population_2023_xlsx.zip",
+     "millesime": "Recensement 2023 (géographie au 1er janvier 2025)",
+     "date_telechargement": "2026-11-30"
+    },
+    {
+     "id": "ipr_espaces_verts_publics",
+     "producteur": "L'Institut Paris Region",
+     "jeu": "Espaces verts et boisés surfaciques ouverts au public",
+     "url": "https://data.iledefrance.fr/explore/dataset/espaces-verts-et-boises-surfaciques-ouverts-ou-en-projets-douverture-au-public/",
+     "millesime": "Mise à jour sur le portail : 2026-11-30",
+     "date_telechargement": "2026-11-30"
+    },
+    {
+     "id": "osm_reseau_pieton",
+     "producteur": "OpenStreetMap (Overpass API)",
+     "jeu": "Réseau piéton routable (osmnx, network_type=walk)",
+     "url": "https://overpass-api.de/api/interpreter (osmnx graph_from_polygon, network_type=walk)",
+     "millesime": "Extraction OSM du 2026-11-30",
+     "date_telechargement": "2026-11-30"
+    }
+   ],
+   "nb_objets": 7438,
+   "octets": 2804717,
+   "sha256": "ca7a5989eb0bc9a95a8842c0a45b013bf6dadc08d923681e399ddd61e8d8a333",
+   "fictif": false,
+   "mention": "Projet personnel – démonstration"
+  },
+  {
+   "id": "ilots_chaleur",
+   "fichier": "couches/ilots_chaleur.geojson",
+   "theme": "Espaces verts",
+   "titre": "Îlots de chaleur urbains (aléa de jour et de nuit)",
+   "description": "Îlots morphologiques urbains de L'Institut Paris Region : zone climatique locale et classe d'aléa.",
+   "champs": null,
+   "licence": "Licence Ouverte 2.0 (Etalab)",
+   "code_licence": "LO2",
+   "url_licence": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+   "attribution": "L'Institut Paris Region",
+   "sources": [
+    {
+     "id": "ipr_icu_lcz",
+     "producteur": "L'Institut Paris Region",
+     "jeu": "Îlots de chaleur urbains : zones climatiques locales (LCZ), aléas et vulnérabilités",
+     "url": "https://data.iledefrance.fr/explore/dataset/ilots-de-chaleur-urbains-icu-classification-des-imu-en-zone-climatique-locale-lc/",
+     "millesime": "Mise à jour sur le portail : 2026-11-30",
+     "date_telechargement": "2026-11-30"
+    }
+   ],
+   "nb_objets": 1248,
+   "octets": 620334,
+   "sha256": "81431c25e22dbcb6e85bd36c1d2bb3328833b676e3949b21af5a60a454fbacbc",
+   "fictif": false,
+   "mention": "Projet personnel – démonstration"
+  },
+  {
+   "id": "quartiers_espaces_verts_chaleur",
+   "fichier": "couches/quartiers_espaces_verts_chaleur.geojson",
+   "theme": "Espaces verts",
+   "titre": "Quartiers : manque d'espaces verts et exposition à la chaleur",
+   "description": "Typologie des quartiers (cas d'usage 3) : chaque axe est comparé à la moyenne communale.",
+   "champs": null,
+   "licence": "Open Database License (ODbL) 1.0",
+   "code_licence": "ODBL",
+   "url_licence": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "attribution": "L'Institut Paris Region, INSEE, © les contributeurs d'OpenStreetMap ; calcul du projet",
+   "sources": [
+    {
+     "id": "ipr_espaces_verts_publics",
+     "producteur": "L'Institut Paris Region",
+     "jeu": "Espaces verts et boisés surfaciques ouverts au public",
+     "url": "https://data.iledefrance.fr/explore/dataset/espaces-verts-et-boises-surfaciques-ouverts-ou-en-projets-douverture-au-public/",
+     "millesime": "Mise à jour sur le portail : 2026-11-30",
+     "date_telechargement": "2026-11-30"
+    },
+    {
+     "id": "ipr_icu_lcz",
+     "producteur": "L'Institut Paris Region",
+     "jeu": "Îlots de chaleur urbains : zones climatiques locales (LCZ), aléas et vulnérabilités",
+     "url": "https://data.iledefrance.fr/explore/dataset/ilots-de-chaleur-urbains-icu-classification-des-imu-en-zone-climatique-locale-lc/",
+     "millesime": "Mise à jour sur le portail : 2026-11-30",
+     "date_telechargement": "2026-11-30"
+    },
+    {
+     "id": "insee_rp2023_iris_population",
+     "producteur": "INSEE",
+     "jeu": "Recensement 2023 : population par IRIS",
+     "url": "https://www.insee.fr/fr/statistiques/fichier/9054332/base_ic_population_2023_xlsx.zip",
+     "millesime": "Recensement 2023 (géographie au 1er janvier 2025)",
+     "date_telechargement": "2026-11-30"
+    },
+    {
+     "id": "osm_reseau_pieton",
+     "producteur": "OpenStreetMap (Overpass API)",
+     "jeu": "Réseau piéton routable (osmnx, network_type=walk)",
+     "url": "https://overpass-api.de/api/interpreter (osmnx graph_from_polygon, network_type=walk)",
+     "millesime": "Extraction OSM du 2026-11-30",
+     "date_telechargement": "2026-11-30"
+    }
+   ],
+   "nb_objets": 14,
+   "octets": 17411,
+   "sha256": "a02e1f66704071660586ab97aa00bd82c4446b4a573f953ac776847cd352a3bc",
+   "fictif": false,
+   "mention": "Projet personnel – démonstration"
+  },
+  {
+   "id": "equipements_sportifs_libres",
+   "fichier": "couches/equipements_sportifs_libres.geojson",
+   "theme": "Équipements",
+   "titre": "Équipements sportifs en accès libre",
+   "description": "City-stades, terrains, aires de fitness, skatepark, parcours et murs en accès libre (cas d'usage 4).",
+   "champs": null,
+   "licence": "Licence Ouverte 2.0 (Etalab)",
+   "code_licence": "LO2",
+   "url_licence": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+   "attribution": "Ministère chargé des Sports",
+   "sources": [
+    {
+     "id": "dataes_equipements_sportifs",
+     "producteur": "Ministère chargé des Sports",
+     "jeu": "Équipements sportifs et lieux de pratique (Data ES)",
+     "url": "https://data.education.gouv.fr/explore/dataset/data-es-recensement-des-equipements-sportifs-et-lieux-de-pratique-complet/",
+     "millesime": "Mise à jour sur le portail : 2026-11-29",
+     "date_telechargement": "2026-11-30"
+    }
+   ],
+   "nb_objets": 43,
+   "octets": 12407,
+   "sha256": "b70f484da3977348aeb97f152722448239a38a3760d8262a51c4c468689a21bb",
+   "fictif": false,
+   "mention": "Projet personnel – démonstration"
+  },
+  {
+   "id": "sport_iris",
+   "fichier": "couches/sport_iris.geojson",
+   "theme": "Équipements",
+   "titre": "Desserte sportive des 6-17 ans et pauvreté par IRIS",
+   "description": "Part des 6-17 ans à 500 m à pied d'un équipement en accès libre et taux de pauvreté ; classe bivariée en terciles (« p-a » : tercile de pauvreté, tercile d'accès, 1 = le meilleur accès).",
+   "champs": null,
+   "licence": "Open Database License (ODbL) 1.0",
+   "code_licence": "ODBL",
+   "url_licence": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "attribution": "Ministère des Sports, INSEE, ANCT, IGN, © les contributeurs d'OpenStreetMap ; calcul du projet",
+   "sources": [
+    {
+     "id": "dataes_equipements_sportifs",
+     "producteur": "Ministère chargé des Sports",
+     "jeu": "Équipements sportifs et lieux de pratique (Data ES)",
+     "url": "https://data.education.gouv.fr/explore/dataset/data-es-recensement-des-equipements-sportifs-et-lieux-de-pratique-complet/",
+     "millesime": "Mise à jour sur le portail : 2026-11-29",
+     "date_telechargement": "2026-11-30"
+    },
+    {
+     "id": "insee_rp2023_iris_population",
+     "producteur": "INSEE",
+     "jeu": "Recensement 2023 : population par IRIS",
+     "url": "https://www.insee.fr/fr/statistiques/fichier/9054332/base_ic_population_2023_xlsx.zip",
+     "millesime": "Recensement 2023 (géographie au 1er janvier 2025)",
+     "date_telechargement": "2026-11-30"
+    },
+    {
+     "id": "insee_filosofi2019_carreaux200m",
+     "producteur": "INSEE",
+     "jeu": "Revenus et population au carreau de 200 m (Filosofi 2019)",
+     "url": "https://www.insee.fr/fr/statistiques/fichier/7655475/Filosofi2019_carreaux_200m_gpkg.zip",
+     "millesime": "Revenus 2019 (Filosofi), carreaux de 200 m",
+     "date_telechargement": "2026-11-30"
+    },
+    {
+     "id": "anct_qpv_2024",
+     "producteur": "ANCT",
+     "jeu": "Quartiers prioritaires de la politique de la ville 2024",
+     "url": "https://static.data.gouv.fr/resources/quartiers-prioritaires-de-la-politique-de-la-ville-qpv/20260115-205144/qpv-2024-gpkg.zip",
+     "millesime": "Géographie prioritaire 2024",
+     "date_telechargement": "2026-11-30"
+    },
+    {
+     "id": "ign_iris_ge",
+     "producteur": "IGN",
+     "jeu": "Contours IRIS (IRIS GE)",
+     "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&REQUEST=GetCapabilities  (couche STATISTICALUNITS.IRISGE:iris_ge)",
+     "millesime": "Édition en cours (flux LATEST)",
+     "date_telechargement": "2026-11-30"
+    },
+    {
+     "id": "osm_reseau_pieton",
+     "producteur": "OpenStreetMap (Overpass API)",
+     "jeu": "Réseau piéton routable (osmnx, network_type=walk)",
+     "url": "https://overpass-api.de/api/interpreter (osmnx graph_from_polygon, network_type=walk)",
+     "millesime": "Extraction OSM du 2026-11-30",
+     "date_telechargement": "2026-11-30"
+    }
+   ],
+   "nb_objets": 41,
+   "octets": 50829,
+   "sha256": "16d6ad49de77eeb1a0365211f2f88e972098abcacfb15cb7b2ceea3c2dbfa986",
+   "fictif": false,
+   "mention": "Projet personnel – démonstration"
+  },
+  {
+   "id": "voirie_priorite_troncons_DONNEES_FICTIVES",
+   "fichier": "couches/voirie_priorite_troncons_DONNEES_FICTIVES.geojson",
+   "theme": "Voirie",
+   "titre": "Priorités de travaux de voirie par tronçon – DONNÉES FICTIVES – démonstration",
+   "description": "État de chaussée, interventions et coûts SIMULÉS (graine 93048) sur les tronçons réels de la Ville. Seule la méthode de priorisation est démontrée (cas d'usage 1).",
+   "champs": null,
+   "licence": "Licence Ouverte 2.0 (Etalab)",
+   "code_licence": "LO2",
+   "url_licence": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+   "attribution": "Géométries : Ville de Montreuil d'après APUR ; attributs simulés par le projet",
+   "sources": [
+    {
+     "id": "montreuil_troncons_voie",
+     "producteur": "Ville de Montreuil (d'après APUR)",
+     "jeu": "Tronçons de voie de Montreuil",
+     "url": "https://data.montreuil.fr/explore/dataset/troncons-de-voie/",
+     "millesime": "Mise à jour sur le portail : 2019-07-02",
+     "date_telechargement": "2026-11-30"
+    }
+   ],
+   "nb_objets": 1637,
+   "octets": 928143,
+   "sha256": "20fbdbefe42c2f2fbc455ef14b8b36fb942528ce65cd3f973134ccb7864166bc",
+   "fictif": true,
+   "mention": "DONNÉES FICTIVES – démonstration – Projet personnel – démonstration"
+  },
+  {
+   "id": "accidents_pietons_cyclistes",
+   "fichier": "opendata/accidents_pietons_cyclistes_montreuil_2021_2025.geojson",
+   "theme": "Vélo",
+   "titre": "Accidents corporels impliquant un piéton ou un cycliste, 2021-2025",
+   "description": "Jeu open data publié par le projet (cas d'usage 5) ; réutilisé tel quel par les pages web.",
+   "champs": null,
+   "licence": "Licence Ouverte 2.0 (Etalab)",
+   "code_licence": "LO2",
+   "url_licence": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+   "attribution": "ONISR (BAAC), mise en forme du projet",
+   "sources": [
+    {
+     "id": "baac_accidents",
+     "producteur": "Ministère de l'Intérieur (ONISR)",
+     "jeu": "Accidents corporels de la circulation (BAAC) 2021-2025",
+     "url": "https://static.data.gouv.fr/resources/bases-de-donnees-annuelles-des-accidents-corporels-de-la-circulation-routiere-annees-de-2005-a-2020/20221024-113743/carcteristiques-2021.csv; https://static.data.gouv.fr/resources/bases-de-donnees-annuelles-des-accidents-corporels-de-la-circulation-routiere-annees-de-2005-a-2020/20221024-113901/lieux-2021.csv … (20 fichiers, voir data/raw/baac_accidents)",
+     "millesime": "Accidents 2021-2025",
+     "date_telechargement": "2026-11-30"
+    }
+   ],
+   "nb_objets": 296,
+   "octets": 165416,
+   "sha256": "448a0903691dd4128bd859a1124737cc947ccc660bd79ab4d53c8ac544d6571c",
+   "fictif": false,
+   "mention": "Projet personnel – démonstration"
+  }
+ ]
+}

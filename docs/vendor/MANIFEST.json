@@ -1,0 +1,93 @@
+[
+  {
+    "paquet": "maplibre-gl@5.24.1",
+    "source": "https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.js",
+    "fichier": "maplibre-gl/maplibre-gl.js",
+    "octets": 1058059,
+    "sha256": "qcniqjbU1bY7Ex8nwScvGiiIPu7MDt3R4Nv65AM7x8k="
+  },
+  {
+    "paquet": "maplibre-gl@5.24.1",
+    "source": "https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.css",
+    "fichier": "maplibre-gl/maplibre-gl.css",
+    "octets": 70024,
+    "sha256": "qx5w1Z7EBGW65+cDDaLzzPKBM/1QLmK9WY7vut/XpzI="
+  },
+  {
+    "paquet": "maplibre-gl@5.24.1",
+    "source": "https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/LICENSE.txt",
+    "fichier": "maplibre-gl/LICENSE.txt",
+    "octets": 5984,
+    "sha256": "7l/AWgZ36vaWAdLH2w2ezWzCfDq8HQczvJ7TRwfPjvI="
+  },
+  {
+    "paquet": "echarts@5.6.0",
+    "source": "https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js",
+    "fichier": "echarts/echarts.min.js",
+    "octets": 1034102,
+    "sha256": "v0oiNSTkC3fDBL7GfhIiz1UfFIgM9Cxp3ARlWOEcB7E="
+  },
+  {
+    "paquet": "echarts@5.6.0",
+    "source": "https://cdn.jsdelivr.net/npm/echarts@5.6.0/LICENSE",
+    "fichier": "echarts/LICENSE",
+    "octets": 11990,
+    "sha256": "Y0KTg1tDpt0glPo5GCo9mmucpDt/25rDVOgDevKjCTo="
+  },
+  {
+    "paquet": "echarts@5.6.0",
+    "source": "https://cdn.jsdelivr.net/npm/echarts@5.6.0/NOTICE",
+    "fichier": "echarts/NOTICE",
+    "octets": 168,
+    "sha256": "+pmsOvhZ0OExZpBtxTpzrTSgiJjaforoNAcnVJbp4ww="
+  },
+  {
+    "paquet": "@fontsource-variable/nunito-sans@5.3.0",
+    "source": "https://cdn.jsdelivr.net/npm/@fontsource-variable/nunito-sans@5.3.0/files/nunito-sans-latin-wght-normal.woff2",
+    "fichier": "polices/nunito-sans-latin-wght-normal.woff2",
+    "octets": 31076,
+    "sha256": "KeOJBJaESp6oGXXFJ3HFh8hytOsxcCZCLRmVuI0htX0="
+  },
+  {
+    "paquet": "@fontsource-variable/nunito-sans@5.3.0",
+    "source": "https://cdn.jsdelivr.net/npm/@fontsource-variable/nunito-sans@5.3.0/files/nunito-sans-latin-wght-italic.woff2",
+    "fichier": "polices/nunito-sans-latin-wght-italic.woff2",
+    "octets": 33080,
+    "sha256": "iQTZU3JrQ97RoWv9QzmDJdI4LdUHgMEPGNBI4Oc/hKg="
+  },
+  {
+    "paquet": "@fontsource-variable/nunito-sans@5.3.0",
+    "source": "https://cdn.jsdelivr.net/npm/@fontsource-variable/nunito-sans@5.3.0/LICENSE",
+    "fichier": "polices/LICENSE-nunito-sans.txt",
+    "octets": 4526,
+    "sha256": "ZjLmxF/MGMwDkJoKU9hOl3UYXgYgP/gNY2fPk5Wbkag="
+  },
+  {
+    "paquet": "@fontsource/noto-serif@5.3.0",
+    "source": "https://cdn.jsdelivr.net/npm/@fontsource/noto-serif@5.3.0/files/noto-serif-latin-400-normal.woff2",
+    "fichier": "polices/noto-serif-latin-400-normal.woff2",
+    "octets": 14400,
+    "sha256": "TAy+PuxQ0mB1TWgcF+4q9JpD1/2TzkKHf2ZfyxqIm4c="
+  },
+  {
+    "paquet": "@fontsource/noto-serif@5.3.0",
+    "source": "https://cdn.jsdelivr.net/npm/@fontsource/noto-serif@5.3.0/files/noto-serif-latin-700-normal.woff2",
+    "fichier": "polices/noto-serif-latin-700-normal.woff2",
+    "octets": 15232,
+    "sha256": "DQtEB2DJPm/sRArUONEM6mxwNnoPXs/PoVzvCoXGcJM="
+  },
+  {
+    "paquet": "@fontsource/noto-serif@5.3.0",
+    "source": "https://cdn.jsdelivr.net/npm/@fontsource/noto-serif@5.3.0/files/noto-serif-latin-400-italic.woff2",
+    "fichier": "polices/noto-serif-latin-400-italic.woff2",
+    "octets": 15664,
+    "sha256": "pzhvdy3iW2KjpEn6XZ8+CZFrZc9qbfxS9aEDwnb+4Vc="
+  },
+  {
+    "paquet": "@fontsource/noto-serif@5.3.0",
+    "source": "https://cdn.jsdelivr.net/npm/@fontsource/noto-serif@5.3.0/LICENSE",
+    "fichier": "polices/LICENSE-noto-serif.txt",
+    "octets": 4519,
+    "sha256": "RdVFRpEiNIuRa/pNNi9pHD9/OvcWn9RvkghFyul5I98="
+  }
+]

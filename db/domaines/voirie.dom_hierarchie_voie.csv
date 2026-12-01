@@ -1,0 +1,5 @@
+code;libelle;description;ordre;couleur
+AUT;Autoroute;Niveau 2, rattaché à la classe VAR;1;#4D4D4D
+VCA;Voie à caractère autoroutier sur un linéaire limité à l'intérieur d'une commune;Niveau 2, rattaché à la classe VAR;2;#6E6E6E
+VSS;Voie structurante secondaire;Niveau 2, rattaché à la classe VSS;3;#B3123C
+VLQ;Voie locale de quartier circulée publique;Niveau 2, rattaché à la classe VL;4;#9E9E9E

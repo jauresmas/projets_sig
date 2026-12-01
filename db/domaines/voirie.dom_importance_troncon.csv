@@ -1,0 +1,7 @@
+code;libelle;description;ordre;couleur
+1;Importance 1;Réseau le plus structurant (liaisons d'intérêt national);1;
+2;Importance 2;Liaisons entre grands pôles régionaux;2;
+3;Importance 3;Liaisons d'intérêt départemental et grands axes urbains;3;
+4;Importance 4;Liaisons intercommunales et axes urbains secondaires;4;
+5;Importance 5;Desserte locale;5;
+6;Importance 6;Chemins, sentiers et voies non carrossables;6;

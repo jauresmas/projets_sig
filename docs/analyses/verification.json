@@ -1,0 +1,409 @@
+{
+  "titre": "Vérification indépendante des analyses (Phase 4)",
+  "mention": "Projet personnel – démonstration",
+  "date": "2026-12-01T18:52:00",
+  "reussis": 42,
+  "total": 42,
+  "controles": [
+    {
+      "cas": "population",
+      "controle": "population totale répartie = population INSEE des 41 IRIS",
+      "attendu": 111934,
+      "obtenu": 111934,
+      "tolerance": 1,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "cas": "population",
+      "controle": "écart maximal par IRIS (habitants, arrondi de stockage au centième)",
+      "attendu": 0.0,
+      "obtenu": 0.018,
+      "tolerance": 0.5,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "cas": "population",
+      "controle": "chiffre clé population_estimee",
+      "attendu": 111934,
+      "obtenu": 111934,
+      "tolerance": 1,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "cas": "voirie",
+      "controle": "linéaire total recalculé sur les géométries (km)",
+      "attendu": 152.2,
+      "obtenu": 152.2,
+      "tolerance": 0.1,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "cas": "voirie",
+      "controle": "chiffre clé lineaire_total_km",
+      "attendu": 152.2,
+      "obtenu": 152.2,
+      "tolerance": 0.05,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "cas": "voirie (fictif)",
+      "controle": "enjeu recalculé, lignes différentes",
+      "attendu": 0,
+      "obtenu": 0,
+      "tolerance": 0.0,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "cas": "voirie (fictif)",
+      "controle": "score recalculé, lignes différentes",
+      "attendu": 0,
+      "obtenu": 0,
+      "tolerance": 0.0,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "cas": "voirie (fictif)",
+      "controle": "classe de priorité recalculée, lignes différentes",
+      "attendu": 0,
+      "obtenu": 0,
+      "tolerance": 0.0,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "cas": "voirie (fictif)",
+      "controle": "accidents à 20 m recomptés (jointure spatiale), lignes différentes",
+      "attendu": 0,
+      "obtenu": 0,
+      "tolerance": 0.0,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "cas": "voirie (fictif)",
+      "controle": "lignes sans la mention DONNÉES FICTIVES",
+      "attendu": 0,
+      "obtenu": 0,
+      "tolerance": 0.0,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "cas": "voirie (fictif)",
+      "controle": "chiffre clé p1_km",
+      "attendu": 3.2,
+      "obtenu": 3.2,
+      "tolerance": 0.05,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "cas": "vélo",
+      "controle": "réseaux continus recomptés (union de tampons de 0,5 m)",
+      "attendu": 59,
+      "obtenu": 59,
+      "tolerance": 0.0,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "cas": "vélo",
+      "controle": "longueur du plus grand réseau recalculée (km)",
+      "attendu": 24.66,
+      "obtenu": 24.66,
+      "tolerance": 0.02,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "cas": "vélo",
+      "controle": "chiffre clé km_structurant",
+      "attendu": 53.3,
+      "obtenu": 53.3,
+      "tolerance": 0.05,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "cas": "vélo",
+      "controle": "écart des chaînons manquants recalculé, écart maximal (m)",
+      "attendu": 0.0,
+      "obtenu": 0.05,
+      "tolerance": 0.5,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "cas": "vélo",
+      "controle": "accidents piéton ou vélo recomptés dans la commune",
+      "attendu": 296,
+      "obtenu": 296,
+      "tolerance": 0.0,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "cas": "vélo",
+      "controle": "dont avec piéton",
+      "attendu": 191,
+      "obtenu": 191,
+      "tolerance": 0.0,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "cas": "vélo",
+      "controle": "dont avec vélo",
+      "attendu": 111,
+      "obtenu": 111,
+      "tolerance": 0.0,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "cas": "vélo",
+      "controle": "chiffre clé accidents_mode_actif",
+      "attendu": 296,
+      "obtenu": 296,
+      "tolerance": 0.0,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "cas": "espaces verts",
+      "controle": "distances à pied recalculées (NetworkX) sur 400 bâtiments, part à 1 m près",
+      "attendu": 100.0,
+      "obtenu": 100.0,
+      "tolerance": 1.0,
+      "ok": true,
+      "detail": "écart médian 0.26 m, max 0.60 m, 0 désaccord(s) sur l'atteignabilité"
+    },
+    {
+      "cas": "espaces verts",
+      "controle": "chiffre clé part_acces_300m",
+      "attendu": 71.4,
+      "obtenu": 71.4,
+      "tolerance": 0.05,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "cas": "sport",
+      "controle": "équipements retenus",
+      "attendu": 43,
+      "obtenu": 43,
+      "tolerance": 0.0,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "cas": "sport",
+      "controle": "distances à pied recalculées (NetworkX) sur 400 bâtiments, part à 1 m près",
+      "attendu": 100.0,
+      "obtenu": 100.0,
+      "tolerance": 1.0,
+      "ok": true,
+      "detail": "écart médian 0.26 m, max 0.50 m, 0 désaccord(s) sur l'atteignabilité"
+    },
+    {
+      "cas": "sport",
+      "controle": "chiffre clé part_6_17_acces_500m",
+      "attendu": 51.5,
+      "obtenu": 51.5,
+      "tolerance": 0.05,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "cas": "sport",
+      "controle": "part des 6-17 ans desservis par IRIS, écart maximal (points)",
+      "attendu": 0.0,
+      "obtenu": 0.049,
+      "tolerance": 0.051,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "cas": "sport",
+      "controle": "taux de pauvreté par IRIS, écart maximal (points)",
+      "attendu": 0.0,
+      "obtenu": 0.05,
+      "tolerance": 0.051,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "cas": "sport",
+      "controle": "ρ de Spearman pauvreté × desserte (rangs NumPy vs SciPy)",
+      "attendu": 0.357,
+      "obtenu": 0.357,
+      "tolerance": 0.001,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "cas": "sport",
+      "controle": "chiffre clé spearman_pauvrete_acces",
+      "attendu": 0.357,
+      "obtenu": 0.358,
+      "tolerance": 0.002,
+      "ok": true,
+      "detail": "p = 0.0221, n = 41"
+    },
+    {
+      "cas": "open data",
+      "controle": "accidents_pietons_cyclistes_montreuil_2021_2025.csv : taille et empreinte SHA-256 du datapackage",
+      "attendu": [
+        45884,
+        "sha256:44352f4d438cd7b57f24818825f11badeeddd061dfc328bc41cea2b34a3adafb"
+      ],
+      "obtenu": [
+        45884,
+        "sha256:44352f4d438cd7b57f24818825f11badeeddd061dfc328bc41cea2b34a3adafb"
+      ],
+      "tolerance": 0.0,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "cas": "open data",
+      "controle": "accidents_pietons_cyclistes_montreuil_2021_2025.geojson : taille et empreinte SHA-256 du datapackage",
+      "attendu": [
+        165416,
+        "sha256:448a0903691dd4128bd859a1124737cc947ccc660bd79ab4d53c8ac544d6571c"
+      ],
+      "obtenu": [
+        165416,
+        "sha256:448a0903691dd4128bd859a1124737cc947ccc660bd79ab4d53c8ac544d6571c"
+      ],
+      "tolerance": 0.0,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "cas": "open data",
+      "controle": "GeoJSON : FeatureCollection sans membre crs (RFC 7946)",
+      "attendu": [
+        true,
+        false
+      ],
+      "obtenu": [
+        true,
+        false
+      ],
+      "tolerance": 0.0,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "cas": "open data",
+      "controle": "GeoJSON : nombre d'entités = vue de publication",
+      "attendu": 296,
+      "obtenu": 296,
+      "tolerance": 0.0,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "cas": "open data",
+      "controle": "GeoJSON : identifiants uniques",
+      "attendu": 296,
+      "obtenu": 296,
+      "tolerance": 0.0,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "cas": "open data",
+      "controle": "GeoJSON : points dans la commune (WGS84 → Lambert-93, 1 m de tolérance)",
+      "attendu": 296,
+      "obtenu": 296,
+      "tolerance": 0.0,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "cas": "open data",
+      "controle": "GeoJSON : 6 décimales au plus",
+      "attendu": true,
+      "obtenu": true,
+      "tolerance": 0.0,
+      "ok": true,
+      "detail": "6 décimales"
+    },
+    {
+      "cas": "open data",
+      "controle": "CSV conforme à schema.json (erreurs)",
+      "attendu": 0,
+      "obtenu": 0,
+      "tolerance": 0.0,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "cas": "open data",
+      "controle": "CSV : nombre de lignes = vue de publication",
+      "attendu": 296,
+      "obtenu": 296,
+      "tolerance": 0.0,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "cas": "open data",
+      "controle": "aucun attribut sous ODbL publié",
+      "attendu": false,
+      "obtenu": false,
+      "tolerance": 0.0,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "cas": "open data",
+      "controle": "fiche ISO 19139 : éléments obligatoires INSPIRE manquants",
+      "attendu": [],
+      "obtenu": [],
+      "tolerance": 0.0,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "cas": "open data",
+      "controle": "fiche ISO 19139 : licence déclarée",
+      "attendu": [
+        "https://www.etalab.gouv.fr/licence-ouverte-open-licence/"
+      ],
+      "obtenu": [
+        "https://www.etalab.gouv.fr/licence-ouverte-open-licence/"
+      ],
+      "tolerance": 0.0,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "cas": "fictif",
+      "controle": "lignes sans mention dans les 4 tables *_fictif",
+      "attendu": 0,
+      "obtenu": 0,
+      "tolerance": 0.0,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "cas": "fictif",
+      "controle": "chiffres clés : étiquette fictive cohérente avec la source",
+      "attendu": [],
+      "obtenu": [],
+      "tolerance": 0.0,
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

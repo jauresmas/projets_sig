@@ -1,0 +1,6 @@
+code;libelle;description;ordre;couleur
+ENTRETIEN;Entretien courant;Bouchage de nids-de-poule, pontage de fissures;1;
+REFECTION;Réfection de la couche de roulement;Rabotage et nouvel enrobé;2;
+RECONSTRUCTION;Reconstruction de chaussée;Reprise du corps de chaussée;3;
+TROTTOIR;Réfection de trottoir;;4;
+MARQUAGE;Reprise du marquage au sol;;5;

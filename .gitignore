@@ -1,0 +1,37 @@
+# Références internes (captures, JSON Esri, gabarits) : jamais publiées
+references/
+
+# Secrets et environnement local
+.env
+*.pgpass
+pgpass.conf
+
+# Environnement Python et caches
+.venv/
+.cache/
+__pycache__/
+*.pyc
+
+# Données lourdes (reconstruites par les scripts)
+data/raw/
+data/interim/
+*.gpkg-wal
+*.gpkg-shm
+
+# QGIS
+*.qgz~
+*.qgs~
+.qgis_auth.db
+
+# Système
+Thumbs.db
+desktop.ini
+
+# Rendus intermédiaires (reconstruits par scripts/05_rendus)
+cartes/exports/
+
+# Éditeurs et journaux locaux
+.vscode/
+.idea/
+*.log
+.DS_Store

@@ -1,0 +1,1777 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="400.05mm" height="224.367mm"
+ viewBox="0 0 1134 636"
+ xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"  version="1.2" baseProfile="tiny">
+<title>Modèle QGIS – zone de desserte à pied (Projet personnel – démonstration)</title>
+<desc>Generated with Qt</desc>
+<defs>
+<radialGradient gradientUnits="userSpaceOnUse" cx="11.727" cy="30.0082" r="13.875" fx="11.727" fy="30.0082" id="gradient1">
+    <stop offset="0" stop-color="#9a9c96" stop-opacity="1" />
+    <stop offset="1" stop-color="#eff0ef" stop-opacity="1" />
+</radialGradient>
+<linearGradient gradientUnits="userSpaceOnUse" x1="20.5" y1="30.5" x2="3.5" y2="30.5" id="gradient2">
+    <stop offset="0" stop-color="#ff0000" stop-opacity="1" />
+    <stop offset="0.5" stop-color="#ffffff" stop-opacity="1" />
+    <stop offset="1" stop-color="#ffffff" stop-opacity="1" />
+</linearGradient>
+</defs>
+<g fill="none" stroke="black" stroke-width="1" fill-rule="evenodd" stroke-linecap="square" stroke-linejoin="bevel" >
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,208)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="#f0e68c" fill-opacity="0.352941" stroke="#dad17f" stroke-opacity="0.352941" stroke-dasharray="1,2" stroke-dashoffset="0" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,208)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<rect vector-effect="non-scaling-stroke" x="-170" y="-100" width="340" height="200"/>
+</g>
+
+<g fill="#f0e68c" fill-opacity="0.352941" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,208)"
+font-family="MS Shell Dlg 2" font-size="14" font-weight="700" font-style="normal" 
+>
+<text fill="#000000" fill-opacity="1" stroke="none" xml:space="preserve" x="-71" y="-82" font-family="MS Shell Dlg 2" font-size="14" font-weight="700" font-style="normal" 
+ >Analyse de réseau</text>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,208)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,208)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<image x="648" y="289" width="18" height="18" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAACXBIWXMAABJ0AAASdAHeZh94AAAAT0lEQVQ4jWNgGAWjYBTgAYxofDYGBoZwqPgyBgYGJgL8P7gMimNgYLgNFVeCasTHXwLTyIRm0H80wwnxcXqNhYGBIQLKXgGl8fHhXhvGAABFXA8G/ilixwAAAABJRU5ErkJggg==" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,208)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,208)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<image x="648" y="109" width="18" height="18" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAACXBIWXMAABJ0AAASdAHeZh94AAAA9ElEQVQ4jd3SvUtDMRQF8F+tX4Pg4qi8ItpF0LW6KgW7dNY/1C5OYt0cnWoVxVmouPlRhxcxjXlFRz0QuDnhnJx7E/4Kar8V1Cv4JpYwSvgGVvCYCmYzJpvYwmLY30UmLbxgjGGVUS2k2MZp4Dq+2myhF+o23nGbMxqHNPMRd4LDUPcifi4km4oCR1iuWMdYTUW5YY/wjC6ukrM2+nhIRTNTkl1X8NmvkUvUUA72LHM2xIEy9cTXSI0K7JocbEf5CIOwH2AfT7FZ2lodr4lJHxeh/sRbqs31u4EdLOAc91HavXDRJW4y2m9oYi3DF1j/icE/wgdbsCk1rvlAnwAAAABJRU5ErkJggg==" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,208)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,227,-2)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<image x="487" y="33" width="380" height="10" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXwAAAAKCAYAAAC36+WiAAAACXBIWXMAABJ0AAASdAHeZh94AAABCUlEQVRoge3avS4EURgG4MdKbEQiOrI6iZgoRKVyD1QuQdySW3ELKpuIQjQK2Q7RIPFTnF1GMmHDyEq8TzPvmfmKr/pmcs4QERH/1tKkG4iIiLFtYWOcwula7mAdO1hAF7d4aru7iIhoRYVt9DDA3WfFU7W8jxs8DtddZfAftt9jRES0ZLeWr3CPflNhp5YvlWE/P1w/4Ln2vEpOTk5O/pN5eXjtKS+ANQ06TTdrVrD4RU1ERExG5X3Yjwyw2VRc39I5wLXyZT9yjtM2u4uIiFaNtnRmcYETH+f4m/qhbV85oJ3DKo5xhpdfazMiIn6qUrbjZ3DkGz/aZBsnIuLvq7Cn/GQTERFRvAL2ZzNeZb2UrAAAAABJRU5ErkJggg==" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,227,-2)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,227,-2)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<image x="487" y="33" width="380" height="170" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXwAAACqCAYAAACu9/RMAAAACXBIWXMAABJ0AAASdAHeZh94AAAGsklEQVR4nO3dW5NcZRUG4DWTMUcy5AAkHBOMpIxCAQIKJDEmIeZgIP4Kf5P+BG+t0j/hnTeoVVappRYGMYeRMIEi8aK7ipU4U8PE6bW6ez/P1Tt7drreqz2dtb/97QgAButwdwEAtt62lBcj4jsRcS0i9kXEjoi4FRFfNvQCYIstpPyziLgZEZ+Pf94Rowv/L6pLAbD1FlP+a4wu9svjn+9GxI3yRgBMxOIGvz8dEYfG+Uo6fmQydQCYlHzBPxqjMc7tdOznEfHPcf5NOn4g5VMTaQbAlso3bX8Xoxu0eyLipYj4bUR8GBH31/h3H6W8EhGr4/zjiPjT1tcEYFIObXzKmnanfDXlhYdPBGB+LKV8LeUd1UUA6HE55cfaWgBQ6r2Ud7W1AKDUxe4CANS7uvEpAMyDfMP3h20tACiVH/J6va0FAKXylg7H2loAzKCN9tKZNn9JOT/k9WR1EQB6nEx5Z1sLAEpd6i4AQL1z3QUAqLGc8om2FgBTYNZu2m5W3tv/Xsr7q4sA0ONMdwEA6rnJCzAQeRnnq20tACZs3mf4X8dqynnm/6hv/QJgxrzTXQCAeh90FwCgRh59vdnWAuD/sK27wIy4n/JCRKyM8xMRcae+DgDVTnUXAKDe+e4CANTYm/LRrhIA67EOf+uspLyvrQUAba51FwCgxkLKr7S1AAbPSGfy8pLOvIRzT3URAHpc6C4AQD379gAMxKF1MgBzzLd9gAEy5wcYiLyS51hbC2AuWJY53T5NeXfKCw+fCMB88vQuwAB58TrwtRjpzL784vW9654FwFyxJz/AAJ3sLgBAjSdTfrqtBTA1zPDn18cpv9DWAoA2l7oLAFBjZ8rH21oA5Yx0hmc15aWUt1UXAaDHle4CANTz7l2YQ0Y6rCW/e3d7WwsAShn1AAyQjdpghhnpsBl5o7YdbS0AKHW5uwAA9V7rLgBszEiHrXAz5V1tLQAodbG7AAD1vtddAPiKkQ6T9K+U97S1AKDUhe4CANR7o7sADJGRDh2up/xYWwsASr3XXQCAem91F4B55i1HTJOFiFgZ5+WIuNvYBYAi57oLAFDvB90FYB4Y6TAL7kXEf8b58TDqARiEs90FAKj3dncBAGocTnl/WwsASp3pLgBAvXe7CwBQ46mUD7a1AKDU6e4CANQ71V0AgBpPrJMBmGO+7QMMkDk/wEDklTxPrXsWzDivOISIT1L+VlsLANp4ehdgIPL+PIfaWsAWMdKB9d1I+ZttLQBo86PuAgDU2Jfy020tYJOMdGDzbqb8QlsLANqc6y4AQI3llJ9pawHrMNKBrXM75efaWgDQ5nx3AQBq7E3ZN3/aGOnA5K2kfLitBQBtLnQXAKDGnpSfb2vBYBjpQJ9PU7YPP8AAXewuAECNXSkfaWvB3DHSgenzWcoH2loA0OZSdwEAauxM+cW2FswsIx2YHaspL697FgBz60p3AQBqbE/5WFsLpp6RDsy+z1Pe3dYCgDY/6S4AQI1vpHy8rQVTw0gH5tcXKS+tkwGYY1e7CwBQ743uAtQx0oFhu57y/rYWAJQ6010AgHou/gADkcc7Xr84J8zwgbXcSNnrFwEGyNO7AAORn9490daCR2KkA2xGfnr3Xso7qosA0ONydwEA6r3VXYC1besuAMydhYhYGeeDEfFZYxcAipzuLgBAvbPdBQCo8XjKR9paDJhlmUCVWykfaGsBQJv3uwsAUCOvFny5rcUAGOkA3b5MeTXlXdVFAOhxsbsAAPXe7i4AQI3DKdufH2Ag3u0uAEC9S90FAKixM+VX21rMCMsygVmWl3HeTtmcH2AgzPkBBuiD7gIA1Mija2/jAhiIZ1N+rq1FEzdtgSH5e8r5YS6vewUYCFs0AwyQFT4AA5HX8J9oazEBZvgAD7qe8r2Un334RADmU17SubetBQClzncXAKDeT7sLAFDPN3+Agcizfds4AAxEXtVzvK1FYlkmwGTkbRwWUv5udREAeryU8mttLQAodTTl7z/iZxyKB/+IrMtIB6DPn1P+W8onN/EZz0TE2YjYvdGJtgQFmA4rKa9GxJ1xPhtf/WFYjIj76byDEXEpIj6K0f7+n8SD7/l9gAs+wPS5k/KNiLg7zu9HxB/G+cWI+EdE7IuI7RGxFBHPR8QrEfHhWh9qpAMw3W6l/KuUl2O0+md3RLw+PrYtIr4dEW+u9UELax0EYCa8ExEvR8TNiPhifGwxRv8j+PXDJy/V9QJgi/0xRqt0IkY3b38Zozn+mlzwAWbXwYj4OCJ+H6Obuf/urQPApHhqF4D/9V8yLoLtxPECLgAAAABJRU5ErkJggg==" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,227,-2)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,227,-2)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<image x="267" y="253" width="95" height="10" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAF8AAAAKCAYAAADSD4KxAAAACXBIWXMAABJ0AAASdAHeZh94AAAAs0lEQVRIie3VwQoBQRzH8Q8ODi7KgXJWeBlvIa/kmdyUHJx4ARwpcdjdGrWtVlka+z39Z/pN/fpOzVDzUwy+XSBCcp22grmJKWbooo0zbh+vFi+FThtBcI4Trum6nR5YVtU0QgqdNoPgIQgNccEe4yBTz+XmzOkw3cuc4ll+HhP0XmRqyjFBn+dnZ4Gj5HYydthU1ys6Cp2GH+5a8hF0MMIKW9wrqRknbzntf77X31E7/SUe4sgpAS5PXWYAAAAASUVORK5CYII=" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,227,-2)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,227,-2)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<image x="267" y="153" width="95" height="10" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAF8AAAAKCAYAAADSD4KxAAAACXBIWXMAABJ0AAASdAHeZh94AAAAs0lEQVRIie3VwQoBQRzH8Q8ODi7KgXJWeBlvIa/kmdyUHJx4ARwpcdjdGrWtVlka+z39Z/pN/fpOzVDzUwy+XSBCcp22grmJKWbooo0zbh+vFi+FThtBcI4Trum6nR5YVtU0QgqdNoPgIQgNccEe4yBTz+XmzOkw3cuc4ll+HhP0XmRqyjFBn+dnZ4Gj5HYydthU1ys6Cp2GH+5a8hF0MMIKW9wrqRknbzntf77X31E7/SUe4sgpAS5PXWYAAAAASUVORK5CYII=" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,227,-2)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,227,-2)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<image x="267" y="483" width="95" height="10" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAF8AAAAKCAYAAADSD4KxAAAACXBIWXMAABJ0AAASdAHeZh94AAAAs0lEQVRIie3VwQoBQRzH8Q8ODi7KgXJWeBlvIa/kmdyUHJx4ARwpcdjdGrWtVlka+z39Z/pN/fpOzVDzUwy+XSBCcp22grmJKWbooo0zbh+vFi+FThtBcI4Trum6nR5YVtU0QgqdNoPgIQgNccEe4yBTz+XmzOkw3cuc4ll+HhP0XmRqyjFBn+dnZ4Gj5HYydthU1ys6Cp2GH+5a8hF0MMIKW9wrqRknbzntf77X31E7/SUe4sgpAS5PXWYAAAAASUVORK5CYII=" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,227,-2)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,227,-2)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<image x="267" y="373" width="95" height="10" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAF8AAAAKCAYAAADSD4KxAAAACXBIWXMAABJ0AAASdAHeZh94AAAAs0lEQVRIie3VwQoBQRzH8Q8ODi7KgXJWeBlvIa/kmdyUHJx4ARwpcdjdGrWtVlka+z39Z/pN/fpOzVDzUwy+XSBCcp22grmJKWbooo0zbh+vFi+FThtBcI4Trum6nR5YVtU0QgqdNoPgIQgNccEe4yBTz+XmzOkw3cuc4ll+HhP0XmRqyjFBn+dnZ4Gj5HYydthU1ys6Cp2GH+5a8hF0MMIKW9wrqRknbzntf77X31E7/SUe4sgpAS5PXWYAAAAASUVORK5CYII=" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,227,-2)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,227,-2)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<image x="323" y="181" width="235" height="50" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOsAAAAyCAYAAAC9OywyAAAACXBIWXMAABJ0AAASdAHeZh94AAADx0lEQVR4nO3dzU4TURjG8T8UKp8tlCoYCDGYaNSV0YSlC+NFuHDlnakbd16Bd+DSBBckikbRUKryKaC4eKeZOQgC7ZTTc+b5JU2VsHgXPHnOTE/ngIgEoeR7AJEumgFGgS3fg+Shz/cAIl0wBjwBLmF/4zvAM2Db51CdUrNKjJ4CG8A34DvQD9wD3vgcqlP9vgcQydkM1qibQAWYBsrJ+w2sdcvepuvAgO8BRHJ2iHt5N4ytIKeA28A8FtY94DXw56IHbJfCKrH5il2jVoCfyauKNe2r5HeuAovJz5seZmyLbjBJjEawG0wjyf+3gRdYSK9j17FvsQAHQ2GVmM0Bl7Fl8CywnLx2fA7VLoVVYlPBbjJNJ/9exZbGn3wOlQeFVUJXAupYQGeAfdKANjzOlTuFVUJTxu7s1pP3cSyca8l7kEvcs1BYpdcNkQazjn2G2sDC2cBuFhWCwiq9ZgQ3nCXSYK5hO5MKSWEV38Zxl7WHuOGMYhN+HhRWuWhV0mBOYTuJssvaaK85O6WwSrdN4i5rt0iD2QB++RstLAqr5GkQqCWv1ib6H7jL2gNv0wVOYZVOVEjDWcPu1K5nXg0C2ijf6xRWOasytqTNhnMLN5xB7bUNjcIqJznammXsGyrZcP72Nl0BKawCFsQabnOqNXuMwlpMx7XmOm5zqjV7jMIaP7VmJBTW+FSBCexzTbVmRBTWsB3XmpukG9zVmhFRWMNSJQ3lJGrNQlFYe1erNbPNuUkayiZqzUJRWHvHSa2ZbU61ZoEprH5kW7MVTrWm/JfCejGyrVnDNrxnPzppotaUUyis+TutNdfRF6qlDQpr54Zxv0zdjz16RK0puVJYz28M9zEkfbhfpi7sM4KkuxTW01Vwm/MA9zEkQZ/5KeFQWP81gfsYkh3c5tz1N5oUmcKaNmYroBu4jyHZ9zeaSKpoYe3HDWadtDFbAdXNIOlJRQjrFHAleVVxg7nmcS6Rc4kxrAOkp4jNYIfpfsHCGczBuSJHxRLWcdJTxKqkp4itomtOiUToYZ0HFrDzUJpYOD97nUikS0q+B2hDCbgJLGLPpH2HBfYucAe7Rl3GzkwRiUZozToEPCQ9bn4feIztv2016ix24+iljwFFuiW0Zh3DwtiHfeyyADzA9uAOYW3aBK4BS2gDg0QktLDuAivJ+y625J3HtgCOYsvibeyMzxUKdNCuxG/A9wBt2MPu9AJ8BO5jwWydqVLCWvb9hU8m0kWhNetxPgCPsEORqsAc8Bx9+0UiE9oNppMMArewa9Yl9NmqiIj48hfYH9qvDG71XAAAAABJRU5ErkJggg==" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,227,-2)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,227,-2)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<image x="323" y="193" width="544" height="38" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAiAAAAAmCAYAAAD9TyAoAAAACXBIWXMAABJ0AAASdAHeZh94AAADvUlEQVR4nO3dTWskRRzH8e/M5Im4EGUPCbqwHgKLFy8ePSvsS9jDnnxn5kUI+hq8L+xhHw7ByC5KojHm0UN1O0Wle6am56GnO98PFEVVN6Rzmh/1/08PSJIkrdio7QeQJEm9dgB8Avwdbw7aeRZJktRzj4CXwDYhb/wD/AicgycgkiRpOX4AzoDfgT+BIfAN8CvARnvPJUmSOmRECBFVc7p3AHwOHAN7hCByCjwG9oETA4gkSd20EY1RxZwbFur20vkGuK2Z071PgR1gs1jfVT28JElarg2qA0POft3edTRuivmC0G9RFxauaq5NChflPKtDQr/HabHeK9YnYBOqJEmpZYeFODDk7NftrbtdQhPqbrE+B46K2QAiSeq0qmCQGw5GhBLBCMPCMu0X80m8aQCRJLVhk/GH/mYyT9pL19eEr3cOmD0c3DAuSRgWVswAIknKNSQvNORcv2L8oX+VzJP20rU6ygAiSf0XlxgmhYRpoSE+ZZgUGnKu64EzgEjS+mpyslB1/Y68kDAtNFie0MIYQCRp8XJOFHL2mpwsVF2/Xe6/K83OACJJwTL6G2bpbajak3rLACKp68r+hqanDPY3SC0wgEhqS9P+hnR9y3ynDPY3SC0wgEiaxYDmpwyL6m9I1/d+Y0LS+jOASA9H+dbHeJSBYIu8ADGk+SmD/Q2S/mcAkbojDgI5I733jvEJQnyS8C/jN0FOCxCWKSQthAFEWo0BeYFhi/qgEQeBnJHe61cxJa0NA4iUp6p8Mem0IR1D8gLDJfVBQ5J6wwCih2KWsFAVLqrKF5NOG9Jh6UKSIgYQdcGQZuEhvneWsFAVLixfSNICGUC0CtPKF9PCxYBm4SG+V5K0RgwgyjFPeChfFNWkadLyhST1lAGk/+LyRdMyxjzhwRdFSZLuMYCsv/hlUPHLonJPI+LyRdMyhiRJC2UAWY0BITyUYzNZlyN+D0Q54hdEXZIXHuJ7LF9IktZOnwLITjFfLPnvlCGhakwKFpfRuErW8b7lC0lS7/UhgIyA58BhsX4N/MT0r00OyQsP6bihOjxMCxaSJKnQhwDyAvgMOCaEkS+BM+BnYJtwMlIVNIbkhYd0eCIhSdKcNtp+gDl9C3wPfASeEX5U6y/gKfAK+A04pTpo2FwpSVJLuh5AdgmnHX8QAsUHQhj5AngPvG3tySRJUq2uB5BfgK+BN4x7PkaEssvblp5JkiRNMWr7ARbgHfAdod9jD3gCHBFORiRJ0hrqQxMqhMbSrwgNoq/wWyeSJEmSJCn2H4raF5VtdNxZAAAAAElFTkSuQmCC" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,227,-2)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,227,-2)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<image x="323" y="49" width="56" height="82" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADgAAABSCAYAAAAB6RciAAAACXBIWXMAABJ0AAASdAHeZh94AAADY0lEQVR4nO3cy24cRRTG8V/smdhxsI0DCRZGkGAEQqwQS8SSBTsWbFiw4r1YkBVPwFOwRUhIIQkXkXBxMCZxYhyzODPKgDzMdE91dZWVT2qNPNLp6v+cc6pP3cwZ13LfD9BQ27iIv+Y1ONfdsyTVM/gEK+KZH+Bz3J9lWIsHP8WfuIt7WMI7+GqW4VK3z5VE28JzB9gYXftYwwuzjGsAPPEklS7hQhPjGgDviJzbwBBH2BT5d2eWcS05+LXIudeEUx7huoA9U/oIu00MagjRSd3H900MagM8p2FY1gR4UeTeSROjmgAv4femRjUBPiuqmEaqCfDMe3ALe02NagHcxG9tDGsB3DFHWXaaagL8sY1hDYBb4v039yh+UjUAtvYedQC+hB/aGpcO+JwIzcO2NygdcKHwpHzAhcKTsgEv4w/Rg7ZWyYALhydlAy4cnpQLeAW/4O9Fb1Qq4FUN516mqUTAFfH++ynFzUoEvIbvUt2sRMBXcSPVzUoD3BGdy0LvvkmVBpjUe5QFuI7zWk5NTFNJgMm9R1mASXvPsUoB7MR7lAPYifcoA/B5PBSbDJKrBMCrOvIe/QMu4UUJxn3/10CfegW3umygb8CXcbvLBvoEXMdAixWjJuoTsHPv0S9g5/lHf4DbYrU22bBomvoCzBKe9AM4ELNmSeZcZqkPwCy5N1YfgNsSTQnOo9yAA7Fi23i/S1vlBrwitiVnU27Ay2LWLJueAibUGo7F5vJsygl4QYLVoqbK7cGZBzlSK7cHH2RsD089mFQDGUYP/1VOwIcanlpJodyAKxnbQ17AQ6xmbA/5AYcZ20NewLvioON6xjazH846ETPZP+dqMHexfVOcIKvl1FsrreHdXI318UseiaL7LR0uuozVV6gc4DFeF+PDx1011GcuHIjjcu+JAuCeGC+21aooB/81JCvlHP0u3hAh+61mRfkyPhCdl5H9l0ZRUQrgWNdG16qY2t+b+Jw2WP5YzNSNJ5J38Cu+oDzAsc6L02ZbE5/7wivjTupIFO8fiiXwY0926O/iM+wNcj/5nHokioHJgmBDgA9Frg3FBoZjcTp0WTjscHRtKhjwNO2f8t0NvC2WAsY98bII8ZvjP2rXLbwveuJNsdf7utG2lFJzsKmGeFPUut84g/9AYKr+AZ8Ek3QyhLlzAAAAAElFTkSuQmCC" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,227,-2)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,227,-2)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<image x="323" y="33" width="224" height="98" preserveAspectRatio="none" xlink:href="data:image/png;base64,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" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,227,-2)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,227,-2)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<image x="323" y="33" width="544" height="98" preserveAspectRatio="none" xlink:href="data:image/png;base64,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" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,227,-2)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,227,-2)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<image x="323" y="401" width="235" height="60" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOsAAAA8CAYAAACHMU1CAAAACXBIWXMAABJ0AAASdAHeZh94AAAEdElEQVR4nO3dzU4UWRjG8T9fLXQjaIPSihA1boyamOgFuHHhJbhw5Z2NK6/ATDIXMBt3aiaZGLVNpLtFwS/AL3Dx1snpIoM6TXWfOqeeX0JIA4t3wZP3nLfqVIGIRGEidAEiQ9QCGsCn0IUUYSx0ASJDMAvcAY5g/+PbwB/AVsiiDkudVVJ0F/gA9IBNYBy4BjwMWdRhKaySmhZwFQvqHNAEJoFlYAP4CnwDdkMVOKjJ0AWIFGyP/PZuCuusdWAROIqF+A3w98irOwSFVVLTxfaoc8D77Gs++9lffX93A1gF2iOub2AaMEmK6tiAqZ593gLuZd+bwGVgHXgSpLoBKaySsqXsexebEF/CJsSPsWVwVBRWSd1pYAXbqz4G1sKWMziFVVLUxAK6inXVl0QcUkdhlVTMYOFcAb5gAW0D30MWVSSFVWJWB04BJ7CJbxsL6ceQRQ2LwiqxaWI3PpzCbupZy77WQxY1CgqrlN0YPpwtrGt2sIB+CFjXyCmsUkbT+HCexIezg+1HK0lhlbI4hoWzhYXVhbMbsqgyUVglpCX8EncHC2cHOykj+yisMko18vvPHn6JuxOwrigorDJsR/HhnCW//9wLWFd0FFYp2hg2FFrEbvXbxYfzbcC6oqewShHmsP2nC6lb3vZI5PlHZaCwyiCm8OE8iV1O6WLhfB2wrqQprPK7FvDhnMWHs4eGQyOhsMpB6lgwXQfdxIdzI2BdlaWwijNGfmk7jgXTddBkTq/ESmGttv2Dof6lbZInV2KmsFZLDd85NRiKjMKaPjcYWsL2oT00GIqSwpqeOnYY251YcYOhLrrnNmoKa/z+azDUwZa1GgwlRGGN0zw+nBoMVYTCGgc3GHIddAcfTg2GKkJhLa8FfDjdYMh10M8B65JAFNbyaJC/rLKJD6cGQ6KwBjSOD6Z7zUP/ZRUNhiRHYR0tNxhawh6p6YLZRUfJ5BcU1uGqkb+s4gZDXSrwnFsplsJavEV8OOvkL6toMCQDU1gPbwL/jKEW9irBN2gwJAVTWAfTwIeziX/GUAf4FrAuSZjC+vua+A7qbulzt/WJDJ3CerBxfPd071hxHbRS71iRclBY82bw4TyB756VfseKlIPCau9YccvbGj6ceseKlEpVw9q/vN3BL2/fhSxK5GeqEtYa1j1dB+1f3uppCRKF1MO6DKxiz7ldx3dQkeikGNYFYAUL6RrQRvtPSUAqYa1j4VzBlrUvsZDuhixKpEixh7UBXMImum0spDq9IkmKNayTwGXsWugjbLk7nf1OAyNJUoxhbQHXsZA+x26kvwVcyH7/L/AALYElMbGFdRW4CPzZ97PbwHHgVfZ5GZv83h9taSLDNRG6gP/pPXAOe6P2PBbMG9iRtGnstfcbwFngH7QkloTEFlaAZ8AWVvsZ4Dy25G1gzy3axqbDbXSeVBIyGbqAAexhy9x14ClwBQuw26NOYF32eYjiRIYlxs663wvgJnAEWxqfAe6hY2ySmNgGTAeZwgZPe9he9WvYckREpLJ+ACDk4qi9IeRdAAAAAElFTkSuQmCC" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,227,-2)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,227,-2)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<image x="323" y="281" width="235" height="180" preserveAspectRatio="none" xlink:href="data:image/png;base64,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" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,227,-2)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,227,-2)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<image x="323" y="341" width="544" height="82" preserveAspectRatio="none" xlink:href="data:image/png;base64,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" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,227,-2)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,227,-2)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<image x="502" y="281" width="365" height="32" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAW0AAAAgCAYAAADZsCkkAAAACXBIWXMAABJ0AAASdAHeZh94AAADNElEQVR4nO3dwU4TQRzH8W9bCooIGk0g8eQjGBPfxpMnH8krPIbP4FuQmHpSUECB1sPMyLBu250Cy7Z8P8lkZ4aEbC+/nfx3dhckSUtjUDO3BzwBfrV8LpKkOXpZfwt4D2zE+VNgHzi5h/OSJNXIV9ofgGPgG/Ad6ANvgS/3cF6SpBpr8bhHWGF/BbYJ5ZEJ8Ap4A4yAMXCZtbrxuMVzl6QHJ4X2hOulkmEcPwZexnGfsDJPrW7co1m45+OLOHcBnGetOvaCIOnBS6E9ItSwt4Gj2HaAM+Bzwf/r0Szc8zHAOvAIeEq4QAzjuQ2zBrNDvTqum5sU/BZJ6px8db1JuBG5GccnwAHduRHZ53qIV0O9Oq6bG3Pz4Jeke9OrmduNx1GbJ9KSAYsHP4QL2p/Yzmv61WPed5Uv6cbqQluzrcc2rOlXj3n/kukhP+sicNnOz5K0DAzt9qwxPeRnXQRg9qp+Wv+ihd8kqWWGdvelkk5p4A8oK9/kfUkdZWivrh5l5Zu833RlX51zW6Z0xwxt1Wm6sq/Opd05paUc6/ZSQ4a2blPaaVNayunRfDWf992CqQfH0FYX9Gm+ms/7a0wP+jPqd+ykvlswtZQMbS2zHtODfo3wPp1pgZ8emmqy7z7vW7fXvTK09VClh6ea7LvP+xMWK+W4BVO3wtCWygxYrJTTp/wp2tSX/jG0pXakd+cssg2zZGWfz1m3X0GGttR9JSv7fC7diC0t5bgFs8MMbWl1pVcnlJZyoOyhqtS3bt8CQ1tSVf7qhJLAT69OWKR2r4YMbUm3Jb06YZHafXpvf5N32teNV3GVv0e4L3HtNdmGtqQuKPmYSd14wP+BPu8CUP17V2r5W4QP0mwQMvoU2Cde2AxtSasgPWiVB/q8C0D172lb5qzATw9YNfn+bT4u8RE4Bn7G8Tbhe72f4OobkZK0zNJDTzepj6fgnxX4ef2+5Hu41RCvBnxqz4HXwCHwDPhB+GbvC8JXxUaGtiQFtxH801RDvBrwqY2B34SVfZ+aaoihLUl3L62k5z3hegi8I9Svj+LcThyPwJq2JHXNJuFG5GYcnwAHXO2wkSR10G5skqRl9ReAOJW2A3fi2gAAAABJRU5ErkJggg==" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,227,-2)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,227,-2)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<image x="492" y="511" width="66" height="76" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEIAAABMCAYAAADZXmGYAAAACXBIWXMAABJ0AAASdAHeZh94AAADK0lEQVR4nO3c225VVRTG8R+liLTQWkEoaFMUrAY0MVG4MnpBiAmensAr3wzfwbfwUi8UIkbwQBBFhXIQ9GKsnWwMm+7D2mvMtdf+JytNm645v3yZY655HMwBuyd4dx3LuF2TllR2jfHOfnyGvdX727iIOzXqapxxWsTn+AvX8QcW8Da+qlFX44xqxDreEias4PmqjBfxGx7hGSwKgx7WpnTKLI74//96PJz24FkcwAZWqzL7n9ui5fxe/bxVlVMUoxrxq+gTVvBn9ayK/uHLAe+s4jms4bgw7Sq+wb2RFU+JcTrLJdFZLlW/38EXRussN3EK1/C1FoXQkzhSPZPwCj4SIdZ5lnE+W8QkA6q6eCC+NsfxS5aIhayK/8cVEWZ7swSUYgT8I8YgKZRkxD3zFoHoK9L0lGLELjF8v54loBQjjohRaxqlGPGCxNZAOUa8LD6haZRgxBYuiUFVp/nUeJO/WsluEa/hWwWuTzTJblzIFlECZ3EsW0SPrNA4KvqFn5LqL4aPlbEEkMobYqmuKJoOjXWxQfRDw/UWxQI+yRZRAu/iULaIQTQVGlu4iRsN1Vcka3g/W0QJfGi+b+GM2CAunmn2EZtiZfraFOsonn34IFtECZwTA6dO8yZOZIsYlbr7iEPiPMTlmsttHfNZJd7BS9kixqWu0OgZcLWm8lrJojj10nmKnlUOy6Qd2wmxMXNlcintpYizTyVwTpyZ7DSn8Wq2iDoZ5/O5gsP4rmYtreM9cRh9phi1RWyIQ+Y3p6ClVcznEmKH6mS2iGkxbGgsi3NOl6aoJZVhjXjdDJvAcEbsE3OJH6esJZVhjNgSx3tmmp2M2CPWGr5vQEsqOxnRidbAzkZs6MhQ+mlGHNOhEeRORnTmsNfTjDiKn5sSks0gIw6LK86tvo85CoOM6FRrYLARByVePcxgkBEHcLdJIdk8yYhNce+7Uyfm+7MF9DKFrIlP56oZyBQyLP2rTb1MIdu4L3I9tD5TyLD0QmNdXD79W9zGvS9yQyyZPCNAK+iFRn+mkG1hSKfoGdGfKeRW9bdeppDU+5hN0X+prI5MITNFHZlC5rSV/wBGTGyHs8Cm8gAAAABJRU5ErkJggg==" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,227,-2)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,987,418)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="#eef283" fill-opacity="1" stroke="#eae276" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,987,418)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<rect vector-effect="non-scaling-stroke" x="-125" y="-16" width="250" height="32"/>
+</g>
+
+<g fill="#eef283" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,987,418)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<text fill="#000000" fill-opacity="1" stroke="none" xml:space="preserve" x="-100" y="5" font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+ >Bâtiments ou logements</text>
+</g>
+
+<g fill="#ffffff" fill-opacity="1" stroke="none" transform="matrix(0.6,0,0,0.6,865,410)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M5.5,1.5 L5.5,5.5 L1.5,5.5 L1.5,10.5 L5.5,10.5 L5.5,14.5 L10.5,14.5 L10.5,10.5 L14.5,10.5 L14.5,5.5 L10.5,5.5 L10.5,1.5 L5.5,1.5"/>
+</g>
+
+<g fill="none" stroke="#5a8c5a" stroke-opacity="1" stroke-width="1.00158" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" transform="matrix(0.6,0,0,0.6,865,410)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M5.5,1.5 L5.5,5.5 L1.5,5.5 L1.5,10.5 L5.5,10.5 L5.5,14.5 L10.5,14.5 L10.5,10.5 L14.5,10.5 L14.5,5.5 L10.5,5.5 L10.5,1.5 L5.5,1.5"/>
+</g>
+
+<g fill="#5a8c5a" fill-opacity="1" stroke="none" transform="matrix(0.6,0,0,0.6,865,410)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M3.5,8.5 L3.5,7.5 L12.5,7.5 L12.5,8.5 L3.5,8.5"/>
+</g>
+
+<g fill="none" stroke="#5a8c5a" stroke-opacity="1" stroke-width="1.00158" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" transform="matrix(0.6,0,0,0.6,865,410)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M3.5,8.5 L3.5,7.5 L12.5,7.5 L12.5,8.5 L3.5,8.5"/>
+</g>
+
+<g fill="#5a8c5a" fill-opacity="1" stroke="none" transform="matrix(0.6,0,0,0.6,865,410)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M7.5,3.5 L8.5,3.5 L8.5,12.5 L7.5,12.5 L7.5,3.5"/>
+</g>
+
+<g fill="none" stroke="#5a8c5a" stroke-opacity="1" stroke-width="1.00158" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" transform="matrix(0.6,0,0,0.6,865,410)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M7.5,3.5 L8.5,3.5 L8.5,12.5 L7.5,12.5 L7.5,3.5"/>
+</g>
+
+<g fill="#eef283" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,987,418)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,987,418)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,987,418)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<image x="1093" y="415" width="18" height="18" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAACXBIWXMAABJ0AAASdAHeZh94AAAAT0lEQVQ4jWNgGAWjYBTgAYxofDYGBoZwqPgyBgYGJgL8P7gMimNgYLgNFVeCasTHXwLTyIRm0H80wwnxcXqNhYGBIQLKXgGl8fHhXhvGAABFXA8G/ilixwAAAABJRU5ErkJggg==" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,987,418)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,987,418)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<image x="1093" y="403" width="18" height="18" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAACXBIWXMAABJ0AAASdAHeZh94AAAA9ElEQVQ4jd3SvUtDMRQF8F+tX4Pg4qi8ItpF0LW6KgW7dNY/1C5OYt0cnWoVxVmouPlRhxcxjXlFRz0QuDnhnJx7E/4Kar8V1Cv4JpYwSvgGVvCYCmYzJpvYwmLY30UmLbxgjGGVUS2k2MZp4Dq+2myhF+o23nGbMxqHNPMRd4LDUPcifi4km4oCR1iuWMdYTUW5YY/wjC6ukrM2+nhIRTNTkl1X8NmvkUvUUA72LHM2xIEy9cTXSI0K7JocbEf5CIOwH2AfT7FZ2lodr4lJHxeh/sRbqs31u4EdLOAc91HavXDRJW4y2m9oYi3DF1j/icE/wgdbsCk1rvlAnwAAAABJRU5ErkJggg==" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,987,418)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,667,38)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="#eef283" fill-opacity="1" stroke="#eae276" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,667,38)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<rect vector-effect="non-scaling-stroke" x="-125" y="-16" width="250" height="32"/>
+</g>
+
+<g fill="#eef283" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,667,38)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<text fill="#000000" fill-opacity="1" stroke="none" xml:space="preserve" x="-100" y="5" font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+ >Points de destination</text>
+</g>
+
+<g fill="#ffffff" fill-opacity="1" stroke="none" transform="matrix(0.6,0,0,0.6,545,30)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M5.5,1.5 L5.5,5.5 L1.5,5.5 L1.5,10.5 L5.5,10.5 L5.5,14.5 L10.5,14.5 L10.5,10.5 L14.5,10.5 L14.5,5.5 L10.5,5.5 L10.5,1.5 L5.5,1.5"/>
+</g>
+
+<g fill="none" stroke="#5a8c5a" stroke-opacity="1" stroke-width="1.00158" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" transform="matrix(0.6,0,0,0.6,545,30)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M5.5,1.5 L5.5,5.5 L1.5,5.5 L1.5,10.5 L5.5,10.5 L5.5,14.5 L10.5,14.5 L10.5,10.5 L14.5,10.5 L14.5,5.5 L10.5,5.5 L10.5,1.5 L5.5,1.5"/>
+</g>
+
+<g fill="#5a8c5a" fill-opacity="1" stroke="none" transform="matrix(0.6,0,0,0.6,545,30)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M3.5,8.5 L3.5,7.5 L12.5,7.5 L12.5,8.5 L3.5,8.5"/>
+</g>
+
+<g fill="none" stroke="#5a8c5a" stroke-opacity="1" stroke-width="1.00158" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" transform="matrix(0.6,0,0,0.6,545,30)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M3.5,8.5 L3.5,7.5 L12.5,7.5 L12.5,8.5 L3.5,8.5"/>
+</g>
+
+<g fill="#5a8c5a" fill-opacity="1" stroke="none" transform="matrix(0.6,0,0,0.6,545,30)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M7.5,3.5 L8.5,3.5 L8.5,12.5 L7.5,12.5 L7.5,3.5"/>
+</g>
+
+<g fill="none" stroke="#5a8c5a" stroke-opacity="1" stroke-width="1.00158" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" transform="matrix(0.6,0,0,0.6,545,30)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M7.5,3.5 L8.5,3.5 L8.5,12.5 L7.5,12.5 L7.5,3.5"/>
+</g>
+
+<g fill="#eef283" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,667,38)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,667,38)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,667,38)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<image x="773" y="35" width="18" height="18" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAACXBIWXMAABJ0AAASdAHeZh94AAAAT0lEQVQ4jWNgGAWjYBTgAYxofDYGBoZwqPgyBgYGJgL8P7gMimNgYLgNFVeCasTHXwLTyIRm0H80wwnxcXqNhYGBIQLKXgGl8fHhXhvGAABFXA8G/ilixwAAAABJRU5ErkJggg==" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,667,38)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,667,38)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<image x="773" y="23" width="18" height="18" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAACXBIWXMAABJ0AAASdAHeZh94AAAA9ElEQVQ4jd3SvUtDMRQF8F+tX4Pg4qi8ItpF0LW6KgW7dNY/1C5OYt0cnWoVxVmouPlRhxcxjXlFRz0QuDnhnJx7E/4Kar8V1Cv4JpYwSvgGVvCYCmYzJpvYwmLY30UmLbxgjGGVUS2k2MZp4Dq+2myhF+o23nGbMxqHNPMRd4LDUPcifi4km4oCR1iuWMdYTUW5YY/wjC6ukrM2+nhIRTNTkl1X8NmvkUvUUA72LHM2xIEy9cTXSI0K7JocbEf5CIOwH2AfT7FZ2lodr4lJHxeh/sRbqs31u4EdLOAc91HavXDRJW4y2m9oYi3DF1j/icE/wgdbsCk1rvlAnwAAAABJRU5ErkJggg==" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,667,38)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,987,38)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="#eef283" fill-opacity="1" stroke="#eae276" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,987,38)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<rect vector-effect="non-scaling-stroke" x="-125" y="-16" width="250" height="32"/>
+</g>
+
+<g fill="#eef283" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,987,38)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<text fill="#000000" fill-opacity="1" stroke="none" xml:space="preserve" x="-100" y="5" font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+ >Distance à pied maximale (m)</text>
+</g>
+
+<g fill="#ffffff" fill-opacity="1" stroke="none" transform="matrix(0.6,0,0,0.6,865,30)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M5.5,1.5 L5.5,5.5 L1.5,5.5 L1.5,10.5 L5.5,10.5 L5.5,14.5 L10.5,14.5 L10.5,10.5 L14.5,10.5 L14.5,5.5 L10.5,5.5 L10.5,1.5 L5.5,1.5"/>
+</g>
+
+<g fill="none" stroke="#5a8c5a" stroke-opacity="1" stroke-width="1.00158" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" transform="matrix(0.6,0,0,0.6,865,30)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M5.5,1.5 L5.5,5.5 L1.5,5.5 L1.5,10.5 L5.5,10.5 L5.5,14.5 L10.5,14.5 L10.5,10.5 L14.5,10.5 L14.5,5.5 L10.5,5.5 L10.5,1.5 L5.5,1.5"/>
+</g>
+
+<g fill="#5a8c5a" fill-opacity="1" stroke="none" transform="matrix(0.6,0,0,0.6,865,30)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M3.5,8.5 L3.5,7.5 L12.5,7.5 L12.5,8.5 L3.5,8.5"/>
+</g>
+
+<g fill="none" stroke="#5a8c5a" stroke-opacity="1" stroke-width="1.00158" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" transform="matrix(0.6,0,0,0.6,865,30)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M3.5,8.5 L3.5,7.5 L12.5,7.5 L12.5,8.5 L3.5,8.5"/>
+</g>
+
+<g fill="#5a8c5a" fill-opacity="1" stroke="none" transform="matrix(0.6,0,0,0.6,865,30)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M7.5,3.5 L8.5,3.5 L8.5,12.5 L7.5,12.5 L7.5,3.5"/>
+</g>
+
+<g fill="none" stroke="#5a8c5a" stroke-opacity="1" stroke-width="1.00158" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" transform="matrix(0.6,0,0,0.6,865,30)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M7.5,3.5 L8.5,3.5 L8.5,12.5 L7.5,12.5 L7.5,3.5"/>
+</g>
+
+<g fill="#eef283" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,987,38)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,987,38)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,987,38)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<image x="1093" y="35" width="18" height="18" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAACXBIWXMAABJ0AAASdAHeZh94AAAAT0lEQVQ4jWNgGAWjYBTgAYxofDYGBoZwqPgyBgYGJgL8P7gMimNgYLgNFVeCasTHXwLTyIRm0H80wwnxcXqNhYGBIQLKXgGl8fHhXhvGAABFXA8G/ilixwAAAABJRU5ErkJggg==" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,987,38)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,987,38)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<image x="1093" y="23" width="18" height="18" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAACXBIWXMAABJ0AAASdAHeZh94AAAA9ElEQVQ4jd3SvUtDMRQF8F+tX4Pg4qi8ItpF0LW6KgW7dNY/1C5OYt0cnWoVxVmouPlRhxcxjXlFRz0QuDnhnJx7E/4Kar8V1Cv4JpYwSvgGVvCYCmYzJpvYwmLY30UmLbxgjGGVUS2k2MZp4Dq+2myhF+o23nGbMxqHNPMRd4LDUPcifi4km4oCR1iuWMdYTUW5YY/wjC6ukrM2+nhIRTNTkl1X8NmvkUvUUA72LHM2xIEy9cTXSI0K7JocbEf5CIOwH2AfT7FZ2lodr4lJHxeh/sRbqs31u4EdLOAc91HavXDRJW4y2m9oYi3DF1j/icE/wgdbsCk1rvlAnwAAAABJRU5ErkJggg==" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,987,38)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,367,38)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="#eef283" fill-opacity="1" stroke="#eae276" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,367,38)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<rect vector-effect="non-scaling-stroke" x="-125" y="-16" width="250" height="32"/>
+</g>
+
+<g fill="#eef283" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,367,38)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<text fill="#000000" fill-opacity="1" stroke="none" xml:space="preserve" x="-100" y="5" font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+ >Réseau piéton (lignes)</text>
+</g>
+
+<g fill="#ffffff" fill-opacity="1" stroke="none" transform="matrix(0.6,0,0,0.6,245,30)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M5.5,1.5 L5.5,5.5 L1.5,5.5 L1.5,10.5 L5.5,10.5 L5.5,14.5 L10.5,14.5 L10.5,10.5 L14.5,10.5 L14.5,5.5 L10.5,5.5 L10.5,1.5 L5.5,1.5"/>
+</g>
+
+<g fill="none" stroke="#5a8c5a" stroke-opacity="1" stroke-width="1.00158" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" transform="matrix(0.6,0,0,0.6,245,30)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M5.5,1.5 L5.5,5.5 L1.5,5.5 L1.5,10.5 L5.5,10.5 L5.5,14.5 L10.5,14.5 L10.5,10.5 L14.5,10.5 L14.5,5.5 L10.5,5.5 L10.5,1.5 L5.5,1.5"/>
+</g>
+
+<g fill="#5a8c5a" fill-opacity="1" stroke="none" transform="matrix(0.6,0,0,0.6,245,30)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M3.5,8.5 L3.5,7.5 L12.5,7.5 L12.5,8.5 L3.5,8.5"/>
+</g>
+
+<g fill="none" stroke="#5a8c5a" stroke-opacity="1" stroke-width="1.00158" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" transform="matrix(0.6,0,0,0.6,245,30)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M3.5,8.5 L3.5,7.5 L12.5,7.5 L12.5,8.5 L3.5,8.5"/>
+</g>
+
+<g fill="#5a8c5a" fill-opacity="1" stroke="none" transform="matrix(0.6,0,0,0.6,245,30)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M7.5,3.5 L8.5,3.5 L8.5,12.5 L7.5,12.5 L7.5,3.5"/>
+</g>
+
+<g fill="none" stroke="#5a8c5a" stroke-opacity="1" stroke-width="1.00158" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" transform="matrix(0.6,0,0,0.6,245,30)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M7.5,3.5 L8.5,3.5 L8.5,12.5 L7.5,12.5 L7.5,3.5"/>
+</g>
+
+<g fill="#eef283" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,367,38)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,367,38)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,367,38)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<image x="473" y="35" width="18" height="18" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAACXBIWXMAABJ0AAASdAHeZh94AAAAT0lEQVQ4jWNgGAWjYBTgAYxofDYGBoZwqPgyBgYGJgL8P7gMimNgYLgNFVeCasTHXwLTyIRm0H80wwnxcXqNhYGBIQLKXgGl8fHhXhvGAABFXA8G/ilixwAAAABJRU5ErkJggg==" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,367,38)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,367,38)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<image x="473" y="23" width="18" height="18" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAACXBIWXMAABJ0AAASdAHeZh94AAAA9ElEQVQ4jd3SvUtDMRQF8F+tX4Pg4qi8ItpF0LW6KgW7dNY/1C5OYt0cnWoVxVmouPlRhxcxjXlFRz0QuDnhnJx7E/4Kar8V1Cv4JpYwSvgGVvCYCmYzJpvYwmLY30UmLbxgjGGVUS2k2MZp4Dq+2myhF+o23nGbMxqHNPMRd4LDUPcifi4km4oCR1iuWMdYTUW5YY/wjC6ukrM2+nhIRTNTkl1X8NmvkUvUUA72LHM2xIEy9cTXSI0K7JocbEf5CIOwH2AfT7FZ2lodr4lJHxeh/sRbqs31u4EdLOAc91HavXDRJW4y2m9oYi3DF1j/icE/wgdbsCk1rvlAnwAAAABJRU5ErkJggg==" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,367,38)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,987,198)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="#eef283" fill-opacity="1" stroke="#eae276" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,987,198)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<rect vector-effect="non-scaling-stroke" x="-125" y="-16" width="250" height="32"/>
+</g>
+
+<g fill="#eef283" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,987,198)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<text fill="#000000" fill-opacity="1" stroke="none" xml:space="preserve" x="-100" y="5" font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+ >Bande d'accès autour des rues (m)</text>
+</g>
+
+<g fill="#ffffff" fill-opacity="1" stroke="none" transform="matrix(0.6,0,0,0.6,865,190)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M5.5,1.5 L5.5,5.5 L1.5,5.5 L1.5,10.5 L5.5,10.5 L5.5,14.5 L10.5,14.5 L10.5,10.5 L14.5,10.5 L14.5,5.5 L10.5,5.5 L10.5,1.5 L5.5,1.5"/>
+</g>
+
+<g fill="none" stroke="#5a8c5a" stroke-opacity="1" stroke-width="1.00158" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" transform="matrix(0.6,0,0,0.6,865,190)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M5.5,1.5 L5.5,5.5 L1.5,5.5 L1.5,10.5 L5.5,10.5 L5.5,14.5 L10.5,14.5 L10.5,10.5 L14.5,10.5 L14.5,5.5 L10.5,5.5 L10.5,1.5 L5.5,1.5"/>
+</g>
+
+<g fill="#5a8c5a" fill-opacity="1" stroke="none" transform="matrix(0.6,0,0,0.6,865,190)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M3.5,8.5 L3.5,7.5 L12.5,7.5 L12.5,8.5 L3.5,8.5"/>
+</g>
+
+<g fill="none" stroke="#5a8c5a" stroke-opacity="1" stroke-width="1.00158" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" transform="matrix(0.6,0,0,0.6,865,190)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M3.5,8.5 L3.5,7.5 L12.5,7.5 L12.5,8.5 L3.5,8.5"/>
+</g>
+
+<g fill="#5a8c5a" fill-opacity="1" stroke="none" transform="matrix(0.6,0,0,0.6,865,190)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M7.5,3.5 L8.5,3.5 L8.5,12.5 L7.5,12.5 L7.5,3.5"/>
+</g>
+
+<g fill="none" stroke="#5a8c5a" stroke-opacity="1" stroke-width="1.00158" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" transform="matrix(0.6,0,0,0.6,865,190)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M7.5,3.5 L8.5,3.5 L8.5,12.5 L7.5,12.5 L7.5,3.5"/>
+</g>
+
+<g fill="#eef283" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,987,198)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,987,198)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,987,198)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<image x="1093" y="195" width="18" height="18" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAACXBIWXMAABJ0AAASdAHeZh94AAAAT0lEQVQ4jWNgGAWjYBTgAYxofDYGBoZwqPgyBgYGJgL8P7gMimNgYLgNFVeCasTHXwLTyIRm0H80wwnxcXqNhYGBIQLKXgGl8fHhXhvGAABFXA8G/ilixwAAAABJRU5ErkJggg==" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,987,198)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,987,198)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<image x="1093" y="183" width="18" height="18" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAACXBIWXMAABJ0AAASdAHeZh94AAAA9ElEQVQ4jd3SvUtDMRQF8F+tX4Pg4qi8ItpF0LW6KgW7dNY/1C5OYt0cnWoVxVmouPlRhxcxjXlFRz0QuDnhnJx7E/4Kar8V1Cv4JpYwSvgGVvCYCmYzJpvYwmLY30UmLbxgjGGVUS2k2MZp4Dq+2myhF+o23nGbMxqHNPMRd4LDUPcifi4km4oCR1iuWMdYTUW5YY/wjC6ukrM2+nhIRTNTkl1X8NmvkUvUUA72LHM2xIEy9cTXSI0K7JocbEf5CIOwH2AfT7FZ2lodr4lJHxeh/sRbqs31u4EdLOAc91HavXDRJW4y2m9oYi3DF1j/icE/wgdbsCk1rvlAnwAAAABJRU5ErkJggg==" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,987,198)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,258)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="#ffffff" fill-opacity="1" stroke="#a0a0a4" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,258)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<rect vector-effect="non-scaling-stroke" x="-140" y="-16" width="280" height="32"/>
+</g>
+
+<g fill="#ffffff" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,258)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<text fill="#000000" fill-opacity="1" stroke="none" xml:space="preserve" x="-115" y="5" font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+ >2. Bande d'accès fusionnée</text>
+<text fill="#000000" fill-opacity="1" stroke="none" xml:space="preserve" x="-115" y="-27.8" font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+ >In</text>
+<text fill="#000000" fill-opacity="1" stroke="none" xml:space="preserve" x="-115" y="31.4" font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+ >Out</text>
+</g>
+
+<g fill="#7c96a8" fill-opacity="1" stroke="none" transform="matrix(1.51181,0,0,1.51181,360,250)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M1.455,5.953 L2.249,5.953 C2.779,5.953 3.043,5.689 3.043,5.159 L3.043,2.78 L5.159,2.78 C5.689,2.78 5.953,2.515 5.953,1.985 L5.953,1.456 C5.953,0.927 5.689,0.662 5.159,0.662 L1.455,0.662 C0.926,0.662 0.661,0.927 0.661,1.456 L0.661,5.16 C0.661,5.69 0.926,5.954 1.455,5.954 "/>
+</g>
+
+<g fill="none" stroke="#517083" stroke-opacity="1" stroke-width="0.265" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" transform="matrix(1.51181,0,0,1.51181,360,250)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M1.455,5.953 L2.249,5.953 C2.779,5.953 3.043,5.689 3.043,5.159 L3.043,2.78 L5.159,2.78 C5.689,2.78 5.953,2.515 5.953,1.985 L5.953,1.456 C5.953,0.927 5.689,0.662 5.159,0.662 L1.455,0.662 C0.926,0.662 0.661,0.927 0.661,1.456 L0.661,5.16 C0.661,5.69 0.926,5.954 1.455,5.954 "/>
+</g>
+
+<g fill="none" stroke="none" transform="matrix(1.51181,0,0,1.51181,360,250)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M5.292,1.72 L1.72,1.72 L1.72,5.292"/>
+</g>
+
+<g fill="none" stroke="#565a5d" stroke-opacity="1" stroke-width="0.794" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" transform="matrix(1.51181,0,0,1.51181,360,250)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M5.292,1.72 L1.72,1.72 L1.72,5.292"/>
+</g>
+
+<g fill="none" stroke="none" transform="matrix(1.51181,0,0,1.51181,360,250)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M5.027,1.72 L1.72,1.72 L1.72,5.027"/>
+</g>
+
+<g fill="none" stroke="#7ea57e" stroke-opacity="1" stroke-width="0.265" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" transform="matrix(1.51181,0,0,1.51181,360,250)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M5.027,1.72 L1.72,1.72 L1.72,5.027"/>
+</g>
+
+<g fill="#ffffff" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,258)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,258)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,258)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<image x="618" y="255" width="18" height="18" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAACXBIWXMAABJ0AAASdAHeZh94AAAAT0lEQVQ4jWNgGAWjYBTgAYxofDYGBoZwqPgyBgYGJgL8P7gMimNgYLgNFVeCasTHXwLTyIRm0H80wwnxcXqNhYGBIQLKXgGl8fHhXhvGAABFXA8G/ilixwAAAABJRU5ErkJggg==" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,258)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,258)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<image x="618" y="243" width="18" height="18" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAACXBIWXMAABJ0AAASdAHeZh94AAAA9ElEQVQ4jd3SvUtDMRQF8F+tX4Pg4qi8ItpF0LW6KgW7dNY/1C5OYt0cnWoVxVmouPlRhxcxjXlFRz0QuDnhnJx7E/4Kar8V1Cv4JpYwSvgGVvCYCmYzJpvYwmLY30UmLbxgjGGVUS2k2MZp4Dq+2myhF+o23nGbMxqHNPMRd4LDUPcifi4km4oCR1iuWMdYTUW5YY/wjC6ukrM2+nhIRTNTkl1X8NmvkUvUUA72LHM2xIEy9cTXSI0K7JocbEf5CIOwH2AfT7FZ2lodr4lJHxeh/sRbqs31u4EdLOAc91HavXDRJW4y2m9oYi3DF1j/icE/wgdbsCk1rvlAnwAAAABJRU5ErkJggg==" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,258)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,258)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<image x="491" y="220" width="13" height="13" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA0AAAANCAYAAABy6+R8AAAACXBIWXMAABJ0AAASdAHeZh94AAAAcklEQVQokc2RsQqAMAxEr9ZNxb1+YH9JP1Dn2ujYnlMWISDi4EHgSPLIQYBfy6mR81xLLcFa9I3fhq6bAKDVZqkljP2wWNB+SFTfmBGci9bMhB4pSSbJGQDvRXJOkqm77R0muWg89Z/EMyHrCvDyT690AY44NoiWeSSZAAAAAElFTkSuQmCC" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,258)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,258)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<image x="491" y="280" width="13" height="13" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA0AAAANCAYAAABy6+R8AAAACXBIWXMAABJ0AAASdAHeZh94AAAAcUlEQVQokb2RsQqAMAxEr7abinv9QH9JP1Dn2toxnlMWISAiHgSOJI8cBPhLTk2pdZVTorXoG7/1bTsCQNCmnBKHrl8saD/KpL4xIzg3WTMTeqRUMknOAHgvknMqmbob7jDJReOp/ySeCVlXgJd/+k8X2NA2iEFicFwAAAAASUVORK5CYII=" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,258)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,147,258)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="#e6e6e6" fill-opacity="1" stroke="#969696" stroke-opacity="1" stroke-dasharray="1,2" stroke-dashoffset="0" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,147,258)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<rect vector-effect="non-scaling-stroke" x="-125" y="-27" width="250" height="54"/>
+</g>
+
+<g fill="#e6e6e6" fill-opacity="1" stroke="#646464" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,147,258)"
+font-family="MS Shell Dlg 2" font-size="9" font-weight="400" font-style="normal" 
+>
+<text fill="#646464" fill-opacity="1" stroke="none" xml:space="preserve" x="-121" y="-14" font-family="MS Shell Dlg 2" font-size="9" font-weight="400" font-style="normal" 
+ >Tampon fusionné autour des tronçons atteints (Buffer,</text>
+<text fill="#646464" fill-opacity="1" stroke="none" xml:space="preserve" x="-121" y="-3" font-family="MS Shell Dlg 2" font-size="9" font-weight="400" font-style="normal" 
+ >Dissolve)</text>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,147,258)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,147,258)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<image x="253" y="266" width="18" height="18" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAACXBIWXMAABJ0AAASdAHeZh94AAAAT0lEQVQ4jWNgGAWjYBTgAYxofDYGBoZwqPgyBgYGJgL8P7gMimNgYLgNFVeCasTHXwLTyIRm0H80wwnxcXqNhYGBIQLKXgGl8fHhXhvGAABFXA8G/ilixwAAAABJRU5ErkJggg==" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,147,258)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,147,258)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<image x="253" y="232" width="18" height="18" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAACXBIWXMAABJ0AAASdAHeZh94AAAA9ElEQVQ4jd3SvUtDMRQF8F+tX4Pg4qi8ItpF0LW6KgW7dNY/1C5OYt0cnWoVxVmouPlRhxcxjXlFRz0QuDnhnJx7E/4Kar8V1Cv4JpYwSvgGVvCYCmYzJpvYwmLY30UmLbxgjGGVUS2k2MZp4Dq+2myhF+o23nGbMxqHNPMRd4LDUPcifi4km4oCR1iuWMdYTUW5YY/wjC6ukrM2+nhIRTNTkl1X8NmvkUvUUA72LHM2xIEy9cTXSI0K7JocbEf5CIOwH2AfT7FZ2lodr4lJHxeh/sRbqs31u4EdLOAc91HavXDRJW4y2m9oYi3DF1j/icE/wgdbsCk1rvlAnwAAAABJRU5ErkJggg==" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,147,258)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,158)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="#ffffff" fill-opacity="1" stroke="#a0a0a4" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,158)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<rect vector-effect="non-scaling-stroke" x="-140" y="-16" width="280" height="32"/>
+</g>
+
+<g fill="#ffffff" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,158)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<text fill="#000000" fill-opacity="1" stroke="none" xml:space="preserve" x="-115" y="5" font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+ >1. Zone de desserte sur le réseau</text>
+<text fill="#000000" fill-opacity="1" stroke="none" xml:space="preserve" x="-115" y="-27.8" font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+ >In</text>
+<text fill="#000000" fill-opacity="1" stroke="none" xml:space="preserve" x="-115" y="31.4" font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+ >Out</text>
+</g>
+
+<g fill="#ffffff" fill-opacity="1" stroke="none" transform="matrix(0.4,0,0,0.4,360,146.8)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M-3.5,11 C3.5,9.5 18.5,8.5 27.5,8.5 L27.5,26 L-3.5,26 L-3.5,11"/>
+</g>
+
+<g fill="none" stroke="#babdb6" stroke-opacity="1" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.4,0,0,0.4,360,146.8)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M-3.5,11 C3.5,9.5 18.5,8.5 27.5,8.5 L27.5,26 L-3.5,26 L-3.5,11"/>
+</g>
+
+<g fill="url(#gradient1)" stroke="none" transform="matrix(0.4,0,0,0.4,360,146.8)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M-2,23 C-2,23 3.33386,22 11,22 C19,22 25,23 25,23 L25,33 L-2,33 L-2,23"/>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.4,0,0,0.4,360,146.8)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M-2,23 C-2,23 3.33386,22 11,22 C19,22 25,23 25,23 L25,33 L-2,33 L-2,23"/>
+</g>
+
+<g fill="url(#gradient2)" stroke="none" transform="matrix(0.4,0,0,0.4,358.8,146.8)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="evenodd" d="M20.5,31.5 C20.5,26.5 17,24.5 12,24.5 C6,24.5 3.5,26.5 3.5,31.5 L20.5,31.5"/>
+</g>
+
+<g fill="none" stroke="#babdb6" stroke-opacity="1" stroke-width="0.75" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" transform="matrix(0.4,0,0,0.4,358.8,146.8)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="evenodd" d="M20.5,31.5 C20.5,26.5 17,24.5 12,24.5 C6,24.5 3.5,26.5 3.5,31.5 L20.5,31.5"/>
+</g>
+
+<g fill="#eeeeec" fill-opacity="1" stroke="none" transform="matrix(0.4,0,0,0.4,358.8,146.8)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M10.9818,30.6257 L13.0182,31.5 L16.0182,25.5 L10.9818,30.6257"/>
+</g>
+
+<g fill="none" stroke="#555753" stroke-opacity="1" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.4,0,0,0.4,358.8,146.8)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M10.9818,30.6257 L13.0182,31.5 L16.0182,25.5 L10.9818,30.6257"/>
+</g>
+
+<g fill="#ffffff" fill-opacity="1" stroke="none" transform="matrix(0.4,0,0,0.4,360,146.8)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M22.5,11.5 L22.5,14.5"/>
+</g>
+
+<g fill="none" stroke="#babdb6" stroke-opacity="1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.4,0,0,0.4,360,146.8)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M22.5,11.5 L22.5,14.5"/>
+</g>
+
+<g fill="#ffffff" fill-opacity="1" stroke="none" transform="matrix(0.4,0,0,0.4,360,146.8)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M16.5,11.5 L27.5,11.5 L27.5,15.5 L16.5,15.5 L16.5,11.5"/>
+</g>
+
+<g fill="none" stroke="#babdb6" stroke-opacity="1" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.4,0,0,0.4,360,146.8)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M16.5,11.5 L27.5,11.5 L27.5,15.5 L16.5,15.5 L16.5,11.5"/>
+</g>
+
+<g fill="#ffffff" fill-opacity="1" stroke="none" transform="matrix(0.4,0,0,0.4,360,150)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M8.5,16.5 L8.5,18.5"/>
+</g>
+
+<g fill="none" stroke="#babdb6" stroke-opacity="1" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.4,0,0,0.4,360,150)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M8.5,16.5 L8.5,18.5"/>
+</g>
+
+<g fill="#ffffff" fill-opacity="1" stroke="none" transform="matrix(0.4,0,0,0.4,360,150)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M3.5,17.5 L4.5,18.5"/>
+</g>
+
+<g fill="none" stroke="#babdb6" stroke-opacity="1" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.4,0,0,0.4,360,150)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M3.5,17.5 L4.5,18.5"/>
+</g>
+
+<g fill="#ffffff" fill-opacity="1" stroke="none" transform="matrix(0.4,0,0,0.4,360,150)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M1.34078,20.4469 L2.5,21.5"/>
+</g>
+
+<g fill="none" stroke="#babdb6" stroke-opacity="1" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.4,0,0,0.4,360,150)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M1.34078,20.4469 L2.5,21.5"/>
+</g>
+
+<g fill="#ffffff" fill-opacity="1" stroke="none" transform="matrix(0.4,0,0,0.4,360,150)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M16.5,19.5 L14.5,20.5"/>
+</g>
+
+<g fill="none" stroke="#babdb6" stroke-opacity="1" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.4,0,0,0.4,360,150)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M16.5,19.5 L14.5,20.5"/>
+</g>
+
+<g fill="#ffffff" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,158)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,158)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,158)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<image x="618" y="155" width="18" height="18" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAACXBIWXMAABJ0AAASdAHeZh94AAAAT0lEQVQ4jWNgGAWjYBTgAYxofDYGBoZwqPgyBgYGJgL8P7gMimNgYLgNFVeCasTHXwLTyIRm0H80wwnxcXqNhYGBIQLKXgGl8fHhXhvGAABFXA8G/ilixwAAAABJRU5ErkJggg==" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,158)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,158)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<image x="618" y="143" width="18" height="18" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAACXBIWXMAABJ0AAASdAHeZh94AAAA9ElEQVQ4jd3SvUtDMRQF8F+tX4Pg4qi8ItpF0LW6KgW7dNY/1C5OYt0cnWoVxVmouPlRhxcxjXlFRz0QuDnhnJx7E/4Kar8V1Cv4JpYwSvgGVvCYCmYzJpvYwmLY30UmLbxgjGGVUS2k2MZp4Dq+2myhF+o23nGbMxqHNPMRd4LDUPcifi4km4oCR1iuWMdYTUW5YY/wjC6ukrM2+nhIRTNTkl1X8NmvkUvUUA72LHM2xIEy9cTXSI0K7JocbEf5CIOwH2AfT7FZ2lodr4lJHxeh/sRbqs31u4EdLOAc91HavXDRJW4y2m9oYi3DF1j/icE/wgdbsCk1rvlAnwAAAABJRU5ErkJggg==" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,158)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,158)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<image x="491" y="120" width="13" height="13" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA0AAAANCAYAAABy6+R8AAAACXBIWXMAABJ0AAASdAHeZh94AAAAcklEQVQokc2RsQqAMAxEr9ZNxb1+YH9JP1Dn2ujYnlMWISDi4EHgSPLIQYBfy6mR81xLLcFa9I3fhq6bAKDVZqkljP2wWNB+SFTfmBGci9bMhB4pSSbJGQDvRXJOkqm77R0muWg89Z/EMyHrCvDyT690AY44NoiWeSSZAAAAAElFTkSuQmCC" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,158)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,158)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<image x="491" y="180" width="13" height="13" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA0AAAANCAYAAABy6+R8AAAACXBIWXMAABJ0AAASdAHeZh94AAAAcUlEQVQokb2RsQqAMAxEr7abinv9QH9JP1Dn2toxnlMWISAiHgSOJI8cBPhLTk2pdZVTorXoG7/1bTsCQNCmnBKHrl8saD/KpL4xIzg3WTMTeqRUMknOAHgvknMqmbob7jDJReOp/ySeCVlXgJd/+k8X2NA2iEFicFwAAAAASUVORK5CYII=" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,158)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,147,158)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="#e6e6e6" fill-opacity="1" stroke="#969696" stroke-opacity="1" stroke-dasharray="1,2" stroke-dashoffset="0" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,147,158)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<rect vector-effect="non-scaling-stroke" x="-125" y="-27" width="250" height="54"/>
+</g>
+
+<g fill="#e6e6e6" fill-opacity="1" stroke="#646464" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,147,158)"
+font-family="MS Shell Dlg 2" font-size="9" font-weight="400" font-style="normal" 
+>
+<text fill="#646464" fill-opacity="1" stroke="none" xml:space="preserve" x="-121" y="-14" font-family="MS Shell Dlg 2" font-size="9" font-weight="400" font-style="normal" 
+ >Network Analyst : Service Area. Point de départ</text>
+<text fill="#646464" fill-opacity="1" stroke="none" xml:space="preserve" x="-121" y="-3" font-family="MS Shell Dlg 2" font-size="9" font-weight="400" font-style="normal" 
+ >accroché au tronçon le plus proche</text>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,147,158)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,147,158)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<image x="253" y="166" width="18" height="18" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAACXBIWXMAABJ0AAASdAHeZh94AAAAT0lEQVQ4jWNgGAWjYBTgAYxofDYGBoZwqPgyBgYGJgL8P7gMimNgYLgNFVeCasTHXwLTyIRm0H80wwnxcXqNhYGBIQLKXgGl8fHhXhvGAABFXA8G/ilixwAAAABJRU5ErkJggg==" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,147,158)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,147,158)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<image x="253" y="132" width="18" height="18" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAACXBIWXMAABJ0AAASdAHeZh94AAAA9ElEQVQ4jd3SvUtDMRQF8F+tX4Pg4qi8ItpF0LW6KgW7dNY/1C5OYt0cnWoVxVmouPlRhxcxjXlFRz0QuDnhnJx7E/4Kar8V1Cv4JpYwSvgGVvCYCmYzJpvYwmLY30UmLbxgjGGVUS2k2MZp4Dq+2myhF+o23nGbMxqHNPMRd4LDUPcifi4km4oCR1iuWMdYTUW5YY/wjC6ukrM2+nhIRTNTkl1X8NmvkUvUUA72LHM2xIEy9cTXSI0K7JocbEf5CIOwH2AfT7FZ2lodr4lJHxeh/sRbqs31u4EdLOAc91HavXDRJW4y2m9oYi3DF1j/icE/wgdbsCk1rvlAnwAAAABJRU5ErkJggg==" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,147,158)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,488)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="#ffffff" fill-opacity="1" stroke="#a0a0a4" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,488)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<rect vector-effect="non-scaling-stroke" x="-140" y="-16" width="280" height="32"/>
+</g>
+
+<g fill="#ffffff" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,488)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<text fill="#000000" fill-opacity="1" stroke="none" xml:space="preserve" x="-115" y="5" font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+ >4. Bâtiments desservis</text>
+<text fill="#000000" fill-opacity="1" stroke="none" xml:space="preserve" x="-115" y="-27.8" font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+ >In</text>
+<text fill="#000000" fill-opacity="1" stroke="none" xml:space="preserve" x="-115" y="31.4" font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+ >Out</text>
+</g>
+
+<g fill="#98b5d8" fill-opacity="1" stroke="none" transform="matrix(0.4,0,0,0.4,360,480)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M11.158,1.5 L10.355,3.734 L10.367,3.864 L10.757,5.804 L8.497,6.738 L7.402,5.092 L7.318,4.994 L5.17,3.98 L3.98,5.17 L4.994,7.318 L5.092,7.402 L6.738,8.498 L5.803,10.756 L3.863,10.366 L3.733,10.356 L1.5,11.158 L1.5,12.842 L3.734,13.645 L3.864,13.633 L5.804,13.243 L6.738,15.503 L5.092,16.598 L4.994,16.682 L3.98,18.83 L5.17,20.02 L7.318,19.006 L7.402,18.908 L8.498,17.262 L10.756,18.197 L10.366,20.137 L10.356,20.267 L11.158,22.5 L12.842,22.5 L13.645,20.266 L13.633,20.136 L13.243,18.196 L15.503,17.262 L16.598,18.908 L16.682,19.006 L18.83,20.02 L20.02,18.83 L19.006,16.682 L18.908,16.598 L17.262,15.502 L18.197,13.244 L20.137,13.634 L20.267,13.644 L22.5,12.842 L22.5,11.158 L20.266,10.355 L20.136,10.367 L18.196,10.757 L17.262,8.497 L18.908,7.402 L19.006,7.318 L20.02,5.17 L18.83,3.98 L16.682,4.994 L16.598,5.092 L15.502,6.738 L13.244,5.803 L13.634,3.863 L13.644,3.733 L12.842,1.5 L11.158,1.5 M12,9.5 C13.3807,9.5 14.5,10.6193 14.5,12 C14.5,13.3807 13.3807,14.5 12,14.5 C10.6193,14.5 9.5,13.3807 9.5,12 C9.5,10.6193 10.6193,9.5 12,9.5 "/>
+</g>
+
+<g fill="none" stroke="#457abe" stroke-opacity="1" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" transform="matrix(0.4,0,0,0.4,360,480)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M11.158,1.5 L10.355,3.734 L10.367,3.864 L10.757,5.804 L8.497,6.738 L7.402,5.092 L7.318,4.994 L5.17,3.98 L3.98,5.17 L4.994,7.318 L5.092,7.402 L6.738,8.498 L5.803,10.756 L3.863,10.366 L3.733,10.356 L1.5,11.158 L1.5,12.842 L3.734,13.645 L3.864,13.633 L5.804,13.243 L6.738,15.503 L5.092,16.598 L4.994,16.682 L3.98,18.83 L5.17,20.02 L7.318,19.006 L7.402,18.908 L8.498,17.262 L10.756,18.197 L10.366,20.137 L10.356,20.267 L11.158,22.5 L12.842,22.5 L13.645,20.266 L13.633,20.136 L13.243,18.196 L15.503,17.262 L16.598,18.908 L16.682,19.006 L18.83,20.02 L20.02,18.83 L19.006,16.682 L18.908,16.598 L17.262,15.502 L18.197,13.244 L20.137,13.634 L20.267,13.644 L22.5,12.842 L22.5,11.158 L20.266,10.355 L20.136,10.367 L18.196,10.757 L17.262,8.497 L18.908,7.402 L19.006,7.318 L20.02,5.17 L18.83,3.98 L16.682,4.994 L16.598,5.092 L15.502,6.738 L13.244,5.803 L13.634,3.863 L13.644,3.733 L12.842,1.5 L11.158,1.5 M12,9.5 C13.3807,9.5 14.5,10.6193 14.5,12 C14.5,13.3807 13.3807,14.5 12,14.5 C10.6193,14.5 9.5,13.3807 9.5,12 C9.5,10.6193 10.6193,9.5 12,9.5 "/>
+</g>
+
+<g fill="#ffffff" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,488)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,488)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,488)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<image x="618" y="485" width="18" height="18" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAACXBIWXMAABJ0AAASdAHeZh94AAAAT0lEQVQ4jWNgGAWjYBTgAYxofDYGBoZwqPgyBgYGJgL8P7gMimNgYLgNFVeCasTHXwLTyIRm0H80wwnxcXqNhYGBIQLKXgGl8fHhXhvGAABFXA8G/ilixwAAAABJRU5ErkJggg==" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,488)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,488)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<image x="618" y="473" width="18" height="18" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAACXBIWXMAABJ0AAASdAHeZh94AAAA9ElEQVQ4jd3SvUtDMRQF8F+tX4Pg4qi8ItpF0LW6KgW7dNY/1C5OYt0cnWoVxVmouPlRhxcxjXlFRz0QuDnhnJx7E/4Kar8V1Cv4JpYwSvgGVvCYCmYzJpvYwmLY30UmLbxgjGGVUS2k2MZp4Dq+2myhF+o23nGbMxqHNPMRd4LDUPcifi4km4oCR1iuWMdYTUW5YY/wjC6ukrM2+nhIRTNTkl1X8NmvkUvUUA72LHM2xIEy9cTXSI0K7JocbEf5CIOwH2AfT7FZ2lodr4lJHxeh/sRbqs31u4EdLOAc91HavXDRJW4y2m9oYi3DF1j/icE/wgdbsCk1rvlAnwAAAABJRU5ErkJggg==" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,488)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,488)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<image x="491" y="450" width="13" height="13" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA0AAAANCAYAAABy6+R8AAAACXBIWXMAABJ0AAASdAHeZh94AAAAcklEQVQokc2RsQqAMAxEr9ZNxb1+YH9JP1Dn2ujYnlMWISDi4EHgSPLIQYBfy6mR81xLLcFa9I3fhq6bAKDVZqkljP2wWNB+SFTfmBGci9bMhB4pSSbJGQDvRXJOkqm77R0muWg89Z/EMyHrCvDyT690AY44NoiWeSSZAAAAAElFTkSuQmCC" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,488)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,488)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<image x="491" y="510" width="13" height="13" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA0AAAANCAYAAABy6+R8AAAACXBIWXMAABJ0AAASdAHeZh94AAAAcUlEQVQokb2RsQqAMAxEr7abinv9QH9JP1Dn2toxnlMWISAiHgSOJI8cBPhLTk2pdZVTorXoG7/1bTsCQNCmnBKHrl8saD/KpL4xIzg3WTMTeqRUMknOAHgvknMqmbob7jDJReOp/ySeCVlXgJd/+k8X2NA2iEFicFwAAAAASUVORK5CYII=" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,488)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,147,488)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="#e6e6e6" fill-opacity="1" stroke="#969696" stroke-opacity="1" stroke-dasharray="1,2" stroke-dashoffset="0" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,147,488)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<rect vector-effect="non-scaling-stroke" x="-125" y="-27" width="250" height="54"/>
+</g>
+
+<g fill="#e6e6e6" fill-opacity="1" stroke="#646464" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,147,488)"
+font-family="MS Shell Dlg 2" font-size="9" font-weight="400" font-style="normal" 
+>
+<text fill="#646464" fill-opacity="1" stroke="none" xml:space="preserve" x="-121" y="-14" font-family="MS Shell Dlg 2" font-size="9" font-weight="400" font-style="normal" 
+ >Select Layer By Location : intersecte la zone desservie</text>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,147,488)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,147,488)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<image x="253" y="496" width="18" height="18" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAACXBIWXMAABJ0AAASdAHeZh94AAAAT0lEQVQ4jWNgGAWjYBTgAYxofDYGBoZwqPgyBgYGJgL8P7gMimNgYLgNFVeCasTHXwLTyIRm0H80wwnxcXqNhYGBIQLKXgGl8fHhXhvGAABFXA8G/ilixwAAAABJRU5ErkJggg==" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,147,488)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,147,488)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<image x="253" y="462" width="18" height="18" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAACXBIWXMAABJ0AAASdAHeZh94AAAA9ElEQVQ4jd3SvUtDMRQF8F+tX4Pg4qi8ItpF0LW6KgW7dNY/1C5OYt0cnWoVxVmouPlRhxcxjXlFRz0QuDnhnJx7E/4Kar8V1Cv4JpYwSvgGVvCYCmYzJpvYwmLY30UmLbxgjGGVUS2k2MZp4Dq+2myhF+o23nGbMxqHNPMRd4LDUPcifi4km4oCR1iuWMdYTUW5YY/wjC6ukrM2+nhIRTNTkl1X8NmvkUvUUA72LHM2xIEy9cTXSI0K7JocbEf5CIOwH2AfT7FZ2lodr4lJHxeh/sRbqs31u4EdLOAc91HavXDRJW4y2m9oYi3DF1j/icE/wgdbsCk1rvlAnwAAAABJRU5ErkJggg==" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,147,488)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,378)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="#ffffff" fill-opacity="1" stroke="#a0a0a4" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,378)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<rect vector-effect="non-scaling-stroke" x="-140" y="-16" width="280" height="32"/>
+</g>
+
+<g fill="#ffffff" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,378)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<text fill="#000000" fill-opacity="1" stroke="none" xml:space="preserve" x="-115" y="5" font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+ >3. Point intérieur des bâtiments</text>
+<text fill="#000000" fill-opacity="1" stroke="none" xml:space="preserve" x="-115" y="-27.8" font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+ >In</text>
+<text fill="#000000" fill-opacity="1" stroke="none" xml:space="preserve" x="-115" y="31.4" font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+ >Out</text>
+</g>
+
+<g fill="#e6e6e6" fill-opacity="1" stroke="none" transform="matrix(1.51181,0,0,1.51181,360,370)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="evenodd" d="M2.124,1.985 C1.378,1.997 0.724,2.317 0.461,3.095 C0.2,3.866 0.771,5.259 2.031,4.64 C4.123,3.61 4.122,4.895 4.645,4.895 C5.29,4.895 5.952,4.445 5.952,3.87 C5.952,3.355 5.978,2.863 5.69,2.58 C5.167,2.065 4.903,2.84 3.497,2.266 C3.0626,2.08187 2.59581,1.98634 2.124,1.985 "/>
+</g>
+
+<g fill="none" stroke="#585a56" stroke-opacity="1" stroke-width="0.265" stroke-linecap="round" stroke-linejoin="round" transform="matrix(1.51181,0,0,1.51181,360,370)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+opacity="0.93" >
+<path vector-effect="none" fill-rule="evenodd" d="M2.124,1.985 C1.378,1.997 0.724,2.317 0.461,3.095 C0.2,3.866 0.771,5.259 2.031,4.64 C4.123,3.61 4.122,4.895 4.645,4.895 C5.29,4.895 5.952,4.445 5.952,3.87 C5.952,3.355 5.978,2.863 5.69,2.58 C5.167,2.065 4.903,2.84 3.497,2.266 C3.0626,2.08187 2.59581,1.98634 2.124,1.985 "/>
+</g>
+
+<g fill="#8cbe8c" fill-opacity="1" stroke="none" transform="matrix(1.51181,0,0,1.51181,360,370)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="evenodd" d="M2.514,3.1755 C2.514,2.81016 2.81016,2.514 3.1755,2.514 C3.54084,2.514 3.837,2.81016 3.837,3.1755 C3.837,3.54084 3.54084,3.837 3.1755,3.837 C2.81016,3.837 2.514,3.54084 2.514,3.1755 "/>
+</g>
+
+<g fill="none" stroke="#4b4c4b" stroke-opacity="1" stroke-width="0.265" stroke-linecap="round" stroke-linejoin="miter" stroke-miterlimit="4" transform="matrix(1.51181,0,0,1.51181,360,370)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="evenodd" d="M2.514,3.1755 C2.514,2.81016 2.81016,2.514 3.1755,2.514 C3.54084,2.514 3.837,2.81016 3.837,3.1755 C3.837,3.54084 3.54084,3.837 3.1755,3.837 C2.81016,3.837 2.514,3.54084 2.514,3.1755 "/>
+</g>
+
+<g fill="#ffffff" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,378)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,378)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,378)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<image x="618" y="375" width="18" height="18" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAACXBIWXMAABJ0AAASdAHeZh94AAAAT0lEQVQ4jWNgGAWjYBTgAYxofDYGBoZwqPgyBgYGJgL8P7gMimNgYLgNFVeCasTHXwLTyIRm0H80wwnxcXqNhYGBIQLKXgGl8fHhXhvGAABFXA8G/ilixwAAAABJRU5ErkJggg==" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,378)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,378)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<image x="618" y="363" width="18" height="18" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAACXBIWXMAABJ0AAASdAHeZh94AAAA9ElEQVQ4jd3SvUtDMRQF8F+tX4Pg4qi8ItpF0LW6KgW7dNY/1C5OYt0cnWoVxVmouPlRhxcxjXlFRz0QuDnhnJx7E/4Kar8V1Cv4JpYwSvgGVvCYCmYzJpvYwmLY30UmLbxgjGGVUS2k2MZp4Dq+2myhF+o23nGbMxqHNPMRd4LDUPcifi4km4oCR1iuWMdYTUW5YY/wjC6ukrM2+nhIRTNTkl1X8NmvkUvUUA72LHM2xIEy9cTXSI0K7JocbEf5CIOwH2AfT7FZ2lodr4lJHxeh/sRbqs31u4EdLOAc91HavXDRJW4y2m9oYi3DF1j/icE/wgdbsCk1rvlAnwAAAABJRU5ErkJggg==" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,378)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,378)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<image x="491" y="340" width="13" height="13" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA0AAAANCAYAAABy6+R8AAAACXBIWXMAABJ0AAASdAHeZh94AAAAcklEQVQokc2RsQqAMAxEr9ZNxb1+YH9JP1Dn2ujYnlMWISDi4EHgSPLIQYBfy6mR81xLLcFa9I3fhq6bAKDVZqkljP2wWNB+SFTfmBGci9bMhB4pSSbJGQDvRXJOkqm77R0muWg89Z/EMyHrCvDyT690AY44NoiWeSSZAAAAAElFTkSuQmCC" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,378)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,378)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<image x="491" y="400" width="13" height="13" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA0AAAANCAYAAABy6+R8AAAACXBIWXMAABJ0AAASdAHeZh94AAAAcUlEQVQokb2RsQqAMAxEr7abinv9QH9JP1Dn2toxnlMWISAiHgSOJI8cBPhLTk2pdZVTorXoG7/1bTsCQNCmnBKHrl8saD/KpL4xIzg3WTMTeqRUMknOAHgvknMqmbob7jDJReOp/ySeCVlXgJd/+k8X2NA2iEFicFwAAAAASUVORK5CYII=" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,378)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,147,378)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="#e6e6e6" fill-opacity="1" stroke="#969696" stroke-opacity="1" stroke-dasharray="1,2" stroke-dashoffset="0" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,147,378)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<rect vector-effect="non-scaling-stroke" x="-125" y="-27" width="250" height="54"/>
+</g>
+
+<g fill="#e6e6e6" fill-opacity="1" stroke="#646464" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,147,378)"
+font-family="MS Shell Dlg 2" font-size="9" font-weight="400" font-style="normal" 
+>
+<text fill="#646464" fill-opacity="1" stroke="none" xml:space="preserve" x="-121" y="-14" font-family="MS Shell Dlg 2" font-size="9" font-weight="400" font-style="normal" 
+ >Feature To Point (Inside)</text>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,147,378)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,147,378)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<image x="253" y="386" width="18" height="18" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAACXBIWXMAABJ0AAASdAHeZh94AAAAT0lEQVQ4jWNgGAWjYBTgAYxofDYGBoZwqPgyBgYGJgL8P7gMimNgYLgNFVeCasTHXwLTyIRm0H80wwnxcXqNhYGBIQLKXgGl8fHhXhvGAABFXA8G/ilixwAAAABJRU5ErkJggg==" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,147,378)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,147,378)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<image x="253" y="352" width="18" height="18" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAACXBIWXMAABJ0AAASdAHeZh94AAAA9ElEQVQ4jd3SvUtDMRQF8F+tX4Pg4qi8ItpF0LW6KgW7dNY/1C5OYt0cnWoVxVmouPlRhxcxjXlFRz0QuDnhnJx7E/4Kar8V1Cv4JpYwSvgGVvCYCmYzJpvYwmLY30UmLbxgjGGVUS2k2MZp4Dq+2myhF+o23nGbMxqHNPMRd4LDUPcifi4km4oCR1iuWMdYTUW5YY/wjC6ukrM2+nhIRTNTkl1X8NmvkUvUUA72LHM2xIEy9cTXSI0K7JocbEf5CIOwH2AfT7FZ2lodr4lJHxeh/sRbqs31u4EdLOAc91HavXDRJW4y2m9oYi3DF1j/icE/wgdbsCk1rvlAnwAAAABJRU5ErkJggg==" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,147,378)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,987,308)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="#acc472" fill-opacity="1" stroke="#5a8c5a" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,987,308)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<rect vector-effect="non-scaling-stroke" x="-125" y="-16" width="250" height="32"/>
+</g>
+
+<g fill="#acc472" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,987,308)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<text fill="#000000" fill-opacity="1" stroke="none" xml:space="preserve" x="-100" y="5" font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+ >Zone desservie</text>
+</g>
+
+<g fill="#5a8c5a" fill-opacity="1" stroke="none" transform="matrix(0.6,0,0,0.6,865,300)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M0,5 L8,5 L8,0 L16,8 L8,16 L8,11 L0,11 L0,5"/>
+</g>
+
+<g fill="#ffffff" fill-opacity="1" stroke="none" transform="matrix(0.6,0,0,0.6,865,300)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M1,10 L1,6 L9,6 L9,2.5 L14.5,8 L9,13.5 L9,10 L1,10"/>
+</g>
+
+<g fill="#5a8c5a" fill-opacity="1" stroke="none" transform="matrix(0.6,0,0,0.6,865,300)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M2,7 L2,9 L10,9 L10,11 L13.3,8 L10,5 L10,7 L2,7"/>
+</g>
+
+<g fill="#acc472" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,987,308)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,987,308)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,987,308)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<image x="1093" y="305" width="18" height="18" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAACXBIWXMAABJ0AAASdAHeZh94AAAAT0lEQVQ4jWNgGAWjYBTgAYxofDYGBoZwqPgyBgYGJgL8P7gMimNgYLgNFVeCasTHXwLTyIRm0H80wwnxcXqNhYGBIQLKXgGl8fHhXhvGAABFXA8G/ilixwAAAABJRU5ErkJggg==" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,987,308)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,987,308)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<image x="1093" y="293" width="18" height="18" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAACXBIWXMAABJ0AAASdAHeZh94AAAA9ElEQVQ4jd3SvUtDMRQF8F+tX4Pg4qi8ItpF0LW6KgW7dNY/1C5OYt0cnWoVxVmouPlRhxcxjXlFRz0QuDnhnJx7E/4Kar8V1Cv4JpYwSvgGVvCYCmYzJpvYwmLY30UmLbxgjGGVUS2k2MZp4Dq+2myhF+o23nGbMxqHNPMRd4LDUPcifi4km4oCR1iuWMdYTUW5YY/wjC6ukrM2+nhIRTNTkl1X8NmvkUvUUA72LHM2xIEy9cTXSI0K7JocbEf5CIOwH2AfT7FZ2lodr4lJHxeh/sRbqs31u4EdLOAc91HavXDRJW4y2m9oYi3DF1j/icE/wgdbsCk1rvlAnwAAAABJRU5ErkJggg==" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,987,308)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,598)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="#acc472" fill-opacity="1" stroke="#5a8c5a" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,598)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<rect vector-effect="non-scaling-stroke" x="-125" y="-16" width="250" height="32"/>
+</g>
+
+<g fill="#acc472" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,598)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<text fill="#000000" fill-opacity="1" stroke="none" xml:space="preserve" x="-100" y="5" font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+ >Batiments desservis</text>
+</g>
+
+<g fill="#5a8c5a" fill-opacity="1" stroke="none" transform="matrix(0.6,0,0,0.6,375,590)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M0,5 L8,5 L8,0 L16,8 L8,16 L8,11 L0,11 L0,5"/>
+</g>
+
+<g fill="#ffffff" fill-opacity="1" stroke="none" transform="matrix(0.6,0,0,0.6,375,590)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M1,10 L1,6 L9,6 L9,2.5 L14.5,8 L9,13.5 L9,10 L1,10"/>
+</g>
+
+<g fill="#5a8c5a" fill-opacity="1" stroke="none" transform="matrix(0.6,0,0,0.6,375,590)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="nonzero" d="M2,7 L2,9 L10,9 L10,11 L13.3,8 L10,5 L10,7 L2,7"/>
+</g>
+
+<g fill="#acc472" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,598)"
+font-family="MS Shell Dlg 2" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,598)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,598)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<image x="603" y="595" width="18" height="18" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAACXBIWXMAABJ0AAASdAHeZh94AAAAT0lEQVQ4jWNgGAWjYBTgAYxofDYGBoZwqPgyBgYGJgL8P7gMimNgYLgNFVeCasTHXwLTyIRm0H80wwnxcXqNhYGBIQLKXgGl8fHhXhvGAABFXA8G/ilixwAAAABJRU5ErkJggg==" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,598)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,598)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+<image x="603" y="583" width="18" height="18" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAACXBIWXMAABJ0AAASdAHeZh94AAAA9ElEQVQ4jd3SvUtDMRQF8F+tX4Pg4qi8ItpF0LW6KgW7dNY/1C5OYt0cnWoVxVmouPlRhxcxjXlFRz0QuDnhnJx7E/4Kar8V1Cv4JpYwSvgGVvCYCmYzJpvYwmLY30UmLbxgjGGVUS2k2MZp4Dq+2myhF+o23nGbMxqHNPMRd4LDUPcifi4km4oCR1iuWMdYTUW5YY/wjC6ukrM2+nhIRTNTkl1X8NmvkUvUUA72LHM2xIEy9cTXSI0K7JocbEf5CIOwH2AfT7FZ2lodr4lJHxeh/sRbqs31u4EdLOAc91HavXDRJW4y2m9oYi3DF1j/icE/wgdbsCk1rvlAnwAAAABJRU5ErkJggg==" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,497,598)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="MS Shell Dlg 2" font-size="7.8" font-weight="400" font-style="normal" 
+>
+</g>
+</g>
+</svg>

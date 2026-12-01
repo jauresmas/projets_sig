@@ -1,0 +1,4 @@
+code;libelle;description;ordre;couleur
+VAR;Voie autoroutière constituant l'armature régionale;Niveau 1 de la hiérarchie de voies (libellé Ville / APUR);1;#4D4D4D
+VSS;Voie structurante secondaire;Niveau 1 de la hiérarchie de voies (libellé Ville / APUR);2;#B3123C
+VL;Voie locale;Niveau 1 de la hiérarchie de voies (libellé Ville / APUR);3;#9E9E9E

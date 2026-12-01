@@ -1,0 +1,16 @@
+code;libelle;description;ordre;couleur;categorie
+PISTE CYCLABLE;Piste cyclable;;1;;PISTE
+DOUBLE SENS CYCLABLE PISTE;Double sens cyclable en piste;;2;;PISTE
+VOIE VERTE;Voie verte;;3;;VOIE_VERTE
+COULOIR BUS+VELO;Couloir bus ouvert aux vélos;;4;;BUS_VELO
+BANDE CYCLABLE;Bande cyclable;;5;;BANDE
+DOUBLE SENS CYCLABLE BANDE;Double sens cyclable en bande;;6;;BANDE
+VELO RUE;Vélorue;;7;;VELORUE
+AMENAGEMENT MIXTE PIETON VELO HORS VOIE VERTE;Aménagement mixte piéton-vélo hors voie verte;;8;;MIXTE
+DOUBLE SENS CYCLABLE NON MATERIALISE;Double sens cyclable non matérialisé;;9;;DOUBLE_SENS
+CHAUSSEE A VOIE CENTRALE BANALISEE;Chaussée à voie centrale banalisée;;10;;AUTRE
+ACCOTEMENT REVETU HORS CVCB;Accotement revêtu hors CVCB;;11;;AUTRE
+RAMPE;Rampe;;12;;AUTRE
+GOULOTTE;Goulotte;Rail de guidage le long d'un escalier;13;;AUTRE
+AUTRE;Autre;;14;;AUTRE
+AUCUN;Aucun;;15;;AUCUN

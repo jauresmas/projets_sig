@@ -1,0 +1,316 @@
+{
+  "titre": "Chiffres clés des cas d'usage – portfolio SIG Montreuil",
+  "mention": "Projet personnel – démonstration",
+  "date_donnees": "2026-12-01",
+  "genere_le": "2026-12-01",
+  "emprise": "Montreuil (INSEE 93048), tampon de 500 m pour les équipements et réseaux",
+  "avertissement_fictif": "Les chiffres marqués « fictif » dépendent de données fictives – démonstration et ne décrivent pas la réalité.",
+  "general": {
+    "population_estimee": {
+      "valeur": 111934,
+      "unite": "habitants",
+      "libelle": "Population de Montreuil répartie sur les bâtiments d'habitation",
+      "source": "INSEE RP 2023 (IRIS), IGN BD TOPO"
+    },
+    "batiments_habitation": {
+      "valeur": 18447,
+      "unite": "bâtiments",
+      "libelle": "Bâtiments d'habitation retenus",
+      "source": "IGN BD TOPO"
+    }
+  },
+  "voirie": {
+    "lineaire_total_km": {
+      "valeur": 152.2,
+      "unite": "km",
+      "libelle": "Linéaire de voirie référencé",
+      "source": "Ville de Montreuil (tronçons de voie), IGN BD TOPO"
+    },
+    "lineaire_departemental_km": {
+      "valeur": 24.4,
+      "unite": "km",
+      "libelle": "Dont voirie départementale",
+      "source": "Ville de Montreuil (tronçons de voie), IGN BD TOPO"
+    },
+    "p1_km": {
+      "valeur": 3.2,
+      "unite": "km",
+      "libelle": "Linéaire classé « P1 – urgente »",
+      "source": "DONNÉES FICTIVES – démonstration – état et interventions simulés (scripts/04_analyses/02_simulation_voirie_fictif.py)",
+      "fictif": true,
+      "mention": "DONNÉES FICTIVES – démonstration"
+    },
+    "p2_km": {
+      "valeur": 24.9,
+      "unite": "km",
+      "libelle": "Linéaire classé « P2 – à programmer »",
+      "source": "DONNÉES FICTIVES – démonstration – état et interventions simulés (scripts/04_analyses/02_simulation_voirie_fictif.py)",
+      "fictif": true,
+      "mention": "DONNÉES FICTIVES – démonstration"
+    },
+    "p3_km": {
+      "valeur": 29.1,
+      "unite": "km",
+      "libelle": "Linéaire classé « P3 – à surveiller »",
+      "source": "DONNÉES FICTIVES – démonstration – état et interventions simulés (scripts/04_analyses/02_simulation_voirie_fictif.py)",
+      "fictif": true,
+      "mention": "DONNÉES FICTIVES – démonstration"
+    },
+    "p1_troncons": {
+      "valeur": 22,
+      "unite": "tronçons",
+      "libelle": "Tronçons en priorité P1",
+      "source": "DONNÉES FICTIVES – démonstration – état et interventions simulés (scripts/04_analyses/02_simulation_voirie_fictif.py)",
+      "fictif": true,
+      "mention": "DONNÉES FICTIVES – démonstration"
+    },
+    "quartier_p1_max": {
+      "valeur": "Jean-Moulin - Beaumonts",
+      "unite": null,
+      "libelle": "Quartier où la part de linéaire en P1 est la plus forte (12.5 %)",
+      "source": "DONNÉES FICTIVES – démonstration – état et interventions simulés (scripts/04_analyses/02_simulation_voirie_fictif.py)",
+      "fictif": true,
+      "mention": "DONNÉES FICTIVES – démonstration"
+    },
+    "troncon_p1_max": {
+      "valeur": "Avenue Pasteur",
+      "unite": null,
+      "libelle": "Tronçon au score le plus élevé (100/100)",
+      "source": "DONNÉES FICTIVES – démonstration – état et interventions simulés (scripts/04_analyses/02_simulation_voirie_fictif.py)",
+      "fictif": true,
+      "mention": "DONNÉES FICTIVES – démonstration"
+    },
+    "cout_programme_2027_meur": {
+      "valeur": 1.79,
+      "unite": "M€",
+      "libelle": "Coût des travaux programmés en 2027",
+      "source": "DONNÉES FICTIVES – démonstration – état et interventions simulés (scripts/04_analyses/02_simulation_voirie_fictif.py)",
+      "fictif": true,
+      "mention": "DONNÉES FICTIVES – démonstration"
+    }
+  },
+  "velo": {
+    "km_structurant": {
+      "valeur": 53.3,
+      "unite": "km",
+      "libelle": "Aménagements cyclables structurants (pistes, bandes, voies vertes, couloirs bus-vélo, vélorues)",
+      "source": "Geovelo / BNAC (ODbL), © contributeurs OpenStreetMap"
+    },
+    "nb_reseaux": {
+      "valeur": 59,
+      "unite": "réseaux",
+      "libelle": "Réseaux cyclables disjoints touchant Montreuil",
+      "source": "Geovelo / BNAC (ODbL), © contributeurs OpenStreetMap"
+    },
+    "part_plus_grand_reseau": {
+      "valeur": 46.3,
+      "unite": "%",
+      "libelle": "Part du linéaire dans le plus grand réseau continu",
+      "source": "Geovelo / BNAC (ODbL), © contributeurs OpenStreetMap"
+    },
+    "chainons_manquants": {
+      "valeur": 64,
+      "unite": "chaînons",
+      "libelle": "Discontinuités de 5 à 300 m entre deux réseaux",
+      "source": "Geovelo / BNAC (ODbL), © contributeurs OpenStreetMap, IGN BD TOPO"
+    },
+    "chainons_longueur_m": {
+      "valeur": 5519,
+      "unite": "m",
+      "libelle": "Longueur cumulée des chaînons à créer",
+      "source": "Geovelo / BNAC (ODbL), © contributeurs OpenStreetMap, IGN BD TOPO"
+    },
+    "coupures_carrefour": {
+      "valeur": 26,
+      "unite": "chaînons",
+      "libelle": "Dont coupures en carrefour (moins de 30 m)",
+      "source": "Geovelo / BNAC (ODbL), © contributeurs OpenStreetMap"
+    },
+    "desserte_poles": {
+      "valeur": {
+        "Gare|Bonne": 7,
+        "Lycée|Partielle": 7,
+        "École|Partielle": 21,
+        "Lycée|Insuffisante": 1,
+        "Collège|Bonne": 5,
+        "Collège|Partielle": 5,
+        "École|Insuffisante": 17,
+        "Collège|Insuffisante": 5,
+        "Gare|Partielle": 4,
+        "École|Bonne": 18,
+        "Lycée|Bonne": 3
+      },
+      "unite": null,
+      "libelle": "Pôles par niveau de desserte cyclable (type|niveau : nombre)",
+      "source": "Geovelo / BNAC (ODbL), © contributeurs OpenStreetMap, IDFM, Éducation nationale, Ville de Montreuil"
+    },
+    "accidents_mode_actif": {
+      "valeur": 296,
+      "unite": "accidents",
+      "libelle": "Accidents corporels impliquant un piéton ou un cycliste (2021-2025)",
+      "source": "BAAC 2021-2025 (ONISR, Licence Ouverte 2.0)"
+    },
+    "accidents_pieton": {
+      "valeur": 191,
+      "unite": "accidents",
+      "libelle": "Dont avec au moins un piéton",
+      "source": "BAAC 2021-2025 (ONISR, Licence Ouverte 2.0)"
+    },
+    "accidents_velo": {
+      "valeur": 111,
+      "unite": "accidents",
+      "libelle": "Dont avec au moins un cycliste",
+      "source": "BAAC 2021-2025 (ONISR, Licence Ouverte 2.0)"
+    },
+    "tues_hospitalises": {
+      "valeur": 40,
+      "unite": "personnes",
+      "libelle": "Piétons et cyclistes tués ou hospitalisés",
+      "source": "BAAC 2021-2025 (ONISR, Licence Ouverte 2.0)"
+    },
+    "accidents_velo_sur_amenagement": {
+      "valeur": 70,
+      "unite": "accidents",
+      "libelle": "Accidents de vélo à moins de 15 m d'un aménagement structurant",
+      "source": "BAAC 2021-2025 (ONISR, Licence Ouverte 2.0), Geovelo / BNAC (ODbL), © contributeurs OpenStreetMap"
+    },
+    "zones_accumulation": {
+      "valeur": 25,
+      "unite": "zones",
+      "libelle": "Zones d'au moins 3 accidents à moins de 50 m (non réglementaires)",
+      "source": "BAAC 2021-2025 (ONISR, Licence Ouverte 2.0)"
+    },
+    "zone_max": {
+      "valeur": "Rue de Paris",
+      "unite": null,
+      "libelle": "Zone la plus accidentogène (14 accidents)",
+      "source": "BAAC 2021-2025 (ONISR, Licence Ouverte 2.0)"
+    },
+    "quartier_taux_max": {
+      "valeur": "Etienne-Marcel - Chanzy",
+      "unite": null,
+      "libelle": "Quartier au taux le plus élevé (14.29 accidents pour 10 000 habitants par an)",
+      "source": "BAAC 2021-2025 (ONISR, Licence Ouverte 2.0), INSEE"
+    }
+  },
+  "espaces_verts": {
+    "part_acces_300m": {
+      "valeur": 71.4,
+      "unite": "%",
+      "libelle": "Habitants à 300 m à pied ou moins d'un espace vert ouvert au public",
+      "source": "L'Institut Paris Region (espaces verts 2024, îlots de chaleur), OSM (ODbL), INSEE, IGN"
+    },
+    "part_acces_1ha_300m": {
+      "valeur": 20.5,
+      "unite": "%",
+      "libelle": "Habitants à 300 m à pied ou moins d'un espace vert ouvert de 1 ha ou plus",
+      "source": "L'Institut Paris Region (espaces verts 2024, îlots de chaleur), OSM (ODbL), INSEE, IGN"
+    },
+    "part_chaleur_nuit": {
+      "valeur": 78.1,
+      "unite": "%",
+      "libelle": "Habitants dans un îlot d'aléa de chaleur nocturne moyen ou fort",
+      "source": "L'Institut Paris Region (espaces verts 2024, îlots de chaleur), OSM (ODbL), INSEE, IGN"
+    },
+    "population_cumul": {
+      "valeur": 22848,
+      "unite": "habitants",
+      "libelle": "Habitants cumulant absence d'espace vert à 300 m et aléa nocturne moyen ou fort",
+      "source": "L'Institut Paris Region (espaces verts 2024, îlots de chaleur), OSM (ODbL), INSEE, IGN"
+    },
+    "typologie_quartiers": {
+      "valeur": {
+        "Carence cumulée": [
+          "Bobillot"
+        ],
+        "Carence d'accès": [
+          "Branly - Boissière",
+          "Ramenas - Léo-Lagrange",
+          "Ruffins - Théophile-Sueur",
+          "Signac - Murs-à-Pêches",
+          "Villiers - Barbusse"
+        ],
+        "Exposition à la chaleur": [
+          "Bas-Montreuil - République",
+          "Centre-ville",
+          "Etienne-Marcel - Chanzy",
+          "Jean-Moulin - Beaumonts",
+          "La Noue - Clos-Français",
+          "Solidarité - Carnot"
+        ],
+        "Situation plus favorable": [
+          "Bel Air - Grands-Pêchers",
+          "Montreau - Le Morillon"
+        ]
+      },
+      "unite": null,
+      "libelle": "Quartiers par typologie (référence : moyenne communale)",
+      "source": "L'Institut Paris Region (espaces verts 2024, îlots de chaleur), OSM (ODbL), INSEE, IGN"
+    }
+  },
+  "sport": {
+    "equipements_acces_libre": {
+      "valeur": 43,
+      "unite": "équipements",
+      "libelle": "Équipements de proximité en accès libre (Montreuil et 500 m autour)",
+      "source": "Data ES (ministère des Sports, Licence Ouverte 2.0), INSEE Filosofi 2019 et RP 2023, ANCT QPV 2024, OSM (ODbL)"
+    },
+    "part_6_17_acces_500m": {
+      "valeur": 51.5,
+      "unite": "%",
+      "libelle": "6-17 ans à 500 m à pied ou moins d'un équipement en accès libre",
+      "source": "Data ES (ministère des Sports, Licence Ouverte 2.0), INSEE Filosofi 2019 et RP 2023, ANCT QPV 2024, OSM (ODbL)"
+    },
+    "spearman_pauvrete_acces": {
+      "valeur": {
+        "rho": 0.358,
+        "p": 0.0214,
+        "n": 41
+      },
+      "unite": null,
+      "libelle": "Corrélation de rang entre taux de pauvreté et desserte des 6-17 ans (IRIS)",
+      "source": "Data ES (ministère des Sports, Licence Ouverte 2.0), INSEE Filosofi 2019 et RP 2023, ANCT QPV 2024, OSM (ODbL)"
+    },
+    "spearman_qpv_acces": {
+      "valeur": {
+        "rho": 0.182,
+        "p": 0.256,
+        "n": 41
+      },
+      "unite": null,
+      "libelle": "Corrélation de rang entre part de population en QPV et desserte des 6-17 ans (IRIS)",
+      "source": "Data ES (ministère des Sports, Licence Ouverte 2.0), INSEE Filosofi 2019 et RP 2023, ANCT QPV 2024, OSM (ODbL)"
+    },
+    "quartier_desserte_min": {
+      "valeur": "Montreau - Le Morillon",
+      "unite": null,
+      "libelle": "Quartier le moins desservi (6.3 % des 6-17 ans)",
+      "source": "Data ES (ministère des Sports, Licence Ouverte 2.0), INSEE Filosofi 2019 et RP 2023, ANCT QPV 2024, OSM (ODbL)"
+    },
+    "quartier_desserte_max": {
+      "valeur": "Ramenas - Léo-Lagrange",
+      "unite": null,
+      "libelle": "Quartier le mieux desservi (87.5 % des 6-17 ans)",
+      "source": "Data ES (ministère des Sports, Licence Ouverte 2.0), INSEE Filosofi 2019 et RP 2023, ANCT QPV 2024, OSM (ODbL)"
+    }
+  },
+  "opendata": {
+    "jeux_publies": {
+      "valeur": [
+        {
+          "id": "accidents_pietons_cyclistes_montreuil",
+          "titre": "Accidents corporels impliquant un piéton ou un cycliste à Montreuil (2021-2025)",
+          "code_licence": "LO2",
+          "formats": [
+            "GeoJSON",
+            "CSV"
+          ],
+          "n": 296
+        }
+      ],
+      "unite": null,
+      "libelle": "Jeux publiés dans docs/opendata",
+      "source": "opendata.jeu_publie"
+    }
+  }
+}

@@ -1,0 +1,710 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2726" height="1042" viewBox="0 0 2726 1042" font-family="Arial, Helvetica, sans-serif">
+<title>MPD sig_montreuil – schéma mobilite</title>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="0" y="0" width="2726" height="64" fill="#244BB9"/>
+<text x="24.0" y="30.0" font-size="22" fill="#fff" font-weight="bold" text-anchor="start">Modèle physique de données – schéma mobilite</text>
+<text x="24.0" y="52.0" font-size="13" fill="#e5e9f7" text-anchor="start">Mobilités · base sig_montreuil · PostgreSQL 15 / PostGIS 3.5 · stockage en Lambert-93 (EPSG:2154)</text>
+<rect x="2476" y="18" width="226" height="26" rx="3" fill="none" stroke="#fff" stroke-opacity=".75"/>
+<text x="2589.2" y="36.0" font-size="12" fill="#fff" text-anchor="middle">Projet personnel – démonstration</text>
+<line x1="24" y1="1012" x2="2702" y2="1012" stroke="#d1d5db"/>
+<text x="24.0" y="1030.0" font-size="11" fill="#6b7280" text-anchor="start">Source : catalogue PostgreSQL de la base sig_montreuil (PostgreSQL 15 / PostGIS 3.5), généré par scripts/02_etl/schemas_modele.py le 01/12/2026. Code sous licence MIT ; données sous Licence Ouverte 2.0 et ODbL (voir le dictionnaire).</text>
+<text x="30.0" y="100.0" font-size="14" fill="#C84F44" font-weight="bold" text-anchor="start">Tables et clés</text>
+<g id="mobilite.accident">
+<rect x="30" y="140" width="363" height="425" rx="4" fill="#fff" stroke="#C84F44" stroke-width="1.2"/>
+<path d="M30,166 v-22 a4,4 0 0 1 4,-4 h355 a4,4 0 0 1 4,4 v22 z" fill="#C84F44"/>
+<text x="40.0" y="157.5" font-size="12.5" fill="#fff" font-weight="bold" text-anchor="start">accident</text>
+<text x="383.2" y="157.0" font-size="10" fill="#fff" text-anchor="end" fill-opacity=".85">Point</text>
+<rect x="35" y="169" width="18" height="11" rx="2" fill="#C84F44"/><text x="44.0" y="177.0" font-size="8" fill="#fff" font-weight="bold" text-anchor="middle">PK</text>
+<text x="56.0" y="178.5" font-size="11" fill="#1f2430" font-weight="bold" text-anchor="start">num_acc</text>
+<text x="160.8" y="178.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<rect x="31" y="183" width="361" height="17" fill="#f6f7f9"/>
+<text x="56.0" y="195.5" font-size="11" fill="#1f2430" text-anchor="start">date_accident</text>
+<text x="125.5" y="192.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="160.8" y="195.5" font-size="10" fill="#6b7280" text-anchor="start">date</text>
+<text x="56.0" y="212.5" font-size="11" fill="#1f2430" text-anchor="start">heure</text>
+<text x="160.8" y="212.5" font-size="10" fill="#6b7280" text-anchor="start">time without time zone</text>
+<rect x="31" y="217" width="361" height="17" fill="#f6f7f9"/>
+<text x="56.0" y="229.5" font-size="11" fill="#1f2430" text-anchor="start">annee</text>
+<text x="88.0" y="226.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="160.8" y="229.5" font-size="10" fill="#6b7280" text-anchor="start">smallint</text>
+<rect x="35" y="237" width="18" height="11" rx="2" fill="none" stroke="#C84F44"/><text x="44.0" y="245.0" font-size="8" fill="#C84F44" font-weight="bold" text-anchor="middle">FK</text>
+<text x="56.0" y="246.5" font-size="11" fill="#1f2430" text-anchor="start">code_insee</text>
+<text x="113.5" y="243.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="160.8" y="246.5" font-size="10" fill="#6b7280" text-anchor="start">character(5)</text>
+<text x="273.5" y="246.5" font-size="10" fill="#244BB9" text-anchor="start">→ ref.commune</text>
+<rect x="31" y="251" width="361" height="17" fill="#f6f7f9"/>
+<rect x="35" y="254" width="18" height="11" rx="2" fill="none" stroke="#C84F44"/><text x="44.0" y="262.0" font-size="8" fill="#C84F44" font-weight="bold" text-anchor="middle">FK</text>
+<text x="56.0" y="263.5" font-size="11" fill="#1f2430" text-anchor="start">agglomeration</text>
+<text x="160.8" y="263.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="273.5" y="263.5" font-size="10" fill="#244BB9" text-anchor="start">→ dom_agglomeration</text>
+<rect x="35" y="271" width="18" height="11" rx="2" fill="none" stroke="#C84F44"/><text x="44.0" y="279.0" font-size="8" fill="#C84F44" font-weight="bold" text-anchor="middle">FK</text>
+<text x="56.0" y="280.5" font-size="11" fill="#1f2430" text-anchor="start">luminosite</text>
+<text x="160.8" y="280.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="273.5" y="280.5" font-size="10" fill="#244BB9" text-anchor="start">→ dom_luminosite</text>
+<rect x="31" y="285" width="361" height="17" fill="#f6f7f9"/>
+<rect x="35" y="288" width="18" height="11" rx="2" fill="none" stroke="#C84F44"/><text x="44.0" y="296.0" font-size="8" fill="#C84F44" font-weight="bold" text-anchor="middle">FK</text>
+<text x="56.0" y="297.5" font-size="11" fill="#1f2430" text-anchor="start">intersection</text>
+<text x="160.8" y="297.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="273.5" y="297.5" font-size="10" fill="#244BB9" text-anchor="start">→ dom_intersection</text>
+<rect x="35" y="305" width="18" height="11" rx="2" fill="none" stroke="#C84F44"/><text x="44.0" y="313.0" font-size="8" fill="#C84F44" font-weight="bold" text-anchor="middle">FK</text>
+<text x="56.0" y="314.5" font-size="11" fill="#1f2430" text-anchor="start">conditions_atmo</text>
+<text x="160.8" y="314.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="273.5" y="314.5" font-size="10" fill="#244BB9" text-anchor="start">→ dom_conditions_atmo</text>
+<rect x="31" y="319" width="361" height="17" fill="#f6f7f9"/>
+<rect x="35" y="322" width="18" height="11" rx="2" fill="none" stroke="#C84F44"/><text x="44.0" y="330.0" font-size="8" fill="#C84F44" font-weight="bold" text-anchor="middle">FK</text>
+<text x="56.0" y="331.5" font-size="11" fill="#1f2430" text-anchor="start">type_collision</text>
+<text x="160.8" y="331.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="273.5" y="331.5" font-size="10" fill="#244BB9" text-anchor="start">→ dom_type_collision</text>
+<text x="56.0" y="348.5" font-size="11" fill="#1f2430" text-anchor="start">adresse</text>
+<text x="160.8" y="348.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<rect x="31" y="353" width="361" height="17" fill="#f6f7f9"/>
+<text x="56.0" y="365.5" font-size="11" fill="#1f2430" text-anchor="start">nb_usagers</text>
+<text x="114.8" y="362.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="160.8" y="365.5" font-size="10" fill="#6b7280" text-anchor="start">smallint</text>
+<text x="56.0" y="382.5" font-size="11" fill="#1f2430" text-anchor="start">nb_tues</text>
+<text x="96.5" y="379.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="160.8" y="382.5" font-size="10" fill="#6b7280" text-anchor="start">smallint</text>
+<rect x="31" y="387" width="361" height="17" fill="#f6f7f9"/>
+<text x="56.0" y="399.5" font-size="11" fill="#1f2430" text-anchor="start">nb_hospitalises</text>
+<text x="133.0" y="396.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="160.8" y="399.5" font-size="10" fill="#6b7280" text-anchor="start">smallint</text>
+<text x="56.0" y="416.5" font-size="11" fill="#1f2430" text-anchor="start">nb_blesses_legers</text>
+<text x="148.8" y="413.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="160.8" y="416.5" font-size="10" fill="#6b7280" text-anchor="start">smallint</text>
+<rect x="31" y="421" width="361" height="17" fill="#f6f7f9"/>
+<text x="56.0" y="433.5" font-size="11" fill="#1f2430" text-anchor="start">nb_vehicules</text>
+<text x="121.5" y="430.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="160.8" y="433.5" font-size="10" fill="#6b7280" text-anchor="start">smallint</text>
+<text x="56.0" y="450.5" font-size="11" fill="#1f2430" text-anchor="start">pieton_implique</text>
+<text x="134.2" y="447.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="160.8" y="450.5" font-size="10" fill="#6b7280" text-anchor="start">boolean</text>
+<rect x="31" y="455" width="361" height="17" fill="#f6f7f9"/>
+<rect x="35" y="458" width="18" height="11" rx="2" fill="none" stroke="#C84F44"/><text x="44.0" y="466.0" font-size="8" fill="#C84F44" font-weight="bold" text-anchor="middle">FK</text>
+<text x="56.0" y="467.5" font-size="11" fill="#1f2430" text-anchor="start">gravite</text>
+<text x="90.8" y="464.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="160.8" y="467.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="273.5" y="467.5" font-size="10" fill="#244BB9" text-anchor="start">→ dom_gravite_accident</text>
+<rect x="35" y="475" width="18" height="11" rx="2" fill="none" stroke="#C84F44"/><text x="44.0" y="483.0" font-size="8" fill="#C84F44" font-weight="bold" text-anchor="middle">FK</text>
+<text x="56.0" y="484.5" font-size="11" fill="#1f2430" text-anchor="start">id_quartier</text>
+<text x="160.8" y="484.5" font-size="10" fill="#6b7280" text-anchor="start">smallint</text>
+<text x="273.5" y="484.5" font-size="10" fill="#244BB9" text-anchor="start">→ ref.quartier</text>
+<rect x="31" y="489" width="361" height="17" fill="#f6f7f9"/>
+<text x="56.0" y="501.5" font-size="11" fill="#1f2430" text-anchor="start">geom</text>
+<text x="85.2" y="498.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="160.8" y="501.5" font-size="10" fill="#6b7280" text-anchor="start">geometry(Point,2154)</text>
+<rect x="35" y="509" width="18" height="11" rx="2" fill="none" stroke="#C84F44"/><text x="44.0" y="517.0" font-size="8" fill="#C84F44" font-weight="bold" text-anchor="middle">FK</text>
+<text x="56.0" y="518.5" font-size="11" fill="#1f2430" text-anchor="start">source</text>
+<text x="90.8" y="515.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="160.8" y="518.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="273.5" y="518.5" font-size="10" fill="#244BB9" text-anchor="start">→ ref.source</text>
+<text x="56.0" y="535.5" font-size="10" fill="#6b7280" font-style="italic" text-anchor="start">… 3 autres colonnes (voir le dictionnaire)</text>
+<line x1="30" y1="546" x2="393" y2="546" stroke="#d1d5db"/>
+<text x="38.0" y="559.0" font-size="9.5" fill="#6b7280" font-style="italic" text-anchor="start">GiST (geom) · 8 CHECK</text>
+</g>
+<g id="mobilite.point_recharge">
+<rect x="30" y="593" width="411" height="306" rx="4" fill="#fff" stroke="#C84F44" stroke-width="1.2"/>
+<path d="M30,619 v-22 a4,4 0 0 1 4,-4 h403 a4,4 0 0 1 4,4 v22 z" fill="#C84F44"/>
+<text x="40.0" y="610.5" font-size="12.5" fill="#fff" font-weight="bold" text-anchor="start">point_recharge</text>
+<text x="431.0" y="610.0" font-size="10" fill="#fff" text-anchor="end" fill-opacity=".85">Point</text>
+<rect x="35" y="622" width="18" height="11" rx="2" fill="#C84F44"/><text x="44.0" y="630.0" font-size="8" fill="#fff" font-weight="bold" text-anchor="middle">PK</text>
+<text x="56.0" y="631.5" font-size="11" fill="#1f2430" font-weight="bold" text-anchor="start">id_pdc_itinerance</text>
+<text x="169.8" y="631.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<rect x="31" y="636" width="409" height="17" fill="#f6f7f9"/>
+<text x="56.0" y="648.5" font-size="11" fill="#1f2430" text-anchor="start">id_station_itinerance</text>
+<text x="157.8" y="645.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="169.8" y="648.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="56.0" y="665.5" font-size="11" fill="#1f2430" text-anchor="start">nom_station</text>
+<text x="117.2" y="662.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="169.8" y="665.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<rect x="31" y="670" width="409" height="17" fill="#f6f7f9"/>
+<text x="56.0" y="682.5" font-size="11" fill="#1f2430" text-anchor="start">nom_amenageur</text>
+<text x="169.8" y="682.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="56.0" y="699.5" font-size="11" fill="#1f2430" text-anchor="start">nom_operateur</text>
+<text x="169.8" y="699.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<rect x="31" y="704" width="409" height="17" fill="#f6f7f9"/>
+<rect x="35" y="707" width="18" height="11" rx="2" fill="none" stroke="#C84F44"/><text x="44.0" y="715.0" font-size="8" fill="#C84F44" font-weight="bold" text-anchor="middle">FK</text>
+<text x="56.0" y="716.5" font-size="11" fill="#1f2430" text-anchor="start">implantation</text>
+<text x="116.8" y="713.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="169.8" y="716.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="295.8" y="716.5" font-size="10" fill="#244BB9" text-anchor="start">→ dom_implantation_irve</text>
+<text x="56.0" y="733.5" font-size="11" fill="#1f2430" text-anchor="start">puissance_kw</text>
+<text x="126.5" y="730.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="169.8" y="733.5" font-size="10" fill="#6b7280" text-anchor="start">numeric(7,2)</text>
+<rect x="31" y="738" width="409" height="17" fill="#f6f7f9"/>
+<rect x="35" y="741" width="18" height="11" rx="2" fill="none" stroke="#C84F44"/><text x="44.0" y="749.0" font-size="8" fill="#C84F44" font-weight="bold" text-anchor="middle">FK</text>
+<text x="56.0" y="750.5" font-size="11" fill="#1f2430" text-anchor="start">condition_acces</text>
+<text x="136.0" y="747.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="169.8" y="750.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="295.8" y="750.5" font-size="10" fill="#244BB9" text-anchor="start">→ dom_condition_acces_irve</text>
+<rect x="35" y="758" width="18" height="11" rx="2" fill="none" stroke="#C84F44"/><text x="44.0" y="766.0" font-size="8" fill="#C84F44" font-weight="bold" text-anchor="middle">FK</text>
+<text x="56.0" y="767.5" font-size="11" fill="#1f2430" text-anchor="start">accessibilite_pmr</text>
+<text x="142.0" y="764.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="169.8" y="767.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="295.8" y="767.5" font-size="10" fill="#244BB9" text-anchor="start">→ dom_accessibilite_pmr_irve</text>
+<rect x="31" y="772" width="409" height="17" fill="#f6f7f9"/>
+<text x="56.0" y="784.5" font-size="11" fill="#1f2430" text-anchor="start">date_mise_service</text>
+<text x="169.8" y="784.5" font-size="10" fill="#6b7280" text-anchor="start">date</text>
+<text x="56.0" y="801.5" font-size="11" fill="#1f2430" text-anchor="start">date_maj_source</text>
+<text x="169.8" y="801.5" font-size="10" fill="#6b7280" text-anchor="start">date</text>
+<rect x="31" y="806" width="409" height="17" fill="#f6f7f9"/>
+<rect x="35" y="809" width="18" height="11" rx="2" fill="none" stroke="#C84F44"/><text x="44.0" y="817.0" font-size="8" fill="#C84F44" font-weight="bold" text-anchor="middle">FK</text>
+<text x="56.0" y="818.5" font-size="11" fill="#1f2430" text-anchor="start">code_insee</text>
+<text x="169.8" y="818.5" font-size="10" fill="#6b7280" text-anchor="start">character(5)</text>
+<text x="295.8" y="818.5" font-size="10" fill="#244BB9" text-anchor="start">→ ref.commune</text>
+<text x="56.0" y="835.5" font-size="11" fill="#1f2430" text-anchor="start">geom</text>
+<text x="85.2" y="832.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="169.8" y="835.5" font-size="10" fill="#6b7280" text-anchor="start">geometry(Point,2154)</text>
+<rect x="31" y="840" width="409" height="17" fill="#f6f7f9"/>
+<rect x="35" y="843" width="18" height="11" rx="2" fill="none" stroke="#C84F44"/><text x="44.0" y="851.0" font-size="8" fill="#C84F44" font-weight="bold" text-anchor="middle">FK</text>
+<text x="56.0" y="852.5" font-size="11" fill="#1f2430" text-anchor="start">source</text>
+<text x="90.8" y="849.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="169.8" y="852.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="295.8" y="852.5" font-size="10" fill="#244BB9" text-anchor="start">→ ref.source</text>
+<text x="56.0" y="869.5" font-size="11" fill="#1f2430" text-anchor="start">date_import</text>
+<text x="115.5" y="866.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="169.8" y="869.5" font-size="10" fill="#6b7280" text-anchor="start">timestamp with time zone</text>
+<line x1="30" y1="880" x2="441" y2="880" stroke="#d1d5db"/>
+<text x="38.0" y="893.0" font-size="9.5" fill="#6b7280" font-style="italic" text-anchor="start">GiST (geom) · 1 CHECK</text>
+</g>
+<g id="mobilite.accident_vehicule">
+<rect x="519.0" y="140" width="387" height="136" rx="4" fill="#fff" stroke="#C84F44" stroke-width="1.2"/>
+<path d="M519.0,166 v-22 a4,4 0 0 1 4,-4 h379 a4,4 0 0 1 4,4 v22 z" fill="#C84F44"/>
+<text x="529.0" y="157.5" font-size="12.5" fill="#fff" font-weight="bold" text-anchor="start">accident_vehicule</text>
+<rect x="524.0" y="169" width="18" height="11" rx="2" fill="#C84F44"/><text x="533.0" y="177.0" font-size="8" fill="#fff" font-weight="bold" text-anchor="middle">PK</text>
+<text x="545.0" y="178.5" font-size="11" fill="#1f2430" font-weight="bold" text-anchor="start">id_vehicule</text>
+<text x="649.8" y="178.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<rect x="520.0" y="183" width="385" height="17" fill="#f6f7f9"/>
+<rect x="524.0" y="186" width="18" height="11" rx="2" fill="none" stroke="#C84F44"/><text x="533.0" y="194.0" font-size="8" fill="#C84F44" font-weight="bold" text-anchor="middle">FK</text>
+<text x="545.0" y="195.5" font-size="11" fill="#1f2430" text-anchor="start">num_acc</text>
+<text x="591.2" y="192.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="649.8" y="195.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="775.8" y="195.5" font-size="10" fill="#244BB9" text-anchor="start">→ mobilite.accident</text>
+<text x="545.0" y="212.5" font-size="11" fill="#1f2430" text-anchor="start">num_veh</text>
+<text x="591.8" y="209.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="649.8" y="212.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<rect x="520.0" y="217" width="385" height="17" fill="#f6f7f9"/>
+<rect x="524.0" y="220" width="18" height="11" rx="2" fill="none" stroke="#C84F44"/><text x="533.0" y="228.0" font-size="8" fill="#C84F44" font-weight="bold" text-anchor="middle">FK</text>
+<text x="545.0" y="229.5" font-size="11" fill="#1f2430" text-anchor="start">categorie_vehicule</text>
+<text x="649.8" y="229.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="775.8" y="229.5" font-size="10" fill="#244BB9" text-anchor="start">→ dom_categorie_vehicule</text>
+<text x="545.0" y="246.5" font-size="11" fill="#1f2430" text-anchor="start">date_import</text>
+<text x="604.5" y="243.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="649.8" y="246.5" font-size="10" fill="#6b7280" text-anchor="start">timestamp with time zone</text>
+<line x1="519.0" y1="257" x2="906" y2="257" stroke="#d1d5db"/>
+<text x="527.0" y="270.0" font-size="9.5" fill="#6b7280" font-style="italic" text-anchor="start">1 UNIQUE</text>
+</g>
+<g id="mobilite.accident_usager">
+<rect x="519.0" y="304" width="390" height="204" rx="4" fill="#fff" stroke="#C84F44" stroke-width="1.2"/>
+<path d="M519.0,330 v-22 a4,4 0 0 1 4,-4 h382 a4,4 0 0 1 4,4 v22 z" fill="#C84F44"/>
+<text x="529.0" y="321.5" font-size="12.5" fill="#fff" font-weight="bold" text-anchor="start">accident_usager</text>
+<rect x="524.0" y="333" width="18" height="11" rx="2" fill="#C84F44"/><text x="533.0" y="341.0" font-size="8" fill="#fff" font-weight="bold" text-anchor="middle">PK</text>
+<text x="545.0" y="342.5" font-size="11" fill="#1f2430" font-weight="bold" text-anchor="start">id_usager</text>
+<text x="644.0" y="342.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<rect x="520.0" y="347" width="388" height="17" fill="#f6f7f9"/>
+<rect x="524.0" y="350" width="18" height="11" rx="2" fill="none" stroke="#C84F44"/><text x="533.0" y="358.0" font-size="8" fill="#C84F44" font-weight="bold" text-anchor="middle">FK</text>
+<text x="545.0" y="359.5" font-size="11" fill="#1f2430" text-anchor="start">num_acc</text>
+<text x="591.2" y="356.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="644.0" y="359.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="770.0" y="359.5" font-size="10" fill="#244BB9" text-anchor="start">→ mobilite.accident</text>
+<rect x="524.0" y="367" width="18" height="11" rx="2" fill="none" stroke="#C84F44"/><text x="533.0" y="375.0" font-size="8" fill="#C84F44" font-weight="bold" text-anchor="middle">FK</text>
+<text x="545.0" y="376.5" font-size="11" fill="#1f2430" text-anchor="start">id_vehicule</text>
+<text x="644.0" y="376.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="770.0" y="376.5" font-size="10" fill="#244BB9" text-anchor="start">→ mobilite.accident_vehicule</text>
+<rect x="520.0" y="381" width="388" height="17" fill="#f6f7f9"/>
+<rect x="524.0" y="384" width="18" height="11" rx="2" fill="none" stroke="#C84F44"/><text x="533.0" y="392.0" font-size="8" fill="#C84F44" font-weight="bold" text-anchor="middle">FK</text>
+<text x="545.0" y="393.5" font-size="11" fill="#1f2430" text-anchor="start">categorie_usager</text>
+<text x="631.0" y="390.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="644.0" y="393.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="770.0" y="393.5" font-size="10" fill="#244BB9" text-anchor="start">→ dom_categorie_usager</text>
+<rect x="524.0" y="401" width="18" height="11" rx="2" fill="none" stroke="#C84F44"/><text x="533.0" y="409.0" font-size="8" fill="#C84F44" font-weight="bold" text-anchor="middle">FK</text>
+<text x="545.0" y="410.5" font-size="11" fill="#1f2430" text-anchor="start">gravite</text>
+<text x="579.8" y="407.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="644.0" y="410.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="770.0" y="410.5" font-size="10" fill="#244BB9" text-anchor="start">→ dom_gravite_usager</text>
+<rect x="520.0" y="415" width="388" height="17" fill="#f6f7f9"/>
+<rect x="524.0" y="418" width="18" height="11" rx="2" fill="none" stroke="#C84F44"/><text x="533.0" y="426.0" font-size="8" fill="#C84F44" font-weight="bold" text-anchor="middle">FK</text>
+<text x="545.0" y="427.5" font-size="11" fill="#1f2430" text-anchor="start">sexe</text>
+<text x="644.0" y="427.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="770.0" y="427.5" font-size="10" fill="#244BB9" text-anchor="start">→ dom_sexe</text>
+<text x="545.0" y="444.5" font-size="11" fill="#1f2430" text-anchor="start">annee_naissance</text>
+<text x="644.0" y="444.5" font-size="10" fill="#6b7280" text-anchor="start">smallint</text>
+<rect x="520.0" y="449" width="388" height="17" fill="#f6f7f9"/>
+<rect x="524.0" y="452" width="18" height="11" rx="2" fill="none" stroke="#C84F44"/><text x="533.0" y="460.0" font-size="8" fill="#C84F44" font-weight="bold" text-anchor="middle">FK</text>
+<text x="545.0" y="461.5" font-size="11" fill="#1f2430" text-anchor="start">motif_trajet</text>
+<text x="644.0" y="461.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="770.0" y="461.5" font-size="10" fill="#244BB9" text-anchor="start">→ dom_motif_trajet</text>
+<text x="545.0" y="478.5" font-size="11" fill="#1f2430" text-anchor="start">date_import</text>
+<text x="604.5" y="475.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="644.0" y="478.5" font-size="10" fill="#6b7280" text-anchor="start">timestamp with time zone</text>
+<line x1="519.0" y1="489" x2="909" y2="489" stroke="#d1d5db"/>
+<text x="527.0" y="502.0" font-size="9.5" fill="#6b7280" font-style="italic" text-anchor="start">1 CHECK</text>
+</g>
+<g id="mobilite.arret_tc">
+<rect x="519.0" y="536" width="360" height="204" rx="4" fill="#fff" stroke="#C84F44" stroke-width="1.2"/>
+<path d="M519.0,562 v-22 a4,4 0 0 1 4,-4 h352 a4,4 0 0 1 4,4 v22 z" fill="#C84F44"/>
+<text x="529.0" y="553.5" font-size="12.5" fill="#fff" font-weight="bold" text-anchor="start">arret_tc</text>
+<text x="868.5" y="553.0" font-size="10" fill="#fff" text-anchor="end" fill-opacity=".85">Point</text>
+<rect x="524.0" y="565" width="18" height="11" rx="2" fill="#C84F44"/><text x="533.0" y="573.0" font-size="8" fill="#fff" font-weight="bold" text-anchor="middle">PK</text>
+<text x="545.0" y="574.5" font-size="11" fill="#1f2430" font-weight="bold" text-anchor="start">arrid</text>
+<text x="625.5" y="574.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<rect x="520.0" y="579" width="358" height="17" fill="#f6f7f9"/>
+<text x="545.0" y="591.5" font-size="11" fill="#1f2430" text-anchor="start">nom</text>
+<text x="568.2" y="588.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="625.5" y="591.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<rect x="524.0" y="599" width="18" height="11" rx="2" fill="none" stroke="#C84F44"/><text x="533.0" y="607.0" font-size="8" fill="#C84F44" font-weight="bold" text-anchor="middle">FK</text>
+<text x="545.0" y="608.5" font-size="11" fill="#1f2430" text-anchor="start">mode</text>
+<text x="574.2" y="605.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="625.5" y="608.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="751.5" y="608.5" font-size="10" fill="#244BB9" text-anchor="start">→ dom_mode_tc</text>
+<rect x="520.0" y="613" width="358" height="17" fill="#f6f7f9"/>
+<text x="545.0" y="625.5" font-size="11" fill="#1f2430" text-anchor="start">id_zone_arret</text>
+<text x="625.5" y="625.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<rect x="524.0" y="633" width="18" height="11" rx="2" fill="none" stroke="#C84F44"/><text x="533.0" y="641.0" font-size="8" fill="#C84F44" font-weight="bold" text-anchor="middle">FK</text>
+<text x="545.0" y="642.5" font-size="11" fill="#1f2430" text-anchor="start">code_insee</text>
+<text x="625.5" y="642.5" font-size="10" fill="#6b7280" text-anchor="start">character(5)</text>
+<text x="751.5" y="642.5" font-size="10" fill="#244BB9" text-anchor="start">→ ref.commune</text>
+<rect x="520.0" y="647" width="358" height="17" fill="#f6f7f9"/>
+<rect x="524.0" y="650" width="18" height="11" rx="2" fill="none" stroke="#C84F44"/><text x="533.0" y="658.0" font-size="8" fill="#C84F44" font-weight="bold" text-anchor="middle">FK</text>
+<text x="545.0" y="659.5" font-size="11" fill="#1f2430" text-anchor="start">accessibilite</text>
+<text x="625.5" y="659.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="751.5" y="659.5" font-size="10" fill="#244BB9" text-anchor="start">→ dom_accessibilite_arret</text>
+<text x="545.0" y="676.5" font-size="11" fill="#1f2430" text-anchor="start">geom</text>
+<text x="574.2" y="673.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="625.5" y="676.5" font-size="10" fill="#6b7280" text-anchor="start">geometry(Point,2154)</text>
+<rect x="520.0" y="681" width="358" height="17" fill="#f6f7f9"/>
+<rect x="524.0" y="684" width="18" height="11" rx="2" fill="none" stroke="#C84F44"/><text x="533.0" y="692.0" font-size="8" fill="#C84F44" font-weight="bold" text-anchor="middle">FK</text>
+<text x="545.0" y="693.5" font-size="11" fill="#1f2430" text-anchor="start">source</text>
+<text x="579.8" y="690.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="625.5" y="693.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="751.5" y="693.5" font-size="10" fill="#244BB9" text-anchor="start">→ ref.source</text>
+<text x="545.0" y="710.5" font-size="11" fill="#1f2430" text-anchor="start">date_import</text>
+<text x="604.5" y="707.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="625.5" y="710.5" font-size="10" fill="#6b7280" text-anchor="start">timestamp with time zone</text>
+<line x1="519.0" y1="721" x2="878" y2="721" stroke="#d1d5db"/>
+<text x="527.0" y="734.0" font-size="9.5" fill="#6b7280" font-style="italic" text-anchor="start">GiST (geom)</text>
+</g>
+<g id="mobilite.gare">
+<rect x="519.0" y="768" width="342" height="204" rx="4" fill="#fff" stroke="#C84F44" stroke-width="1.2"/>
+<path d="M519.0,794 v-22 a4,4 0 0 1 4,-4 h334 a4,4 0 0 1 4,4 v22 z" fill="#C84F44"/>
+<text x="529.0" y="785.5" font-size="12.5" fill="#fff" font-weight="bold" text-anchor="start">gare</text>
+<text x="851.5" y="785.0" font-size="10" fill="#fff" text-anchor="end" fill-opacity=".85">Point</text>
+<rect x="524.0" y="797" width="18" height="11" rx="2" fill="#C84F44"/><text x="533.0" y="805.0" font-size="8" fill="#fff" font-weight="bold" text-anchor="middle">PK</text>
+<text x="545.0" y="806.5" font-size="11" fill="#1f2430" font-weight="bold" text-anchor="start">id_gare</text>
+<text x="650.0" y="806.5" font-size="10" fill="#6b7280" text-anchor="start">integer</text>
+<rect x="520.0" y="811" width="340" height="17" fill="#f6f7f9"/>
+<text x="545.0" y="823.5" font-size="11" fill="#1f2430" text-anchor="start">nom</text>
+<text x="568.2" y="820.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="650.0" y="823.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="545.0" y="840.5" font-size="11" fill="#1f2430" text-anchor="start">ligne</text>
+<text x="570.0" y="837.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="650.0" y="840.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<rect x="520.0" y="845" width="340" height="17" fill="#f6f7f9"/>
+<rect x="524.0" y="848" width="18" height="11" rx="2" fill="none" stroke="#C84F44"/><text x="533.0" y="856.0" font-size="8" fill="#C84F44" font-weight="bold" text-anchor="middle">FK</text>
+<text x="545.0" y="857.5" font-size="11" fill="#1f2430" text-anchor="start">mode</text>
+<text x="574.2" y="854.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="650.0" y="857.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="776.0" y="857.5" font-size="10" fill="#244BB9" text-anchor="start">→ dom_mode_tc</text>
+<text x="545.0" y="874.5" font-size="11" fill="#1f2430" text-anchor="start">exploitant</text>
+<text x="650.0" y="874.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<rect x="520.0" y="879" width="340" height="17" fill="#f6f7f9"/>
+<text x="545.0" y="891.5" font-size="11" fill="#1f2430" text-anchor="start">date_mise_service</text>
+<text x="650.0" y="891.5" font-size="10" fill="#6b7280" text-anchor="start">date</text>
+<text x="545.0" y="908.5" font-size="11" fill="#1f2430" text-anchor="start">geom</text>
+<text x="574.2" y="905.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="650.0" y="908.5" font-size="10" fill="#6b7280" text-anchor="start">geometry(Point,2154)</text>
+<rect x="520.0" y="913" width="340" height="17" fill="#f6f7f9"/>
+<rect x="524.0" y="916" width="18" height="11" rx="2" fill="none" stroke="#C84F44"/><text x="533.0" y="924.0" font-size="8" fill="#C84F44" font-weight="bold" text-anchor="middle">FK</text>
+<text x="545.0" y="925.5" font-size="11" fill="#1f2430" text-anchor="start">source</text>
+<text x="579.8" y="922.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="650.0" y="925.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="776.0" y="925.5" font-size="10" fill="#244BB9" text-anchor="start">→ ref.source</text>
+<text x="545.0" y="942.5" font-size="11" fill="#1f2430" text-anchor="start">date_import</text>
+<text x="604.5" y="939.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="650.0" y="942.5" font-size="10" fill="#6b7280" text-anchor="start">timestamp with time zone</text>
+<line x1="519.0" y1="953" x2="862" y2="953" stroke="#d1d5db"/>
+<text x="527.0" y="966.0" font-size="9.5" fill="#6b7280" font-style="italic" text-anchor="start">GiST (geom)</text>
+</g>
+<g id="mobilite.reseau_pieton_noeud">
+<rect x="986.75" y="140" width="290" height="153" rx="4" fill="#fff" stroke="#C84F44" stroke-width="1.2"/>
+<path d="M986.75,166 v-22 a4,4 0 0 1 4,-4 h282 a4,4 0 0 1 4,4 v22 z" fill="#C84F44"/>
+<text x="996.8" y="157.5" font-size="12.5" fill="#fff" font-weight="bold" text-anchor="start">reseau_pieton_noeud</text>
+<text x="1267.0" y="157.0" font-size="10" fill="#fff" text-anchor="end" fill-opacity=".85">Point</text>
+<rect x="991.75" y="169" width="18" height="11" rx="2" fill="#C84F44"/><text x="1000.8" y="177.0" font-size="8" fill="#fff" font-weight="bold" text-anchor="middle">PK</text>
+<text x="1012.8" y="178.5" font-size="11" fill="#1f2430" font-weight="bold" text-anchor="start">osm_id</text>
+<text x="1084.2" y="178.5" font-size="10" fill="#6b7280" text-anchor="start">bigint</text>
+<rect x="987.75" y="183" width="288" height="17" fill="#f6f7f9"/>
+<text x="1012.8" y="195.5" font-size="11" fill="#1f2430" text-anchor="start">nb_rues</text>
+<text x="1054.0" y="192.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="1084.2" y="195.5" font-size="10" fill="#6b7280" text-anchor="start">smallint</text>
+<text x="1012.8" y="212.5" font-size="11" fill="#1f2430" text-anchor="start">type_noeud</text>
+<text x="1084.2" y="212.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<rect x="987.75" y="217" width="288" height="17" fill="#f6f7f9"/>
+<text x="1012.8" y="229.5" font-size="11" fill="#1f2430" text-anchor="start">geom</text>
+<text x="1042.0" y="226.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="1084.2" y="229.5" font-size="10" fill="#6b7280" text-anchor="start">geometry(Point,2154)</text>
+<rect x="991.75" y="237" width="18" height="11" rx="2" fill="none" stroke="#C84F44"/><text x="1000.8" y="245.0" font-size="8" fill="#C84F44" font-weight="bold" text-anchor="middle">FK</text>
+<text x="1012.8" y="246.5" font-size="11" fill="#1f2430" text-anchor="start">source</text>
+<text x="1047.5" y="243.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="1084.2" y="246.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="1210.2" y="246.5" font-size="10" fill="#244BB9" text-anchor="start">→ ref.source</text>
+<rect x="987.75" y="251" width="288" height="17" fill="#f6f7f9"/>
+<text x="1012.8" y="263.5" font-size="11" fill="#1f2430" text-anchor="start">date_import</text>
+<text x="1072.2" y="260.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="1084.2" y="263.5" font-size="10" fill="#6b7280" text-anchor="start">timestamp with time zone</text>
+<line x1="986.75" y1="274" x2="1277" y2="274" stroke="#d1d5db"/>
+<text x="994.8" y="287.0" font-size="9.5" fill="#6b7280" font-style="italic" text-anchor="start">GiST (geom) · 1 CHECK</text>
+</g>
+<g id="mobilite.ligne_tc">
+<rect x="986.75" y="321" width="335" height="204" rx="4" fill="#fff" stroke="#C84F44" stroke-width="1.2"/>
+<path d="M986.75,347 v-22 a4,4 0 0 1 4,-4 h327 a4,4 0 0 1 4,4 v22 z" fill="#C84F44"/>
+<text x="996.8" y="338.5" font-size="12.5" fill="#fff" font-weight="bold" text-anchor="start">ligne_tc</text>
+<text x="1312.0" y="338.0" font-size="10" fill="#fff" text-anchor="end" fill-opacity=".85">MultiLineString</text>
+<rect x="991.75" y="350" width="18" height="11" rx="2" fill="#C84F44"/><text x="1000.8" y="358.0" font-size="8" fill="#fff" font-weight="bold" text-anchor="middle">PK</text>
+<text x="1012.8" y="359.5" font-size="11" fill="#1f2430" font-weight="bold" text-anchor="start">id</text>
+<text x="1084.2" y="359.5" font-size="10" fill="#6b7280" text-anchor="start">integer</text>
+<rect x="987.75" y="364" width="333" height="17" fill="#f6f7f9"/>
+<text x="1012.8" y="376.5" font-size="11" fill="#1f2430" text-anchor="start">id_ligne</text>
+<text x="1052.2" y="373.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="1084.2" y="376.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="1012.8" y="393.5" font-size="11" fill="#1f2430" text-anchor="start">ligne</text>
+<text x="1037.8" y="390.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="1084.2" y="393.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<rect x="987.75" y="398" width="333" height="17" fill="#f6f7f9"/>
+<rect x="991.75" y="401" width="18" height="11" rx="2" fill="none" stroke="#C84F44"/><text x="1000.8" y="409.0" font-size="8" fill="#C84F44" font-weight="bold" text-anchor="middle">FK</text>
+<text x="1012.8" y="410.5" font-size="11" fill="#1f2430" text-anchor="start">mode</text>
+<text x="1042.0" y="407.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="1084.2" y="410.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="1236.5" y="410.5" font-size="10" fill="#244BB9" text-anchor="start">→ dom_mode_tc</text>
+<text x="1012.8" y="427.5" font-size="11" fill="#1f2430" text-anchor="start">exploitant</text>
+<text x="1084.2" y="427.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<rect x="987.75" y="432" width="333" height="17" fill="#f6f7f9"/>
+<text x="1012.8" y="444.5" font-size="11" fill="#1f2430" text-anchor="start">couleur</text>
+<text x="1084.2" y="444.5" font-size="10" fill="#6b7280" text-anchor="start">character(7)</text>
+<text x="1012.8" y="461.5" font-size="11" fill="#1f2430" text-anchor="start">geom</text>
+<text x="1042.0" y="458.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="1084.2" y="461.5" font-size="10" fill="#6b7280" text-anchor="start">geometry(MultiLineString,2154)</text>
+<rect x="987.75" y="466" width="333" height="17" fill="#f6f7f9"/>
+<rect x="991.75" y="469" width="18" height="11" rx="2" fill="none" stroke="#C84F44"/><text x="1000.8" y="477.0" font-size="8" fill="#C84F44" font-weight="bold" text-anchor="middle">FK</text>
+<text x="1012.8" y="478.5" font-size="11" fill="#1f2430" text-anchor="start">source</text>
+<text x="1047.5" y="475.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="1084.2" y="478.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="1236.5" y="478.5" font-size="10" fill="#244BB9" text-anchor="start">→ ref.source</text>
+<text x="1012.8" y="495.5" font-size="11" fill="#1f2430" text-anchor="start">date_import</text>
+<text x="1072.2" y="492.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="1084.2" y="495.5" font-size="10" fill="#6b7280" text-anchor="start">timestamp with time zone</text>
+<line x1="986.75" y1="506" x2="1322" y2="506" stroke="#d1d5db"/>
+<text x="994.8" y="519.0" font-size="9.5" fill="#6b7280" font-style="italic" text-anchor="start">GiST (geom) · géom. valide · 1 CHECK</text>
+</g>
+<g id="mobilite.station_velib">
+<rect x="986.75" y="553" width="294" height="153" rx="4" fill="#fff" stroke="#C84F44" stroke-width="1.2"/>
+<path d="M986.75,579 v-22 a4,4 0 0 1 4,-4 h286 a4,4 0 0 1 4,4 v22 z" fill="#C84F44"/>
+<text x="996.8" y="570.5" font-size="12.5" fill="#fff" font-weight="bold" text-anchor="start">station_velib</text>
+<text x="1271.0" y="570.0" font-size="10" fill="#fff" text-anchor="end" fill-opacity=".85">Point</text>
+<rect x="991.75" y="582" width="18" height="11" rx="2" fill="#C84F44"/><text x="1000.8" y="590.0" font-size="8" fill="#fff" font-weight="bold" text-anchor="middle">PK</text>
+<text x="1012.8" y="591.5" font-size="11" fill="#1f2430" font-weight="bold" text-anchor="start">stationcode</text>
+<text x="1088.2" y="591.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<rect x="987.75" y="596" width="292" height="17" fill="#f6f7f9"/>
+<text x="1012.8" y="608.5" font-size="11" fill="#1f2430" text-anchor="start">nom</text>
+<text x="1036.0" y="605.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="1088.2" y="608.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="1012.8" y="625.5" font-size="11" fill="#1f2430" text-anchor="start">capacite</text>
+<text x="1088.2" y="625.5" font-size="10" fill="#6b7280" text-anchor="start">integer</text>
+<rect x="987.75" y="630" width="292" height="17" fill="#f6f7f9"/>
+<text x="1012.8" y="642.5" font-size="11" fill="#1f2430" text-anchor="start">geom</text>
+<text x="1042.0" y="639.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="1088.2" y="642.5" font-size="10" fill="#6b7280" text-anchor="start">geometry(Point,2154)</text>
+<rect x="991.75" y="650" width="18" height="11" rx="2" fill="none" stroke="#C84F44"/><text x="1000.8" y="658.0" font-size="8" fill="#C84F44" font-weight="bold" text-anchor="middle">FK</text>
+<text x="1012.8" y="659.5" font-size="11" fill="#1f2430" text-anchor="start">source</text>
+<text x="1047.5" y="656.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="1088.2" y="659.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="1214.2" y="659.5" font-size="10" fill="#244BB9" text-anchor="start">→ ref.source</text>
+<rect x="987.75" y="664" width="292" height="17" fill="#f6f7f9"/>
+<text x="1012.8" y="676.5" font-size="11" fill="#1f2430" text-anchor="start">date_import</text>
+<text x="1072.2" y="673.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="1088.2" y="676.5" font-size="10" fill="#6b7280" text-anchor="start">timestamp with time zone</text>
+<line x1="986.75" y1="687" x2="1281" y2="687" stroke="#d1d5db"/>
+<text x="994.8" y="700.0" font-size="9.5" fill="#6b7280" font-style="italic" text-anchor="start">GiST (geom) · 1 CHECK</text>
+</g>
+<g id="mobilite.stationnement_velo">
+<rect x="986.75" y="734" width="418" height="238" rx="4" fill="#fff" stroke="#C84F44" stroke-width="1.2"/>
+<path d="M986.75,760 v-22 a4,4 0 0 1 4,-4 h410 a4,4 0 0 1 4,4 v22 z" fill="#C84F44"/>
+<text x="996.8" y="751.5" font-size="12.5" fill="#fff" font-weight="bold" text-anchor="start">stationnement_velo</text>
+<text x="1395.2" y="751.0" font-size="10" fill="#fff" text-anchor="end" fill-opacity=".85">Point</text>
+<rect x="991.75" y="763" width="18" height="11" rx="2" fill="#C84F44"/><text x="1000.8" y="771.0" font-size="8" fill="#fff" font-weight="bold" text-anchor="middle">PK</text>
+<text x="1012.8" y="772.5" font-size="11" fill="#1f2430" font-weight="bold" text-anchor="start">id</text>
+<text x="1121.5" y="772.5" font-size="10" fill="#6b7280" text-anchor="start">integer</text>
+<rect x="987.75" y="777" width="416" height="17" fill="#f6f7f9"/>
+<text x="1012.8" y="789.5" font-size="11" fill="#1f2430" text-anchor="start">id_source</text>
+<text x="1062.0" y="786.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="1121.5" y="789.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<rect x="991.75" y="797" width="18" height="11" rx="2" fill="none" stroke="#C84F44"/><text x="1000.8" y="805.0" font-size="8" fill="#C84F44" font-weight="bold" text-anchor="middle">FK</text>
+<text x="1012.8" y="806.5" font-size="11" fill="#1f2430" text-anchor="start">type_stationnement</text>
+<text x="1109.5" y="803.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="1121.5" y="806.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="1247.5" y="806.5" font-size="10" fill="#244BB9" text-anchor="start">→ dom_type_stationnement_velo</text>
+<rect x="987.75" y="811" width="416" height="17" fill="#f6f7f9"/>
+<text x="1012.8" y="823.5" font-size="11" fill="#1f2430" text-anchor="start">nb_places</text>
+<text x="1121.5" y="823.5" font-size="10" fill="#6b7280" text-anchor="start">integer</text>
+<text x="1012.8" y="840.5" font-size="11" fill="#1f2430" text-anchor="start">couvert</text>
+<text x="1121.5" y="840.5" font-size="10" fill="#6b7280" text-anchor="start">boolean</text>
+<rect x="987.75" y="845" width="416" height="17" fill="#f6f7f9"/>
+<text x="1012.8" y="857.5" font-size="11" fill="#1f2430" text-anchor="start">acces_public</text>
+<text x="1121.5" y="857.5" font-size="10" fill="#6b7280" text-anchor="start">boolean</text>
+<text x="1012.8" y="874.5" font-size="11" fill="#1f2430" text-anchor="start">date_maj_source</text>
+<text x="1121.5" y="874.5" font-size="10" fill="#6b7280" text-anchor="start">date</text>
+<rect x="987.75" y="879" width="416" height="17" fill="#f6f7f9"/>
+<rect x="991.75" y="882" width="18" height="11" rx="2" fill="none" stroke="#C84F44"/><text x="1000.8" y="890.0" font-size="8" fill="#C84F44" font-weight="bold" text-anchor="middle">FK</text>
+<text x="1012.8" y="891.5" font-size="11" fill="#1f2430" text-anchor="start">id_quartier</text>
+<text x="1121.5" y="891.5" font-size="10" fill="#6b7280" text-anchor="start">smallint</text>
+<text x="1247.5" y="891.5" font-size="10" fill="#244BB9" text-anchor="start">→ ref.quartier</text>
+<text x="1012.8" y="908.5" font-size="11" fill="#1f2430" text-anchor="start">geom</text>
+<text x="1042.0" y="905.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="1121.5" y="908.5" font-size="10" fill="#6b7280" text-anchor="start">geometry(Point,2154)</text>
+<rect x="987.75" y="913" width="416" height="17" fill="#f6f7f9"/>
+<rect x="991.75" y="916" width="18" height="11" rx="2" fill="none" stroke="#C84F44"/><text x="1000.8" y="924.0" font-size="8" fill="#C84F44" font-weight="bold" text-anchor="middle">FK</text>
+<text x="1012.8" y="925.5" font-size="11" fill="#1f2430" text-anchor="start">source</text>
+<text x="1047.5" y="922.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="1121.5" y="925.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="1247.5" y="925.5" font-size="10" fill="#244BB9" text-anchor="start">→ ref.source</text>
+<text x="1012.8" y="942.5" font-size="11" fill="#1f2430" text-anchor="start">date_import</text>
+<text x="1072.2" y="939.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="1121.5" y="942.5" font-size="10" fill="#6b7280" text-anchor="start">timestamp with time zone</text>
+<line x1="986.75" y1="953" x2="1405" y2="953" stroke="#d1d5db"/>
+<text x="994.8" y="966.0" font-size="9.5" fill="#6b7280" font-style="italic" text-anchor="start">GiST (geom) · 1 CHECK · 1 UNIQUE</text>
+</g>
+<g id="mobilite.reseau_pieton_arc">
+<rect x="1483.25" y="140" width="390" height="221" rx="4" fill="#fff" stroke="#C84F44" stroke-width="1.2"/>
+<path d="M1483.25,166 v-22 a4,4 0 0 1 4,-4 h382 a4,4 0 0 1 4,4 v22 z" fill="#C84F44"/>
+<text x="1493.2" y="157.5" font-size="12.5" fill="#fff" font-weight="bold" text-anchor="start">reseau_pieton_arc</text>
+<text x="1863.0" y="157.0" font-size="10" fill="#fff" text-anchor="end" fill-opacity=".85">LineString</text>
+<rect x="1488.25" y="169" width="18" height="11" rx="2" fill="#C84F44"/><text x="1497.2" y="177.0" font-size="8" fill="#fff" font-weight="bold" text-anchor="middle">PK</text>
+<text x="1509.2" y="178.5" font-size="11" fill="#1f2430" font-weight="bold" text-anchor="start">id</text>
+<text x="1586.2" y="178.5" font-size="10" fill="#6b7280" text-anchor="start">integer</text>
+<rect x="1484.25" y="183" width="388" height="17" fill="#f6f7f9"/>
+<rect x="1488.25" y="186" width="18" height="11" rx="2" fill="none" stroke="#C84F44"/><text x="1497.2" y="194.0" font-size="8" fill="#C84F44" font-weight="bold" text-anchor="middle">FK</text>
+<text x="1509.2" y="195.5" font-size="11" fill="#1f2430" text-anchor="start">noeud_debut</text>
+<text x="1574.2" y="192.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="1586.2" y="195.5" font-size="10" fill="#6b7280" text-anchor="start">bigint</text>
+<text x="1717.5" y="195.5" font-size="10" fill="#244BB9" text-anchor="start">→ mobilite.reseau_pieton_noeud</text>
+<rect x="1488.25" y="203" width="18" height="11" rx="2" fill="none" stroke="#C84F44"/><text x="1497.2" y="211.0" font-size="8" fill="#C84F44" font-weight="bold" text-anchor="middle">FK</text>
+<text x="1509.2" y="212.5" font-size="11" fill="#1f2430" text-anchor="start">noeud_fin</text>
+<text x="1558.8" y="209.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="1586.2" y="212.5" font-size="10" fill="#6b7280" text-anchor="start">bigint</text>
+<text x="1717.5" y="212.5" font-size="10" fill="#244BB9" text-anchor="start">→ mobilite.reseau_pieton_noeud</text>
+<rect x="1484.25" y="217" width="388" height="17" fill="#f6f7f9"/>
+<text x="1509.2" y="229.5" font-size="11" fill="#1f2430" text-anchor="start">osm_id</text>
+<text x="1546.5" y="226.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="1586.2" y="229.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="1509.2" y="246.5" font-size="11" fill="#1f2430" text-anchor="start">type_voie</text>
+<text x="1557.8" y="243.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="1586.2" y="246.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<rect x="1484.25" y="251" width="388" height="17" fill="#f6f7f9"/>
+<text x="1509.2" y="263.5" font-size="11" fill="#1f2430" text-anchor="start">nom</text>
+<text x="1586.2" y="263.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="1509.2" y="280.5" font-size="11" fill="#1f2430" text-anchor="start">longueur_m</text>
+<text x="1586.2" y="280.5" font-size="10" fill="#6b7280" text-anchor="start">numeric(10,2)</text>
+<rect x="1484.25" y="285" width="388" height="17" fill="#f6f7f9"/>
+<text x="1509.2" y="297.5" font-size="11" fill="#1f2430" text-anchor="start">geom</text>
+<text x="1538.5" y="294.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="1586.2" y="297.5" font-size="10" fill="#6b7280" text-anchor="start">geometry(LineString,2154)</text>
+<rect x="1488.25" y="305" width="18" height="11" rx="2" fill="none" stroke="#C84F44"/><text x="1497.2" y="313.0" font-size="8" fill="#C84F44" font-weight="bold" text-anchor="middle">FK</text>
+<text x="1509.2" y="314.5" font-size="11" fill="#1f2430" text-anchor="start">source</text>
+<text x="1544.0" y="311.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="1586.2" y="314.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="1717.5" y="314.5" font-size="10" fill="#244BB9" text-anchor="start">→ ref.source</text>
+<rect x="1484.25" y="319" width="388" height="17" fill="#f6f7f9"/>
+<text x="1509.2" y="331.5" font-size="11" fill="#1f2430" text-anchor="start">date_import</text>
+<text x="1568.8" y="328.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="1586.2" y="331.5" font-size="10" fill="#6b7280" text-anchor="start">timestamp with time zone</text>
+<line x1="1483.25" y1="342" x2="1873" y2="342" stroke="#d1d5db"/>
+<text x="1491.2" y="355.0" font-size="9.5" fill="#6b7280" font-style="italic" text-anchor="start">GiST (geom) · géom. valide et non vide</text>
+</g>
+<g id="mobilite.itineraire_vif">
+<rect x="1483.25" y="389" width="405" height="187" rx="4" fill="#fff" stroke="#C84F44" stroke-width="1.2"/>
+<path d="M1483.25,415 v-22 a4,4 0 0 1 4,-4 h397 a4,4 0 0 1 4,4 v22 z" fill="#C84F44"/>
+<text x="1493.2" y="406.5" font-size="12.5" fill="#fff" font-weight="bold" text-anchor="start">itineraire_vif</text>
+<text x="1878.5" y="406.0" font-size="10" fill="#fff" text-anchor="end" fill-opacity=".85">MultiLineString</text>
+<rect x="1488.25" y="418" width="18" height="11" rx="2" fill="#C84F44"/><text x="1497.2" y="426.0" font-size="8" fill="#fff" font-weight="bold" text-anchor="middle">PK</text>
+<text x="1509.2" y="427.5" font-size="11" fill="#1f2430" font-weight="bold" text-anchor="start">gidtroncon</text>
+<text x="1619.2" y="427.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<rect x="1484.25" y="432" width="403" height="17" fill="#f6f7f9"/>
+<text x="1509.2" y="444.5" font-size="11" fill="#1f2430" text-anchor="start">lignes</text>
+<text x="1539.8" y="441.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="1619.2" y="444.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<rect x="1488.25" y="452" width="18" height="11" rx="2" fill="none" stroke="#C84F44"/><text x="1497.2" y="460.0" font-size="8" fill="#C84F44" font-weight="bold" text-anchor="middle">FK</text>
+<text x="1509.2" y="461.5" font-size="11" fill="#1f2430" text-anchor="start">avancement</text>
+<text x="1570.5" y="458.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="1619.2" y="461.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="1771.5" y="461.5" font-size="10" fill="#244BB9" text-anchor="start">→ dom_avancement_vif</text>
+<rect x="1484.25" y="466" width="403" height="17" fill="#f6f7f9"/>
+<text x="1509.2" y="478.5" font-size="11" fill="#1f2430" text-anchor="start">type_amenagement</text>
+<text x="1619.2" y="478.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="1509.2" y="495.5" font-size="11" fill="#1f2430" text-anchor="start">longueur_m</text>
+<text x="1619.2" y="495.5" font-size="10" fill="#6b7280" text-anchor="start">numeric(10,2)</text>
+<rect x="1484.25" y="500" width="403" height="17" fill="#f6f7f9"/>
+<text x="1509.2" y="512.5" font-size="11" fill="#1f2430" text-anchor="start">geom</text>
+<text x="1538.5" y="509.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="1619.2" y="512.5" font-size="10" fill="#6b7280" text-anchor="start">geometry(MultiLineString,2154)</text>
+<rect x="1488.25" y="520" width="18" height="11" rx="2" fill="none" stroke="#C84F44"/><text x="1497.2" y="528.0" font-size="8" fill="#C84F44" font-weight="bold" text-anchor="middle">FK</text>
+<text x="1509.2" y="529.5" font-size="11" fill="#1f2430" text-anchor="start">source</text>
+<text x="1544.0" y="526.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="1619.2" y="529.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="1771.5" y="529.5" font-size="10" fill="#244BB9" text-anchor="start">→ ref.source</text>
+<rect x="1484.25" y="534" width="403" height="17" fill="#f6f7f9"/>
+<text x="1509.2" y="546.5" font-size="11" fill="#1f2430" text-anchor="start">date_import</text>
+<text x="1568.8" y="543.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="1619.2" y="546.5" font-size="10" fill="#6b7280" text-anchor="start">timestamp with time zone</text>
+<line x1="1483.25" y1="557" x2="1888" y2="557" stroke="#d1d5db"/>
+<text x="1491.2" y="570.0" font-size="9.5" fill="#6b7280" font-style="italic" text-anchor="start">GiST (geom) · géom. valide</text>
+</g>
+<g id="mobilite.amenagement_cyclable">
+<rect x="1966.5" y="140" width="448" height="425" rx="4" fill="#fff" stroke="#C84F44" stroke-width="1.2"/>
+<path d="M1966.5,166 v-22 a4,4 0 0 1 4,-4 h440 a4,4 0 0 1 4,4 v22 z" fill="#C84F44"/>
+<text x="1976.5" y="157.5" font-size="12.5" fill="#fff" font-weight="bold" text-anchor="start">amenagement_cyclable</text>
+<text x="2404.2" y="157.0" font-size="10" fill="#fff" text-anchor="end" fill-opacity=".85">LineString</text>
+<rect x="1971.5" y="169" width="18" height="11" rx="2" fill="#C84F44"/><text x="1980.5" y="177.0" font-size="8" fill="#fff" font-weight="bold" text-anchor="middle">PK</text>
+<text x="1992.5" y="178.5" font-size="11" fill="#1f2430" font-weight="bold" text-anchor="start">id_local</text>
+<text x="2117.5" y="178.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<rect x="1967.5" y="183" width="446" height="17" fill="#f6f7f9"/>
+<text x="1992.5" y="195.5" font-size="11" fill="#1f2430" text-anchor="start">id_osm</text>
+<text x="2117.5" y="195.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<rect x="1971.5" y="203" width="18" height="11" rx="2" fill="none" stroke="#C84F44"/><text x="1980.5" y="211.0" font-size="8" fill="#C84F44" font-weight="bold" text-anchor="middle">FK</text>
+<text x="1992.5" y="212.5" font-size="11" fill="#1f2430" text-anchor="start">code_insee</text>
+<text x="2050.0" y="209.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="2117.5" y="212.5" font-size="10" fill="#6b7280" text-anchor="start">character(5)</text>
+<text x="2248.8" y="212.5" font-size="10" fill="#244BB9" text-anchor="start">→ ref.commune</text>
+<rect x="1967.5" y="217" width="446" height="17" fill="#f6f7f9"/>
+<rect x="1971.5" y="220" width="18" height="11" rx="2" fill="none" stroke="#C84F44"/><text x="1980.5" y="228.0" font-size="8" fill="#C84F44" font-weight="bold" text-anchor="middle">FK</text>
+<text x="1992.5" y="229.5" font-size="11" fill="#1f2430" text-anchor="start">amenagement_droit</text>
+<text x="2091.2" y="226.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="2117.5" y="229.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="2248.8" y="229.5" font-size="10" fill="#244BB9" text-anchor="start">→ dom_amenagement_cyclable</text>
+<rect x="1971.5" y="237" width="18" height="11" rx="2" fill="none" stroke="#C84F44"/><text x="1980.5" y="245.0" font-size="8" fill="#C84F44" font-weight="bold" text-anchor="middle">FK</text>
+<text x="1992.5" y="246.5" font-size="11" fill="#1f2430" text-anchor="start">amenagement_gauche</text>
+<text x="2105.5" y="243.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="2117.5" y="246.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="2248.8" y="246.5" font-size="10" fill="#244BB9" text-anchor="start">→ dom_amenagement_cyclable</text>
+<rect x="1967.5" y="251" width="446" height="17" fill="#f6f7f9"/>
+<rect x="1971.5" y="254" width="18" height="11" rx="2" fill="none" stroke="#C84F44"/><text x="1980.5" y="262.0" font-size="8" fill="#C84F44" font-weight="bold" text-anchor="middle">FK</text>
+<text x="1992.5" y="263.5" font-size="11" fill="#1f2430" text-anchor="start">regime_droit</text>
+<text x="2117.5" y="263.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="2248.8" y="263.5" font-size="10" fill="#244BB9" text-anchor="start">→ dom_regime_circulation</text>
+<rect x="1971.5" y="271" width="18" height="11" rx="2" fill="none" stroke="#C84F44"/><text x="1980.5" y="279.0" font-size="8" fill="#C84F44" font-weight="bold" text-anchor="middle">FK</text>
+<text x="1992.5" y="280.5" font-size="11" fill="#1f2430" text-anchor="start">regime_gauche</text>
+<text x="2117.5" y="280.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="2248.8" y="280.5" font-size="10" fill="#244BB9" text-anchor="start">→ dom_regime_circulation</text>
+<rect x="1967.5" y="285" width="446" height="17" fill="#f6f7f9"/>
+<rect x="1971.5" y="288" width="18" height="11" rx="2" fill="none" stroke="#C84F44"/><text x="1980.5" y="296.0" font-size="8" fill="#C84F44" font-weight="bold" text-anchor="middle">FK</text>
+<text x="1992.5" y="297.5" font-size="11" fill="#1f2430" text-anchor="start">sens_droit</text>
+<text x="2117.5" y="297.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="2248.8" y="297.5" font-size="10" fill="#244BB9" text-anchor="start">→ dom_sens_amenagement</text>
+<rect x="1971.5" y="305" width="18" height="11" rx="2" fill="none" stroke="#C84F44"/><text x="1980.5" y="313.0" font-size="8" fill="#C84F44" font-weight="bold" text-anchor="middle">FK</text>
+<text x="1992.5" y="314.5" font-size="11" fill="#1f2430" text-anchor="start">sens_gauche</text>
+<text x="2117.5" y="314.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="2248.8" y="314.5" font-size="10" fill="#244BB9" text-anchor="start">→ dom_sens_amenagement</text>
+<rect x="1967.5" y="319" width="446" height="17" fill="#f6f7f9"/>
+<rect x="1971.5" y="322" width="18" height="11" rx="2" fill="none" stroke="#C84F44"/><text x="1980.5" y="330.0" font-size="8" fill="#C84F44" font-weight="bold" text-anchor="middle">FK</text>
+<text x="1992.5" y="331.5" font-size="11" fill="#1f2430" text-anchor="start">localisation_droit</text>
+<text x="2117.5" y="331.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="2248.8" y="331.5" font-size="10" fill="#244BB9" text-anchor="start">→ dom_localisation_amenagement</text>
+<rect x="1971.5" y="339" width="18" height="11" rx="2" fill="none" stroke="#C84F44"/><text x="1980.5" y="347.0" font-size="8" fill="#C84F44" font-weight="bold" text-anchor="middle">FK</text>
+<text x="1992.5" y="348.5" font-size="11" fill="#1f2430" text-anchor="start">localisation_gauche</text>
+<text x="2117.5" y="348.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="2248.8" y="348.5" font-size="10" fill="#244BB9" text-anchor="start">→ dom_localisation_amenagement</text>
+<rect x="1967.5" y="353" width="446" height="17" fill="#f6f7f9"/>
+<rect x="1971.5" y="356" width="18" height="11" rx="2" fill="none" stroke="#C84F44"/><text x="1980.5" y="364.0" font-size="8" fill="#C84F44" font-weight="bold" text-anchor="middle">FK</text>
+<text x="1992.5" y="365.5" font-size="11" fill="#1f2430" text-anchor="start">revetement_droit</text>
+<text x="2117.5" y="365.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="2248.8" y="365.5" font-size="10" fill="#244BB9" text-anchor="start">→ dom_revetement_cyclable</text>
+<rect x="1971.5" y="373" width="18" height="11" rx="2" fill="none" stroke="#C84F44"/><text x="1980.5" y="381.0" font-size="8" fill="#C84F44" font-weight="bold" text-anchor="middle">FK</text>
+<text x="1992.5" y="382.5" font-size="11" fill="#1f2430" text-anchor="start">revetement_gauche</text>
+<text x="2117.5" y="382.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="2248.8" y="382.5" font-size="10" fill="#244BB9" text-anchor="start">→ dom_revetement_cyclable</text>
+<rect x="1967.5" y="387" width="446" height="17" fill="#f6f7f9"/>
+<text x="1992.5" y="399.5" font-size="11" fill="#1f2430" text-anchor="start">numero_itineraire</text>
+<text x="2117.5" y="399.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="1992.5" y="416.5" font-size="11" fill="#1f2430" text-anchor="start">vitesse_trafic</text>
+<text x="2117.5" y="416.5" font-size="10" fill="#6b7280" text-anchor="start">smallint</text>
+<rect x="1967.5" y="421" width="446" height="17" fill="#f6f7f9"/>
+<text x="1992.5" y="433.5" font-size="11" fill="#1f2430" text-anchor="start">eclairage</text>
+<text x="2117.5" y="433.5" font-size="10" fill="#6b7280" text-anchor="start">boolean</text>
+<rect x="1971.5" y="441" width="18" height="11" rx="2" fill="none" stroke="#C84F44"/><text x="1980.5" y="449.0" font-size="8" fill="#C84F44" font-weight="bold" text-anchor="middle">FK</text>
+<text x="1992.5" y="450.5" font-size="11" fill="#1f2430" text-anchor="start">categorie</text>
+<text x="2039.2" y="447.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="2117.5" y="450.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="2248.8" y="450.5" font-size="10" fill="#244BB9" text-anchor="start">→ dom_categorie_cyclable</text>
+<rect x="1967.5" y="455" width="446" height="17" fill="#f6f7f9"/>
+<text x="1992.5" y="467.5" font-size="11" fill="#1f2430" text-anchor="start">nb_cotes_amenages</text>
+<text x="2095.2" y="464.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="2117.5" y="467.5" font-size="10" fill="#6b7280" text-anchor="start">smallint</text>
+<rect x="1971.5" y="475" width="18" height="11" rx="2" fill="none" stroke="#C84F44"/><text x="1980.5" y="483.0" font-size="8" fill="#C84F44" font-weight="bold" text-anchor="middle">FK</text>
+<text x="1992.5" y="484.5" font-size="11" fill="#1f2430" text-anchor="start">id_quartier</text>
+<text x="2117.5" y="484.5" font-size="10" fill="#6b7280" text-anchor="start">smallint</text>
+<text x="2248.8" y="484.5" font-size="10" fill="#244BB9" text-anchor="start">→ ref.quartier</text>
+<rect x="1967.5" y="489" width="446" height="17" fill="#f6f7f9"/>
+<text x="1992.5" y="501.5" font-size="11" fill="#1f2430" text-anchor="start">geom</text>
+<text x="2021.8" y="498.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="2117.5" y="501.5" font-size="10" fill="#6b7280" text-anchor="start">geometry(LineString,2154)</text>
+<rect x="1971.5" y="509" width="18" height="11" rx="2" fill="none" stroke="#C84F44"/><text x="1980.5" y="517.0" font-size="8" fill="#C84F44" font-weight="bold" text-anchor="middle">FK</text>
+<text x="1992.5" y="518.5" font-size="11" fill="#1f2430" text-anchor="start">source</text>
+<text x="2027.2" y="515.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="2117.5" y="518.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="2248.8" y="518.5" font-size="10" fill="#244BB9" text-anchor="start">→ ref.source</text>
+<text x="1992.5" y="535.5" font-size="10" fill="#6b7280" font-style="italic" text-anchor="start">… 3 autres colonnes (voir le dictionnaire)</text>
+<line x1="1966.5" y1="546" x2="2414" y2="546" stroke="#d1d5db"/>
+<text x="1974.5" y="559.0" font-size="9.5" fill="#6b7280" font-style="italic" text-anchor="start">GiST (geom) · géom. valide et non vide · 2 CHECK</text>
+</g>
+<path d="M519.0,191.5 H459.0 V174.5 H393.25" fill="none" stroke="#C84F44" stroke-width="1.3" stroke-opacity=".85"/>
+<path d="M509.0,191.5 L519.0,186.5 M509.0,191.5 L519.0,196.5 M509.0,191.5 L519.0,191.5" stroke="#C84F44" stroke-width="1.4" fill="none"/>
+<path d="M399.25,169.5 v10 M403.25,169.5 v10" stroke="#C84F44" stroke-width="1.4" fill="none"/>
+<path d="M519.0,355.5 H459.0 V174.5 H393.25" fill="none" stroke="#C84F44" stroke-width="1.3" stroke-opacity=".85"/>
+<path d="M509.0,355.5 L519.0,350.5 M509.0,355.5 L519.0,360.5 M509.0,355.5 L519.0,355.5" stroke="#C84F44" stroke-width="1.4" fill="none"/>
+<path d="M399.25,169.5 v10 M403.25,169.5 v10" stroke="#C84F44" stroke-width="1.4" fill="none"/>
+<path d="M908.75,372.5 H926.75 V174.5 H906.0" fill="none" stroke="#C84F44" stroke-width="1.3" stroke-opacity=".85"/>
+<path d="M918.75,372.5 L908.75,367.5 M918.75,372.5 L908.75,377.5 M918.75,372.5 L908.75,372.5" stroke="#C84F44" stroke-width="1.4" fill="none"/><circle cx="923.75" cy="372.5" r="3.2" fill="#fff" stroke="#C84F44" stroke-width="1.3"/>
+<path d="M912.0,169.5 v10 M916.0,169.5 v10" stroke="#C84F44" stroke-width="1.4" fill="none"/>
+<path d="M1483.25,191.5 H1423.25 V174.5 H1277.0" fill="none" stroke="#C84F44" stroke-width="1.3" stroke-opacity=".85"/>
+<path d="M1473.25,191.5 L1483.25,186.5 M1473.25,191.5 L1483.25,196.5 M1473.25,191.5 L1483.25,191.5" stroke="#C84F44" stroke-width="1.4" fill="none"/>
+<path d="M1283.0,169.5 v10 M1287.0,169.5 v10" stroke="#C84F44" stroke-width="1.4" fill="none"/>
+<path d="M1483.25,208.5 H1423.25 V174.5 H1277.0" fill="none" stroke="#C84F44" stroke-width="1.3" stroke-opacity=".85"/>
+<path d="M1473.25,208.5 L1483.25,203.5 M1473.25,208.5 L1483.25,213.5 M1473.25,208.5 L1483.25,208.5" stroke="#C84F44" stroke-width="1.4" fill="none"/>
+<path d="M1283.0,169.5 v10 M1287.0,169.5 v10" stroke="#C84F44" stroke-width="1.4" fill="none"/>
+<rect x="2492.25" y="140" width="224" height="454" rx="4" fill="#f6f7f9" stroke="#d1d5db"/>
+<text x="2504.2" y="160.0" font-size="12" fill="#C84F44" font-weight="bold" text-anchor="start">Domaines de valeurs (24)</text>
+<text x="2504.2" y="176.0" font-size="9.5" fill="#6b7280" font-style="italic" text-anchor="start">code, libellé, description, ordre, couleur, actif</text>
+<text x="2504.2" y="196.0" font-size="10.5" fill="#1f2430" text-anchor="start">dom_accessibilite_arret</text><text x="2704.2" y="196.0" font-size="10.5" fill="#6b7280" text-anchor="end">4</text>
+<text x="2504.2" y="213.0" font-size="10.5" fill="#1f2430" text-anchor="start">dom_accessibilite_pmr_irve</text><text x="2704.2" y="213.0" font-size="10.5" fill="#6b7280" text-anchor="end">4</text>
+<text x="2504.2" y="230.0" font-size="10.5" fill="#1f2430" text-anchor="start">dom_agglomeration</text><text x="2704.2" y="230.0" font-size="10.5" fill="#6b7280" text-anchor="end">2</text>
+<text x="2504.2" y="247.0" font-size="10.5" fill="#1f2430" text-anchor="start">dom_amenagement_cyclable</text><text x="2704.2" y="247.0" font-size="10.5" fill="#6b7280" text-anchor="end">15</text>
+<text x="2504.2" y="264.0" font-size="10.5" fill="#1f2430" text-anchor="start">dom_avancement_vif</text><text x="2704.2" y="264.0" font-size="10.5" fill="#6b7280" text-anchor="end">3</text>
+<text x="2504.2" y="281.0" font-size="10.5" fill="#1f2430" text-anchor="start">dom_categorie_cyclable</text><text x="2704.2" y="281.0" font-size="10.5" fill="#6b7280" text-anchor="end">11</text>
+<text x="2504.2" y="298.0" font-size="10.5" fill="#1f2430" text-anchor="start">dom_categorie_usager</text><text x="2704.2" y="298.0" font-size="10.5" fill="#6b7280" text-anchor="end">3</text>
+<text x="2504.2" y="315.0" font-size="10.5" fill="#1f2430" text-anchor="start">dom_categorie_vehicule</text><text x="2704.2" y="315.0" font-size="10.5" fill="#6b7280" text-anchor="end">32</text>
+<text x="2504.2" y="332.0" font-size="10.5" fill="#1f2430" text-anchor="start">dom_condition_acces_irve</text><text x="2704.2" y="332.0" font-size="10.5" fill="#6b7280" text-anchor="end">2</text>
+<text x="2504.2" y="349.0" font-size="10.5" fill="#1f2430" text-anchor="start">dom_conditions_atmo</text><text x="2704.2" y="349.0" font-size="10.5" fill="#6b7280" text-anchor="end">10</text>
+<text x="2504.2" y="366.0" font-size="10.5" fill="#1f2430" text-anchor="start">dom_gravite_accident</text><text x="2704.2" y="366.0" font-size="10.5" fill="#6b7280" text-anchor="end">4</text>
+<text x="2504.2" y="383.0" font-size="10.5" fill="#1f2430" text-anchor="start">dom_gravite_usager</text><text x="2704.2" y="383.0" font-size="10.5" fill="#6b7280" text-anchor="end">5</text>
+<text x="2504.2" y="400.0" font-size="10.5" fill="#1f2430" text-anchor="start">dom_implantation_irve</text><text x="2704.2" y="400.0" font-size="10.5" fill="#6b7280" text-anchor="end">5</text>
+<text x="2504.2" y="417.0" font-size="10.5" fill="#1f2430" text-anchor="start">dom_intersection</text><text x="2704.2" y="417.0" font-size="10.5" fill="#6b7280" text-anchor="end">9</text>
+<text x="2504.2" y="434.0" font-size="10.5" fill="#1f2430" text-anchor="start">dom_localisation_amenagement</text><text x="2704.2" y="434.0" font-size="10.5" fill="#6b7280" text-anchor="end">3</text>
+<text x="2504.2" y="451.0" font-size="10.5" fill="#1f2430" text-anchor="start">dom_luminosite</text><text x="2704.2" y="451.0" font-size="10.5" fill="#6b7280" text-anchor="end">5</text>
+<text x="2504.2" y="468.0" font-size="10.5" fill="#1f2430" text-anchor="start">dom_mode_tc</text><text x="2704.2" y="468.0" font-size="10.5" fill="#6b7280" text-anchor="end">7</text>
+<text x="2504.2" y="485.0" font-size="10.5" fill="#1f2430" text-anchor="start">dom_motif_trajet</text><text x="2704.2" y="485.0" font-size="10.5" fill="#6b7280" text-anchor="end">8</text>
+<text x="2504.2" y="502.0" font-size="10.5" fill="#1f2430" text-anchor="start">dom_regime_circulation</text><text x="2704.2" y="502.0" font-size="10.5" fill="#6b7280" text-anchor="end">6</text>
+<text x="2504.2" y="519.0" font-size="10.5" fill="#1f2430" text-anchor="start">dom_revetement_cyclable</text><text x="2704.2" y="519.0" font-size="10.5" fill="#6b7280" text-anchor="end">3</text>
+<text x="2504.2" y="536.0" font-size="10.5" fill="#1f2430" text-anchor="start">dom_sens_amenagement</text><text x="2704.2" y="536.0" font-size="10.5" fill="#6b7280" text-anchor="end">2</text>
+<text x="2504.2" y="553.0" font-size="10.5" fill="#1f2430" text-anchor="start">dom_sexe</text><text x="2704.2" y="553.0" font-size="10.5" fill="#6b7280" text-anchor="end">3</text>
+<text x="2504.2" y="570.0" font-size="10.5" fill="#1f2430" text-anchor="start">dom_type_collision</text><text x="2704.2" y="570.0" font-size="10.5" fill="#6b7280" text-anchor="end">8</text>
+<text x="2504.2" y="587.0" font-size="10.5" fill="#1f2430" text-anchor="start">dom_type_stationnement_velo</text><text x="2704.2" y="587.0" font-size="10.5" fill="#6b7280" text-anchor="end">6</text>
+<text x="2492.2" y="618.0" font-size="12" fill="#1f2430" font-weight="bold" text-anchor="start">Légende</text>
+<rect x="2492.25" y="629" width="18" height="11" rx="2" fill="#C84F44"/><text x="2501.2" y="637.5" font-size="8" fill="#fff" font-weight="bold" text-anchor="middle">PK</text>
+<text x="2520.2" y="638.0" font-size="10.5" fill="#1f2430" text-anchor="start">clé primaire</text>
+<rect x="2492.25" y="649" width="18" height="11" rx="2" fill="none" stroke="#C84F44"/><text x="2501.2" y="657.5" font-size="8" fill="#C84F44" font-weight="bold" text-anchor="middle">FK</text>
+<text x="2520.2" y="658.0" font-size="10.5" fill="#1f2430" text-anchor="start">clé étrangère (→ table ou domaine visé)</text>
+<text x="2501.2" y="680.0" font-size="13" fill="#C84F44" font-weight="bold" text-anchor="middle">*</text>
+<text x="2520.2" y="678.0" font-size="10.5" fill="#1f2430" text-anchor="start">* saisie obligatoire (NOT NULL)</text>
+<path d="M2492.25,695 H2514.25" stroke="#C84F44" stroke-width="1.3"/><path d="M2502.25,695 L2492.25,690 M2502.25,695 L2492.25,700 M2502.25,695 L2492.25,695" stroke="#C84F44" stroke-width="1.4" fill="none"/><path d="M2508.25,690 v10 M2504.25,690 v10" stroke="#C84F44" stroke-width="1.4" fill="none"/>
+<text x="2520.2" y="698.0" font-size="10.5" fill="#1f2430" text-anchor="start">un (barre) – plusieurs (patte d&#x27;oie)</text>
+<path d="M2502.25,715 L2492.25,710 M2502.25,715 L2492.25,720 M2502.25,715 L2492.25,715" stroke="#C84F44" stroke-width="1.4" fill="none"/><circle cx="2507.25" cy="715" r="3.2" fill="#fff" stroke="#C84F44" stroke-width="1.3"/>
+<text x="2520.2" y="718.0" font-size="10.5" fill="#1f2430" text-anchor="start">rond : référence facultative</text>
+</svg>

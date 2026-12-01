@@ -1,0 +1,6 @@
+code;libelle;description;ordre;couleur
+1;Indemne;;1;
+4;Blessé léger;;2;
+3;Blessé hospitalisé;Hospitalisé plus de 24 heures;3;
+2;Tué;Décès dans les 30 jours;4;
+-1;Non renseigné;;5;

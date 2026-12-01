@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vélo à Montreuil – carte interactive</title>
+<meta name="description" content="Aménagements cyclables, chaînons manquants, desserte des pôles et accidents de piétons et cyclistes à Montreuil (93). Projet personnel – démonstration.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../vendor/maplibre-gl/maplibre-gl.css">
+<link rel="stylesheet" href="../../vendor/polices/polices.css">
+<link rel="stylesheet" href="../../assets/carte-web.css">
+</head>
+<body>
+<div id="app"></div>
+<noscript><p style="padding:60px 16px">Cette carte interactive nécessite JavaScript. Les données sont téléchargeables dans <a href="../../couches/">docs/couches</a>.</p></noscript>
+<script src="../../vendor/maplibre-gl/maplibre-gl.js"></script>
+<script src="../../assets/commun.js"></script>
+<script src="../../assets/carte-web.js"></script>
+<script>
+/* Application « Vélo » – configuration des couches (ordre = ordre d'empilement). Projet personnel – démonstration. */
+(function () {
+  "use strict";
+  const S = window.SIG;
+  const n = (v, d, u) => (v === null || v === undefined ? null : S.nombre(v, d) + (u ? " " + u : ""));
+  const CATEGORIES = [ // couleurs de la carte du service (piste, bande, voie bus-vélo), complétées
+    ["PISTE", "Piste cyclable", "#C84F44"], ["BANDE", "Bande cyclable", "#F3867C"], ["BUS_VELO", "Voie bus-vélo", "#E1B1AA"],
+    ["VOIE_VERTE", "Voie verte", "#5E9E3A"], ["VELORUE", "Vélorue", "#8E5DB5"], ["MIXTE", "Aménagement mixte piéton-vélo", "#9CC97F"],
+    ["DOUBLE_SENS", "Double sens cyclable", "#E9A23B"], ["AUTRE", "Autre aménagement", "#A0A0A0"]];
+  const fin = ["DOUBLE_SENS", "AUTRE"];
+  const DESSERTE = [["Bonne", "#1B7837"], ["Partielle", "#F1A340"], ["Insuffisante", "#B2182B"]];
+
+  CarteWeb.demarrer({
+    id: "velo",
+    titre: "Le vélo à Montreuil",
+    sousTitre: "Aménagements, continuités et accidents 2021-2025",
+    theme: "#F0E68C",
+    fond: "attenue",
+    dateDonnees: "Aménagements : extraction Geovelo du 03/11/2026 ; accidents : BAAC 2021-2025 ; calculs du projet au 30/11/2026.",
+    accueil: "<p>Cette carte présente le réseau cyclable de Montreuil et ses points faibles : les <strong>chaînons manquants</strong> " +
+      "qui coupent la continuité du réseau structurant, la <strong>desserte cyclable</strong> des gares et des établissements scolaires, " +
+      "et les <strong>accidents</strong> impliquant un piéton ou un cycliste entre 2021 et 2025.</p>" +
+      "<p>Cliquez sur un objet pour afficher ses informations. Les outils en haut à droite affichent la légende, les couches, " +
+      "la mesure et l'export d'une image.</p>",
+    couches: [
+      { id: "quartiers", titre: "Quartiers",
+        calques: [
+          { type: "fill", sous: "symboles", paint: { "fill-color": "#F5CA7A", "fill-opacity": 0.25 } },
+          { type: "line", paint: { "line-color": "#000000", "line-width": 0.6 }, interactif: false },
+          { type: "symbol", minzoom: 13, layout: { "text-field": ["get", "nom"], "text-font": S.POLICE_CARTE, "text-size": 12.5, "text-max-width": 8 },
+            paint: { "text-color": "#3A3A3A", "text-halo-color": "#FFFFFF", "text-halo-width": 1.6 } }],
+        legende: [{ forme: "surface", couleur: "#F5CA7A", opacite: 0.25, contour: "#000000", libelle: "Quartier" }],
+        info: { titre: (p) => p.nom, champs: (p) => [["Antenne", p.antenne], ["Surface", n(p.surface_ha, 1, "ha")]] } },
+      { id: "zones_accumulation", titre: "Zones d'accumulation d'accidents",
+        calques: [
+          { type: "fill", sous: "symboles", paint: { "fill-color": "#B2182B", "fill-opacity": 0.1 } },
+          { type: "line", paint: { "line-color": "#7F1D1D", "line-width": 1.4, "line-dasharray": [3, 2] } }],
+        legende: [{ forme: "surface", couleur: "#B2182B", opacite: 0.1, contour: "#7F1D1D", contourEpaisseur: 1.4, contourTirets: [4, 3],
+          libelle: "3 accidents ou plus à moins de 50 m" }],
+        info: { titre: (p) => `Zone n° ${p.id} – ${p.voie || "voie non nommée"}`,
+          champs: (p) => [["Accidents 2021-2025", p.nb_accidents], ["dont avec piéton", p.nb_avec_pieton], ["dont avec cycliste", p.nb_avec_cycliste],
+            ["avec tué ou hospitalisé", p.nb_tues_hospitalises], ["Quartier", p.quartier]] } },
+      { id: "amenagements_cyclables", titre: "Aménagements cyclables",
+        calques: [{ type: "line", layout: { "line-cap": "round", "line-join": "round" },
+          paint: { "line-color": ["get", "couleur"],
+            "line-width": ["interpolate", ["linear"], ["zoom"], 12, ["match", ["get", "categorie"], fin, 0.8, 1.8], 16, ["match", ["get", "categorie"], fin, 2.2, 5]] } }],
+        legende: CATEGORIES.map(([c, l, col]) => ({ forme: "ligne", couleur: col, epaisseur: fin.includes(c) ? 2 : 4, libelle: l })),
+        info: { titre: (p) => p.libelle,
+          champs: (p) => [["Côtés aménagés", p.nb_cotes_amenages], ["Longueur du tronçon", n(p.longueur_m, 0, "m")], ["Mise à jour (source)", p.date_maj_source ? S.date(p.date_maj_source) : null]] } },
+      { id: "chainons_manquants", titre: "Chaînons manquants du réseau structurant", points: true,
+        calques: [
+          { type: "line", filter: ["!=", ["get", "type_chainon"], "Coupure en carrefour (moins de 30 m)"],
+            paint: { "line-color": "#1F2937", "line-width": 3, "line-dasharray": [1.2, 0.9] } },
+          { type: "circle", source: "points", filter: ["==", ["get", "type_chainon"], "Coupure en carrefour (moins de 30 m)"],
+            paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 12, 5, 16, 9], "circle-color": "rgba(255,255,255,0.01)",
+              "circle-stroke-color": "#1F2937", "circle-stroke-width": 2.2 } }],
+        legende: [{ forme: "ligne", couleur: "#1F2937", epaisseur: 3, tirets: [1.2, 0.9], libelle: "Liaison à créer (30 à 300 m)" },
+          { forme: "anneau", couleur: "#1F2937", rayon: 6, libelle: "Coupure en carrefour (moins de 30 m)" }],
+        info: { titre: (p) => p.voie || "Chaînon manquant",
+          champs: (p) => [["Type", p.type_chainon], ["Longueur à aménager", n(p.longueur_chainon_m, 0, "m")], ["Réseau raccordé", n(p.km_raccordes, 1, "km")],
+            ["Gain", p.gain_par_metre ? S.nombre(p.gain_par_metre, 0) + " m raccordés par mètre aménagé" : null], ["Quartier", p.quartier]] } },
+      { id: "poles_desserte_cyclable", titre: "Desserte cyclable des gares et établissements scolaires", visible: false,
+        calques: [{ type: "circle", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 12, 4, 16, 8],
+          "circle-color": ["match", ["get", "desserte"], ...DESSERTE.flat(), "#999999"], "circle-stroke-color": "#FFFFFF", "circle-stroke-width": 1.5 } }],
+        legende: DESSERTE.map(([d, c]) => ({ forme: "cercle", couleur: c, contour: "#FFFFFF", rayon: 5,
+          libelle: { Bonne: "Bonne : aménagement à 100 m et stationnement", Partielle: "Partielle : l'un des deux", Insuffisante: "Insuffisante : aucun des deux" }[d] })),
+        info: { titre: (p) => p.nom, champs: (p) => [["Type", p.type_pole + (p.detail ? " (" + p.detail + ")" : "")], ["Desserte", p.desserte],
+          ["Aménagement structurant le plus proche", n(p.dist_structurant_m, 0, "m")], ["Places de stationnement vélo", n(p.places_velo, 0)],
+          ["Stations Vélib' à 300 m", n(p.stations_velib_300m, 0)], ["Quartier", p.quartier]] } },
+      { id: "accidents_pietons_cyclistes", titre: "Accidents avec piéton ou cycliste (2021-2025)",
+        calques: [{ type: "circle", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 12, 2.5, 16, 6],
+          "circle-color": ["match", ["get", "code_gravite"], "LEGER", "#FFFFFF", "#1A1A1A"],
+          "circle-stroke-color": ["match", ["get", "code_gravite"], "LEGER", "#1A1A1A", "#FFFFFF"], "circle-stroke-width": 1.2 } }],
+        legende: [{ forme: "cercle", couleur: "#FFFFFF", contour: "#1A1A1A", rayon: 4.5, libelle: "Blessés légers" },
+          { forme: "cercle", couleur: "#1A1A1A", contour: "#FFFFFF", rayon: 4.5, libelle: "Tué ou blessé hospitalisé" }],
+        info: { titre: (p) => `Accident du ${S.date(p.date_accident)}`,
+          champs: (p) => [["Heure", p.heure], ["Usagers vulnérables", p.usagers_vulnerables], ["Gravité", p.gravite], ["Luminosité", p.luminosite],
+            ["Intersection", p.intersection], ["Quartier", p.quartier], ["Zone d'accumulation", p.zone_accumulation ? "n° " + p.zone_accumulation : null]] } },
+      { id: "gares", titre: "Gares et stations",
+        calques: [
+          { type: "circle", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 12, 4, 16, 7], "circle-color": "#FFFFFF",
+            "circle-stroke-color": "#1F2937", "circle-stroke-width": 2.5 } },
+          { type: "symbol", minzoom: 14, layout: { "text-field": ["get", "nom"], "text-font": S.POLICE_CARTE, "text-size": 12, "text-offset": [0, 1.2], "text-anchor": "top" },
+            paint: { "text-color": "#1F2937", "text-halo-color": "#FFFFFF", "text-halo-width": 1.5 } }],
+        legende: [{ forme: "cercle", couleur: "#FFFFFF", contour: "#1F2937", rayon: 5, libelle: "Gare RER, station de métro ou de tramway" }],
+        info: { titre: (p) => p.nom, champs: (p) => [["Ligne", p.ligne]] } },
+    ],
+  }).catch((err) => {
+    console.error(err);
+    document.getElementById("app").textContent = "La carte n'a pas pu être chargée : " + err.message;
+  });
+})();
+</script>
+</body>
+</html>

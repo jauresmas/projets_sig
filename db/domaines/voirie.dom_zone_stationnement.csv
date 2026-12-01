@@ -1,0 +1,3 @@
+code;libelle;description;ordre;couleur
+VERTE;Zone verte;Stationnement payant, tarif zone verte (Ville);1;#3A9A47
+ROUGE;Zone rouge;Stationnement payant, tarif zone rouge (Ville);2;#D0312D

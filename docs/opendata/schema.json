@@ -1,0 +1,220 @@
+{
+  "$schema": "https://specs.frictionlessdata.io/schemas/table-schema.json",
+  "fields": [
+    {
+      "name": "id_accident",
+      "title": "Identifiant de l'accident",
+      "description": "Identifiant BAAC de l'accident (Num_Acc)",
+      "type": "string",
+      "constraints": {
+        "required": true,
+        "unique": true,
+        "pattern": "^\\d{12}$"
+      }
+    },
+    {
+      "name": "date_accident",
+      "title": "Date",
+      "description": "Date de l'accident (AAAA-MM-JJ)",
+      "type": "date",
+      "format": "%Y-%m-%d",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "annee",
+      "title": "Année",
+      "description": "Année",
+      "type": "integer",
+      "constraints": {
+        "required": true,
+        "minimum": 2021,
+        "maximum": 2025
+      }
+    },
+    {
+      "name": "heure",
+      "title": "Heure",
+      "description": "Heure de l'accident (HH:MM)",
+      "type": "string",
+      "constraints": {
+        "required": true,
+        "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+      }
+    },
+    {
+      "name": "usagers_vulnerables",
+      "title": "Usagers vulnérables impliqués",
+      "description": "Piéton, Cycliste, ou Piéton et cycliste",
+      "type": "string",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "Piéton",
+          "Cycliste",
+          "Piéton et cycliste"
+        ]
+      }
+    },
+    {
+      "name": "code_gravite",
+      "title": "Code de gravité",
+      "description": "Gravité de l'accident : MORTEL, GRAVE (au moins un hospitalisé), LEGER",
+      "type": "string",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "MORTEL",
+          "GRAVE",
+          "LEGER",
+          "INDEMNE"
+        ]
+      }
+    },
+    {
+      "name": "gravite",
+      "title": "Gravité",
+      "description": "Libellé de la gravité",
+      "type": "string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "nb_pietons",
+      "title": "Piétons impliqués",
+      "description": "Nombre de piétons impliqués",
+      "type": "integer",
+      "constraints": {
+        "required": true,
+        "minimum": 0
+      }
+    },
+    {
+      "name": "nb_pietons_tues_hospitalises",
+      "title": "Piétons tués ou hospitalisés",
+      "description": "Piétons tués ou blessés hospitalisés",
+      "type": "integer",
+      "constraints": {
+        "required": true,
+        "minimum": 0
+      }
+    },
+    {
+      "name": "nb_cyclistes",
+      "title": "Cyclistes impliqués",
+      "description": "Cyclistes impliqués (bicyclette ou vélo à assistance électrique)",
+      "type": "integer",
+      "constraints": {
+        "required": true,
+        "minimum": 0
+      }
+    },
+    {
+      "name": "nb_cyclistes_tues_hospitalises",
+      "title": "Cyclistes tués ou hospitalisés",
+      "description": "Cyclistes tués ou blessés hospitalisés",
+      "type": "integer",
+      "constraints": {
+        "required": true,
+        "minimum": 0
+      }
+    },
+    {
+      "name": "code_luminosite",
+      "title": "Code d'éclairage",
+      "description": "Code BAAC des conditions d'éclairage (lum, 1 à 5)",
+      "type": "string",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      }
+    },
+    {
+      "name": "luminosite",
+      "title": "Éclairage",
+      "description": "Libellé des conditions d'éclairage",
+      "type": "string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "code_intersection",
+      "title": "Code d'intersection",
+      "description": "Code BAAC du type d'intersection (int, 1 à 9)",
+      "type": "string",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9"
+        ]
+      }
+    },
+    {
+      "name": "intersection",
+      "title": "Intersection",
+      "description": "Libellé du type d'intersection",
+      "type": "string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "quartier",
+      "title": "Quartier",
+      "description": "Quartier de Montreuil contenant le point",
+      "type": "string"
+    },
+    {
+      "name": "zone_accumulation",
+      "title": "Zone d'accumulation",
+      "description": "Numéro de zone d'accumulation (au moins 3 accidents du jeu à moins de 50 m les uns des autres), vide si isolé. Ce n'est pas une ZAAC réglementaire",
+      "type": "integer",
+      "constraints": {
+        "minimum": 1
+      }
+    },
+    {
+      "name": "longitude",
+      "title": "Longitude",
+      "description": "Longitude WGS84, degrés décimaux",
+      "type": "number",
+      "constraints": {
+        "required": true,
+        "minimum": -180,
+        "maximum": 180
+      }
+    },
+    {
+      "name": "latitude",
+      "title": "Latitude",
+      "description": "Latitude WGS84, degrés décimaux",
+      "type": "number",
+      "constraints": {
+        "required": true,
+        "minimum": -90,
+        "maximum": 90
+      }
+    }
+  ],
+  "primaryKey": "id_accident",
+  "missingValues": [
+    ""
+  ]
+}

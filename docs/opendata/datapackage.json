@@ -1,0 +1,64 @@
+{
+  "name": "accidents-pietons-cyclistes-montreuil",
+  "title": "Accidents corporels impliquant un piéton ou un cycliste à Montreuil (2021-2025)",
+  "description": "Accidents corporels de la circulation routière localisés à Montreuil (93048) de 2021 à 2025 et impliquant au moins un piéton ou un cycliste : date, heure, gravité, nombre de piétons et de cyclistes impliqués et tués ou hospitalisés, éclairage, type d'intersection, quartier et zone d'accumulation. Extrait et enrichi des bases annuelles BAAC de l'ONISR. Projet personnel – démonstration : ce n'est pas une publication de la Ville de Montreuil.",
+  "keywords": [
+    "sécurité routière",
+    "accidentologie",
+    "piétons",
+    "cyclistes",
+    "mobilités actives",
+    "Montreuil"
+  ],
+  "licenses": [
+    {
+      "name": "etalab-2.0",
+      "title": "Licence Ouverte / Open Licence version 2.0",
+      "path": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/"
+    }
+  ],
+  "version": "2026-12-01",
+  "created": "2026-12-01",
+  "sources": [
+    {
+      "title": "Secteurs et quartiers de Montreuil (Ville de Montreuil, Mise à jour sur le portail : 2019-04-29)",
+      "path": "https://data.montreuil.fr/explore/dataset/quartiers/"
+    },
+    {
+      "title": "Accidents corporels de la circulation (BAAC) 2021-2025 (Ministère de l'Intérieur (ONISR), Accidents 2021-2025)",
+      "path": "https://www.data.gouv.fr/datasets/bases-de-donnees-annuelles-des-accidents-corporels-de-la-circulation-routiere-annees-de-2005-a-2025"
+    }
+  ],
+  "contributors": [
+    {
+      "title": "Portfolio SIG Montreuil – projet personnel (démonstration)",
+      "email": "contact@example.org",
+      "role": "wrangler"
+    }
+  ],
+  "resources": [
+    {
+      "name": "accidents-csv",
+      "path": "accidents_pietons_cyclistes_montreuil_2021_2025.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "delimiter": ",",
+        "header": true
+      },
+      "schema": "schema.json",
+      "bytes": 45884,
+      "hash": "sha256:44352f4d438cd7b57f24818825f11badeeddd061dfc328bc41cea2b34a3adafb"
+    },
+    {
+      "name": "accidents-geojson",
+      "path": "accidents_pietons_cyclistes_montreuil_2021_2025.geojson",
+      "format": "geojson",
+      "mediatype": "application/geo+json",
+      "encoding": "utf-8",
+      "bytes": 165416,
+      "hash": "sha256:448a0903691dd4128bd859a1124737cc947ccc660bd79ab4d53c8ac544d6571c"
+    }
+  ]
+}

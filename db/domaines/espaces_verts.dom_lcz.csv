@@ -1,0 +1,19 @@
+code;libelle;description;ordre;couleur
+1;Ensemble de tours compact;LCZ 1 Compact highrise;1;#8C0000
+2;Ensemble d'immeubles compact;LCZ 2 Compact midrise;2;#D10000
+3;Ensemble de maisons compact;LCZ 3 Compact lowrise;3;#FF0000
+4;Tours espacées;LCZ 4 Open highrise;4;#BF4D00
+5;Grands immeubles espacés;LCZ 5 Open midrise;5;#FF6600
+6;Maisons dispersées;LCZ 6 Open lowrise;6;#FF9955
+7;Constructions légères;LCZ 7 Lightweight lowrise;7;#FAEE05
+8;Grandes emprises tertiaires bâties bas;LCZ 8 Large lowrise;8;#BCBCBC
+9;Maisons individuelles espacées;LCZ 9 Sparsely built;9;#FFCCAA
+10;Industrie lourde;LCZ 10 Heavy industry;10;#555555
+A;Forêt, bois;LCZ A Dense trees;11;#006A00
+B;Végétation arborée éparse;LCZ B Scattered trees;12;#00AA00
+C;Buisson, broussaille;LCZ C Bush, scrub;13;#648525
+D;Pelouse, prairie, champ cultivé;LCZ D Low plants;14;#B9DB79
+E;Roche nue ou pavés;LCZ E Bare rock or paved;15;#000000
+E.b;Cimetière végétalisé;Variante E.b propre à L'Institut Paris Region;16;#4D4D4D
+F;Terrain nu ou sable;LCZ F Bare soil or sand;17;#FBF7AE
+G;Eau;LCZ G Water;18;#6A6AFF

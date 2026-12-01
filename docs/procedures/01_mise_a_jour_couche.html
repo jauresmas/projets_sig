@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Procédure 01 – Mettre à jour une couche, de la source à la publication – Portfolio SIG Montreuil</title>
+<meta name="description" content="Procédure 01 – Mettre à jour une couche, de la source à la publication. Procédure du portfolio SIG Montreuil. Projet personnel – démonstration.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../vendor/polices/polices.css">
+<link rel="stylesheet" href="../assets/portail.css">
+</head>
+<body>
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <div class="interieur">
+    <a class="marque" href="../" aria-label="Accueil du portfolio SIG Montreuil">
+      <span class="pictogramme" aria-hidden="true">SIG</span>
+      <span class="marque-texte"><strong>Portfolio SIG – Montreuil</strong><span>Projet personnel – démonstration</span></span>
+    </a>
+    <nav aria-label="Menu principal">
+      <ul class="menu">
+        <li><a href="../#cartes">Cartes</a></li>
+        <li><a href="../#tableaux-de-bord">Tableaux de bord</a></li>
+        <li><a href="../#recits">Récits</a></li>
+        <li><a href="../methode/" aria-current="page">Méthode et procédures</a></li>
+        <li><a href="../#donnees">Données</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="contenu" class="document">
+<p class="fil"><a href="../methode/#procedures">Méthode et procédures</a> › <a href="./">Procédures</a></p>
+<h1 class="titre-section">Procédure 01 – Mettre à jour une couche, de la source à la publication</h1>
+<p><em>Projet personnel – démonstration. Version 1.0 du 01/12/2026.</em></p>
+<div class="tableau-defilant"><table class="donnees"><tbody><tr><th scope="row"><strong>Objet</strong></th><td>Remplacer une couche par la nouvelle version publiée par son producteur, jusqu'aux rendus en ligne</td></tr><tr><th scope="row"><strong>Qui</strong></th><td>Le ou la chargé·e de projets SIG exécute ; le référent métier valide les écarts (voir la fiche de gouvernance)</td></tr><tr><th scope="row"><strong>Quand</strong></th><td>Selon le calendrier de rafraîchissement de la fiche de gouvernance, ou quand la veille signale une nouvelle version utile</td></tr><tr><th scope="row"><strong>Durée</strong></th><td>Environ 20 minutes de traitements, plus le temps d'expliquer les écarts</td></tr><tr><th scope="row"><strong>Prérequis</strong></th><td>Environnement <code>.venv</code>, base <code>sig_montreuil</code> accessible (mot de passe lu dans <code>pgpass</code>, jamais dans le dépôt), QGIS 3.34 LTR, Inkscape 1.4, Google Chrome</td></tr><tr><th scope="row"><strong>Exemple suivi</strong></th><td>Aménagements cyclables Geovelo : la veille du 01/12/2026 signale l'extraction <code>france-20261201</code> (collectée : <code>france-20261103</code>)</td></tr></tbody></table></div>
+<p>Toutes les commandes se lancent depuis la racine du projet, dans PowerShell. Chaque script écrit une trace dans la table <code>qualite.journal_etl</code> : aucune étape ne se fait à la main sans être décrite ici.</p>
+<h2 id="vue-d-ensemble">Vue d'ensemble</h2>
+<div class="tableau-defilant"><table class="donnees"><thead><tr><th scope="col">Étape</th><th scope="col">Action</th><th scope="col">Outil</th><th scope="col">Point de contrôle</th></tr></thead><tbody><tr><td>1</td><td>Détecter et qualifier la nouvelle version</td><td><a href="https://github.com/jauresmas/montreuil-sig-portfolio/blob/main/scripts/01_collecte/veille.py"><code>scripts/01_collecte/veille.py</code></a></td><td>Licence et structure inchangées</td></tr><tr><td>2</td><td>Photographier l'état de référence</td><td><code>scripts/03_qualite/ecarts_mise_a_jour.py --photo</code></td><td>Photo enregistrée</td></tr><tr><td>3</td><td>Collecter la nouvelle version</td><td><a href="https://github.com/jauresmas/montreuil-sig-portfolio/blob/main/scripts/01_collecte/collecter.py"><code>scripts/01_collecte/collecter.py</code></a></td><td>Statut « ok » au catalogue</td></tr><tr><td>4</td><td>Intégrer dans la base</td><td><a href="https://github.com/jauresmas/montreuil-sig-portfolio/blob/main/scripts/02_etl/etl.py"><code>scripts/02_etl/etl.py</code></a></td><td>Journal sans ERREUR</td></tr><tr><td>5</td><td>Contrôler la qualité</td><td>procédure 02</td><td>Aucun contrôle BLOQUANT en échec</td></tr><tr><td>6</td><td>Recalculer et mesurer les écarts</td><td><code>etl.py</code>, <code>ecarts_mise_a_jour.py</code></td><td>Chaque écart « À EXPLIQUER » est expliqué</td></tr><tr><td>7</td><td>Régénérer les rendus</td><td><code>scripts/05_rendus/02</code> à <code>10</code></td><td>Cartes et pages relues</td></tr><tr><td>8</td><td>Vérifier le site</td><td><a href="https://github.com/jauresmas/montreuil-sig-portfolio/blob/main/scripts/05_rendus/11_tester_portail.py"><code>scripts/05_rendus/11_tester_portail.py</code></a></td><td>0 échec</td></tr><tr><td>9</td><td>Publier et tracer</td><td>Git, GitHub Pages, <code>JOURNAL.md</code></td><td>Page en ligne à jour</td></tr></tbody></table></div>
+<h2 id="1-detecter-et-qualifier-la-nouvelle-version">1. Détecter et qualifier la nouvelle version</h2>
+<pre class="code" data-langue="powershell"><code>.venv\Scripts\python.exe scripts\01_collecte\veille.py</code></pre>
+<p>La veille compare, sans rien télécharger, la date de chaque jeu en ligne à celle du catalogue (<a href="https://github.com/jauresmas/montreuil-sig-portfolio/blob/main/data/catalogue_sources.csv"><code>data/catalogue_sources.csv</code></a>). Elle classe chaque source : « NOUVELLE VERSION », « À JOUR », « FLUX CONTINU » (WFS, ArcGIS REST, OpenStreetMap : pas de date de version) ou « À VÉRIFIER » (source injoignable).</p>
+<p>Avant de lancer une mise à jour, ouvrir la page du producteur et vérifier trois points :</p>
+<ol><li><strong>La licence n'a pas changé.</strong> Si elle a changé, arrêter : la décision revient au référent données (fiche de gouvernance).</li><li><strong>La structure n'a pas changé</strong> (noms de colonnes, nomenclature). Si elle a changé, la transformation (<code>db/etl/*.sql</code>) ou le lecteur (<a href="https://github.com/jauresmas/montreuil-sig-portfolio/blob/main/scripts/01_collecte/lecteurs.py"><code>scripts/01_collecte/lecteurs.py</code></a>) doit être adapté et relu avant l'étape 4.</li><li><strong>La mise à jour est utile.</strong> Plusieurs portails changent la date de modification chaque jour (stations Vélib', arrêts IDFM, annuaire de l'Éducation) sans changement de fond. On suit alors le calendrier de la fiche de gouvernance.</li></ol>
+<h2 id="2-photographier-l-etat-de-reference">2. Photographier l'état de référence</h2>
+<pre class="code" data-langue="powershell"><code>.venv\Scripts\python.exe scripts\03_qualite\ecarts_mise_a_jour.py --photo geovelo_amenagements_cyclables</code></pre>
+<p>Copie dans <code>data/interim/avant_mise_a_jour/</code> les chiffres clés publiés, le catalogue des sources et la couche collectée actuelle. Cette photo sert à mesurer les écarts (étape 6) et au retour arrière.</p>
+<p>Dans le dépôt Git, travailler sur une branche dédiée : <code>git switch -c maj/geovelo-2026-12-01</code>.</p>
+<h2 id="3-collecter-la-nouvelle-version">3. Collecter la nouvelle version</h2>
+<pre class="code" data-langue="powershell"><code>.venv\Scripts\python.exe scripts\01_collecte\collecter.py --seulement geovelo_</code></pre>
+<ul><li>Le lecteur choisit la ressource la plus récente du jeu, la télécharge dans <code>data/raw/&lt;id&gt;/</code> et écrit la couche normalisée, en Lambert-93 et limitée à l'emprise, dans <code>data/interim/collecte/&lt;id&gt;.gpkg</code>.</li><li><strong>Contrôle</strong> : dans <a href="https://github.com/jauresmas/montreuil-sig-portfolio/blob/main/data/catalogue_sources.csv"><code>data/catalogue_sources.csv</code></a>, la ligne de la source doit avoir le statut « ok », le nouveau millésime, et un nombre d'objets plausible. La colonne <code>remarques_qualite</code> donne les géométries invalides, vides et en double.</li><li>En cas d'échec, le statut commence par « ÉCHEC » et la trace complète est dans <code>data/raw/&lt;id&gt;/erreur.txt</code>. On garde alors la version précédente : rien n'a changé dans la base.</li></ul>
+<h2 id="4-integrer-dans-la-base">4. Intégrer dans la base</h2>
+<pre class="code" data-langue="powershell"><code>.venv\Scripts\python.exe scripts\02_etl\etl.py --etapes transit,transformation</code></pre>
+<ul><li><code>transit</code> recopie la couche brute ; <code>transformation</code> exécute <code>db/etl/*.sql</code> : typage, domaines de valeurs, géométries validées, rattachement aux quartiers.</li><li><strong>Contrôle</strong> : aucune ligne en ERREUR dans le journal. Une ligne en AVERTISSEMENT (doublons écartés, objets sans géométrie) se lit dans la colonne <code>message</code> :</li></ul>
+<pre class="code" data-langue="sql"><code>SELECT etape, objet, nb_lignes, statut, message
+FROM qualite.journal_etl
+WHERE lancement = (SELECT max(lancement) FROM qualite.journal_etl WHERE etape = &#x27;transformation&#x27;)
+  AND statut &lt;&gt; &#x27;OK&#x27;;</code></pre>
+<ul><li>Une valeur hors domaine fait échouer la transformation : la base refuse toute valeur qui n'est pas dans la table <code>dom_*</code> correspondante. On complète alors le domaine (<code>db/domaines/*.csv</code>) ou la correspondance dans <a href="https://github.com/jauresmas/montreuil-sig-portfolio/tree/main/db/etl"><code>db/etl/</code></a>, jamais la donnée à la main.</li></ul>
+<h2 id="5-controler-la-qualite">5. Contrôler la qualité</h2>
+<pre class="code" data-langue="powershell"><code>.venv\Scripts\python.exe scripts\02_etl\etl.py --etapes qualite</code></pre>
+<p>Lire le rapport <a href="../qualite/rapport_qualite.html"><code>docs/qualite/rapport_qualite.html</code></a> selon la procédure 02. <strong>Condition pour continuer</strong> : aucun contrôle BLOQUANT en échec, et chaque contrôle MAJEUR en échec corrigé ou documenté dans le JOURNAL.</p>
+<h2 id="6-recalculer-les-analyses-et-mesurer-les-ecarts">6. Recalculer les analyses et mesurer les écarts</h2>
+<pre class="code" data-langue="powershell"><code>.venv\Scripts\python.exe scripts\02_etl\etl.py --etapes analyses,documentation
+.venv\Scripts\python.exe scripts\03_qualite\ecarts_mise_a_jour.py</code></pre>
+<ul><li><code>analyses</code> recalcule les cas d'usage, les chiffres clés et le jeu open data, puis lance la vérification indépendante (<a href="https://github.com/jauresmas/montreuil-sig-portfolio/blob/main/scripts/04_analyses/10_verification.py"><code>scripts/04_analyses/10_verification.py</code></a>, 42 contrôles recalculés en Python).</li><li><code>documentation</code> régénère le dictionnaire de données et les fiches de métadonnées : dates et effectifs suivent.</li><li><code>ecarts_mise_a_jour.py</code> compare les effectifs des tables (deux derniers passages du journal) et chaque chiffre clé à la photo. Tout écart de plus de 5 % est marqué « À EXPLIQUER ».</li><li><strong>Contrôle</strong> : chaque écart « À EXPLIQUER » a une explication écrite dans le JOURNAL (nouveaux aménagements réels, correction du producteur, changement de méthode…). Un écart inexpliqué bloque la publication.</li></ul>
+<h2 id="7-regenerer-les-rendus">7. Régénérer les rendus</h2>
+<p>On relance toute la suite, pour qu'aucun rendu ne reste sur l'ancienne version :</p>
+<pre class="code" data-langue="powershell"><code>.venv\Scripts\python.exe scripts\05_rendus\02_export_web.py
+&amp; &quot;C:\Program Files\QGIS 3.34.12\bin\python-qgis-ltr.bat&quot; scripts\05_rendus\03_cartes_qgis.py
+.venv\Scripts\python.exe scripts\05_rendus\04_finition.py
+.venv\Scripts\python.exe scripts\05_rendus\06_verifier_recit.py
+.venv\Scripts\python.exe scripts\05_rendus\07_modele_desserte.py
+.venv\Scripts\python.exe scripts\05_rendus\08_projet_qfield.py
+.venv\Scripts\python.exe scripts\05_rendus\09_pages_portail.py
+.venv\Scripts\python.exe scripts\05_rendus\12_procedures.py
+.venv\Scripts\python.exe scripts\05_rendus\10_captures_portail.py</code></pre>
+<p>Le texte de certaines pages est écrit à la main : si un chiffre ou une date a changé, il faut le corriger.</p>
+<div class="tableau-defilant"><table class="donnees"><thead><tr><th scope="col">Fichier</th><th scope="col">À mettre à jour</th><th scope="col">Contrôle automatique</th></tr></thead><tbody><tr><td><a href="../recit/"><code>docs/recit/index.html</code></a></td><td>chiffres cités, dates de téléchargement et de calcul</td><td><code>06_verifier_recit.py</code> (chiffres), <code>11_tester_portail.py</code> (date)</td></tr><tr><td><a href="../cartes/velo/"><code>docs/cartes/velo/index.html</code></a></td><td>date d'extraction Geovelo (<code>dateDonnees</code>)</td><td><code>11_tester_portail.py</code></td></tr><tr><td><a href="../cartes/fraicheur/"><code>docs/cartes/fraicheur/index.html</code></a></td><td>date de téléchargement des données de L'Institut Paris Region</td><td><code>11_tester_portail.py</code></td></tr><tr><td><a href="../methode/"><code>docs/methode/index.html</code></a></td><td>chiffres du modèle de desserte</td><td><a href="../analyses/contre_validation_desserte.json"><code>docs/analyses/contre_validation_desserte.json</code></a></td></tr><tr><td><a href="../"><code>docs/index.html</code></a></td><td>date « Mise à jour » et <code>data-date</code> de la fiche concernée</td><td>relecture</td></tr></tbody></table></div>
+<p>Le tableau de bord, les couches web, les cartes imprimées et les pages Données lisent leurs chiffres et leurs dates dans les fichiers produits : ils n'ont pas de texte à reprendre.</p>
+<p><strong>Relecture à l'écran</strong> (sur <code>cartes/exports/apercu/</code> et <code>docs/cartes-imprimees/</code>) : légende complète, aucune étiquette coupée, titre, sources, date, licence, nord et échelle présents ; mention <strong>DONNÉES FICTIVES – démonstration</strong> sur la carte de voirie.</p>
+<h2 id="8-verifier-le-site">8. Vérifier le site</h2>
+<pre class="code" data-langue="powershell"><code>.venv\Scripts\python.exe scripts\05_rendus\11_tester_portail.py</code></pre>
+<p>Le script vérifie les liens, ouvre chaque page en bureau et en mobile, teste le catalogue du portail et la cohérence des dates citées avec le catalogue. <strong>Condition pour publier</strong> : code de sortie 0 (aucun échec).</p>
+<h2 id="9-publier-et-tracer">9. Publier et tracer</h2>
+<pre class="code" data-langue="powershell"><code>git add data/catalogue_sources.csv docs cartes qfield
+git commit -m &quot;maj(geovelo): extraction du 01/12/2026&quot;
+git push</code></pre>
+<ul><li>Fusionner la branche <code>maj/…</code> dans <code>main</code> après relecture du diff (<code>git diff main --stat</code>). GitHub Pages republie <code>docs/</code> en quelques minutes ; ouvrir la page en ligne et vérifier la date affichée.</li><li>Ajouter au <code>JOURNAL.md</code> une entrée datée : source, ancien et nouveau millésime, écarts « À EXPLIQUER » et leur explication, contrôles qualité en échec et leur traitement.</li></ul>
+<h2 id="retour-arriere">Retour arrière</h2>
+<p><strong>Avant publication</strong>, si un contrôle bloque ou si un écart reste inexpliqué :</p>
+<pre class="code" data-langue="powershell"><code>.venv\Scripts\python.exe scripts\03_qualite\ecarts_mise_a_jour.py --restaurer
+.venv\Scripts\python.exe scripts\02_etl\etl.py --etapes transit,transformation,qualite,analyses,documentation</code></pre>
+<p>Puis relancer l'étape 7, ou abandonner la branche Git : <code>git switch main</code> et <code>git branch -D maj/…</code>.</p>
+<p><strong>Après publication</strong>, annuler le commit de mise à jour (<code>git revert &lt;commit&gt;</code>) : Pages republie la version précédente. La base se remet au même état par la restauration ci-dessus.</p>
+<h2 id="repetition-du-01-12-2026">Répétition du 01/12/2026</h2>
+<p>La procédure a été rejouée de bout en bout sur les données déjà collectées. Deux étapes n'ont pas été rejouées :</p>
+<ul><li>l'étape 3 : la veille signale bien la nouvelle extraction Geovelo, mais elle n'a pas été appliquée, car elle modifierait des chiffres déjà publiés et attend une décision ;</li><li>l'étape 9 : le dépôt n'existe pas encore.</li></ul>
+<p>Résultat attendu et obtenu : aucun écart, contrôles inchangés, site sans échec.</p>
+<div class="tableau-defilant"><table class="donnees"><thead><tr><th scope="col">Étape</th><th scope="col">Résultat</th><th scope="col">Durée</th></tr></thead><tbody><tr><td>1. Veille</td><td>51 sources : 8 nouvelles versions, 18 à jour, 25 flux continus</td><td>5 s</td></tr><tr><td>2. Photo</td><td>Chiffres clés, catalogue et couche Geovelo copiés</td><td>&lt; 1 s</td></tr><tr><td>4. Intégration</td><td>0 erreur ; 4 avertissements déjà connus (doublons écartés, tronçons sans nom, objets sans géométrie)</td><td>77 s</td></tr><tr><td>5. Qualité</td><td>Même résultat qu'à l'exécution précédente : COH_03 en échec, documenté</td><td>8 s</td></tr><tr><td>6. Analyses et écarts</td><td>42 vérifications indépendantes réussies ; 152 effectifs et chiffres clés identiques à la photo</td><td>40 s</td></tr><tr><td>7. Rendus</td><td>Tous les scripts sans erreur ; 45 chiffres du récit retrouvés ; modèle QGIS et projet QField contrôlés (19 contrôles sur 19)</td><td>7 à 8 min, dont modèle QGIS 110 s, cartes 59 s, finition 46 s</td></tr><tr><td>8. Site</td><td>605 liens, 18 pages en bureau et en mobile, 42 vérifications du catalogue, 3 dates : 0 échec</td><td>87 s</td></tr></tbody></table></div>
+<p class="source-document">Page générée depuis <code>procedures/01_mise_a_jour_couche.md</code> par <code>scripts/05_rendus/12_procedures.py</code>.</p>
+</main>
+<footer class="pied">
+  <div class="interieur">
+    <span><strong>Projet personnel – démonstration</strong> : ni la Ville de Montreuil ni Est Ensemble n'ont produit ces pages.</span>
+    <span>Code : licence MIT, <a href="https://github.com/jauresmas/montreuil-sig-portfolio">dépôt GitHub</a>.</span>
+    <span>Données : Licence Ouverte 2.0 et ODbL (© les contributeurs d'OpenStreetMap), détail dans le <a href="../couches/">catalogue des couches</a>.</span>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,6 @@
+code;libelle;description;ordre;couleur
+Voirie;Voirie;;1;
+Parking public;Parking public;;2;
+Parking privé à usage public;Parking privé à usage public;;3;
+Parking privé réservé à la clientèle;Parking privé réservé à la clientèle;;4;
+Station dédiée à la recharge rapide;Station dédiée à la recharge rapide;;5;

@@ -1,0 +1,6 @@
+code;libelle;description;ordre;couleur
+GEO;Géométrie;Validité, vacuité, type et système de coordonnées;1;#244BB9
+DBL;Doublons;Doublons géométriques ou d'identifiants;2;#8E5DB5
+TOP;Topologie;Connexité et cohérence des réseaux, recouvrements et trous;3;#E07B00
+CPL;Complétude;Remplissage des attributs et couverture du territoire;4;#3A9CC0
+COH;Cohérence;Cohérence entre sources (BAN / BD TOPO, Ville / IGN) et avec la documentation;5;#C84F44

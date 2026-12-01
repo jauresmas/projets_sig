@@ -1,0 +1,9 @@
+code;libelle;description;ordre;couleur
+entrée;Entrée;Position de l'entrée principale;1;
+bâtiment;Bâtiment;Position à l'intérieur du bâtiment;2;
+cage d’escalier;Cage d'escalier;Position d'une cage d'escalier;3;
+logement;Logement;Position d'un logement;4;
+service technique;Service technique;Position d'un accès technique;5;
+délivrance postale;Délivrance postale;Position de la boîte aux lettres;6;
+parcelle;Parcelle;Position à la parcelle cadastrale;7;
+segment;Segment;Position projetée sur le tronçon de voie;8;

@@ -1,0 +1,11 @@
+code;libelle;description;ordre;couleur
+-1;Non renseigné;;0;
+1;Normale;;1;
+2;Pluie légère;;2;
+3;Pluie forte;;3;
+4;Neige ou grêle;;4;
+5;Brouillard ou fumée;;5;
+6;Vent fort ou tempête;;6;
+7;Temps éblouissant;;7;
+8;Temps couvert;;8;
+9;Autre;;9;

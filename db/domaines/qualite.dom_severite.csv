@@ -1,0 +1,5 @@
+code;libelle;description;ordre;couleur
+BLOQUANT;Bloquant;Empêche l'usage de la donnée : à corriger avant publication;1;#B2182B
+MAJEUR;Majeur;Fausse une analyse : à corriger ou à documenter;2;#EF8A62
+MINEUR;Mineur;Défaut sans effet notable sur les analyses;3;#FDDBC7
+INFO;Information;Indicateur de suivi, sans seuil;4;#D1E5F0

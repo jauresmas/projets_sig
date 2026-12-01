@@ -1,0 +1,5 @@
+code;libelle;description;ordre;couleur
+bench;Banc;amenity=bench;1;#8C6D46
+waste_basket;Corbeille;amenity=waste_basket;2;#6E6E6E
+drinking_water;Fontaine à eau potable;amenity=drinking_water;3;#149ECE
+toilets;Toilettes publiques;amenity=toilets;4;#5B5EA6

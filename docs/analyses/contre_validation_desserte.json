@@ -1,0 +1,111 @@
+{
+  "titre": "Contre-validation du modèle QGIS « Zone de desserte à pied » (cas sport, 6-17 ans, 500 m)",
+  "date": "2026-12-01",
+  "mention": "Projet personnel – démonstration",
+  "modele": "qgis/modeles/zone_desserte_a_pied.model3",
+  "script": "scripts/05_rendus/07_modele_desserte.py",
+  "reference_phase4": "equipements.ana_acces_sport_batiment.acces_500m (scripts/04_analyses/06_sport.sql, pgr_drivingDistance)",
+  "parametres": {
+    "distance_m": 500,
+    "tampon_m": 30.0,
+    "segments_par_quart_de_cercle": 8,
+    "strategie": "plus court chemin, réseau non orienté",
+    "tolerance_topologique_m": 0.5,
+    "destinations": 43,
+    "arcs_reseau": 10185
+  },
+  "differences_de_methode_avec_la_phase4": [
+    "La Phase 4 additionne l'accroche du bâtiment à la rue et celle de l'équipement au réseau ; le modèle QGIS ne compte que le réseau.",
+    "Le modèle QGIS retient un bâtiment s'il est à moins de la largeur de bande d'une rue atteinte ; la Phase 4 rattache chaque bâtiment à l'arc le plus proche, quelle que soit sa distance."
+  ],
+  "resultats": {
+    "batiments": 18447,
+    "pop_6_17": 16818.7,
+    "zone_desservie_ha": 759.0,
+    "controle_1_phase4": {
+      "question": "Le modèle QGIS retrouve-t-il le résultat de la Phase 4 (pgRouting, trajet complet) ?",
+      "part_6_17_desservie_phase4_pct": 51.5,
+      "part_6_17_desservie_modele_qgis_pct": 55.2,
+      "accord_batiments_pct": 85.6,
+      "accord_pop_6_17_pct": 83.5,
+      "matrice": {
+        "phase4_oui__qgis_oui": {
+          "batiments": 7687,
+          "pop_6_17": 7591.4
+        },
+        "phase4_oui__qgis_non": {
+          "batiments": 851,
+          "pop_6_17": 1077.8
+        },
+        "phase4_non__qgis_oui": {
+          "batiments": 1809,
+          "pop_6_17": 1697.0
+        },
+        "phase4_non__qgis_non": {
+          "batiments": 8100,
+          "pop_6_17": 6452.5
+        }
+      },
+      "discordances": {
+        "batiments": 2660,
+        "part_a_moins_de_50m_du_seuil_pct": 57.0,
+        "part_a_moins_de_100m_du_seuil_pct": 79.2,
+        "qgis_seul": {
+          "batiments": 1809,
+          "distance_phase4_mediane_m": 533.0,
+          "accroche_mediane_m": 13.1,
+          "lecture": "Bâtiments proches d'une rue atteinte, mais dont le trajet complet (accroches comprises) dépasse 500 m."
+        },
+        "phase4_seul": {
+          "batiments": 851,
+          "distance_phase4_mediane_m": 394.0,
+          "accroche_mediane_m": 37.5,
+          "part_accroche_superieure_au_tampon_pct": 100.0,
+          "lecture": "Bâtiments à 500 m ou moins selon la Phase 4 mais à plus de 30 m de toute rue atteinte (cœurs d'îlot, résidences en retrait)."
+        }
+      }
+    },
+    "controle_2_meme_regle": {
+      "question": "À règle identique, QGIS et PostGIS / pgRouting donnent-ils le même résultat ?",
+      "regle": "départ au point du réseau le plus proche de l'équipement, 500 m sur le réseau (arcs coupés au seuil), bâtiment à 30 m ou moins d'une portion atteinte",
+      "batiments_desservis_postgis": 9504,
+      "batiments_desservis_qgis": 9496,
+      "accord_batiments_pct": 99.96,
+      "residus": 8,
+      "residus_qgis_seul": 0,
+      "residus_postgis_seul": 8,
+      "distance_residus_m": [
+        29.83,
+        29.86,
+        29.88,
+        29.91,
+        29.91,
+        29.95,
+        29.98,
+        29.99
+      ],
+      "ecart_max_a_la_limite_m": 0.17,
+      "fleche_max_du_tampon_m": 0.14,
+      "tolerance_topologique_m": 0.5,
+      "lecture": "Les 8 résidus sont tous à moins de 0,17 m de la limite des 30 m : effets de bord géométriques (tampon QGIS en polygone inscrit, flèche ≤ 0,14 m ; tolérance topologique du graphe de 0,5 m). Aucun écart de calcul de réseau."
+    }
+  },
+  "duree_modele_s": 104.6,
+  "sources": [
+    {
+      "jeu": "Réseau piéton",
+      "source": "OpenStreetMap (contributeurs)",
+      "licence": "ODbL 1.0"
+    },
+    {
+      "jeu": "Équipements sportifs (Data ES)",
+      "source": "Ministère des Sports",
+      "licence": "Licence Ouverte 2.0"
+    },
+    {
+      "jeu": "Bâtiments et population estimée",
+      "source": "IGN BD TOPO, INSEE RP 2023 et Filosofi 2019",
+      "licence": "Licence Ouverte 2.0"
+    }
+  ]
+}

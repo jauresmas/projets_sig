@@ -1,0 +1,297 @@
+id_accident,date_accident,annee,heure,usagers_vulnerables,code_gravite,gravite,nb_pietons,nb_pietons_tues_hospitalises,nb_cyclistes,nb_cyclistes_tues_hospitalises,code_luminosite,luminosite,code_intersection,intersection,quartier,zone_accumulation,longitude,latitude
+202100056434,2021-01-02,2021,09:50,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,2,Intersection en X,Ruffins - Théophile-Sueur,13,2.4663,48.8629
+202100055082,2021-01-14,2021,07:50,Piéton,GRAVE,Accident grave non mortel,1,1,0,0,2,Crépuscule ou aube,1,Hors intersection,Villiers - Barbusse,3,2.433821,48.868442
+202100054371,2021-01-19,2021,10:00,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,2,Intersection en X,Etienne-Marcel - Chanzy,,2.43168,48.85931
+202100053761,2021-01-25,2021,17:10,Piéton,LEGER,Accident léger,1,0,0,0,2,Crépuscule ou aube,1,Hors intersection,Bas-Montreuil - République,,2.425308,48.850211
+202100052811,2021-02-02,2021,19:20,Cycliste,LEGER,Accident léger,0,0,1,0,3,Nuit sans éclairage public,1,Hors intersection,Branly - Boissière,,2.459539,48.869244
+202100052471,2021-02-05,2021,11:55,Cycliste,GRAVE,Accident grave non mortel,0,0,1,1,1,Plein jour,6,Giratoire,La Noue - Clos-Français,12,2.432535,48.869153
+202100051940,2021-02-10,2021,15:10,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Solidarité - Carnot,,2.43916,48.85443
+202100051604,2021-02-13,2021,16:30,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Villiers - Barbusse,3,2.433648,48.868629
+202100049427,2021-03-03,2021,14:35,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,1,Hors intersection,Etienne-Marcel - Chanzy,1,2.426721,48.856471
+202100048978,2021-03-06,2021,18:05,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,5,Intersection à plus de 4 branches,Centre-ville,,2.43901,48.86438
+202100047845,2021-03-15,2021,18:00,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,5,Intersection à plus de 4 branches,Signac - Murs-à-Pêches,,2.4468,48.8682
+202100047844,2021-03-16,2021,18:35,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,2,Intersection en X,Solidarité - Carnot,,2.435232,48.853386
+202100045994,2021-03-30,2021,19:00,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,9,Autre intersection,Bas-Montreuil - République,,2.422537,48.849197
+202100045446,2021-04-02,2021,09:50,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Villiers - Barbusse,,2.442175,48.867481
+202100045156,2021-04-04,2021,08:30,Cycliste,GRAVE,Accident grave non mortel,0,0,1,1,1,Plein jour,2,Intersection en X,Bas-Montreuil - République,,2.417928,48.852619
+202100044311,2021-04-12,2021,18:40,Piéton,GRAVE,Accident grave non mortel,1,1,0,0,2,Crépuscule ou aube,1,Hors intersection,Bobillot,,2.429968,48.853347
+202100043661,2021-04-17,2021,15:00,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,1,Hors intersection,La Noue - Clos-Français,,2.4349,48.8661
+202100043362,2021-04-20,2021,09:50,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Etienne-Marcel - Chanzy,1,2.424828,48.856065
+202100041948,2021-04-30,2021,18:50,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,2,Intersection en X,Solidarité - Carnot,9,2.439557,48.855661
+202100039728,2021-05-16,2021,14:10,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,2,Intersection en X,Bobillot,,2.434919,48.854932
+202100038988,2021-05-21,2021,09:40,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Ruffins - Théophile-Sueur,,2.46797,48.86458
+202100038541,2021-05-24,2021,16:54,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,2,Intersection en X,Bas-Montreuil - République,,2.41746,48.85471
+202100037635,2021-05-29,2021,16:15,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Branly - Boissière,,2.464875,48.876914
+202100037068,2021-06-01,2021,12:20,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Centre-ville,,2.443053,48.859088
+202100036664,2021-06-02,2021,15:30,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Centre-ville,,2.44039,48.85954
+202100036662,2021-06-03,2021,13:15,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,1,Hors intersection,Villiers - Barbusse,,2.440141,48.867393
+202100036487,2021-06-04,2021,10:40,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,1,Hors intersection,Solidarité - Carnot,6,2.439583,48.85754
+202100035087,2021-06-11,2021,13:00,Cycliste,GRAVE,Accident grave non mortel,0,0,1,1,1,Plein jour,2,Intersection en X,La Noue - Clos-Français,12,2.43245,48.86934
+202100034627,2021-06-13,2021,09:30,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,2,Intersection en X,Centre-ville,19,2.44655,48.86184
+202100034626,2021-06-13,2021,21:00,Cycliste,LEGER,Accident léger,0,0,1,0,2,Crépuscule ou aube,2,Intersection en X,Solidarité - Carnot,,2.44468,48.85283
+202100034327,2021-06-15,2021,11:20,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Signac - Murs-à-Pêches,,2.450692,48.864637
+202100034119,2021-06-16,2021,14:46,Piéton,MORTEL,Accident mortel,1,1,0,0,1,Plein jour,1,Hors intersection,Etienne-Marcel - Chanzy,1,2.426758,48.856366
+202100033668,2021-06-18,2021,18:30,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,7,Place,Bas-Montreuil - République,,2.42351,48.85361
+202100032931,2021-06-22,2021,14:45,Piéton,GRAVE,Accident grave non mortel,1,1,0,0,1,Plein jour,1,Hors intersection,Branly - Boissière,18,2.459917,48.877697
+202100032151,2021-06-26,2021,20:20,Piéton,GRAVE,Accident grave non mortel,1,1,0,0,1,Plein jour,1,Hors intersection,Centre-ville,17,2.44361,48.86153
+202100031918,2021-06-28,2021,17:00,Cycliste,GRAVE,Accident grave non mortel,0,0,1,1,1,Plein jour,2,Intersection en X,Bas-Montreuil - République,,2.41827,48.85076
+202100031755,2021-06-29,2021,19:25,Cycliste,LEGER,Accident léger,0,0,2,0,2,Crépuscule ou aube,1,Hors intersection,Bas-Montreuil - République,,2.42293,48.85197
+202100031614,2021-06-30,2021,08:40,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,1,Hors intersection,Villiers - Barbusse,,2.442147,48.867406
+202100030868,2021-07-04,2021,11:43,Cycliste,GRAVE,Accident grave non mortel,0,0,1,1,1,Plein jour,3,Intersection en T,Branly - Boissière,,2.45749,48.876
+202100030439,2021-07-06,2021,13:20,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Etienne-Marcel - Chanzy,10,2.428071,48.858666
+202100029846,2021-07-09,2021,15:40,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Branly - Boissière,,2.46175,48.86886
+202100028333,2021-07-18,2021,11:13,Piéton,GRAVE,Accident grave non mortel,1,1,0,0,1,Plein jour,1,Hors intersection,Etienne-Marcel - Chanzy,1,2.42685,48.85643
+202100027587,2021-07-22,2021,16:45,Cycliste,GRAVE,Accident grave non mortel,0,0,1,1,1,Plein jour,9,Autre intersection,Signac - Murs-à-Pêches,,2.444529,48.866204
+202100026349,2021-07-29,2021,22:45,Piéton,LEGER,Accident léger,2,0,0,0,5,Nuit avec éclairage public allumé,1,Hors intersection,Branly - Boissière,,2.4647,48.87428
+202100025024,2021-08-08,2021,16:00,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Villiers - Barbusse,,2.435809,48.866521
+202100023324,2021-08-20,2021,09:15,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,3,Intersection en T,Jean-Moulin - Beaumonts,,2.4503,48.8597
+202100022481,2021-08-26,2021,18:00,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,2,Intersection en X,Bas-Montreuil - République,16,2.42461,48.85091
+202100021312,2021-09-02,2021,19:30,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Montreau - Le Morillon,,2.47864,48.862877
+202100019220,2021-09-13,2021,09:30,Piéton,GRAVE,Accident grave non mortel,1,1,0,0,1,Plein jour,1,Hors intersection,La Noue - Clos-Français,3,2.4335,48.8684
+202100017696,2021-09-21,2021,16:50,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Jean-Moulin - Beaumonts,,2.45011,48.86333
+202100017516,2021-09-21,2021,17:40,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,2,Intersection en X,Solidarité - Carnot,9,2.43959,48.85556
+202100017121,2021-09-23,2021,19:20,Piéton,LEGER,Accident léger,1,0,0,0,2,Crépuscule ou aube,1,Hors intersection,Ramenas - Léo-Lagrange,4,2.457068,48.877615
+202100017120,2021-09-24,2021,18:10,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Centre-ville,,2.44811,48.86262
+202100016258,2021-09-29,2021,10:30,Piéton,LEGER,Accident léger,3,0,0,0,1,Plein jour,1,Hors intersection,Villiers - Barbusse,,2.44151,48.86836
+202100015768,2021-10-01,2021,19:33,Piéton,GRAVE,Accident grave non mortel,1,1,0,0,5,Nuit avec éclairage public allumé,6,Giratoire,Centre-ville,15,2.443536,48.865294
+202100015369,2021-10-03,2021,00:15,Cycliste,LEGER,Accident léger,0,0,1,0,5,Nuit avec éclairage public allumé,1,Hors intersection,Etienne-Marcel - Chanzy,1,2.426008,48.856247
+202100015368,2021-10-03,2021,12:00,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Bel Air - Grands-Pêchers,,2.466699,48.85951
+202100014858,2021-10-05,2021,23:05,Piéton,GRAVE,Accident grave non mortel,1,1,0,0,5,Nuit avec éclairage public allumé,1,Hors intersection,Villiers - Barbusse,,2.434348,48.867901
+202100014857,2021-10-06,2021,13:30,Piéton,GRAVE,Accident grave non mortel,1,1,0,0,1,Plein jour,1,Hors intersection,Ramenas - Léo-Lagrange,4,2.457003,48.877516
+202100014653,2021-10-07,2021,15:10,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,3,Intersection en T,Signac - Murs-à-Pêches,14,2.45365,48.865
+202100014652,2021-10-07,2021,17:50,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,2,Intersection en X,Ramenas - Léo-Lagrange,,2.456131,48.876274
+202100012143,2021-10-18,2021,22:50,Piéton,LEGER,Accident léger,1,0,0,0,5,Nuit avec éclairage public allumé,1,Hors intersection,La Noue - Clos-Français,3,2.43354,48.86843
+202100012264,2021-10-19,2021,03:45,Piéton,GRAVE,Accident grave non mortel,1,1,0,0,3,Nuit sans éclairage public,1,Hors intersection,Bas-Montreuil - République,1,2.42435,48.85586
+202100012263,2021-10-19,2021,13:15,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Ramenas - Léo-Lagrange,,2.449853,48.875633
+202100011869,2021-10-21,2021,15:51,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,9,Autre intersection,Etienne-Marcel - Chanzy,,2.432442,48.857449
+202100011129,2021-10-25,2021,07:50,Piéton,LEGER,Accident léger,1,0,0,0,5,Nuit avec éclairage public allumé,1,Hors intersection,Bobillot,,2.426109,48.852615
+202100010181,2021-10-30,2021,19:40,Piéton,LEGER,Accident léger,1,0,0,0,4,Nuit avec éclairage public non allumé,1,Hors intersection,Bobillot,,2.432206,48.8554
+202100010053,2021-10-31,2021,20:15,Piéton,LEGER,Accident léger,2,0,0,0,5,Nuit avec éclairage public allumé,1,Hors intersection,Ruffins - Théophile-Sueur,,2.473295,48.862289
+202100008856,2021-11-07,2021,17:10,Piéton,LEGER,Accident léger,1,0,0,0,2,Crépuscule ou aube,1,Hors intersection,Centre-ville,8,2.4385,48.85959
+202100008374,2021-11-12,2021,16:35,Cycliste,LEGER,Accident léger,0,0,1,0,2,Crépuscule ou aube,1,Hors intersection,Etienne-Marcel - Chanzy,,2.43422,48.85781
+202100008068,2021-11-15,2021,19:50,Piéton,LEGER,Accident léger,1,0,0,0,5,Nuit avec éclairage public allumé,1,Hors intersection,Solidarité - Carnot,11,2.444935,48.856799
+202100007060,2021-11-20,2021,18:30,Piéton,LEGER,Accident léger,1,0,0,0,5,Nuit avec éclairage public allumé,1,Hors intersection,Centre-ville,7,2.44345,48.8605
+202100004309,2021-12-07,2021,17:45,Piéton,LEGER,Accident léger,1,0,0,0,5,Nuit avec éclairage public allumé,1,Hors intersection,Ramenas - Léo-Lagrange,2,2.45395,48.873501
+202100001635,2021-12-23,2021,14:40,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Bas-Montreuil - République,,2.424222,48.849087
+202200053397,2022-01-03,2022,19:40,Piéton,LEGER,Accident léger,1,0,0,0,5,Nuit avec éclairage public allumé,1,Hors intersection,Centre-ville,7,2.44354,48.86073
+202200041820,2022-01-13,2022,12:50,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,3,Intersection en T,Centre-ville,19,2.447001,48.862109
+202200025982,2022-01-26,2022,16:30,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Jean-Moulin - Beaumonts,,2.451338,48.860175
+202200020370,2022-02-01,2022,10:30,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,2,Intersection en X,La Noue - Clos-Français,,2.436158,48.86404
+202200012041,2022-02-06,2022,13:20,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,La Noue - Clos-Français,21,2.436681,48.863183
+202200004888,2022-02-12,2022,17:55,Piéton,LEGER,Accident léger,1,0,0,0,2,Crépuscule ou aube,1,Hors intersection,Etienne-Marcel - Chanzy,,2.43685,48.8597
+202200053542,2022-02-14,2022,14:30,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,2,Intersection en X,Branly - Boissière,,2.46054,48.87347
+202200040822,2022-02-24,2022,15:45,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,2,Intersection en X,Solidarité - Carnot,11,2.444849,48.856421
+202200037141,2022-02-26,2022,20:30,Piéton,GRAVE,Accident grave non mortel,1,1,0,0,5,Nuit avec éclairage public allumé,1,Hors intersection,Villiers - Barbusse,3,2.4338,48.8685
+202200032683,2022-03-02,2022,06:30,Piéton,LEGER,Accident léger,1,0,0,0,5,Nuit avec éclairage public allumé,2,Intersection en X,Etienne-Marcel - Chanzy,23,2.42767,48.85651
+202200030881,2022-03-03,2022,20:30,Piéton,LEGER,Accident léger,1,0,0,0,5,Nuit avec éclairage public allumé,3,Intersection en T,Etienne-Marcel - Chanzy,5,2.43354,48.85834
+202200015311,2022-03-14,2022,16:50,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,1,Hors intersection,Centre-ville,8,2.439226,48.86022
+202200053863,2022-03-25,2022,11:55,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,2,Intersection en X,Solidarité - Carnot,,2.4461,48.85381
+202200051069,2022-03-28,2022,17:15,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,3,Intersection en T,Etienne-Marcel - Chanzy,10,2.426966,48.858781
+202200048651,2022-03-30,2022,01:20,Piéton,LEGER,Accident léger,1,0,0,0,5,Nuit avec éclairage public allumé,1,Hors intersection,Bas-Montreuil - République,,2.419978,48.855178
+202200029327,2022-04-13,2022,08:45,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,2,Intersection en X,Bas-Montreuil - République,,2.426,48.8529
+202200027466,2022-04-14,2022,12:30,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,1,Hors intersection,Etienne-Marcel - Chanzy,,2.43046,48.85862
+202200019831,2022-04-20,2022,12:10,Piéton,GRAVE,Accident grave non mortel,1,1,0,0,1,Plein jour,9,Autre intersection,Ruffins - Théophile-Sueur,,2.467838,48.868835
+202200009247,2022-04-28,2022,17:10,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,1,Hors intersection,Bobillot,,2.43436,48.85389
+202200003353,2022-05-02,2022,12:10,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,2,Intersection en X,Ruffins - Théophile-Sueur,13,2.46635,48.86291
+202200049155,2022-05-10,2022,10:10,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,2,Intersection en X,Solidarité - Carnot,6,2.440018,48.857296
+202200047190,2022-05-11,2022,16:15,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Branly - Boissière,,2.470365,48.871086
+202200047187,2022-05-11,2022,17:10,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Signac - Murs-à-Pêches,,2.446779,48.87041
+202200022599,2022-05-25,2022,17:50,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,La Noue - Clos-Français,,2.429667,48.867895
+202200048670,2022-06-09,2022,10:15,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,2,Intersection en X,Ruffins - Théophile-Sueur,13,2.466658,48.863324
+202200046584,2022-06-10,2022,09:00,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,2,Intersection en X,La Noue - Clos-Français,12,2.432694,48.869318
+202200035425,2022-06-16,2022,08:50,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Branly - Boissière,,2.46438,48.87704
+202200035423,2022-06-16,2022,13:20,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,2,Intersection en X,Bobillot,,2.426343,48.850701
+202200035422,2022-06-16,2022,20:20,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,6,Giratoire,Montreau - Le Morillon,,2.481517,48.861514
+202200033452,2022-06-17,2022,18:15,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,1,Hors intersection,Solidarité - Carnot,11,2.444616,48.857118
+202200031385,2022-06-18,2022,16:10,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Etienne-Marcel - Chanzy,1,2.42649,48.856339
+202200025660,2022-06-20,2022,16:15,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Branly - Boissière,22,2.461568,48.877398
+202200020013,2022-06-24,2022,19:10,Piéton et cycliste,LEGER,Accident léger,1,0,1,0,1,Plein jour,1,Hors intersection,Etienne-Marcel - Chanzy,5,2.43445,48.85837
+202200006411,2022-07-02,2022,17:15,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Etienne-Marcel - Chanzy,20,2.423313,48.855768
+202200050106,2022-07-08,2022,08:15,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,2,Intersection en X,Bas-Montreuil - République,16,2.42453,48.85096
+202200034366,2022-07-17,2022,18:00,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Signac - Murs-à-Pêches,,2.454893,48.866094
+202200022793,2022-07-24,2022,10:30,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,2,Intersection en X,Ramenas - Léo-Lagrange,,2.44944,48.87682
+202200022531,2022-07-25,2022,20:20,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Centre-ville,,2.445395,48.862041
+202200008643,2022-08-02,2022,23:00,Piéton,GRAVE,Accident grave non mortel,1,1,0,0,5,Nuit avec éclairage public allumé,1,Hors intersection,Branly - Boissière,,2.455506,48.874187
+202200050989,2022-08-12,2022,11:00,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,1,Hors intersection,Jean-Moulin - Beaumonts,,2.44671,48.85971
+202200046111,2022-08-17,2022,18:30,Piéton,LEGER,Accident léger,1,0,0,0,2,Crépuscule ou aube,1,Hors intersection,Bas-Montreuil - République,,2.423566,48.853427
+202200044638,2022-08-18,2022,15:00,Piéton,GRAVE,Accident grave non mortel,1,1,0,0,1,Plein jour,1,Hors intersection,Bel Air - Grands-Pêchers,,2.465504,48.859226
+202200027168,2022-08-31,2022,17:55,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,2,Intersection en X,Branly - Boissière,,2.45922,48.87565
+202200013604,2022-09-09,2022,15:40,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,2,Intersection en X,Solidarité - Carnot,6,2.440068,48.857415
+202200009794,2022-09-10,2022,11:45,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,3,Intersection en T,Etienne-Marcel - Chanzy,5,2.43368,48.8584
+202200007996,2022-09-13,2022,09:10,Piéton et cycliste,LEGER,Accident léger,1,0,1,0,1,Plein jour,1,Hors intersection,Centre-ville,,2.440988,48.861733
+202200004402,2022-09-15,2022,09:40,Piéton,GRAVE,Accident grave non mortel,1,1,0,0,1,Plein jour,2,Intersection en X,Signac - Murs-à-Pêches,,2.44683,48.8684
+202200002703,2022-09-16,2022,17:30,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,3,Intersection en T,Centre-ville,,2.44486,48.86415
+202200051938,2022-09-20,2022,18:45,Cycliste,LEGER,Accident léger,0,0,1,0,2,Crépuscule ou aube,1,Hors intersection,Etienne-Marcel - Chanzy,,2.430866,48.858562
+202200049917,2022-09-21,2022,12:49,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,2,Intersection en X,Bas-Montreuil - République,,2.420728,48.852922
+202200034049,2022-10-01,2022,14:30,Cycliste,GRAVE,Accident grave non mortel,0,0,1,1,1,Plein jour,2,Intersection en X,Bobillot,,2.43087,48.85564
+202200016085,2022-10-11,2022,11:10,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,2,Intersection en X,Solidarité - Carnot,,2.441179,48.857188
+202200014150,2022-10-12,2022,07:30,Piéton,LEGER,Accident léger,1,0,0,0,5,Nuit avec éclairage public allumé,1,Hors intersection,Branly - Boissière,22,2.461374,48.877458
+202200008035,2022-10-15,2022,13:45,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Etienne-Marcel - Chanzy,5,2.43354,48.85807
+202200005966,2022-10-17,2022,10:25,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,3,Intersection en T,Etienne-Marcel - Chanzy,,2.43174,48.85854
+202200004089,2022-10-17,2022,19:00,Piéton,LEGER,Accident léger,1,0,0,0,5,Nuit avec éclairage public allumé,1,Hors intersection,Branly - Boissière,,2.46062,48.87366
+202200004088,2022-10-18,2022,16:10,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Etienne-Marcel - Chanzy,10,2.427901,48.858672
+202200051822,2022-10-23,2022,18:35,Cycliste,LEGER,Accident léger,0,0,1,0,2,Crépuscule ou aube,3,Intersection en T,Ruffins - Théophile-Sueur,,2.46959,48.86635
+202200048928,2022-10-25,2022,17:53,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,2,Intersection en X,Solidarité - Carnot,,2.44315,48.85683
+202200045363,2022-10-26,2022,21:00,Cycliste,LEGER,Accident léger,0,0,1,0,5,Nuit avec éclairage public allumé,2,Intersection en X,Bobillot,,2.42771,48.85414
+202200026229,2022-11-10,2022,16:15,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Jean-Moulin - Beaumonts,,2.451267,48.860113
+202200026226,2022-11-10,2022,21:10,Piéton,LEGER,Accident léger,1,0,0,0,4,Nuit avec éclairage public non allumé,1,Hors intersection,La Noue - Clos-Français,3,2.43315,48.86834
+202200020334,2022-11-14,2022,16:40,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,3,Intersection en T,Centre-ville,,2.44894,48.86319
+202200012887,2022-11-18,2022,19:15,Piéton et cycliste,LEGER,Accident léger,1,0,1,0,5,Nuit avec éclairage public allumé,1,Hors intersection,Villiers - Barbusse,,2.436022,48.866376
+202200051546,2022-11-28,2022,13:30,Piéton,GRAVE,Accident grave non mortel,1,1,0,0,1,Plein jour,9,Autre intersection,Signac - Murs-à-Pêches,24,2.461155,48.868621
+202200036266,2022-12-07,2022,17:00,Piéton,LEGER,Accident léger,1,0,0,0,2,Crépuscule ou aube,2,Intersection en X,Etienne-Marcel - Chanzy,23,2.427595,48.856528
+202200030378,2022-12-12,2022,10:35,Cycliste,GRAVE,Accident grave non mortel,0,0,1,1,1,Plein jour,1,Hors intersection,Ramenas - Léo-Lagrange,2,2.45325,48.8725
+202200030375,2022-12-12,2022,14:15,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,3,Intersection en T,Signac - Murs-à-Pêches,,2.450419,48.870016
+202200021149,2022-12-17,2022,19:30,Piéton et cycliste,LEGER,Accident léger,1,0,1,0,5,Nuit avec éclairage public allumé,2,Intersection en X,Etienne-Marcel - Chanzy,,2.43338,48.8576
+202200019141,2022-12-21,2022,10:10,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,1,Hors intersection,Centre-ville,7,2.443415,48.860316
+202200010904,2022-12-26,2022,18:00,Piéton,LEGER,Accident léger,1,0,0,0,5,Nuit avec éclairage public allumé,2,Intersection en X,Bas-Montreuil - République,16,2.42423,48.85096
+202200005446,2022-12-31,2022,14:40,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,3,Intersection en T,Bel Air - Grands-Pêchers,,2.46685,48.85899
+202300053121,2023-01-02,2023,15:10,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Etienne-Marcel - Chanzy,1,2.42455,48.85608
+202300052740,2023-01-03,2023,09:44,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,1,Hors intersection,Etienne-Marcel - Chanzy,23,2.428173,48.856712
+202300052068,2023-01-04,2023,06:57,Piéton,LEGER,Accident léger,1,0,0,0,5,Nuit avec éclairage public allumé,1,Hors intersection,Centre-ville,17,2.44359,48.86152
+202300052064,2023-01-04,2023,16:50,Piéton,GRAVE,Accident grave non mortel,1,1,0,0,5,Nuit avec éclairage public allumé,3,Intersection en T,Ramenas - Léo-Lagrange,4,2.456798,48.877293
+202300044832,2023-01-10,2023,09:57,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Ramenas - Léo-Lagrange,2,2.454001,48.873497
+202300042922,2023-01-11,2023,17:40,Piéton,LEGER,Accident léger,1,0,0,0,5,Nuit avec éclairage public allumé,1,Hors intersection,Centre-ville,,2.439463,48.861196
+202300042568,2023-01-11,2023,22:10,Piéton,LEGER,Accident léger,1,0,0,0,5,Nuit avec éclairage public allumé,2,Intersection en X,Ramenas - Léo-Lagrange,4,2.45752,48.87824
+202300020756,2023-01-30,2023,09:30,Cycliste,LEGER,Accident léger,0,0,3,0,1,Plein jour,3,Intersection en T,Bel Air - Grands-Pêchers,,2.456106,48.86145
+202300017177,2023-02-02,2023,18:30,Cycliste,LEGER,Accident léger,0,0,1,0,5,Nuit avec éclairage public allumé,2,Intersection en X,Ramenas - Léo-Lagrange,2,2.45368,48.8731
+202300017176,2023-02-02,2023,20:20,Piéton,GRAVE,Accident grave non mortel,1,1,0,0,5,Nuit avec éclairage public allumé,1,Hors intersection,Branly - Boissière,,2.463375,48.869397
+202300005915,2023-02-10,2023,15:10,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,1,Hors intersection,Centre-ville,8,2.438824,48.859851
+202300052374,2023-02-15,2023,12:10,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,2,Intersection en X,La Noue - Clos-Français,,2.43597,48.86415
+202300028181,2023-03-06,2023,17:20,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Etienne-Marcel - Chanzy,1,2.426674,48.856359
+202300028179,2023-03-06,2023,18:15,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,3,Intersection en T,Bobillot,,2.434428,48.850983
+202300010623,2023-03-20,2023,10:15,Cycliste,GRAVE,Accident grave non mortel,0,0,1,1,1,Plein jour,1,Hors intersection,Signac - Murs-à-Pêches,,2.456681,48.867145
+202300054238,2023-03-29,2023,14:00,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Jean-Moulin - Beaumonts,,2.447456,48.858245
+202300054233,2023-03-29,2023,19:25,Piéton et cycliste,LEGER,Accident léger,1,0,1,0,2,Crépuscule ou aube,1,Hors intersection,Branly - Boissière,18,2.459631,48.877727
+202300051365,2023-03-31,2023,09:45,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,3,Intersection en T,Ramenas - Léo-Lagrange,,2.45438,48.87412
+202300019720,2023-04-22,2023,15:20,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,1,Hors intersection,Signac - Murs-à-Pêches,,2.454289,48.863618
+202300015801,2023-04-25,2023,20:00,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Centre-ville,,2.442033,48.858167
+202300013882,2023-04-26,2023,07:40,Cycliste,LEGER,Accident léger,0,0,1,0,2,Crépuscule ou aube,5,Intersection à plus de 4 branches,Ramenas - Léo-Lagrange,4,2.45714,48.878
+202300013881,2023-04-26,2023,14:30,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,2,Intersection en X,Solidarité - Carnot,,2.438842,48.853078
+202300003890,2023-05-04,2023,18:05,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,2,Intersection en X,Centre-ville,,2.44163,48.86291
+202300002179,2023-05-05,2023,20:15,Piéton,LEGER,Accident léger,1,0,0,0,2,Crépuscule ou aube,1,Hors intersection,Bobillot,,2.42893,48.8557
+202300051094,2023-05-10,2023,08:07,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,2,Intersection en X,Solidarité - Carnot,6,2.440063,48.857486
+202300043483,2023-05-13,2023,23:50,Cycliste,LEGER,Accident léger,0,0,1,0,5,Nuit avec éclairage public allumé,7,Place,Etienne-Marcel - Chanzy,,2.436493,48.858161
+202300039631,2023-05-17,2023,16:20,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,9,Autre intersection,La Noue - Clos-Français,21,2.436679,48.862849
+202300018242,2023-05-31,2023,09:15,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,2,Intersection en X,Ramenas - Léo-Lagrange,4,2.45746,48.878034
+202300008390,2023-06-05,2023,15:50,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,1,Hors intersection,Etienne-Marcel - Chanzy,1,2.425057,48.856084
+202300022987,2023-06-10,2023,05:45,Cycliste,LEGER,Accident léger,0,0,1,0,2,Crépuscule ou aube,2,Intersection en X,Centre-ville,,2.44393,48.86233
+202300051568,2023-06-12,2023,19:30,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Ruffins - Théophile-Sueur,,2.467709,48.86438
+202300037505,2023-06-22,2023,19:50,Cycliste,LEGER,Accident léger,0,0,2,0,1,Plein jour,7,Place,Etienne-Marcel - Chanzy,5,2.43431,48.85838
+202300025242,2023-06-29,2023,09:30,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,9,Autre intersection,Ramenas - Léo-Lagrange,2,2.453316,48.872624
+202300019572,2023-07-04,2023,17:45,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Bel Air - Grands-Pêchers,,2.465666,48.860002
+202300013955,2023-07-07,2023,19:40,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,1,Hors intersection,Villiers - Barbusse,,2.435942,48.872684
+202300006680,2023-07-11,2023,18:30,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,2,Intersection en X,Solidarité - Carnot,11,2.444804,48.856921
+202300050154,2023-07-17,2023,19:00,Cycliste,LEGER,Accident léger,0,0,1,0,2,Crépuscule ou aube,1,Hors intersection,Bobillot,,2.435968,48.856426
+202300046923,2023-07-19,2023,19:15,Cycliste,LEGER,Accident léger,0,0,1,0,2,Crépuscule ou aube,7,Place,La Noue - Clos-Français,12,2.43236,48.86914
+202300044700,2023-07-21,2023,12:05,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Branly - Boissière,22,2.461361,48.877452
+202300000203,2023-08-08,2023,13:00,Cycliste,GRAVE,Accident grave non mortel,0,0,1,1,1,Plein jour,3,Intersection en T,Solidarité - Carnot,6,2.44007,48.85742
+202300007074,2023-08-18,2023,20:00,Piéton,LEGER,Accident léger,1,0,0,0,2,Crépuscule ou aube,1,Hors intersection,Signac - Murs-à-Pêches,,2.447558,48.868609
+202300003329,2023-08-21,2023,19:15,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Branly - Boissière,24,2.460651,48.868556
+202300002069,2023-08-23,2023,17:35,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Signac - Murs-à-Pêches,15,2.44385,48.865604
+202300040079,2023-09-03,2023,19:10,Cycliste,GRAVE,Accident grave non mortel,0,0,1,1,1,Plein jour,1,Hors intersection,Etienne-Marcel - Chanzy,1,2.426169,48.856303
+202300030619,2023-09-08,2023,14:20,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,2,Intersection en X,Centre-ville,19,2.44674,48.86186
+202300030616,2023-09-08,2023,17:20,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,1,Hors intersection,Centre-ville,8,2.438904,48.859957
+202300011073,2023-09-19,2023,09:10,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,3,Intersection en T,Etienne-Marcel - Chanzy,,2.431645,48.858528
+202300053946,2023-09-25,2023,17:20,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Centre-ville,7,2.443349,48.860084
+202300053937,2023-09-26,2023,07:00,Piéton,LEGER,Accident léger,1,0,0,0,2,Crépuscule ou aube,1,Hors intersection,Villiers - Barbusse,,2.436822,48.86581
+202300040857,2023-10-03,2023,17:40,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,3,Intersection en T,Etienne-Marcel - Chanzy,10,2.428227,48.858646
+202300021236,2023-10-14,2023,14:40,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Bas-Montreuil - République,,2.421677,48.853017
+202300001916,2023-10-25,2023,12:25,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,2,Intersection en X,Bas-Montreuil - République,,2.41812,48.85194
+202300054424,2023-10-27,2023,19:40,Piéton,GRAVE,Accident grave non mortel,1,1,0,0,5,Nuit avec éclairage public allumé,3,Intersection en T,Etienne-Marcel - Chanzy,1,2.42545,48.85616
+202300054521,2023-11-30,2023,08:10,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,3,Intersection en T,Etienne-Marcel - Chanzy,5,2.43447,48.85833
+202300054510,2023-11-30,2023,12:10,Piéton,LEGER,Accident léger,2,0,0,0,1,Plein jour,1,Hors intersection,Ruffins - Théophile-Sueur,,2.47329,48.86094
+202300045789,2023-12-06,2023,08:50,Cycliste,LEGER,Accident léger,0,0,1,0,2,Crépuscule ou aube,2,Intersection en X,Signac - Murs-à-Pêches,14,2.45323,48.86478
+202300030536,2023-12-15,2023,16:30,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Ruffins - Théophile-Sueur,,2.468915,48.865667
+202300012705,2023-12-27,2023,19:20,Cycliste,LEGER,Accident léger,0,0,1,0,5,Nuit avec éclairage public allumé,2,Intersection en X,Solidarité - Carnot,,2.4445,48.85182
+202400019004,2024-01-09,2024,15:15,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,2,Intersection en X,Centre-ville,7,2.44347,48.8606
+202400042780,2024-01-11,2024,18:10,Piéton,LEGER,Accident léger,1,0,0,0,5,Nuit avec éclairage public allumé,9,Autre intersection,Bas-Montreuil - République,,2.422017,48.855538
+202400035761,2024-01-16,2024,13:30,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Villiers - Barbusse,,2.437162,48.86565
+202400019002,2024-01-18,2024,19:35,Cycliste,LEGER,Accident léger,0,0,1,0,5,Nuit avec éclairage public allumé,2,Intersection en X,Signac - Murs-à-Pêches,,2.44513,48.86673
+202400027578,2024-01-23,2024,09:00,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,3,Intersection en T,Signac - Murs-à-Pêches,,2.44952,48.86979
+202400017965,2024-01-29,2024,17:45,Piéton,LEGER,Accident léger,1,0,0,0,2,Crépuscule ou aube,1,Hors intersection,Bel Air - Grands-Pêchers,,2.46184,48.85873
+202400004676,2024-02-08,2024,18:00,Piéton,LEGER,Accident léger,1,0,0,0,4,Nuit avec éclairage public non allumé,3,Intersection en T,La Noue - Clos-Français,,2.431262,48.863795
+202400053766,2024-02-13,2024,08:24,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,2,Intersection en X,Solidarité - Carnot,9,2.43955,48.85566
+202400043762,2024-02-21,2024,18:40,Piéton,LEGER,Accident léger,1,0,0,0,3,Nuit sans éclairage public,2,Intersection en X,Ruffins - Théophile-Sueur,13,2.46637,48.86292
+202400041166,2024-02-27,2024,07:00,Piéton,LEGER,Accident léger,1,0,0,0,2,Crépuscule ou aube,1,Hors intersection,Bel Air - Grands-Pêchers,,2.46119,48.859355
+202400029051,2024-03-03,2024,19:20,Piéton,LEGER,Accident léger,1,0,0,0,5,Nuit avec éclairage public allumé,1,Hors intersection,Centre-ville,,2.441747,48.862974
+202400029048,2024-03-04,2024,17:40,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,5,Intersection à plus de 4 branches,Bas-Montreuil - République,,2.41897,48.855
+202400007571,2024-03-19,2024,18:45,Cycliste,LEGER,Accident léger,0,0,1,0,2,Crépuscule ou aube,1,Hors intersection,,,2.46853,48.87558
+202400003510,2024-03-22,2024,09:00,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,2,Intersection en X,Etienne-Marcel - Chanzy,,2.42771,48.85763
+202400031434,2024-04-10,2024,17:00,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,2,Intersection en X,Villiers - Barbusse,,2.43931,48.8649
+202400013692,2024-04-21,2024,18:48,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,2,Intersection en X,Centre-ville,,2.443735,48.862346
+202400036530,2024-04-28,2024,11:30,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,1,Hors intersection,Bas-Montreuil - République,,2.418701,48.854987
+202400021315,2024-05-05,2024,16:30,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,9,Autre intersection,Etienne-Marcel - Chanzy,,2.436971,48.861555
+202400036865,2024-05-19,2024,21:30,Piéton,LEGER,Accident léger,1,0,0,0,5,Nuit avec éclairage public allumé,1,Hors intersection,Bas-Montreuil - République,,2.420093,48.855219
+202400021321,2024-06-01,2024,10:50,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Centre-ville,,2.442602,48.86256
+202400021296,2024-06-15,2024,11:20,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Jean-Moulin - Beaumonts,,2.449468,48.860059
+202400021294,2024-06-19,2024,19:25,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,4,Intersection en Y,Solidarité - Carnot,,2.43595,48.85464
+202400032752,2024-06-20,2024,17:45,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,2,Intersection en X,Etienne-Marcel - Chanzy,1,2.4257,48.856191
+202400021305,2024-06-28,2024,17:20,Piéton,GRAVE,Accident grave non mortel,2,2,0,0,1,Plein jour,1,Hors intersection,Jean-Moulin - Beaumonts,25,2.453218,48.861166
+202400009413,2024-07-04,2024,13:45,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,3,Intersection en T,Branly - Boissière,,2.458772,48.871411
+202400001946,2024-07-09,2024,19:30,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Branly - Boissière,18,2.459415,48.877751
+202400020263,2024-07-31,2024,15:00,Piéton,GRAVE,Accident grave non mortel,1,1,0,0,1,Plein jour,1,Hors intersection,Jean-Moulin - Beaumonts,25,2.4527,48.86089
+202400020260,2024-07-31,2024,15:25,Piéton,GRAVE,Accident grave non mortel,1,1,0,0,1,Plein jour,1,Hors intersection,Ramenas - Léo-Lagrange,2,2.453298,48.872552
+202400004606,2024-08-10,2024,22:20,Cycliste,LEGER,Accident léger,0,0,1,0,5,Nuit avec éclairage public allumé,2,Intersection en X,Ramenas - Léo-Lagrange,2,2.453542,48.87295
+202400029813,2024-09-01,2024,10:00,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Ramenas - Léo-Lagrange,2,2.453292,48.872534
+202400014314,2024-09-10,2024,08:55,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,1,Hors intersection,Ramenas - Léo-Lagrange,2,2.453253,48.872527
+202400014311,2024-09-10,2024,17:38,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,La Noue - Clos-Français,3,2.43348,48.86846
+202400001909,2024-09-18,2024,20:25,Cycliste,LEGER,Accident léger,0,0,1,0,5,Nuit avec éclairage public allumé,2,Intersection en X,Etienne-Marcel - Chanzy,,2.433282,48.857564
+202400050386,2024-09-22,2024,20:20,Piéton,LEGER,Accident léger,1,0,0,0,5,Nuit avec éclairage public allumé,1,Hors intersection,Bas-Montreuil - République,20,2.422687,48.85565
+202400024595,2024-10-09,2024,18:11,Piéton,LEGER,Accident léger,1,0,0,0,2,Crépuscule ou aube,2,Intersection en X,Solidarité - Carnot,9,2.439572,48.855696
+202400022681,2024-10-10,2024,12:30,Piéton,GRAVE,Accident grave non mortel,1,1,0,0,1,Plein jour,1,Hors intersection,Etienne-Marcel - Chanzy,,2.429151,48.860108
+202400011182,2024-10-17,2024,13:25,Cycliste,GRAVE,Accident grave non mortel,0,0,1,1,1,Plein jour,2,Intersection en X,Solidarité - Carnot,,2.44478,48.85284
+202400033006,2024-11-08,2024,15:30,Cycliste,GRAVE,Accident grave non mortel,0,0,1,1,2,Crépuscule ou aube,2,Intersection en X,Bas-Montreuil - République,,2.42057,48.85289
+202400040688,2024-12-09,2024,12:20,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,2,Intersection en X,Branly - Boissière,,2.47081,48.87119
+202400021524,2024-12-21,2024,15:40,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,1,Hors intersection,Etienne-Marcel - Chanzy,,2.429569,48.856864
+202400010798,2024-12-31,2024,16:30,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Centre-ville,,2.442465,48.86305
+202500052955,2025-01-03,2025,15:00,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,3,Intersection en T,Bobillot,,2.43294,48.85651
+202500049816,2025-01-07,2025,08:20,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Etienne-Marcel - Chanzy,,2.433261,48.859673
+202500048836,2025-01-08,2025,13:45,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Centre-ville,17,2.44352,48.86124
+202500027273,2025-01-25,2025,10:50,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Ruffins - Théophile-Sueur,,2.47093,48.869974
+202500024370,2025-01-28,2025,12:00,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Jean-Moulin - Beaumonts,,2.44703,48.85772
+202500016742,2025-02-03,2025,14:15,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,2,Intersection en X,Branly - Boissière,,2.45985,48.86963
+202500045018,2025-02-24,2025,20:30,Piéton,LEGER,Accident léger,1,0,0,0,5,Nuit avec éclairage public allumé,2,Intersection en X,Etienne-Marcel - Chanzy,,2.43198,48.85731
+202500030209,2025-03-07,2025,15:45,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,2,Intersection en X,Solidarité - Carnot,,2.443,48.8568
+202500022945,2025-03-13,2025,07:00,Piéton,LEGER,Accident léger,1,0,0,0,2,Crépuscule ou aube,1,Hors intersection,Branly - Boissière,,2.466602,48.876633
+202500020667,2025-03-15,2025,15:37,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,1,Hors intersection,Etienne-Marcel - Chanzy,1,2.42655,48.856344
+202500015026,2025-03-19,2025,12:40,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,3,Intersection en T,Branly - Boissière,,2.45874,48.86791
+202500043949,2025-04-04,2025,18:20,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,2,Intersection en X,Signac - Murs-à-Pêches,,2.44513,48.86671
+202500042021,2025-04-05,2025,14:25,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,2,Intersection en X,Signac - Murs-à-Pêches,14,2.45326,48.864819
+202500034379,2025-04-09,2025,09:45,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,3,Intersection en T,Centre-ville,,2.441954,48.86383
+202500034373,2025-04-09,2025,18:45,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,3,Intersection en T,Etienne-Marcel - Chanzy,10,2.427248,48.858736
+202500030452,2025-04-11,2025,17:15,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,1,Hors intersection,Bas-Montreuil - République,,2.418887,48.852775
+202500025055,2025-04-12,2025,18:45,Piéton,LEGER,Accident léger,2,0,0,0,2,Crépuscule ou aube,1,Hors intersection,Ramenas - Léo-Lagrange,4,2.456653,48.877046
+202500029104,2025-04-12,2025,21:00,Piéton,LEGER,Accident léger,1,0,0,0,5,Nuit avec éclairage public allumé,2,Intersection en X,Villiers - Barbusse,,2.44469,48.86843
+202500019612,2025-04-18,2025,18:35,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,9,Autre intersection,Branly - Boissière,,2.45872,48.87794
+202500015406,2025-04-22,2025,16:05,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Bas-Montreuil - République,,2.42194,48.85563
+202500003531,2025-04-30,2025,14:30,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Ramenas - Léo-Lagrange,,2.44988,48.87562
+202500053214,2025-05-05,2025,19:30,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Jean-Moulin - Beaumonts,25,2.45331,48.86123
+202500048364,2025-05-08,2025,11:00,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,1,Hors intersection,Centre-ville,,2.44246,48.86432
+202500048356,2025-05-08,2025,17:05,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,2,Intersection en X,Etienne-Marcel - Chanzy,20,2.422905,48.855754
+202500038109,2025-05-15,2025,09:30,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,3,Intersection en T,Etienne-Marcel - Chanzy,5,2.43383,48.85837
+202500034295,2025-05-16,2025,08:40,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,3,Intersection en T,Signac - Murs-à-Pêches,,2.44894,48.86705
+202500017780,2025-05-27,2025,17:20,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Bas-Montreuil - République,,2.4161,48.8544
+202500007982,2025-06-02,2025,20:10,Piéton,LEGER,Accident léger,2,0,0,0,1,Plein jour,2,Intersection en X,Ramenas - Léo-Lagrange,2,2.45376,48.87331
+202500051575,2025-06-11,2025,13:20,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,2,Intersection en X,Branly - Boissière,,2.45908,48.87564
+202500022024,2025-06-28,2025,15:50,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,3,Intersection en T,Branly - Boissière,24,2.461072,48.868738
+202500012686,2025-07-05,2025,20:10,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,La Noue - Clos-Français,,2.43479,48.86628
+202500052404,2025-07-11,2025,09:00,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,3,Intersection en T,Etienne-Marcel - Chanzy,,2.429351,48.858658
+202500052393,2025-07-11,2025,19:50,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,1,Hors intersection,Solidarité - Carnot,,2.440803,48.85544
+202500013784,2025-08-02,2025,08:50,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,La Noue - Clos-Français,21,2.43652,48.863204
+202500009689,2025-08-08,2025,15:05,Piéton et cycliste,LEGER,Accident léger,1,0,1,0,1,Plein jour,1,Hors intersection,Bas-Montreuil - République,,2.4227,48.8519
+202500038357,2025-08-29,2025,10:00,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,1,Hors intersection,Centre-ville,8,2.439224,48.860185
+202500025769,2025-09-06,2025,13:51,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,1,Hors intersection,Etienne-Marcel - Chanzy,,2.43507,48.85788
+202500004180,2025-09-19,2025,09:00,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,3,Intersection en T,Ruffins - Théophile-Sueur,,2.468687,48.862948
+202500001867,2025-09-20,2025,19:30,Piéton,GRAVE,Accident grave non mortel,1,1,0,0,2,Crépuscule ou aube,1,Hors intersection,Bas-Montreuil - République,,2.41883,48.850904
+202500050274,2025-09-26,2025,21:15,Piéton,GRAVE,Accident grave non mortel,1,1,0,0,5,Nuit avec éclairage public allumé,1,Hors intersection,Montreau - Le Morillon,,2.479747,48.864174
+202500038853,2025-10-03,2025,12:10,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Centre-ville,,2.441111,48.860974
+202500024625,2025-10-15,2025,16:30,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,1,Hors intersection,Solidarité - Carnot,6,2.440145,48.857929
+202500018753,2025-10-22,2025,09:50,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,1,Hors intersection,Bas-Montreuil - République,,2.42474,48.84905
+202500036853,2025-11-10,2025,07:45,Cycliste,LEGER,Accident léger,0,0,1,0,1,Plein jour,6,Giratoire,Centre-ville,15,2.44363,48.86532
+202500027275,2025-11-16,2025,16:15,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,Solidarité - Carnot,9,2.439642,48.8561
+202500023604,2025-11-18,2025,10:00,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,2,Intersection en X,Branly - Boissière,,2.45851,48.87414
+202500002631,2025-12-01,2025,17:55,Piéton,LEGER,Accident léger,1,0,0,0,5,Nuit avec éclairage public allumé,1,Hors intersection,Bobillot,,2.43705,48.85836
+202500026796,2025-12-17,2025,18:38,Piéton,LEGER,Accident léger,1,0,0,0,5,Nuit avec éclairage public allumé,2,Intersection en X,Branly - Boissière,,2.46747,48.87627
+202500022233,2025-12-19,2025,07:53,Piéton,LEGER,Accident léger,1,0,0,0,2,Crépuscule ou aube,1,Hors intersection,Branly - Boissière,,2.46637,48.87669
+202500008529,2025-12-30,2025,21:40,Piéton,LEGER,Accident léger,1,0,0,0,3,Nuit sans éclairage public,1,Hors intersection,Etienne-Marcel - Chanzy,,2.43508,48.85785
+202500008185,2025-12-31,2025,11:40,Piéton,LEGER,Accident léger,1,0,0,0,1,Plein jour,1,Hors intersection,La Noue - Clos-Français,,2.4298,48.864347

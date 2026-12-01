@@ -1,0 +1,247 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1339" height="646" viewBox="0 0 1339 646" font-family="Arial, Helvetica, sans-serif">
+<title>MPD sig_montreuil – schéma qualite</title>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="0" y="0" width="1339" height="64" fill="#244BB9"/>
+<text x="24.0" y="30.0" font-size="22" fill="#fff" font-weight="bold" text-anchor="start">Modèle physique de données – schéma qualite (et opendata)</text>
+<text x="24.0" y="52.0" font-size="13" fill="#e5e9f7" text-anchor="start">Qualité · base sig_montreuil · PostgreSQL 15 / PostGIS 3.5 · stockage en Lambert-93 (EPSG:2154)</text>
+<rect x="1089" y="18" width="226" height="26" rx="3" fill="none" stroke="#fff" stroke-opacity=".75"/>
+<text x="1202.2" y="36.0" font-size="12" fill="#fff" text-anchor="middle">Projet personnel – démonstration</text>
+<line x1="24" y1="616" x2="1315" y2="616" stroke="#d1d5db"/>
+<text x="24.0" y="634.0" font-size="11" fill="#6b7280" text-anchor="start">Source : catalogue PostgreSQL de la base sig_montreuil (PostgreSQL 15 / PostGIS 3.5), généré par scripts/02_etl/schemas_modele.py le 01/12/2026. Code sous licence MIT ; données sous Licence Ouverte 2.0 et ODbL (voir le dictionnaire).</text>
+<text x="30.0" y="100.0" font-size="14" fill="#555C6B" font-weight="bold" text-anchor="start">Tables et clés</text>
+<g id="qualite.controle">
+<rect x="30" y="140" width="279" height="187" rx="4" fill="#fff" stroke="#555C6B" stroke-width="1.2"/>
+<path d="M30,166 v-22 a4,4 0 0 1 4,-4 h271 a4,4 0 0 1 4,4 v22 z" fill="#555C6B"/>
+<text x="40.0" y="157.5" font-size="12.5" fill="#fff" font-weight="bold" text-anchor="start">controle</text>
+<rect x="35" y="169" width="18" height="11" rx="2" fill="#555C6B"/><text x="44.0" y="177.0" font-size="8" fill="#fff" font-weight="bold" text-anchor="middle">PK</text>
+<text x="56.0" y="178.5" font-size="11" fill="#1f2430" font-weight="bold" text-anchor="start">code</text>
+<text x="122.8" y="178.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<rect x="31" y="183" width="277" height="17" fill="#f6f7f9"/>
+<text x="56.0" y="195.5" font-size="11" fill="#1f2430" text-anchor="start">libelle</text>
+<text x="86.0" y="192.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="122.8" y="195.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<rect x="35" y="203" width="18" height="11" rx="2" fill="none" stroke="#555C6B"/><text x="44.0" y="211.0" font-size="8" fill="#555C6B" font-weight="bold" text-anchor="middle">FK</text>
+<text x="56.0" y="212.5" font-size="11" fill="#1f2430" text-anchor="start">famille</text>
+<text x="89.8" y="209.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="122.8" y="212.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="192.2" y="212.5" font-size="10" fill="#244BB9" text-anchor="start">→ dom_famille_controle</text>
+<rect x="31" y="217" width="277" height="17" fill="#f6f7f9"/>
+<rect x="35" y="220" width="18" height="11" rx="2" fill="none" stroke="#555C6B"/><text x="44.0" y="228.0" font-size="8" fill="#555C6B" font-weight="bold" text-anchor="middle">FK</text>
+<text x="56.0" y="229.5" font-size="11" fill="#1f2430" text-anchor="start">severite</text>
+<text x="96.2" y="226.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="122.8" y="229.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="192.2" y="229.5" font-size="10" fill="#244BB9" text-anchor="start">→ dom_severite</text>
+<text x="56.0" y="246.5" font-size="11" fill="#1f2430" text-anchor="start">table_cible</text>
+<text x="110.0" y="243.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="122.8" y="246.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<rect x="31" y="251" width="277" height="17" fill="#f6f7f9"/>
+<text x="56.0" y="263.5" font-size="11" fill="#1f2430" text-anchor="start">description</text>
+<text x="110.8" y="260.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="122.8" y="263.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="56.0" y="280.5" font-size="11" fill="#1f2430" text-anchor="start">seuil_pct</text>
+<text x="101.0" y="277.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="122.8" y="280.5" font-size="10" fill="#6b7280" text-anchor="start">numeric(6,2)</text>
+<rect x="31" y="285" width="277" height="17" fill="#f6f7f9"/>
+<text x="56.0" y="297.5" font-size="11" fill="#1f2430" text-anchor="start">actif</text>
+<text x="78.0" y="294.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="122.8" y="297.5" font-size="10" fill="#6b7280" text-anchor="start">boolean</text>
+<line x1="30" y1="308" x2="309" y2="308" stroke="#d1d5db"/>
+<text x="38.0" y="321.0" font-size="9.5" fill="#6b7280" font-style="italic" text-anchor="start">2 CHECK</text>
+</g>
+<g id="qualite.execution">
+<rect x="30" y="355" width="225" height="136" rx="4" fill="#fff" stroke="#555C6B" stroke-width="1.2"/>
+<path d="M30,381 v-22 a4,4 0 0 1 4,-4 h217 a4,4 0 0 1 4,4 v22 z" fill="#555C6B"/>
+<text x="40.0" y="372.5" font-size="12.5" fill="#fff" font-weight="bold" text-anchor="start">execution</text>
+<rect x="35" y="384" width="18" height="11" rx="2" fill="#555C6B"/><text x="44.0" y="392.0" font-size="8" fill="#fff" font-weight="bold" text-anchor="middle">PK</text>
+<text x="56.0" y="393.5" font-size="11" fill="#1f2430" font-weight="bold" text-anchor="start">id</text>
+<text x="133.2" y="393.5" font-size="10" fill="#6b7280" text-anchor="start">integer</text>
+<rect x="31" y="398" width="223" height="17" fill="#f6f7f9"/>
+<text x="56.0" y="410.5" font-size="11" fill="#1f2430" text-anchor="start">debut</text>
+<text x="85.0" y="407.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="133.2" y="410.5" font-size="10" fill="#6b7280" text-anchor="start">timestamp with time zone</text>
+<text x="56.0" y="427.5" font-size="11" fill="#1f2430" text-anchor="start">fin</text>
+<text x="133.2" y="427.5" font-size="10" fill="#6b7280" text-anchor="start">timestamp with time zone</text>
+<rect x="31" y="432" width="223" height="17" fill="#f6f7f9"/>
+<text x="56.0" y="444.5" font-size="11" fill="#1f2430" text-anchor="start">utilisateur</text>
+<text x="104.8" y="441.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="133.2" y="444.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="56.0" y="461.5" font-size="11" fill="#1f2430" text-anchor="start">commentaire</text>
+<text x="133.2" y="461.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<line x1="30" y1="472" x2="255" y2="472" stroke="#d1d5db"/>
+<text x="38.0" y="485.0" font-size="9.5" fill="#6b7280" font-style="italic" text-anchor="start">1 CHECK</text>
+</g>
+<g id="qualite.resultat">
+<rect x="387.25" y="140" width="297" height="187" rx="4" fill="#fff" stroke="#555C6B" stroke-width="1.2"/>
+<path d="M387.25,166 v-22 a4,4 0 0 1 4,-4 h289 a4,4 0 0 1 4,4 v22 z" fill="#555C6B"/>
+<text x="397.2" y="157.5" font-size="12.5" fill="#fff" font-weight="bold" text-anchor="start">resultat</text>
+<rect x="392.25" y="169" width="18" height="11" rx="2" fill="#555C6B"/><text x="401.2" y="177.0" font-size="8" fill="#fff" font-weight="bold" text-anchor="middle">PK</text>
+<text x="413.2" y="178.5" font-size="11" fill="#1f2430" font-weight="bold" text-anchor="start">id_execution</text>
+<text x="502.0" y="178.5" font-size="10" fill="#6b7280" text-anchor="start">integer</text>
+<text x="571.5" y="178.5" font-size="10" fill="#244BB9" text-anchor="start">→ qualite.execution</text>
+<rect x="388.25" y="183" width="295" height="17" fill="#f6f7f9"/>
+<rect x="392.25" y="186" width="18" height="11" rx="2" fill="#555C6B"/><text x="401.2" y="194.0" font-size="8" fill="#fff" font-weight="bold" text-anchor="middle">PK</text>
+<text x="413.2" y="195.5" font-size="11" fill="#1f2430" font-weight="bold" text-anchor="start">code_controle</text>
+<text x="502.0" y="195.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="571.5" y="195.5" font-size="10" fill="#244BB9" text-anchor="start">→ qualite.controle</text>
+<text x="413.2" y="212.5" font-size="11" fill="#1f2430" text-anchor="start">nb_controles</text>
+<text x="477.5" y="209.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="502.0" y="212.5" font-size="10" fill="#6b7280" text-anchor="start">integer</text>
+<rect x="388.25" y="217" width="295" height="17" fill="#f6f7f9"/>
+<text x="413.2" y="229.5" font-size="11" fill="#1f2430" text-anchor="start">nb_anomalies</text>
+<text x="483.0" y="226.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="502.0" y="229.5" font-size="10" fill="#6b7280" text-anchor="start">integer</text>
+<text x="413.2" y="246.5" font-size="11" fill="#1f2430" text-anchor="start">taux_pct</text>
+<text x="502.0" y="246.5" font-size="10" fill="#6b7280" text-anchor="start">numeric(7,3)</text>
+<rect x="388.25" y="251" width="295" height="17" fill="#f6f7f9"/>
+<rect x="392.25" y="254" width="18" height="11" rx="2" fill="none" stroke="#555C6B"/><text x="401.2" y="262.0" font-size="8" fill="#555C6B" font-weight="bold" text-anchor="middle">FK</text>
+<text x="413.2" y="263.5" font-size="11" fill="#1f2430" text-anchor="start">statut</text>
+<text x="441.8" y="260.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="502.0" y="263.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="571.5" y="263.5" font-size="10" fill="#244BB9" text-anchor="start">→ dom_statut_controle</text>
+<text x="413.2" y="280.5" font-size="11" fill="#1f2430" text-anchor="start">indicateur</text>
+<text x="502.0" y="280.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<rect x="388.25" y="285" width="295" height="17" fill="#f6f7f9"/>
+<text x="413.2" y="297.5" font-size="11" fill="#1f2430" text-anchor="start">duree_s</text>
+<text x="502.0" y="297.5" font-size="10" fill="#6b7280" text-anchor="start">numeric(8,2)</text>
+<line x1="387.25" y1="308" x2="684" y2="308" stroke="#d1d5db"/>
+<text x="395.2" y="321.0" font-size="9.5" fill="#6b7280" font-style="italic" text-anchor="start">2 CHECK</text>
+</g>
+<g id="qualite.anomalie">
+<rect x="387.25" y="355" width="315" height="170" rx="4" fill="#fff" stroke="#555C6B" stroke-width="1.2"/>
+<path d="M387.25,381 v-22 a4,4 0 0 1 4,-4 h307 a4,4 0 0 1 4,4 v22 z" fill="#555C6B"/>
+<text x="397.2" y="372.5" font-size="12.5" fill="#fff" font-weight="bold" text-anchor="start">anomalie</text>
+<text x="692.0" y="372.0" font-size="10" fill="#fff" text-anchor="end" fill-opacity=".85">Point</text>
+<rect x="392.25" y="384" width="18" height="11" rx="2" fill="#555C6B"/><text x="401.2" y="392.0" font-size="8" fill="#fff" font-weight="bold" text-anchor="middle">PK</text>
+<text x="413.2" y="393.5" font-size="11" fill="#1f2430" font-weight="bold" text-anchor="start">id</text>
+<text x="495.5" y="393.5" font-size="10" fill="#6b7280" text-anchor="start">bigint</text>
+<rect x="388.25" y="398" width="313" height="17" fill="#f6f7f9"/>
+<rect x="392.25" y="401" width="18" height="11" rx="2" fill="none" stroke="#555C6B"/><text x="401.2" y="409.0" font-size="8" fill="#555C6B" font-weight="bold" text-anchor="middle">FK</text>
+<text x="413.2" y="410.5" font-size="11" fill="#1f2430" text-anchor="start">id_execution</text>
+<text x="476.2" y="407.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="495.5" y="410.5" font-size="10" fill="#6b7280" text-anchor="start">integer</text>
+<text x="604.8" y="410.5" font-size="10" fill="#244BB9" text-anchor="start">→ qualite.execution</text>
+<rect x="392.25" y="418" width="18" height="11" rx="2" fill="none" stroke="#555C6B"/><text x="401.2" y="426.0" font-size="8" fill="#555C6B" font-weight="bold" text-anchor="middle">FK</text>
+<text x="413.2" y="427.5" font-size="11" fill="#1f2430" text-anchor="start">code_controle</text>
+<text x="483.5" y="424.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="495.5" y="427.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="604.8" y="427.5" font-size="10" fill="#244BB9" text-anchor="start">→ qualite.controle</text>
+<rect x="388.25" y="432" width="313" height="17" fill="#f6f7f9"/>
+<text x="413.2" y="444.5" font-size="11" fill="#1f2430" text-anchor="start">table_cible</text>
+<text x="467.2" y="441.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="495.5" y="444.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="413.2" y="461.5" font-size="11" fill="#1f2430" text-anchor="start">id_objet</text>
+<text x="495.5" y="461.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<rect x="388.25" y="466" width="313" height="17" fill="#f6f7f9"/>
+<text x="413.2" y="478.5" font-size="11" fill="#1f2430" text-anchor="start">description</text>
+<text x="468.0" y="475.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="495.5" y="478.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="413.2" y="495.5" font-size="11" fill="#1f2430" text-anchor="start">geom</text>
+<text x="495.5" y="495.5" font-size="10" fill="#6b7280" text-anchor="start">geometry(Point,2154)</text>
+<line x1="387.25" y1="506" x2="702" y2="506" stroke="#d1d5db"/>
+<text x="395.2" y="519.0" font-size="9.5" fill="#6b7280" font-style="italic" text-anchor="start">GiST (geom)</text>
+</g>
+<g id="qualite.journal_etl">
+<rect x="780.0" y="140" width="220" height="204" rx="4" fill="#fff" stroke="#555C6B" stroke-width="1.2"/>
+<path d="M780.0,166 v-22 a4,4 0 0 1 4,-4 h212 a4,4 0 0 1 4,4 v22 z" fill="#555C6B"/>
+<text x="790.0" y="157.5" font-size="12.5" fill="#fff" font-weight="bold" text-anchor="start">journal_etl</text>
+<rect x="785.0" y="169" width="18" height="11" rx="2" fill="#555C6B"/><text x="794.0" y="177.0" font-size="8" fill="#fff" font-weight="bold" text-anchor="middle">PK</text>
+<text x="806.0" y="178.5" font-size="11" fill="#1f2430" font-weight="bold" text-anchor="start">id</text>
+<text x="870.2" y="178.5" font-size="10" fill="#6b7280" text-anchor="start">bigint</text>
+<rect x="781.0" y="183" width="218" height="17" fill="#f6f7f9"/>
+<text x="806.0" y="195.5" font-size="11" fill="#1f2430" text-anchor="start">lancement</text>
+<text x="858.2" y="192.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="870.2" y="195.5" font-size="10" fill="#6b7280" text-anchor="start">timestamp with time zone</text>
+<text x="806.0" y="212.5" font-size="11" fill="#1f2430" text-anchor="start">etape</text>
+<text x="835.0" y="209.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="870.2" y="212.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<rect x="781.0" y="217" width="218" height="17" fill="#f6f7f9"/>
+<text x="806.0" y="229.5" font-size="11" fill="#1f2430" text-anchor="start">objet</text>
+<text x="831.5" y="226.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="870.2" y="229.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="806.0" y="246.5" font-size="11" fill="#1f2430" text-anchor="start">debut</text>
+<text x="835.0" y="243.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="870.2" y="246.5" font-size="10" fill="#6b7280" text-anchor="start">timestamp with time zone</text>
+<rect x="781.0" y="251" width="218" height="17" fill="#f6f7f9"/>
+<text x="806.0" y="263.5" font-size="11" fill="#1f2430" text-anchor="start">fin</text>
+<text x="819.5" y="260.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="870.2" y="263.5" font-size="10" fill="#6b7280" text-anchor="start">timestamp with time zone</text>
+<text x="806.0" y="280.5" font-size="11" fill="#1f2430" text-anchor="start">nb_lignes</text>
+<text x="870.2" y="280.5" font-size="10" fill="#6b7280" text-anchor="start">integer</text>
+<rect x="781.0" y="285" width="218" height="17" fill="#f6f7f9"/>
+<text x="806.0" y="297.5" font-size="11" fill="#1f2430" text-anchor="start">statut</text>
+<text x="834.5" y="294.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="870.2" y="297.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="806.0" y="314.5" font-size="11" fill="#1f2430" text-anchor="start">message</text>
+<text x="870.2" y="314.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<line x1="780.0" y1="325" x2="1000" y2="325" stroke="#d1d5db"/>
+<text x="788.0" y="338.0" font-size="9.5" fill="#6b7280" font-style="italic" text-anchor="start">2 CHECK</text>
+</g>
+<g id="opendata.jeu_publie">
+<rect x="780.0" y="372" width="247" height="204" rx="4" fill="#fff" stroke="#00897B" stroke-width="1.2"/>
+<path d="M780.0,398 v-22 a4,4 0 0 1 4,-4 h239 a4,4 0 0 1 4,4 v22 z" fill="#00897B"/>
+<text x="790.0" y="389.5" font-size="12.5" fill="#fff" font-weight="bold" text-anchor="start">opendata.jeu_publie</text>
+<rect x="785.0" y="401" width="18" height="11" rx="2" fill="#00897B"/><text x="794.0" y="409.0" font-size="8" fill="#fff" font-weight="bold" text-anchor="middle">PK</text>
+<text x="806.0" y="410.5" font-size="11" fill="#1f2430" font-weight="bold" text-anchor="start">id</text>
+<text x="899.0" y="410.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<rect x="781.0" y="415" width="245" height="17" fill="#f6f7f9"/>
+<text x="806.0" y="427.5" font-size="11" fill="#1f2430" text-anchor="start">titre</text>
+<text x="826.2" y="424.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="899.0" y="427.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="806.0" y="444.5" font-size="11" fill="#1f2430" text-anchor="start">description</text>
+<text x="860.8" y="441.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="899.0" y="444.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<rect x="781.0" y="449" width="245" height="17" fill="#f6f7f9"/>
+<text x="806.0" y="461.5" font-size="11" fill="#1f2430" text-anchor="start">vue_source</text>
+<text x="864.2" y="458.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="899.0" y="461.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<rect x="785.0" y="469" width="18" height="11" rx="2" fill="none" stroke="#00897B"/><text x="794.0" y="477.0" font-size="8" fill="#00897B" font-weight="bold" text-anchor="middle">FK</text>
+<text x="806.0" y="478.5" font-size="11" fill="#1f2430" text-anchor="start">code_licence</text>
+<text x="871.5" y="475.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="899.0" y="478.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="934.5" y="478.5" font-size="10" fill="#244BB9" text-anchor="start">→ ref.dom_licence</text>
+<rect x="781.0" y="483" width="245" height="17" fill="#f6f7f9"/>
+<text x="806.0" y="495.5" font-size="11" fill="#1f2430" text-anchor="start">attribution</text>
+<text x="855.8" y="492.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="899.0" y="495.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="806.0" y="512.5" font-size="11" fill="#1f2430" text-anchor="start">formats</text>
+<text x="844.5" y="509.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="899.0" y="512.5" font-size="10" fill="#6b7280" text-anchor="start">text[]</text>
+<rect x="781.0" y="517" width="245" height="17" fill="#f6f7f9"/>
+<text x="806.0" y="529.5" font-size="11" fill="#1f2430" text-anchor="start">frequence_maj</text>
+<text x="899.0" y="529.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="806.0" y="546.5" font-size="11" fill="#1f2430" text-anchor="start">date_publication</text>
+<text x="899.0" y="546.5" font-size="10" fill="#6b7280" text-anchor="start">date</text>
+<rect x="781.0" y="551" width="245" height="17" fill="#f6f7f9"/>
+<text x="806.0" y="563.5" font-size="11" fill="#1f2430" text-anchor="start">mots_cles</text>
+<text x="899.0" y="563.5" font-size="10" fill="#6b7280" text-anchor="start">text[]</text>
+</g>
+<path d="M387.25,174.5 H327.25 V389.5 H255.25" fill="none" stroke="#555C6B" stroke-width="1.3" stroke-opacity=".85"/>
+<path d="M377.25,174.5 L387.25,169.5 M377.25,174.5 L387.25,179.5 M377.25,174.5 L387.25,174.5" stroke="#555C6B" stroke-width="1.4" fill="none"/>
+<path d="M261.25,384.5 v10 M265.25,384.5 v10" stroke="#555C6B" stroke-width="1.4" fill="none"/>
+<path d="M387.25,191.5 H341.25 V174.5 H309.25" fill="none" stroke="#555C6B" stroke-width="1.3" stroke-opacity=".85"/>
+<path d="M377.25,191.5 L387.25,186.5 M377.25,191.5 L387.25,196.5 M377.25,191.5 L387.25,191.5" stroke="#555C6B" stroke-width="1.4" fill="none"/>
+<path d="M315.25,169.5 v10 M319.25,169.5 v10" stroke="#555C6B" stroke-width="1.4" fill="none"/>
+<path d="M387.25,406.5 H327.25 V389.5 H255.25" fill="none" stroke="#555C6B" stroke-width="1.3" stroke-opacity=".85"/>
+<path d="M377.25,406.5 L387.25,401.5 M377.25,406.5 L387.25,411.5 M377.25,406.5 L387.25,406.5" stroke="#555C6B" stroke-width="1.4" fill="none"/>
+<path d="M261.25,384.5 v10 M265.25,384.5 v10" stroke="#555C6B" stroke-width="1.4" fill="none"/>
+<path d="M387.25,423.5 H341.25 V174.5 H309.25" fill="none" stroke="#555C6B" stroke-width="1.3" stroke-opacity=".85"/>
+<path d="M377.25,423.5 L387.25,418.5 M377.25,423.5 L387.25,428.5 M377.25,423.5 L387.25,423.5" stroke="#555C6B" stroke-width="1.4" fill="none"/>
+<path d="M315.25,169.5 v10 M319.25,169.5 v10" stroke="#555C6B" stroke-width="1.4" fill="none"/>
+<rect x="1105.25" y="140" width="224" height="97" rx="4" fill="#f6f7f9" stroke="#d1d5db"/>
+<text x="1117.2" y="160.0" font-size="12" fill="#555C6B" font-weight="bold" text-anchor="start">Domaines de valeurs (3)</text>
+<text x="1117.2" y="176.0" font-size="9.5" fill="#6b7280" font-style="italic" text-anchor="start">code, libellé, description, ordre, couleur, actif</text>
+<text x="1117.2" y="196.0" font-size="10.5" fill="#1f2430" text-anchor="start">dom_famille_controle</text><text x="1317.2" y="196.0" font-size="10.5" fill="#6b7280" text-anchor="end">5</text>
+<text x="1117.2" y="213.0" font-size="10.5" fill="#1f2430" text-anchor="start">dom_severite</text><text x="1317.2" y="213.0" font-size="10.5" fill="#6b7280" text-anchor="end">4</text>
+<text x="1117.2" y="230.0" font-size="10.5" fill="#1f2430" text-anchor="start">dom_statut_controle</text><text x="1317.2" y="230.0" font-size="10.5" fill="#6b7280" text-anchor="end">4</text>
+<text x="1105.2" y="261.0" font-size="12" fill="#1f2430" font-weight="bold" text-anchor="start">Légende</text>
+<rect x="1105.25" y="272" width="18" height="11" rx="2" fill="#555C6B"/><text x="1114.2" y="280.5" font-size="8" fill="#fff" font-weight="bold" text-anchor="middle">PK</text>
+<text x="1133.2" y="281.0" font-size="10.5" fill="#1f2430" text-anchor="start">clé primaire</text>
+<rect x="1105.25" y="292" width="18" height="11" rx="2" fill="none" stroke="#555C6B"/><text x="1114.2" y="300.5" font-size="8" fill="#555C6B" font-weight="bold" text-anchor="middle">FK</text>
+<text x="1133.2" y="301.0" font-size="10.5" fill="#1f2430" text-anchor="start">clé étrangère (→ table ou domaine visé)</text>
+<text x="1114.2" y="323.0" font-size="13" fill="#C84F44" font-weight="bold" text-anchor="middle">*</text>
+<text x="1133.2" y="321.0" font-size="10.5" fill="#1f2430" text-anchor="start">* saisie obligatoire (NOT NULL)</text>
+<path d="M1105.25,338 H1127.25" stroke="#555C6B" stroke-width="1.3"/><path d="M1115.25,338 L1105.25,333 M1115.25,338 L1105.25,343 M1115.25,338 L1105.25,338" stroke="#555C6B" stroke-width="1.4" fill="none"/><path d="M1121.25,333 v10 M1117.25,333 v10" stroke="#555C6B" stroke-width="1.4" fill="none"/>
+<text x="1133.2" y="341.0" font-size="10.5" fill="#1f2430" text-anchor="start">un (barre) – plusieurs (patte d&#x27;oie)</text>
+<path d="M1115.25,358 L1105.25,353 M1115.25,358 L1105.25,363 M1115.25,358 L1105.25,358" stroke="#555C6B" stroke-width="1.4" fill="none"/><circle cx="1120.25" cy="358" r="3.2" fill="#fff" stroke="#555C6B" stroke-width="1.3"/>
+<text x="1133.2" y="361.0" font-size="10.5" fill="#1f2430" text-anchor="start">rond : référence facultative</text>
+</svg>

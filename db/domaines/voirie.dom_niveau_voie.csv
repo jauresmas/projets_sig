@@ -1,0 +1,4 @@
+code;libelle;description;ordre;couleur
+SOL;Voie au niveau du sol;;1;
+SOUT1;Voie souterraine (sol -1);;2;
+PONT1;Pont, viaduc (sol +1);;3;

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espaces verts et fraîcheur à Montreuil – carte interactive</title>
+<meta name="description" content="Îlots de chaleur nocturne, espaces verts publics et distance à pied des logements à l'espace vert le plus proche, à Montreuil (93). Projet personnel – démonstration.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../vendor/maplibre-gl/maplibre-gl.css">
+<link rel="stylesheet" href="../../vendor/polices/polices.css">
+<link rel="stylesheet" href="../../assets/carte-web.css">
+</head>
+<body>
+<div id="app"></div>
+<noscript><p style="padding:60px 16px">Cette carte interactive nécessite JavaScript. Les données sont téléchargeables dans <a href="../../couches/">docs/couches</a>.</p></noscript>
+<script src="../../vendor/maplibre-gl/maplibre-gl.js"></script>
+<script src="../../assets/commun.js"></script>
+<script src="../../assets/carte-web.js"></script>
+<script>
+/* Application « Espaces verts et fraîcheur » – configuration des couches. Projet personnel – démonstration. */
+(function () {
+  "use strict";
+  const S = window.SIG;
+  const n = (v, d, u) => (v === null || v === undefined ? null : S.nombre(v, d) + (u ? " " + u : ""));
+  const pc = (v) => (v === null || v === undefined ? null : S.pourcent(v, 1));
+  const CHALEUR = [["-1", "#74ADD1", "Effet rafraîchissant"], ["1", "#FEE090", "Effet faible"], ["2", "#FDAE61", "Effet moyen"], ["3", "#D73027", "Effet fort"]];
+  const ACCES = [[1, "#43A888", "150 m ou moins"], [2, "#90BD6D", "150 à 300 m"], [3, "#F7C54F", "300 à 600 m"], [4, "#F2732E", "plus de 600 m"]];
+
+  CarteWeb.demarrer({
+    id: "fraicheur",
+    titre: "Espaces verts et fraîcheur",
+    sousTitre: "Îlots de chaleur et accès à pied aux espaces verts",
+    theme: "#F4A460",
+    fond: "attenue",
+    dateDonnees: "Îlots de chaleur et espaces verts : L'Institut Paris Region (téléchargés le 30/11/2026) ; population : recensement 2023 ; distances calculées le 30/11/2026.",
+    accueil: "<p>Lors des épisodes de canicule, la chaleur la plus pénible est celle de la nuit. Cette carte croise " +
+      "l'<strong>effet d'îlot de chaleur nocturne</strong> (L'Institut Paris Region) et l'<strong>accès à pied aux espaces verts publics</strong>, " +
+      "lieux de fraîcheur : distance sur le réseau piéton de chaque logement à l'espace vert ouvert le plus proche.</p>" +
+      "<p>Le seuil de 300 m correspond à l'indicateur d'accès aux espaces verts de l'OMS Europe. La couche des distances par bâtiment, " +
+      "plus lourde (2,8 Mo), s'active dans l'outil « Couches ».</p>",
+    couches: [
+      { id: "quartiers_espaces_verts_chaleur", titre: "Quartiers",
+        calques: [
+          { type: "fill", sous: "symboles", paint: { "fill-color": "#F5CA7A", "fill-opacity": 0.25 } },
+          { type: "line", paint: { "line-color": "#000000", "line-width": 0.6 }, interactif: false },
+          { type: "line", filter: ["==", ["get", "typologie"], "Carence cumulée"], paint: { "line-color": "#B3123C", "line-width": 3 }, interactif: false },
+          { type: "symbol", minzoom: 13, layout: { "text-field": ["get", "quartier"], "text-font": S.POLICE_CARTE, "text-size": 12.5, "text-max-width": 8 },
+            paint: { "text-color": "#3A3A3A", "text-halo-color": "#FFFFFF", "text-halo-width": 1.6 } }],
+        legende: [{ forme: "surface", couleur: "#F5CA7A", opacite: 0.25, contour: "#000000", libelle: "Quartier" },
+          { forme: "surface", contour: "#B3123C", contourEpaisseur: 3, libelle: "Carence cumulée : accès et chaleur" }],
+        info: { titre: (p) => p.quartier,
+          champs: (p) => [["Population 2023", n(p.population, 0, "hab.")], ["Habitants à plus de 300 m d'un espace vert", pc(p.part_sans_acces_300m)],
+            ["… d'un espace vert de 1 ha ou plus", pc(p.part_sans_acces_1ha_300m)], ["Habitants en effet de chaleur nocturne moyen ou fort", pc(p.part_chaleur_nuit)],
+            ["… dont effet fort", pc(p.part_chaleur_nuit_forte)], ["Espace vert public par habitant", n(p.ev_m2_par_habitant, 1, "m²")], ["Typologie", p.typologie]] } },
+      { id: "ilots_chaleur", titre: "Îlots de chaleur – effet nocturne",
+        calques: [{ type: "fill", sous: "symboles", paint: { "fill-color": ["match", ["get", "alea_nuit"], ...CHALEUR.flatMap(([v, c]) => [v, c]), "#DDDDDD"],
+          "fill-opacity": 0.6 } }],
+        legende: CHALEUR.map(([, c, l]) => ({ forme: "surface", couleur: c, opacite: 0.6, libelle: l })),
+        info: { titre: (p) => p.zone_climatique, champs: (p) => [["Effet de nuit", p.alea_nuit_libelle], ["Effet de jour", p.alea_jour_libelle], ["Surface de l'îlot", n(p.surface_ha, 2, "ha")]] } },
+      { id: "acces_espaces_verts_batiments", titre: "Distance à pied à l'espace vert public le plus proche", visible: false, differe: true,
+        calques: [{ type: "fill", sous: "symboles", paint: { "fill-color": ["match", ["get", "classe"], ...ACCES.flatMap(([v, c]) => [v, c]), "#CCCCCC"] } }],
+        legende: ACCES.map(([, c, l]) => ({ forme: "surface", couleur: c, libelle: l })),
+        info: { titre: (p) => ACCES.find((a) => a[0] === p.classe)[2] + " à pied",
+          champs: (p) => [["Bâtiments d'habitation", n(p.nb_batiments, 0)], ["Population estimée", n(p.pop, 0, "hab.")],
+            ["Distance à pied", p.dist_min === p.dist_max ? n(p.dist_min, 0, "m") : `${S.nombre(p.dist_min, 0)} à ${S.nombre(p.dist_max, 0)} m`]] } },
+      { id: "espaces_verts", titre: "Espaces verts",
+        calques: [
+          { type: "fill", sous: "symboles", paint: { "fill-color": ["case", ["get", "retenu"], "#89CD41", "#66CCAA"], "fill-opacity": ["case", ["get", "retenu"], 0.7, 0.5] } },
+          { type: "line", paint: { "line-color": "#3D7A1F", "line-width": 0.7 }, interactif: false }],
+        legende: [{ forme: "surface", couleur: "#89CD41", opacite: 0.7, contour: "#3D7A1F", libelle: "Espace vert public en accès libre (retenu)" },
+          { forme: "surface", couleur: "#66CCAA", opacite: 0.5, contour: "#3D7A1F", libelle: "Autre : jardin partagé ou familial, payant, en projet" }],
+        info: { titre: (p) => p.nom || p.categorie, champs: (p) => [["Catégorie", p.categorie], ["Ouverture", p.ouverture],
+          ["Entrée payante", p.entree_payante === true ? "oui" : p.entree_payante === false ? "non" : null], ["Surface", n(p.surface_ha, 2, "ha")],
+          ["Retenu pour le calcul d'accès", p.retenu ? "oui" : "non"]] } },
+    ],
+  }).catch((err) => {
+    console.error(err);
+    document.getElementById("app").textContent = "La carte n'a pas pu être chargée : " + err.message;
+  });
+})();
+</script>
+</body>
+</html>

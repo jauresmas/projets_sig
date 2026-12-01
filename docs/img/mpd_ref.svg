@@ -1,0 +1,472 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1946" height="1059" viewBox="0 0 1946 1059" font-family="Arial, Helvetica, sans-serif">
+<title>MPD sig_montreuil – schéma ref</title>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="0" y="0" width="1946" height="64" fill="#244BB9"/>
+<text x="24.0" y="30.0" font-size="22" fill="#fff" font-weight="bold" text-anchor="start">Modèle physique de données – schéma ref</text>
+<text x="24.0" y="52.0" font-size="13" fill="#e5e9f7" text-anchor="start">Référentiels · base sig_montreuil · PostgreSQL 15 / PostGIS 3.5 · stockage en Lambert-93 (EPSG:2154)</text>
+<rect x="1696" y="18" width="226" height="26" rx="3" fill="none" stroke="#fff" stroke-opacity=".75"/>
+<text x="1809.5" y="36.0" font-size="12" fill="#fff" text-anchor="middle">Projet personnel – démonstration</text>
+<line x1="24" y1="1029" x2="1922" y2="1029" stroke="#d1d5db"/>
+<text x="24.0" y="1047.0" font-size="11" fill="#6b7280" text-anchor="start">Source : catalogue PostgreSQL de la base sig_montreuil (PostgreSQL 15 / PostGIS 3.5), généré par scripts/02_etl/schemas_modele.py le 01/12/2026. Code sous licence MIT ; données sous Licence Ouverte 2.0 et ODbL (voir le dictionnaire).</text>
+<text x="30.0" y="100.0" font-size="14" fill="#1F2937" font-weight="bold" text-anchor="start">Tables et clés</text>
+<g id="ref.commune">
+<rect x="30" y="140" width="346" height="221" rx="4" fill="#fff" stroke="#1F2937" stroke-width="1.2"/>
+<path d="M30,166 v-22 a4,4 0 0 1 4,-4 h338 a4,4 0 0 1 4,4 v22 z" fill="#1F2937"/>
+<text x="40.0" y="157.5" font-size="12.5" fill="#fff" font-weight="bold" text-anchor="start">commune</text>
+<text x="366.0" y="157.0" font-size="10" fill="#fff" text-anchor="end" fill-opacity=".85">MultiPolygon</text>
+<rect x="35" y="169" width="18" height="11" rx="2" fill="#1F2937"/><text x="44.0" y="177.0" font-size="8" fill="#fff" font-weight="bold" text-anchor="middle">PK</text>
+<text x="56.0" y="178.5" font-size="11" fill="#1f2430" font-weight="bold" text-anchor="start">code_insee</text>
+<text x="165.8" y="178.5" font-size="10" fill="#6b7280" text-anchor="start">character(5)</text>
+<rect x="31" y="183" width="344" height="17" fill="#f6f7f9"/>
+<text x="56.0" y="195.5" font-size="11" fill="#1f2430" text-anchor="start">nom</text>
+<text x="79.2" y="192.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="165.8" y="195.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="56.0" y="212.5" font-size="11" fill="#1f2430" text-anchor="start">population</text>
+<text x="165.8" y="212.5" font-size="10" fill="#6b7280" text-anchor="start">integer</text>
+<rect x="31" y="217" width="344" height="17" fill="#f6f7f9"/>
+<text x="56.0" y="229.5" font-size="11" fill="#1f2430" text-anchor="start">est_arrondissement</text>
+<text x="153.8" y="226.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="165.8" y="229.5" font-size="10" fill="#6b7280" text-anchor="start">boolean</text>
+<text x="56.0" y="246.5" font-size="11" fill="#1f2430" text-anchor="start">est_ensemble</text>
+<text x="125.8" y="243.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="165.8" y="246.5" font-size="10" fill="#6b7280" text-anchor="start">boolean</text>
+<rect x="31" y="251" width="344" height="17" fill="#f6f7f9"/>
+<text x="56.0" y="263.5" font-size="11" fill="#1f2430" text-anchor="start">dans_emprise</text>
+<text x="126.5" y="260.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="165.8" y="263.5" font-size="10" fill="#6b7280" text-anchor="start">boolean</text>
+<text x="56.0" y="280.5" font-size="11" fill="#1f2430" text-anchor="start">surface_ha</text>
+<text x="165.8" y="280.5" font-size="10" fill="#6b7280" text-anchor="start">numeric(10,1)</text>
+<rect x="31" y="285" width="344" height="17" fill="#f6f7f9"/>
+<text x="56.0" y="297.5" font-size="11" fill="#1f2430" text-anchor="start">geom</text>
+<text x="85.2" y="294.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="165.8" y="297.5" font-size="10" fill="#6b7280" text-anchor="start">geometry(MultiPolygon,2154)</text>
+<rect x="35" y="305" width="18" height="11" rx="2" fill="none" stroke="#1F2937"/><text x="44.0" y="313.0" font-size="8" fill="#1F2937" font-weight="bold" text-anchor="middle">FK</text>
+<text x="56.0" y="314.5" font-size="11" fill="#1f2430" text-anchor="start">source</text>
+<text x="90.8" y="311.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="165.8" y="314.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="309.2" y="314.5" font-size="10" fill="#244BB9" text-anchor="start">→ ref.source</text>
+<rect x="31" y="319" width="344" height="17" fill="#f6f7f9"/>
+<text x="56.0" y="331.5" font-size="11" fill="#1f2430" text-anchor="start">date_import</text>
+<text x="115.5" y="328.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="165.8" y="331.5" font-size="10" fill="#6b7280" text-anchor="start">timestamp with time zone</text>
+<line x1="30" y1="342" x2="376" y2="342" stroke="#d1d5db"/>
+<text x="38.0" y="355.0" font-size="9.5" fill="#6b7280" font-style="italic" text-anchor="start">GiST (geom) · géom. valide · 2 CHECK</text>
+</g>
+<g id="ref.emprise">
+<rect x="30" y="389" width="308" height="153" rx="4" fill="#fff" stroke="#1F2937" stroke-width="1.2"/>
+<path d="M30,415 v-22 a4,4 0 0 1 4,-4 h300 a4,4 0 0 1 4,4 v22 z" fill="#1F2937"/>
+<text x="40.0" y="406.5" font-size="12.5" fill="#fff" font-weight="bold" text-anchor="start">emprise</text>
+<text x="327.8" y="406.0" font-size="10" fill="#fff" text-anchor="end" fill-opacity=".85">MultiPolygon</text>
+<rect x="35" y="418" width="18" height="11" rx="2" fill="#1F2937"/><text x="44.0" y="426.0" font-size="8" fill="#fff" font-weight="bold" text-anchor="middle">PK</text>
+<text x="56.0" y="427.5" font-size="11" fill="#1f2430" font-weight="bold" text-anchor="start">code</text>
+<text x="127.5" y="427.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<rect x="31" y="432" width="306" height="17" fill="#f6f7f9"/>
+<text x="56.0" y="444.5" font-size="11" fill="#1f2430" text-anchor="start">libelle</text>
+<text x="86.0" y="441.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="127.5" y="444.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="56.0" y="461.5" font-size="11" fill="#1f2430" text-anchor="start">surface_ha</text>
+<text x="127.5" y="461.5" font-size="10" fill="#6b7280" text-anchor="start">numeric(10,1)</text>
+<rect x="31" y="466" width="306" height="17" fill="#f6f7f9"/>
+<text x="56.0" y="478.5" font-size="11" fill="#1f2430" text-anchor="start">geom</text>
+<text x="85.2" y="475.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="127.5" y="478.5" font-size="10" fill="#6b7280" text-anchor="start">geometry(MultiPolygon,2154)</text>
+<rect x="35" y="486" width="18" height="11" rx="2" fill="none" stroke="#1F2937"/><text x="44.0" y="494.0" font-size="8" fill="#1F2937" font-weight="bold" text-anchor="middle">FK</text>
+<text x="56.0" y="495.5" font-size="11" fill="#1f2430" text-anchor="start">source</text>
+<text x="90.8" y="492.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="127.5" y="495.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="271.0" y="495.5" font-size="10" fill="#244BB9" text-anchor="start">→ ref.source</text>
+<rect x="31" y="500" width="306" height="17" fill="#f6f7f9"/>
+<text x="56.0" y="512.5" font-size="11" fill="#1f2430" text-anchor="start">date_import</text>
+<text x="115.5" y="509.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="127.5" y="512.5" font-size="10" fill="#6b7280" text-anchor="start">timestamp with time zone</text>
+<line x1="30" y1="523" x2="338" y2="523" stroke="#d1d5db"/>
+<text x="38.0" y="536.0" font-size="9.5" fill="#6b7280" font-style="italic" text-anchor="start">GiST (geom) · géom. valide</text>
+</g>
+<g id="ref.qpv">
+<rect x="30" y="570" width="311" height="170" rx="4" fill="#fff" stroke="#1F2937" stroke-width="1.2"/>
+<path d="M30,596 v-22 a4,4 0 0 1 4,-4 h303 a4,4 0 0 1 4,4 v22 z" fill="#1F2937"/>
+<text x="40.0" y="587.5" font-size="12.5" fill="#fff" font-weight="bold" text-anchor="start">qpv</text>
+<text x="331.2" y="587.0" font-size="10" fill="#fff" text-anchor="end" fill-opacity=".85">MultiPolygon</text>
+<rect x="35" y="599" width="18" height="11" rx="2" fill="#1F2937"/><text x="44.0" y="607.0" font-size="8" fill="#fff" font-weight="bold" text-anchor="middle">PK</text>
+<text x="56.0" y="608.5" font-size="11" fill="#1f2430" font-weight="bold" text-anchor="start">code_qp</text>
+<text x="131.0" y="608.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<rect x="31" y="613" width="309" height="17" fill="#f6f7f9"/>
+<text x="56.0" y="625.5" font-size="11" fill="#1f2430" text-anchor="start">nom</text>
+<text x="79.2" y="622.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="131.0" y="625.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="56.0" y="642.5" font-size="11" fill="#1f2430" text-anchor="start">codes_insee</text>
+<text x="119.0" y="639.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="131.0" y="642.5" font-size="10" fill="#6b7280" text-anchor="start">text[]</text>
+<rect x="31" y="647" width="309" height="17" fill="#f6f7f9"/>
+<text x="56.0" y="659.5" font-size="11" fill="#1f2430" text-anchor="start">surface_ha</text>
+<text x="131.0" y="659.5" font-size="10" fill="#6b7280" text-anchor="start">numeric(10,1)</text>
+<text x="56.0" y="676.5" font-size="11" fill="#1f2430" text-anchor="start">geom</text>
+<text x="85.2" y="673.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="131.0" y="676.5" font-size="10" fill="#6b7280" text-anchor="start">geometry(MultiPolygon,2154)</text>
+<rect x="31" y="681" width="309" height="17" fill="#f6f7f9"/>
+<rect x="35" y="684" width="18" height="11" rx="2" fill="none" stroke="#1F2937"/><text x="44.0" y="692.0" font-size="8" fill="#1F2937" font-weight="bold" text-anchor="middle">FK</text>
+<text x="56.0" y="693.5" font-size="11" fill="#1f2430" text-anchor="start">source</text>
+<text x="90.8" y="690.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="131.0" y="693.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="274.5" y="693.5" font-size="10" fill="#244BB9" text-anchor="start">→ ref.source</text>
+<text x="56.0" y="710.5" font-size="11" fill="#1f2430" text-anchor="start">date_import</text>
+<text x="115.5" y="707.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="131.0" y="710.5" font-size="10" fill="#6b7280" text-anchor="start">timestamp with time zone</text>
+<line x1="30" y1="721" x2="341" y2="721" stroke="#d1d5db"/>
+<text x="38.0" y="734.0" font-size="9.5" fill="#6b7280" font-style="italic" text-anchor="start">GiST (geom) · géom. valide · 1 CHECK</text>
+</g>
+<g id="ref.quartier">
+<rect x="454.0" y="140" width="322" height="187" rx="4" fill="#fff" stroke="#1F2937" stroke-width="1.2"/>
+<path d="M454.0,166 v-22 a4,4 0 0 1 4,-4 h314 a4,4 0 0 1 4,4 v22 z" fill="#1F2937"/>
+<text x="464.0" y="157.5" font-size="12.5" fill="#fff" font-weight="bold" text-anchor="start">quartier</text>
+<text x="765.5" y="157.0" font-size="10" fill="#fff" text-anchor="end" fill-opacity=".85">MultiPolygon</text>
+<rect x="459.0" y="169" width="18" height="11" rx="2" fill="#1F2937"/><text x="468.0" y="177.0" font-size="8" fill="#fff" font-weight="bold" text-anchor="middle">PK</text>
+<text x="480.0" y="178.5" font-size="11" fill="#1f2430" font-weight="bold" text-anchor="start">id</text>
+<text x="551.5" y="178.5" font-size="10" fill="#6b7280" text-anchor="start">smallint</text>
+<rect x="455.0" y="183" width="320" height="17" fill="#f6f7f9"/>
+<text x="480.0" y="195.5" font-size="11" fill="#1f2430" text-anchor="start">nom</text>
+<text x="503.2" y="192.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="551.5" y="195.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="480.0" y="212.5" font-size="11" fill="#1f2430" text-anchor="start">antenne</text>
+<text x="551.5" y="212.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<rect x="455.0" y="217" width="320" height="17" fill="#f6f7f9"/>
+<rect x="459.0" y="220" width="18" height="11" rx="2" fill="none" stroke="#1F2937"/><text x="468.0" y="228.0" font-size="8" fill="#1F2937" font-weight="bold" text-anchor="middle">FK</text>
+<text x="480.0" y="229.5" font-size="11" fill="#1f2430" text-anchor="start">code_insee</text>
+<text x="537.5" y="226.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="551.5" y="229.5" font-size="10" fill="#6b7280" text-anchor="start">character(5)</text>
+<text x="695.0" y="229.5" font-size="10" fill="#244BB9" text-anchor="start">→ ref.commune</text>
+<text x="480.0" y="246.5" font-size="11" fill="#1f2430" text-anchor="start">surface_ha</text>
+<text x="551.5" y="246.5" font-size="10" fill="#6b7280" text-anchor="start">numeric(10,1)</text>
+<rect x="455.0" y="251" width="320" height="17" fill="#f6f7f9"/>
+<text x="480.0" y="263.5" font-size="11" fill="#1f2430" text-anchor="start">geom</text>
+<text x="509.2" y="260.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="551.5" y="263.5" font-size="10" fill="#6b7280" text-anchor="start">geometry(MultiPolygon,2154)</text>
+<rect x="459.0" y="271" width="18" height="11" rx="2" fill="none" stroke="#1F2937"/><text x="468.0" y="279.0" font-size="8" fill="#1F2937" font-weight="bold" text-anchor="middle">FK</text>
+<text x="480.0" y="280.5" font-size="11" fill="#1f2430" text-anchor="start">source</text>
+<text x="514.8" y="277.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="551.5" y="280.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="695.0" y="280.5" font-size="10" fill="#244BB9" text-anchor="start">→ ref.source</text>
+<rect x="455.0" y="285" width="320" height="17" fill="#f6f7f9"/>
+<text x="480.0" y="297.5" font-size="11" fill="#1f2430" text-anchor="start">date_import</text>
+<text x="539.5" y="294.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="551.5" y="297.5" font-size="10" fill="#6b7280" text-anchor="start">timestamp with time zone</text>
+<line x1="454.0" y1="308" x2="776" y2="308" stroke="#d1d5db"/>
+<text x="462.0" y="321.0" font-size="9.5" fill="#6b7280" font-style="italic" text-anchor="start">GiST (geom) · géom. valide · 1 UNIQUE</text>
+</g>
+<g id="ref.iris">
+<rect x="454.0" y="355" width="326" height="187" rx="4" fill="#fff" stroke="#1F2937" stroke-width="1.2"/>
+<path d="M454.0,381 v-22 a4,4 0 0 1 4,-4 h318 a4,4 0 0 1 4,4 v22 z" fill="#1F2937"/>
+<text x="464.0" y="372.5" font-size="12.5" fill="#fff" font-weight="bold" text-anchor="start">iris</text>
+<text x="769.5" y="372.0" font-size="10" fill="#fff" text-anchor="end" fill-opacity=".85">MultiPolygon</text>
+<rect x="459.0" y="384" width="18" height="11" rx="2" fill="#1F2937"/><text x="468.0" y="392.0" font-size="8" fill="#fff" font-weight="bold" text-anchor="middle">PK</text>
+<text x="480.0" y="393.5" font-size="11" fill="#1f2430" font-weight="bold" text-anchor="start">code_iris</text>
+<text x="551.5" y="393.5" font-size="10" fill="#6b7280" text-anchor="start">character(9)</text>
+<rect x="455.0" y="398" width="324" height="17" fill="#f6f7f9"/>
+<rect x="459.0" y="401" width="18" height="11" rx="2" fill="none" stroke="#1F2937"/><text x="468.0" y="409.0" font-size="8" fill="#1F2937" font-weight="bold" text-anchor="middle">FK</text>
+<text x="480.0" y="410.5" font-size="11" fill="#1f2430" text-anchor="start">code_insee</text>
+<text x="537.5" y="407.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="551.5" y="410.5" font-size="10" fill="#6b7280" text-anchor="start">character(5)</text>
+<text x="695.0" y="410.5" font-size="10" fill="#244BB9" text-anchor="start">→ ref.commune</text>
+<text x="480.0" y="427.5" font-size="11" fill="#1f2430" text-anchor="start">nom_iris</text>
+<text x="523.5" y="424.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="551.5" y="427.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<rect x="455.0" y="432" width="324" height="17" fill="#f6f7f9"/>
+<rect x="459.0" y="435" width="18" height="11" rx="2" fill="none" stroke="#1F2937"/><text x="468.0" y="443.0" font-size="8" fill="#1F2937" font-weight="bold" text-anchor="middle">FK</text>
+<text x="480.0" y="444.5" font-size="11" fill="#1f2430" text-anchor="start">type_iris</text>
+<text x="522.8" y="441.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="551.5" y="444.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="695.0" y="444.5" font-size="10" fill="#244BB9" text-anchor="start">→ dom_type_iris</text>
+<text x="480.0" y="461.5" font-size="11" fill="#1f2430" text-anchor="start">surface_ha</text>
+<text x="551.5" y="461.5" font-size="10" fill="#6b7280" text-anchor="start">numeric(10,1)</text>
+<rect x="455.0" y="466" width="324" height="17" fill="#f6f7f9"/>
+<text x="480.0" y="478.5" font-size="11" fill="#1f2430" text-anchor="start">geom</text>
+<text x="509.2" y="475.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="551.5" y="478.5" font-size="10" fill="#6b7280" text-anchor="start">geometry(MultiPolygon,2154)</text>
+<rect x="459.0" y="486" width="18" height="11" rx="2" fill="none" stroke="#1F2937"/><text x="468.0" y="494.0" font-size="8" fill="#1F2937" font-weight="bold" text-anchor="middle">FK</text>
+<text x="480.0" y="495.5" font-size="11" fill="#1f2430" text-anchor="start">source</text>
+<text x="514.8" y="492.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="551.5" y="495.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="695.0" y="495.5" font-size="10" fill="#244BB9" text-anchor="start">→ ref.source</text>
+<rect x="455.0" y="500" width="324" height="17" fill="#f6f7f9"/>
+<text x="480.0" y="512.5" font-size="11" fill="#1f2430" text-anchor="start">date_import</text>
+<text x="539.5" y="509.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="551.5" y="512.5" font-size="10" fill="#6b7280" text-anchor="start">timestamp with time zone</text>
+<line x1="454.0" y1="523" x2="780" y2="523" stroke="#d1d5db"/>
+<text x="462.0" y="536.0" font-size="9.5" fill="#6b7280" font-style="italic" text-anchor="start">GiST (geom) · géom. valide · 2 CHECK</text>
+</g>
+<g id="ref.risque_commune">
+<rect x="454.0" y="570" width="310" height="119" rx="4" fill="#fff" stroke="#1F2937" stroke-width="1.2"/>
+<path d="M454.0,596 v-22 a4,4 0 0 1 4,-4 h302 a4,4 0 0 1 4,4 v22 z" fill="#1F2937"/>
+<text x="464.0" y="587.5" font-size="12.5" fill="#fff" font-weight="bold" text-anchor="start">risque_commune</text>
+<rect x="459.0" y="599" width="18" height="11" rx="2" fill="#1F2937"/><text x="468.0" y="607.0" font-size="8" fill="#fff" font-weight="bold" text-anchor="middle">PK</text>
+<text x="480.0" y="608.5" font-size="11" fill="#1f2430" font-weight="bold" text-anchor="start">code_insee</text>
+<text x="557.8" y="608.5" font-size="10" fill="#6b7280" text-anchor="start">character(5)</text>
+<text x="683.8" y="608.5" font-size="10" fill="#244BB9" text-anchor="start">→ ref.commune</text>
+<rect x="455.0" y="613" width="308" height="17" fill="#f6f7f9"/>
+<rect x="459.0" y="616" width="18" height="11" rx="2" fill="#1F2937"/><text x="468.0" y="624.0" font-size="8" fill="#fff" font-weight="bold" text-anchor="middle">PK</text>
+<text x="480.0" y="625.5" font-size="11" fill="#1f2430" font-weight="bold" text-anchor="start">num_risque</text>
+<text x="557.8" y="625.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="480.0" y="642.5" font-size="11" fill="#1f2430" text-anchor="start">libelle_risque</text>
+<text x="545.8" y="639.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="557.8" y="642.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<rect x="455.0" y="647" width="308" height="17" fill="#f6f7f9"/>
+<rect x="459.0" y="650" width="18" height="11" rx="2" fill="none" stroke="#1F2937"/><text x="468.0" y="658.0" font-size="8" fill="#1F2937" font-weight="bold" text-anchor="middle">FK</text>
+<text x="480.0" y="659.5" font-size="11" fill="#1f2430" text-anchor="start">source</text>
+<text x="514.8" y="656.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="557.8" y="659.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="683.8" y="659.5" font-size="10" fill="#244BB9" text-anchor="start">→ ref.source</text>
+<text x="480.0" y="676.5" font-size="11" fill="#1f2430" text-anchor="start">date_import</text>
+<text x="539.5" y="673.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="557.8" y="676.5" font-size="10" fill="#6b7280" text-anchor="start">timestamp with time zone</text>
+</g>
+<g id="ref.adresse">
+<rect x="454.0" y="717" width="389" height="272" rx="4" fill="#fff" stroke="#1F2937" stroke-width="1.2"/>
+<path d="M454.0,743 v-22 a4,4 0 0 1 4,-4 h381 a4,4 0 0 1 4,4 v22 z" fill="#1F2937"/>
+<text x="464.0" y="734.5" font-size="12.5" fill="#fff" font-weight="bold" text-anchor="start">adresse</text>
+<text x="833.0" y="734.0" font-size="10" fill="#fff" text-anchor="end" fill-opacity=".85">Point</text>
+<rect x="459.0" y="746" width="18" height="11" rx="2" fill="#1F2937"/><text x="468.0" y="754.0" font-size="8" fill="#fff" font-weight="bold" text-anchor="middle">PK</text>
+<text x="480.0" y="755.5" font-size="11" fill="#1f2430" font-weight="bold" text-anchor="start">id_ban</text>
+<text x="570.2" y="755.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<rect x="455.0" y="760" width="387" height="17" fill="#f6f7f9"/>
+<text x="480.0" y="772.5" font-size="11" fill="#1f2430" text-anchor="start">id_voie</text>
+<text x="570.2" y="772.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="480.0" y="789.5" font-size="11" fill="#1f2430" text-anchor="start">numero</text>
+<text x="570.2" y="789.5" font-size="10" fill="#6b7280" text-anchor="start">integer</text>
+<rect x="455.0" y="794" width="387" height="17" fill="#f6f7f9"/>
+<text x="480.0" y="806.5" font-size="11" fill="#1f2430" text-anchor="start">suffixe</text>
+<text x="570.2" y="806.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="480.0" y="823.5" font-size="11" fill="#1f2430" text-anchor="start">nom_voie</text>
+<text x="529.2" y="820.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="570.2" y="823.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<rect x="455.0" y="828" width="387" height="17" fill="#f6f7f9"/>
+<text x="480.0" y="840.5" font-size="11" fill="#1f2430" text-anchor="start">code_postal</text>
+<text x="570.2" y="840.5" font-size="10" fill="#6b7280" text-anchor="start">character(5)</text>
+<rect x="459.0" y="848" width="18" height="11" rx="2" fill="none" stroke="#1F2937"/><text x="468.0" y="856.0" font-size="8" fill="#1F2937" font-weight="bold" text-anchor="middle">FK</text>
+<text x="480.0" y="857.5" font-size="11" fill="#1f2430" text-anchor="start">code_insee</text>
+<text x="537.5" y="854.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="570.2" y="857.5" font-size="10" fill="#6b7280" text-anchor="start">character(5)</text>
+<text x="696.2" y="857.5" font-size="10" fill="#244BB9" text-anchor="start">→ ref.commune</text>
+<rect x="455.0" y="862" width="387" height="17" fill="#f6f7f9"/>
+<rect x="459.0" y="865" width="18" height="11" rx="2" fill="none" stroke="#1F2937"/><text x="468.0" y="873.0" font-size="8" fill="#1F2937" font-weight="bold" text-anchor="middle">FK</text>
+<text x="480.0" y="874.5" font-size="11" fill="#1f2430" text-anchor="start">type_position</text>
+<text x="570.2" y="874.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="696.2" y="874.5" font-size="10" fill="#244BB9" text-anchor="start">→ dom_type_position_adresse</text>
+<text x="480.0" y="891.5" font-size="11" fill="#1f2430" text-anchor="start">source_position</text>
+<text x="570.2" y="891.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<rect x="455.0" y="896" width="387" height="17" fill="#f6f7f9"/>
+<text x="480.0" y="908.5" font-size="11" fill="#1f2430" text-anchor="start">certifiee</text>
+<text x="520.2" y="905.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="570.2" y="908.5" font-size="10" fill="#6b7280" text-anchor="start">boolean</text>
+<text x="480.0" y="925.5" font-size="11" fill="#1f2430" text-anchor="start">geom</text>
+<text x="509.2" y="922.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="570.2" y="925.5" font-size="10" fill="#6b7280" text-anchor="start">geometry(Point,2154)</text>
+<rect x="455.0" y="930" width="387" height="17" fill="#f6f7f9"/>
+<rect x="459.0" y="933" width="18" height="11" rx="2" fill="none" stroke="#1F2937"/><text x="468.0" y="941.0" font-size="8" fill="#1F2937" font-weight="bold" text-anchor="middle">FK</text>
+<text x="480.0" y="942.5" font-size="11" fill="#1f2430" text-anchor="start">source</text>
+<text x="514.8" y="939.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="570.2" y="942.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="696.2" y="942.5" font-size="10" fill="#244BB9" text-anchor="start">→ ref.source</text>
+<text x="480.0" y="959.5" font-size="11" fill="#1f2430" text-anchor="start">date_import</text>
+<text x="539.5" y="956.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="570.2" y="959.5" font-size="10" fill="#6b7280" text-anchor="start">timestamp with time zone</text>
+<line x1="454.0" y1="970" x2="843" y2="970" stroke="#d1d5db"/>
+<text x="462.0" y="983.0" font-size="9.5" fill="#6b7280" font-style="italic" text-anchor="start">GiST (geom) · 1 CHECK</text>
+</g>
+<g id="ref.batiment">
+<rect x="921.0" y="140" width="371" height="272" rx="4" fill="#fff" stroke="#1F2937" stroke-width="1.2"/>
+<path d="M921.0,166 v-22 a4,4 0 0 1 4,-4 h363 a4,4 0 0 1 4,4 v22 z" fill="#1F2937"/>
+<text x="931.0" y="157.5" font-size="12.5" fill="#fff" font-weight="bold" text-anchor="start">batiment</text>
+<text x="1281.8" y="157.0" font-size="10" fill="#fff" text-anchor="end" fill-opacity=".85">MultiPolygon</text>
+<rect x="926.0" y="169" width="18" height="11" rx="2" fill="#1F2937"/><text x="935.0" y="177.0" font-size="8" fill="#fff" font-weight="bold" text-anchor="middle">PK</text>
+<text x="947.0" y="178.5" font-size="11" fill="#1f2430" font-weight="bold" text-anchor="start">cleabs</text>
+<text x="1029.2" y="178.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<rect x="922.0" y="183" width="369" height="17" fill="#f6f7f9"/>
+<rect x="926.0" y="186" width="18" height="11" rx="2" fill="none" stroke="#1F2937"/><text x="935.0" y="194.0" font-size="8" fill="#1F2937" font-weight="bold" text-anchor="middle">FK</text>
+<text x="947.0" y="195.5" font-size="11" fill="#1f2430" text-anchor="start">nature</text>
+<text x="979.8" y="192.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="1029.2" y="195.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="1172.8" y="195.5" font-size="10" fill="#244BB9" text-anchor="start">→ dom_nature_batiment</text>
+<rect x="926.0" y="203" width="18" height="11" rx="2" fill="none" stroke="#1F2937"/><text x="935.0" y="211.0" font-size="8" fill="#1F2937" font-weight="bold" text-anchor="middle">FK</text>
+<text x="947.0" y="212.5" font-size="11" fill="#1f2430" text-anchor="start">usage_1</text>
+<text x="1029.2" y="212.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="1172.8" y="212.5" font-size="10" fill="#244BB9" text-anchor="start">→ dom_usage_batiment</text>
+<rect x="922.0" y="217" width="369" height="17" fill="#f6f7f9"/>
+<rect x="926.0" y="220" width="18" height="11" rx="2" fill="none" stroke="#1F2937"/><text x="935.0" y="228.0" font-size="8" fill="#1F2937" font-weight="bold" text-anchor="middle">FK</text>
+<text x="947.0" y="229.5" font-size="11" fill="#1f2430" text-anchor="start">usage_2</text>
+<text x="1029.2" y="229.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="1172.8" y="229.5" font-size="10" fill="#244BB9" text-anchor="start">→ dom_usage_batiment</text>
+<text x="947.0" y="246.5" font-size="11" fill="#1f2430" text-anchor="start">nb_logements</text>
+<text x="1029.2" y="246.5" font-size="10" fill="#6b7280" text-anchor="start">integer</text>
+<rect x="922.0" y="251" width="369" height="17" fill="#f6f7f9"/>
+<text x="947.0" y="263.5" font-size="11" fill="#1f2430" text-anchor="start">nb_etages</text>
+<text x="1029.2" y="263.5" font-size="10" fill="#6b7280" text-anchor="start">integer</text>
+<text x="947.0" y="280.5" font-size="11" fill="#1f2430" text-anchor="start">hauteur_m</text>
+<text x="1029.2" y="280.5" font-size="10" fill="#6b7280" text-anchor="start">numeric(6,1)</text>
+<rect x="922.0" y="285" width="369" height="17" fill="#f6f7f9"/>
+<rect x="926.0" y="288" width="18" height="11" rx="2" fill="none" stroke="#1F2937"/><text x="935.0" y="296.0" font-size="8" fill="#1F2937" font-weight="bold" text-anchor="middle">FK</text>
+<text x="947.0" y="297.5" font-size="11" fill="#1f2430" text-anchor="start">etat_objet</text>
+<text x="996.5" y="294.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="1029.2" y="297.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="1172.8" y="297.5" font-size="10" fill="#244BB9" text-anchor="start">→ dom_etat_objet</text>
+<text x="947.0" y="314.5" font-size="11" fill="#1f2430" text-anchor="start">id_rnb</text>
+<text x="1029.2" y="314.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<rect x="922.0" y="319" width="369" height="17" fill="#f6f7f9"/>
+<text x="947.0" y="331.5" font-size="11" fill="#1f2430" text-anchor="start">surface_m2</text>
+<text x="1029.2" y="331.5" font-size="10" fill="#6b7280" text-anchor="start">numeric(12,1)</text>
+<text x="947.0" y="348.5" font-size="11" fill="#1f2430" text-anchor="start">geom</text>
+<text x="976.2" y="345.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="1029.2" y="348.5" font-size="10" fill="#6b7280" text-anchor="start">geometry(MultiPolygon,2154)</text>
+<rect x="922.0" y="353" width="369" height="17" fill="#f6f7f9"/>
+<rect x="926.0" y="356" width="18" height="11" rx="2" fill="none" stroke="#1F2937"/><text x="935.0" y="364.0" font-size="8" fill="#1F2937" font-weight="bold" text-anchor="middle">FK</text>
+<text x="947.0" y="365.5" font-size="11" fill="#1f2430" text-anchor="start">source</text>
+<text x="981.8" y="362.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="1029.2" y="365.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="1172.8" y="365.5" font-size="10" fill="#244BB9" text-anchor="start">→ ref.source</text>
+<text x="947.0" y="382.5" font-size="11" fill="#1f2430" text-anchor="start">date_import</text>
+<text x="1006.5" y="379.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="1029.2" y="382.5" font-size="10" fill="#6b7280" text-anchor="start">timestamp with time zone</text>
+<line x1="921.0" y1="393" x2="1292" y2="393" stroke="#d1d5db"/>
+<text x="929.0" y="406.0" font-size="9.5" fill="#6b7280" font-style="italic" text-anchor="start">GiST (geom) · géom. valide · 3 CHECK</text>
+</g>
+<g id="ref.nomenclature">
+<rect x="921.0" y="440" width="293" height="187" rx="4" fill="#fff" stroke="#1F2937" stroke-width="1.2"/>
+<path d="M921.0,466 v-22 a4,4 0 0 1 4,-4 h285 a4,4 0 0 1 4,4 v22 z" fill="#1F2937"/>
+<text x="931.0" y="457.5" font-size="12.5" fill="#fff" font-weight="bold" text-anchor="start">nomenclature</text>
+<rect x="926.0" y="469" width="18" height="11" rx="2" fill="#1F2937"/><text x="935.0" y="477.0" font-size="8" fill="#fff" font-weight="bold" text-anchor="middle">PK</text>
+<text x="947.0" y="478.5" font-size="11" fill="#1f2430" font-weight="bold" text-anchor="start">id</text>
+<text x="1063.0" y="478.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<rect x="922.0" y="483" width="291" height="17" fill="#f6f7f9"/>
+<text x="947.0" y="495.5" font-size="11" fill="#1f2430" text-anchor="start">titre</text>
+<text x="967.2" y="492.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="1063.0" y="495.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="947.0" y="512.5" font-size="11" fill="#1f2430" text-anchor="start">producteur</text>
+<text x="1001.0" y="509.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="1063.0" y="512.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<rect x="922.0" y="517" width="291" height="17" fill="#f6f7f9"/>
+<text x="947.0" y="529.5" font-size="11" fill="#1f2430" text-anchor="start">url</text>
+<text x="961.2" y="526.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="1063.0" y="529.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<rect x="926.0" y="537" width="18" height="11" rx="2" fill="none" stroke="#1F2937"/><text x="935.0" y="545.0" font-size="8" fill="#1F2937" font-weight="bold" text-anchor="middle">FK</text>
+<text x="947.0" y="546.5" font-size="11" fill="#1f2430" text-anchor="start">code_licence</text>
+<text x="1012.5" y="543.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="1063.0" y="546.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="1135.8" y="546.5" font-size="10" fill="#244BB9" text-anchor="start">→ dom_licence</text>
+<rect x="922.0" y="551" width="291" height="17" fill="#f6f7f9"/>
+<text x="947.0" y="563.5" font-size="11" fill="#1f2430" text-anchor="start">date_telechargement</text>
+<text x="1063.0" y="563.5" font-size="10" fill="#6b7280" text-anchor="start">date</text>
+<text x="947.0" y="580.5" font-size="11" fill="#1f2430" text-anchor="start">fichier_local</text>
+<text x="1063.0" y="580.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<rect x="922.0" y="585" width="291" height="17" fill="#f6f7f9"/>
+<text x="947.0" y="597.5" font-size="11" fill="#1f2430" text-anchor="start">sha256</text>
+<text x="1063.0" y="597.5" font-size="10" fill="#6b7280" text-anchor="start">character(64)</text>
+<text x="947.0" y="614.5" font-size="11" fill="#1f2430" text-anchor="start">usage</text>
+<text x="1063.0" y="614.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+</g>
+<g id="ref.source">
+<rect x="1369.75" y="140" width="265" height="289" rx="4" fill="#fff" stroke="#1F2937" stroke-width="1.2"/>
+<path d="M1369.75,166 v-22 a4,4 0 0 1 4,-4 h257 a4,4 0 0 1 4,4 v22 z" fill="#1F2937"/>
+<text x="1379.8" y="157.5" font-size="12.5" fill="#fff" font-weight="bold" text-anchor="start">source</text>
+<rect x="1374.75" y="169" width="18" height="11" rx="2" fill="#1F2937"/><text x="1383.8" y="177.0" font-size="8" fill="#fff" font-weight="bold" text-anchor="middle">PK</text>
+<text x="1395.8" y="178.5" font-size="11" fill="#1f2430" font-weight="bold" text-anchor="start">id</text>
+<text x="1511.8" y="178.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<rect x="1370.75" y="183" width="263" height="17" fill="#f6f7f9"/>
+<text x="1395.8" y="195.5" font-size="11" fill="#1f2430" text-anchor="start">theme</text>
+<text x="1428.0" y="192.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="1511.8" y="195.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="1395.8" y="212.5" font-size="11" fill="#1f2430" text-anchor="start">nom</text>
+<text x="1419.0" y="209.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="1511.8" y="212.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<rect x="1370.75" y="217" width="263" height="17" fill="#f6f7f9"/>
+<text x="1395.8" y="229.5" font-size="11" fill="#1f2430" text-anchor="start">producteur</text>
+<text x="1449.8" y="226.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="1511.8" y="229.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="1395.8" y="246.5" font-size="11" fill="#1f2430" text-anchor="start">url</text>
+<text x="1410.0" y="243.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="1511.8" y="246.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<rect x="1370.75" y="251" width="263" height="17" fill="#f6f7f9"/>
+<text x="1395.8" y="263.5" font-size="11" fill="#1f2430" text-anchor="start">licence</text>
+<text x="1431.8" y="260.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="1511.8" y="263.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<rect x="1374.75" y="271" width="18" height="11" rx="2" fill="none" stroke="#1F2937"/><text x="1383.8" y="279.0" font-size="8" fill="#1F2937" font-weight="bold" text-anchor="middle">FK</text>
+<text x="1395.8" y="280.5" font-size="11" fill="#1f2430" text-anchor="start">code_licence</text>
+<text x="1461.2" y="277.5" font-size="10" fill="#C84F44" font-weight="bold" text-anchor="start">*</text>
+<text x="1511.8" y="280.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="1556.0" y="280.5" font-size="10" fill="#244BB9" text-anchor="start">→ dom_licence</text>
+<rect x="1370.75" y="285" width="263" height="17" fill="#f6f7f9"/>
+<text x="1395.8" y="297.5" font-size="11" fill="#1f2430" text-anchor="start">date_telechargement</text>
+<text x="1511.8" y="297.5" font-size="10" fill="#6b7280" text-anchor="start">date</text>
+<text x="1395.8" y="314.5" font-size="11" fill="#1f2430" text-anchor="start">millesime</text>
+<text x="1511.8" y="314.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<rect x="1370.75" y="319" width="263" height="17" fill="#f6f7f9"/>
+<text x="1395.8" y="331.5" font-size="11" fill="#1f2430" text-anchor="start">format</text>
+<text x="1511.8" y="331.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="1395.8" y="348.5" font-size="11" fill="#1f2430" text-anchor="start">nb_objets</text>
+<text x="1511.8" y="348.5" font-size="10" fill="#6b7280" text-anchor="start">integer</text>
+<rect x="1370.75" y="353" width="263" height="17" fill="#f6f7f9"/>
+<text x="1395.8" y="365.5" font-size="11" fill="#1f2430" text-anchor="start">remarques_qualite</text>
+<text x="1511.8" y="365.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<text x="1395.8" y="382.5" font-size="11" fill="#1f2430" text-anchor="start">fichier_local</text>
+<text x="1511.8" y="382.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<rect x="1370.75" y="387" width="263" height="17" fill="#f6f7f9"/>
+<text x="1395.8" y="399.5" font-size="11" fill="#1f2430" text-anchor="start">statut</text>
+<text x="1511.8" y="399.5" font-size="10" fill="#6b7280" text-anchor="start">text</text>
+<line x1="1369.75" y1="410" x2="1634" y2="410" stroke="#d1d5db"/>
+<text x="1377.8" y="423.0" font-size="9.5" fill="#6b7280" font-style="italic" text-anchor="start">1 CHECK</text>
+</g>
+<path d="M376.0,310.5 H394.0 V174.5 H1369.75" fill="none" stroke="#1F2937" stroke-width="1.3" stroke-opacity=".85"/>
+<path d="M386.0,310.5 L376.0,305.5 M386.0,310.5 L376.0,315.5 M386.0,310.5 L376.0,310.5" stroke="#1F2937" stroke-width="1.4" fill="none"/>
+<path d="M1363.75,169.5 v10 M1359.75,169.5 v10" stroke="#1F2937" stroke-width="1.4" fill="none"/>
+<path d="M337.75,491.5 H394.0 V174.5 H1369.75" fill="none" stroke="#1F2937" stroke-width="1.3" stroke-opacity=".85"/>
+<path d="M347.75,491.5 L337.75,486.5 M347.75,491.5 L337.75,496.5 M347.75,491.5 L337.75,491.5" stroke="#1F2937" stroke-width="1.4" fill="none"/>
+<path d="M1363.75,169.5 v10 M1359.75,169.5 v10" stroke="#1F2937" stroke-width="1.4" fill="none"/>
+<path d="M341.25,689.5 H394.0 V174.5 H1369.75" fill="none" stroke="#1F2937" stroke-width="1.3" stroke-opacity=".85"/>
+<path d="M351.25,689.5 L341.25,684.5 M351.25,689.5 L341.25,694.5 M351.25,689.5 L341.25,689.5" stroke="#1F2937" stroke-width="1.4" fill="none"/>
+<path d="M1363.75,169.5 v10 M1359.75,169.5 v10" stroke="#1F2937" stroke-width="1.4" fill="none"/>
+<path d="M454.0,225.5 H408.0 V174.5 H376.0" fill="none" stroke="#1F2937" stroke-width="1.3" stroke-opacity=".85"/>
+<path d="M444.0,225.5 L454.0,220.5 M444.0,225.5 L454.0,230.5 M444.0,225.5 L454.0,225.5" stroke="#1F2937" stroke-width="1.4" fill="none"/>
+<path d="M382.0,169.5 v10 M386.0,169.5 v10" stroke="#1F2937" stroke-width="1.4" fill="none"/>
+<path d="M775.5,276.5 H861.0 V174.5 H1369.75" fill="none" stroke="#1F2937" stroke-width="1.3" stroke-opacity=".85"/>
+<path d="M785.5,276.5 L775.5,271.5 M785.5,276.5 L775.5,281.5 M785.5,276.5 L775.5,276.5" stroke="#1F2937" stroke-width="1.4" fill="none"/>
+<path d="M1363.75,169.5 v10 M1359.75,169.5 v10" stroke="#1F2937" stroke-width="1.4" fill="none"/>
+<path d="M454.0,406.5 H408.0 V174.5 H376.0" fill="none" stroke="#1F2937" stroke-width="1.3" stroke-opacity=".85"/>
+<path d="M444.0,406.5 L454.0,401.5 M444.0,406.5 L454.0,411.5 M444.0,406.5 L454.0,406.5" stroke="#1F2937" stroke-width="1.4" fill="none"/>
+<path d="M382.0,169.5 v10 M386.0,169.5 v10" stroke="#1F2937" stroke-width="1.4" fill="none"/>
+<path d="M779.5,491.5 H861.0 V174.5 H1369.75" fill="none" stroke="#1F2937" stroke-width="1.3" stroke-opacity=".85"/>
+<path d="M789.5,491.5 L779.5,486.5 M789.5,491.5 L779.5,496.5 M789.5,491.5 L779.5,491.5" stroke="#1F2937" stroke-width="1.4" fill="none"/>
+<path d="M1363.75,169.5 v10 M1359.75,169.5 v10" stroke="#1F2937" stroke-width="1.4" fill="none"/>
+<path d="M454.0,604.5 H408.0 V174.5 H376.0" fill="none" stroke="#1F2937" stroke-width="1.3" stroke-opacity=".85"/>
+<path d="M444.0,604.5 L454.0,599.5 M444.0,604.5 L454.0,609.5 M444.0,604.5 L454.0,604.5" stroke="#1F2937" stroke-width="1.4" fill="none"/>
+<path d="M382.0,169.5 v10 M386.0,169.5 v10" stroke="#1F2937" stroke-width="1.4" fill="none"/>
+<path d="M764.25,655.5 H861.0 V174.5 H1369.75" fill="none" stroke="#1F2937" stroke-width="1.3" stroke-opacity=".85"/>
+<path d="M774.25,655.5 L764.25,650.5 M774.25,655.5 L764.25,660.5 M774.25,655.5 L764.25,655.5" stroke="#1F2937" stroke-width="1.4" fill="none"/>
+<path d="M1363.75,169.5 v10 M1359.75,169.5 v10" stroke="#1F2937" stroke-width="1.4" fill="none"/>
+<path d="M454.0,853.5 H408.0 V174.5 H376.0" fill="none" stroke="#1F2937" stroke-width="1.3" stroke-opacity=".85"/>
+<path d="M444.0,853.5 L454.0,848.5 M444.0,853.5 L454.0,858.5 M444.0,853.5 L454.0,853.5" stroke="#1F2937" stroke-width="1.4" fill="none"/>
+<path d="M382.0,169.5 v10 M386.0,169.5 v10" stroke="#1F2937" stroke-width="1.4" fill="none"/>
+<path d="M843.0,938.5 H861.0 V174.5 H1369.75" fill="none" stroke="#1F2937" stroke-width="1.3" stroke-opacity=".85"/>
+<path d="M853.0,938.5 L843.0,933.5 M853.0,938.5 L843.0,943.5 M853.0,938.5 L843.0,938.5" stroke="#1F2937" stroke-width="1.4" fill="none"/>
+<path d="M1363.75,169.5 v10 M1359.75,169.5 v10" stroke="#1F2937" stroke-width="1.4" fill="none"/>
+<path d="M1291.75,361.5 H1309.75 V174.5 H1369.75" fill="none" stroke="#1F2937" stroke-width="1.3" stroke-opacity=".85"/>
+<path d="M1301.75,361.5 L1291.75,356.5 M1301.75,361.5 L1291.75,366.5 M1301.75,361.5 L1291.75,361.5" stroke="#1F2937" stroke-width="1.4" fill="none"/>
+<path d="M1363.75,169.5 v10 M1359.75,169.5 v10" stroke="#1F2937" stroke-width="1.4" fill="none"/>
+<rect x="1712.5" y="140" width="224" height="148" rx="4" fill="#f6f7f9" stroke="#d1d5db"/>
+<text x="1724.5" y="160.0" font-size="12" fill="#1F2937" font-weight="bold" text-anchor="start">Domaines de valeurs (6)</text>
+<text x="1724.5" y="176.0" font-size="9.5" fill="#6b7280" font-style="italic" text-anchor="start">code, libellé, description, ordre, couleur, actif</text>
+<text x="1724.5" y="196.0" font-size="10.5" fill="#1f2430" text-anchor="start">dom_etat_objet</text><text x="1924.5" y="196.0" font-size="10.5" fill="#6b7280" text-anchor="end">4</text>
+<text x="1724.5" y="213.0" font-size="10.5" fill="#1f2430" text-anchor="start">dom_licence</text><text x="1924.5" y="213.0" font-size="10.5" fill="#6b7280" text-anchor="end">3</text>
+<text x="1724.5" y="230.0" font-size="10.5" fill="#1f2430" text-anchor="start">dom_nature_batiment</text><text x="1924.5" y="230.0" font-size="10.5" fill="#6b7280" text-anchor="end">7</text>
+<text x="1724.5" y="247.0" font-size="10.5" fill="#1f2430" text-anchor="start">dom_type_iris</text><text x="1924.5" y="247.0" font-size="10.5" fill="#6b7280" text-anchor="end">4</text>
+<text x="1724.5" y="264.0" font-size="10.5" fill="#1f2430" text-anchor="start">dom_type_position_adresse</text><text x="1924.5" y="264.0" font-size="10.5" fill="#6b7280" text-anchor="end">8</text>
+<text x="1724.5" y="281.0" font-size="10.5" fill="#1f2430" text-anchor="start">dom_usage_batiment</text><text x="1924.5" y="281.0" font-size="10.5" fill="#6b7280" text-anchor="end">8</text>
+<text x="1712.5" y="312.0" font-size="12" fill="#1f2430" font-weight="bold" text-anchor="start">Légende</text>
+<rect x="1712.5" y="323" width="18" height="11" rx="2" fill="#1F2937"/><text x="1721.5" y="331.5" font-size="8" fill="#fff" font-weight="bold" text-anchor="middle">PK</text>
+<text x="1740.5" y="332.0" font-size="10.5" fill="#1f2430" text-anchor="start">clé primaire</text>
+<rect x="1712.5" y="343" width="18" height="11" rx="2" fill="none" stroke="#1F2937"/><text x="1721.5" y="351.5" font-size="8" fill="#1F2937" font-weight="bold" text-anchor="middle">FK</text>
+<text x="1740.5" y="352.0" font-size="10.5" fill="#1f2430" text-anchor="start">clé étrangère (→ table ou domaine visé)</text>
+<text x="1721.5" y="374.0" font-size="13" fill="#C84F44" font-weight="bold" text-anchor="middle">*</text>
+<text x="1740.5" y="372.0" font-size="10.5" fill="#1f2430" text-anchor="start">* saisie obligatoire (NOT NULL)</text>
+<path d="M1712.5,389 H1734.5" stroke="#1F2937" stroke-width="1.3"/><path d="M1722.5,389 L1712.5,384 M1722.5,389 L1712.5,394 M1722.5,389 L1712.5,389" stroke="#1F2937" stroke-width="1.4" fill="none"/><path d="M1728.5,384 v10 M1724.5,384 v10" stroke="#1F2937" stroke-width="1.4" fill="none"/>
+<text x="1740.5" y="392.0" font-size="10.5" fill="#1f2430" text-anchor="start">un (barre) – plusieurs (patte d&#x27;oie)</text>
+<path d="M1722.5,409 L1712.5,404 M1722.5,409 L1712.5,414 M1722.5,409 L1712.5,409" stroke="#1F2937" stroke-width="1.4" fill="none"/><circle cx="1727.5" cy="409" r="3.2" fill="#fff" stroke="#1F2937" stroke-width="1.3"/>
+<text x="1740.5" y="412.0" font-size="10.5" fill="#1f2430" text-anchor="start">rond : référence facultative</text>
+</svg>

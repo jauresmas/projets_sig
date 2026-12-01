@@ -1,0 +1,9 @@
+code;libelle;description;ordre;couleur
+Résidentiel;Résidentiel;Logement;1;
+Commercial et services;Commercial et services;Commerce, bureaux, services;2;
+Industriel;Industriel;Activité industrielle;3;
+Sportif;Sportif;Équipement sportif;4;
+Religieux;Religieux;Lieu de culte;5;
+Agricole;Agricole;Activité agricole;6;
+Annexe;Annexe;Garage, abri, dépendance;7;
+Indifférencié;Indifférencié;Usage non déterminé;8;

@@ -1,0 +1,12 @@
+code;libelle;description;ordre;couleur
+PISTE;Piste cyclable;Voie séparée de la chaussée, y compris double sens en piste (couleur de la carte SAMD 2022);1;#C84F44
+VOIE_VERTE;Voie verte;Voie réservée aux piétons et véhicules non motorisés;2;#5E9E3A
+BUS_VELO;Voie bus-vélo;Couloir bus ouvert aux cycles (couleur de la carte SAMD 2022);3;#E1B1AA
+BANDE;Bande cyclable;Voie peinte sur la chaussée, y compris double sens en bande (couleur de la carte SAMD 2022);4;#F3867C
+VELORUE;Vélorue;Rue où le vélo est prioritaire;5;#8E5DB5
+MIXTE;Aménagement mixte piéton-vélo;Aménagement partagé hors voie verte;6;#9CC97F
+DOUBLE_SENS;Double sens cyclable non matérialisé;Contresens cyclable sans marquage dédié;7;#E9A23B
+ZONE_RENCONTRE;Zone de rencontre;Voie sans aménagement en zone de rencontre (couleur de la carte SAMD 2022);8;#5CAECA
+AIRE_PIETONNE;Zone piétonne;Voie sans aménagement en aire piétonne (couleur de la carte SAMD 2022);9;#244BB9
+AUTRE;Autre aménagement;Goulotte, rampe, chaussée à voie centrale banalisée, autre;10;#A0A0A0
+AUCUN;Aucun aménagement;;11;#D9D9D9

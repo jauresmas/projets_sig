@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accidents corporels impliquant un piéton ou un cycliste à Montreuil (2021-2025) – Portfolio SIG Montreuil</title>
+<meta name="description" content="Jeu de données ouvert : Accidents corporels impliquant un piéton ou un cycliste à Montreuil (2021-2025). Projet personnel – démonstration.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../vendor/polices/polices.css">
+<link rel="stylesheet" href="../assets/portail.css">
+</head>
+<body>
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <div class="interieur">
+    <a class="marque" href="../" aria-label="Accueil du portfolio SIG Montreuil">
+      <span class="pictogramme" aria-hidden="true">SIG</span>
+      <span class="marque-texte"><strong>Portfolio SIG – Montreuil</strong><span>Projet personnel – démonstration</span></span>
+    </a>
+    <nav aria-label="Menu principal">
+      <ul class="menu">
+        <li><a href="../#cartes">Cartes</a></li>
+        <li><a href="../#tableaux-de-bord">Tableaux de bord</a></li>
+        <li><a href="../#recits">Récits</a></li>
+        <li><a href="../methode/">Méthode et procédures</a></li>
+        <li><a href="../#donnees" aria-current="page">Données</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="contenu">
+  <h1 class="titre-section">Accidents corporels impliquant un piéton ou un cycliste à Montreuil (2021-2025)</h1>
+  <p class="intro">Accidents corporels de la circulation routière localisés à Montreuil (93048) de 2021 à 2025 et impliquant au moins un piéton ou un cycliste : date, heure, gravité, nombre de piétons et de cyclistes impliqués et tués ou hospitalisés, éclairage, type d&#x27;intersection, quartier et zone d&#x27;accumulation. Extrait et enrichi des bases annuelles BAAC de l&#x27;ONISR. Projet personnel – démonstration : ce n&#x27;est pas une publication de la Ville de Montreuil.</p>
+  <div class="chiffres">
+    <div class="chiffre"><strong>296</strong><span>accidents corporels, 2021-2025</span></div>
+    <div class="chiffre"><strong>191</strong><span>avec au moins un piéton</span></div>
+    <div class="chiffre"><strong>111</strong><span>avec au moins un cycliste</span></div>
+    <div class="chiffre"><strong>19</strong><span>colonnes décrites (Table Schema)</span></div>
+  </div>
+  <div class="deux-colonnes">
+    <div class="bloc">
+      <h3>Licence et réutilisation</h3>
+      <p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/">Licence Ouverte / Open Licence version 2.0</a>. Toute réutilisation mentionne la source : ONISR (BAAC 2021-2025),
+        Ville de Montreuil (quartiers), traitement : portfolio SIG Montreuil (Projet personnel – démonstration).</p>
+      <p>Version du 2026-12-01. Système de coordonnées : WGS 84 (EPSG:4326). Mise à jour prévue : annuelle, à la publication des BAAC.</p>
+    </div>
+    <div class="bloc">
+      <h3>Sources</h3>
+      <ul><li><a href="https://data.montreuil.fr/explore/dataset/quartiers/">Secteurs et quartiers de Montreuil (Ville de Montreuil, Mise à jour sur le portail : 2019-04-29)</a></li><li><a href="https://www.data.gouv.fr/datasets/bases-de-donnees-annuelles-des-accidents-corporels-de-la-circulation-routiere-annees-de-2005-a-2025">Accidents corporels de la circulation (BAAC) 2021-2025 (Ministère de l&#x27;Intérieur (ONISR), Accidents 2021-2025)</a></li></ul>
+      <p>Le contrôle de cohérence (comptes, doublons, emprise, schéma) est rejoué par <code>scripts/04_analyses/10_verification.py</code>.</p>
+    </div>
+  </div>
+  <h2 class="titre-section" style="font-size:24px">Fichiers</h2>
+  <div class="tableau-defilant bloc" style="padding:0">
+    <table class="donnees"><caption class="visuellement-masque">Fichiers du jeu de données</caption>
+      <thead><tr><th scope="col">Fichier</th><th scope="col">Format</th><th scope="col" class="nombre">Taille</th><th scope="col">SHA-256</th></tr></thead>
+      <tbody>
+<tr><td><a href="accidents_pietons_cyclistes_montreuil_2021_2025.csv">accidents_pietons_cyclistes_montreuil_2021_2025.csv</a></td><td>CSV</td><td class="nombre">45 Ko</td><td><code>44352f4d438cd7b5…</code></td></tr>
+<tr><td><a href="accidents_pietons_cyclistes_montreuil_2021_2025.geojson">accidents_pietons_cyclistes_montreuil_2021_2025.geojson</a></td><td>GEOJSON</td><td class="nombre">162 Ko</td><td><code>448a0903691dd412…</code></td></tr>
+<tr><td><a href="schema.json">schema.json</a></td><td>Table Schema</td><td class="nombre">5 Ko</td><td><code>8fc87a53e75dce79…</code></td></tr>
+<tr><td><a href="datapackage.json">datapackage.json</a></td><td>Data Package</td><td class="nombre">2 Ko</td><td><code>68b52a7dcafb335a…</code></td></tr>
+<tr><td><a href="accidents_pietons_cyclistes_montreuil.xml">accidents_pietons_cyclistes_montreuil.xml</a></td><td>ISO 19115/19139</td><td class="nombre">19 Ko</td><td><code>a35bf90f214103bd…</code></td></tr>
+      </tbody></table>
+  </div>
+  <h2 class="titre-section" style="font-size:24px">Colonnes</h2>
+  <div class="tableau-defilant bloc" style="padding:0">
+    <table class="donnees"><caption class="visuellement-masque">Colonnes du fichier CSV</caption>
+      <thead><tr><th scope="col">Colonne</th><th scope="col">Libellé</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead>
+      <tbody>
+<tr><td><code>id_accident</code></td><td>Identifiant de l&#x27;accident</td><td>string</td><td>Identifiant BAAC de l&#x27;accident (Num_Acc)</td></tr>
+<tr><td><code>date_accident</code></td><td>Date</td><td>date</td><td>Date de l&#x27;accident (AAAA-MM-JJ)</td></tr>
+<tr><td><code>annee</code></td><td>Année</td><td>integer</td><td>Année</td></tr>
+<tr><td><code>heure</code></td><td>Heure</td><td>string</td><td>Heure de l&#x27;accident (HH:MM)</td></tr>
+<tr><td><code>usagers_vulnerables</code></td><td>Usagers vulnérables impliqués</td><td>string</td><td>Piéton, Cycliste, ou Piéton et cycliste</td></tr>
+<tr><td><code>code_gravite</code></td><td>Code de gravité</td><td>string</td><td>Gravité de l&#x27;accident : MORTEL, GRAVE (au moins un hospitalisé), LEGER</td></tr>
+<tr><td><code>gravite</code></td><td>Gravité</td><td>string</td><td>Libellé de la gravité</td></tr>
+<tr><td><code>nb_pietons</code></td><td>Piétons impliqués</td><td>integer</td><td>Nombre de piétons impliqués</td></tr>
+<tr><td><code>nb_pietons_tues_hospitalises</code></td><td>Piétons tués ou hospitalisés</td><td>integer</td><td>Piétons tués ou blessés hospitalisés</td></tr>
+<tr><td><code>nb_cyclistes</code></td><td>Cyclistes impliqués</td><td>integer</td><td>Cyclistes impliqués (bicyclette ou vélo à assistance électrique)</td></tr>
+<tr><td><code>nb_cyclistes_tues_hospitalises</code></td><td>Cyclistes tués ou hospitalisés</td><td>integer</td><td>Cyclistes tués ou blessés hospitalisés</td></tr>
+<tr><td><code>code_luminosite</code></td><td>Code d&#x27;éclairage</td><td>string</td><td>Code BAAC des conditions d&#x27;éclairage (lum, 1 à 5)</td></tr>
+<tr><td><code>luminosite</code></td><td>Éclairage</td><td>string</td><td>Libellé des conditions d&#x27;éclairage</td></tr>
+<tr><td><code>code_intersection</code></td><td>Code d&#x27;intersection</td><td>string</td><td>Code BAAC du type d&#x27;intersection (int, 1 à 9)</td></tr>
+<tr><td><code>intersection</code></td><td>Intersection</td><td>string</td><td>Libellé du type d&#x27;intersection</td></tr>
+<tr><td><code>quartier</code></td><td>Quartier</td><td>string</td><td>Quartier de Montreuil contenant le point</td></tr>
+<tr><td><code>zone_accumulation</code></td><td>Zone d&#x27;accumulation</td><td>integer</td><td>Numéro de zone d&#x27;accumulation (au moins 3 accidents du jeu à moins de 50 m les uns des autres), vide si isolé. Ce n&#x27;est pas une ZAAC réglementaire</td></tr>
+<tr><td><code>longitude</code></td><td>Longitude</td><td>number</td><td>Longitude WGS84, degrés décimaux</td></tr>
+<tr><td><code>latitude</code></td><td>Latitude</td><td>number</td><td>Latitude WGS84, degrés décimaux</td></tr>
+      </tbody></table>
+  </div>
+</main>
+<footer class="pied">
+  <div class="interieur">
+    <span><strong>Projet personnel – démonstration</strong> : ni la Ville de Montreuil ni Est Ensemble n'ont produit ces pages.</span>
+    <span>Code : licence MIT.</span>
+    <span>Données : Licence Ouverte 2.0 et ODbL (© les contributeurs d'OpenStreetMap).</span>
+  </div>
+</footer>
+</body>
+</html>

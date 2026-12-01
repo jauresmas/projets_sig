@@ -1,0 +1,8 @@
+code;libelle;description;ordre;couleur
+Indifférenciée;Indifférenciée;Bâtiment sans fonction particulière identifiée;1;
+Industriel, agricole ou commercial;Industriel, agricole ou commercial;Bâtiment d'activité;2;
+Eglise;Église;Édifice religieux;3;
+Chapelle;Chapelle;Petit édifice religieux;4;
+Serre;Serre;Abri vitré pour cultures;5;
+Tribune;Tribune;Gradins d'un équipement sportif;6;
+Tour, donjon;Tour, donjon;Tour ou donjon;7;

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide utilisateur – carte interactive et tableau de bord</title>
+<meta name="description" content="Guide de 2 pages pour utiliser la carte interactive du vélo et le tableau de bord des quartiers de Montreuil, sans connaissance en SIG. Projet personnel – démonstration.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../vendor/polices/polices.css">
+<style>
+  :root { --entete: #1F2937; --accent: #B3123C; --encre: #1F2937; --encre-2: #4B5563; --trait: #D1D5DB; --fond: #E5E7EB;
+          --fictif: #FFD23F; color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fond); color: var(--encre); font: 9.1pt/1.36 "Nunito Sans", Arial, sans-serif; }
+  .barre { max-width: 210mm; margin: 0 auto; padding: 14px 4px 0; display: flex; gap: 16px; flex-wrap: wrap; font-size: 15px; }
+  .barre a { color: var(--accent); font-weight: 700; }
+  .feuille { width: 210mm; height: 297mm; margin: 14px auto; padding: 9mm 12mm 7mm; background: #FFF;
+             box-shadow: 0 2px 10px rgba(0,0,0,.18); display: flex; flex-direction: column; overflow: hidden; }
+  header.titre { background: var(--entete); color: #FFF; margin: -9mm -12mm 3mm; padding: 4.5mm 12mm 3.8mm; border-bottom: 3px solid var(--accent); }
+  header.titre p { margin: 0; font-size: 9pt; color: #D1D5DB; }
+  header.titre h1 { margin: 0.6mm 0 0; font-size: 17pt; line-height: 1.15; font-weight: 800; }
+  header.titre .page { float: right; font-size: 9pt; color: #D1D5DB; }
+  .intro { margin: 0 0 2.5mm; font-size: 9.6pt; }
+  figure { margin: 0 0 2mm; }
+  figure img { display: block; width: 100%; height: auto; border: 1px solid var(--trait); }
+  .feuille figure img { max-height: 98mm; width: auto; max-width: 100%; margin: 0 auto; }
+  figcaption { font-size: 8pt; color: var(--encre-2); margin-top: 1mm; }
+  h2 { font-size: 10.8pt; margin: 2mm 0 1.2mm; padding-left: 7px; border-left: 4px solid var(--accent); line-height: 1.2; }
+  ol.reperes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1.1mm 6mm; }
+  ol.reperes li { display: grid; grid-template-columns: 6.2mm 1fr; align-items: start; }
+  .num { display: inline-block; width: 5.2mm; height: 5.2mm; border-radius: 50%; background: var(--accent); color: #FFF;
+         font-weight: 800; font-size: 8.6pt; line-height: 5.2mm; text-align: center; }
+  .num.sans { background: #FFF; color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent); }
+  .recettes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; margin: 0; }
+  .recette { border: 1px solid var(--trait); border-radius: 4px; padding: 1.8mm 2.6mm; }
+  .recette h3 { margin: 0 0 0.8mm; font-size: 9.4pt; line-height: 1.25; }
+  .recette ol { margin: 0; padding-left: 4.2mm; }
+  .savoir { margin-top: 2.5mm; background: #F3F4F6; border-radius: 4px; padding: 2.2mm 3mm; }
+  .savoir ul { margin: 0; padding-left: 4.2mm; }
+  .fictif { background: var(--fictif); color: #1A1A1A; font-weight: 800; padding: 0 3px; border-radius: 2px; white-space: nowrap; }
+  footer { margin-top: auto; padding-top: 1.6mm; border-top: 1px solid var(--trait); font-size: 7.6pt; color: var(--encre-2); }
+  footer strong { color: var(--encre); }
+  strong.bouton { white-space: nowrap; }
+  @page { size: A4; margin: 0; }
+  @media print {
+    body { background: #FFF; }
+    .barre { display: none; }
+    .feuille { margin: 0; box-shadow: none; break-after: page; }
+    .feuille:last-of-type { break-after: auto; }
+  }
+  @media screen and (max-width: 840px) {
+    body { font-size: 15px; }
+    .feuille { width: auto; height: auto; margin: 12px; padding: 16px; overflow: visible; }
+    header.titre { margin: -16px -16px 14px; padding: 16px; }
+    header.titre h1 { font-size: 22px; }
+    ol.reperes, .recettes { grid-template-columns: 1fr; gap: 8px; }
+    .num { width: 22px; height: 22px; line-height: 22px; font-size: 13px; }
+    ol.reperes li { grid-template-columns: 30px 1fr; }
+    footer { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<nav class="barre" aria-label="Liens du guide">
+  <a href="../">← Portfolio SIG – Montreuil</a>
+  <a href="guide_utilisateur.pdf">Télécharger le guide en PDF (2 pages A4)</a>
+</nav>
+
+<!-- ======================================================================= page 1 : carte interactive -->
+<article class="feuille" aria-labelledby="titre-carte">
+  <header class="titre">
+    <span class="page">Page 1 / 2</span>
+    <p>Guide utilisateur · Projet personnel – démonstration</p>
+    <h1 id="titre-carte">La carte interactive « Le vélo à Montreuil »</h1>
+  </header>
+  <p class="intro">Aménagements cyclables, chaînons manquants, desserte des gares et des écoles, accidents avec un piéton ou un
+    cycliste (2021-2025), sur le plan de l'IGN. Rien à installer : la carte s'ouvre dans le navigateur, sur ordinateur, tablette
+    ou téléphone (portail › Cartes › <a href="../cartes/velo/">Le vélo à Montreuil</a>).</p>
+  <figure>
+    <img src="../img/guide/carte_velo.png" width="1280" height="800"
+         alt="Carte du vélo à Montreuil avec huit repères numérotés : recherche d'adresse, boutons Légende, Couches, Mesure et Export, fiche d'un accident, boutons de zoom, carte de situation.">
+    <figcaption>La carte à l'ouverture, après un clic sur un accident (repère 6).</figcaption>
+  </figure>
+
+  <h2>Les commandes</h2>
+  <ol class="reperes">
+    <li><span class="num">1</span><span><strong>Rechercher une adresse</strong> : tapez le début de l'adresse, choisissez-la dans la liste. La carte se centre dessus et pose une épingle.</span></li>
+    <li><span class="num">2</span><span><strong>Légende</strong> : la signification de chaque couleur et de chaque symbole.</span></li>
+    <li><span class="num">3</span><span><strong>Couches</strong> : afficher ou masquer un thème ; changer de fond (plan IGN, photographies aériennes).</span></li>
+    <li><span class="num">4</span><span><strong>Mesure</strong> : choisissez <em>Distance</em> ou <em>Surface</em>, cliquez les points sur la carte, double-cliquez pour finir.</span></li>
+    <li><span class="num">5</span><span><strong>Export</strong> : téléchargez une image PNG de la vue, avec titre, légende, nord, échelle et sources.</span></li>
+    <li><span class="num">6</span><span><strong>Cliquer sur un objet</strong> (accident, aménagement, gare…) ouvre sa fiche : date, gravité, quartier, source.</span></li>
+    <li><span class="num">7</span><span><strong>Zoom</strong> (+ et −, ou molette), <strong>nord en haut</strong>, et la maison pour revenir à la vue de Montreuil.</span></li>
+    <li><span class="num">8</span><span><strong>Carte de situation</strong> : où se trouve la vue dans le territoire. La flèche la replie.</span></li>
+  </ol>
+
+  <h2>Comment faire ?</h2>
+  <div class="recettes">
+    <section class="recette">
+      <h3>Y a-t-il une piste cyclable devant cette école ?</h3>
+      <ol><li>Cherchez l'adresse de l'école&nbsp;<span class="num">1</span></li><li>Lisez la couleur de la voie dans la légende&nbsp;<span class="num">2</span></li><li>Cliquez sur la voie pour le détail&nbsp;<span class="num">6</span></li></ol>
+    </section>
+    <section class="recette">
+      <h3>Une image pour une note ou une réunion</h3>
+      <ol><li>Cadrez la carte.</li><li>Ouvrez <strong>Export</strong>&nbsp;<span class="num">5</span>, ajustez le titre.</li><li><strong class="bouton">Télécharger l'image (PNG)</strong> : les sources sont déjà sur l'image.</li></ol>
+    </section>
+    <section class="recette">
+      <h3>Quelle longueur fait ce chaînon manquant ?</h3>
+      <ol><li><strong>Mesure</strong>&nbsp;<span class="num">4</span> puis <em>Distance</em>.</li><li>Cliquez le long du tracé, double-cliquez au bout.</li><li>Lisez la longueur ; <em>Effacer</em> pour recommencer.</li></ol>
+    </section>
+  </div>
+
+  <div class="savoir">
+    <ul>
+      <li><strong>À propos</strong> (en haut à droite) rouvre la fenêtre d'accueil : sources, licences et dates des données.</li>
+      <li>Les données ont une date (en bas de la légende et de l'image exportée) : la carte n'est pas un relevé en temps réel.</li>
+    </ul>
+  </div>
+  <footer>
+    <strong>Projet personnel – démonstration</strong> : ni la Ville de Montreuil ni Est Ensemble ne sont à l'origine de ces outils.
+    Sources : Geovelo et contributeurs OpenStreetMap (ODbL), ONISR (BAAC), IGN (Plan IGN, BD TOPO), Île-de-France Mobilités,
+    Ville de Montreuil (Licence Ouverte 2.0). Guide version 1.0 du 01/12/2026. Contact : contact@example.org (adresse de démonstration).
+  </footer>
+</article>
+
+<!-- ======================================================================= page 2 : tableau de bord -->
+<article class="feuille" aria-labelledby="titre-tdb">
+  <header class="titre">
+    <span class="page">Page 2 / 2</span>
+    <p>Guide utilisateur · Projet personnel – démonstration</p>
+    <h1 id="titre-tdb">Le tableau de bord des quartiers</h1>
+  </header>
+  <p class="intro">Il compare les 14 quartiers de Montreuil : espaces verts, chaleur la nuit, sport des 6-17 ans, accidents et
+    aménagements cyclables (portail › Tableaux de bord › <a href="../tableau-de-bord/">Tableau de bord des quartiers</a>).</p>
+  <figure>
+    <img src="../img/guide/tableau_de_bord.png" width="1280" height="735"
+         alt="Tableau de bord affichant le quartier Bobillot, avec six repères numérotés : choix du territoire, chiffres clés, choix de l'indicateur, carte des quartiers, graphique, bouton Tableau.">
+    <figcaption>Le tableau de bord, quartier Bobillot choisi.</figcaption>
+  </figure>
+
+  <h2>Les commandes</h2>
+  <ol class="reperes">
+    <li><span class="num">1</span><span><strong>Choisir le territoire</strong> : la commune ou un quartier, dans la liste. <strong>Revenir à la commune</strong> annule le choix.</span></li>
+    <li><span class="num">2</span><span><strong>Chiffres clés</strong> du territoire choisi ; chaque tuile le compare à l'ensemble de Montreuil.</span></li>
+    <li><span class="num">3</span><span><strong>Indicateur de la carte</strong> : espaces verts, chaleur nocturne, sport des 6-17 ans ou accidents.</span></li>
+    <li><span class="num">4</span><span><strong>Carte</strong> : plus la couleur est foncée, plus la valeur de l'indicateur est élevée. Un clic sur un quartier l'affiche.</span></li>
+    <li><span class="num">5</span><span><strong>Graphiques</strong> : la barre bleue est le quartier, le trait vertical clair est Montreuil. Survolez une barre pour lire sa valeur.</span></li>
+    <li><span class="num">6</span><span><strong>Tableau</strong> : affiche les chiffres du graphique sous forme de tableau.</span></li>
+    <li><span class="num sans">7</span><span>En bas de page, <strong>Indicateurs par quartier</strong> : un clic sur un en-tête trie le tableau, un clic sur un nom affiche le quartier.</span></li>
+    <li><span class="num sans">8</span><span><strong class="bouton">Télécharger (CSV)</strong> : le tableau pour Excel ou LibreOffice (séparateur point-virgule).</span></li>
+  </ol>
+
+  <h2>Comment faire ?</h2>
+  <div class="recettes">
+    <section class="recette">
+      <h3>Situer mon quartier par rapport à la commune</h3>
+      <ol><li>Choisissez le quartier&nbsp;<span class="num">1</span></li><li>Lisez l'écart sous chaque chiffre clé&nbsp;<span class="num">2</span> : « x points de plus (ou de moins) que Montreuil ».</li></ol>
+    </section>
+    <section class="recette">
+      <h3>Trouver le quartier le moins bien desservi</h3>
+      <ol><li>Cliquez sur l'en-tête de la colonne voulue&nbsp;<span class="num sans">7</span></li><li>Le premier ou le dernier nom donne la réponse.</li></ol>
+    </section>
+    <section class="recette">
+      <h3>Reprendre les chiffres dans une note</h3>
+      <ol><li><strong class="bouton">Télécharger (CSV)</strong>&nbsp;<span class="num sans">8</span></li><li>Ouvrez le fichier dans le tableur ; citez la source indiquée en bas de page.</li></ol>
+    </section>
+  </div>
+
+  <div class="savoir">
+    <ul>
+      <li>Le panneau des priorités de voirie porte la mention <span class="fictif">DONNÉES FICTIVES – démonstration</span> : l'état des
+        chaussées est simulé. Ces chiffres ne servent à aucune décision et ne figurent pas dans le fichier CSV.</li>
+      <li>La carte classe les quartiers en 4 groupes de 3 ou 4 : elle montre un rang, pas une valeur. Les valeurs sont dans le tableau.</li>
+      <li>La somme des quartiers peut différer du total communal : l'explication est sous le tableau. Les dates des données sont en bas de page.</li>
+    </ul>
+  </div>
+  <footer>
+    <strong>Projet personnel – démonstration</strong>. Sources : INSEE (recensement 2023), IGN, L'Institut Paris Region, ministère
+    chargé des Sports (Data ES), ONISR (BAAC 2021-2025), Geovelo et contributeurs OpenStreetMap, Ville de Montreuil.
+    Licences : Licence Ouverte 2.0 et ODbL. Guide version 1.0 du 01/12/2026. Contact : contact@example.org (adresse de démonstration).
+  </footer>
+</article>
+</body>
+</html>
