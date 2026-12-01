@@ -29,7 +29,7 @@ tableau de bord, feuilles `docs/assets/`) lisent les données produites par ces 
 dans le texte du récit et de la page Méthode y sont écrits ; ils sont contrôlés par `06_verifier_recit.py` et par
 `docs/analyses/contre_validation_desserte.json`.
 
-Prérequis : base `sig_montreuil` à jour (Phases 2 à 4), QGIS 3.34 LTR, Inkscape 1.4 (`inkscape` dans le PATH ou
+Prérequis : base `sig_M` à jour (Phases 2 à 4), QGIS 3.34 LTR, Inkscape 1.4 (`inkscape` dans le PATH ou
 installé dans `C:\Program Files\Inkscape`). La connexion PostgreSQL passe par `.env` (hôte, port, base, utilisateur)
 et le fichier pgpass de l'utilisateur : **aucun mot de passe n'est écrit dans les scripts ni dans le projet QGIS**.
 Le script QGIS tourne dans un profil temporaire : il n'ajoute ni connexion ni réglage au profil QGIS de l'utilisateur.

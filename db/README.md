@@ -1,4 +1,4 @@
-# Base PostGIS `sig_montreuil` (Phases 3 et 4)
+# Base PostGIS `sig_M` (Phases 3 et 4)
 
 Base de démonstration PostgreSQL 15 / PostGIS 3.5 / pgRouting 3.6, stockée en **Lambert-93 (EPSG:2154)**.
 Elle couvre Montreuil (93048) dans un tampon de 500 m, avec Est Ensemble comme contexte élargi.
@@ -13,7 +13,7 @@ Elle couvre Montreuil (93048) dans un tampon de 500 m, avec Est Ensemble comme c
 
 Cette commande recrée la base en 4 minutes environ, sans aucune manipulation manuelle. Elle enchaîne la structure, les domaines, le transit, la transformation, les contrôles qualité, les analyses (cas d'usage, `scripts/04_analyses`) et la documentation.
 
-`--reinitialiser` supprime puis recrée les 9 schémas du projet, et n'agit que dans `sig_montreuil`.
+`--reinitialiser` supprime puis recrée les 9 schémas du projet, et n'agit que dans `sig_M`.
 
 Aucun mot de passe n'est stocké dans le dépôt : libpq lit le fichier `pgpass` de l'utilisateur (voir `.env.exemple`).
 
@@ -99,8 +99,8 @@ Le contenu des 72 domaines (725 valeurs) est publié dans `docs/donnees/domaines
 ## Rôles et droits
 
 Deux rôles de groupe sans connexion, donc sans mot de passe :
-- `sig_montreuil_lecture` : `SELECT` sur les schémas thématiques, `qualite` et `opendata` ;
-- `sig_montreuil_edition` : écriture sur les données métier, hors `transit` et `qualite`, que seul l'ETL alimente.
+- `sig_m_lecture` : `SELECT` sur les schémas thématiques, `qualite` et `opendata` ;
+- `sig_m_edition` : écriture sur les données métier, hors `transit` et `qualite`, que seul l'ETL alimente.
 
 Les comptes nominatifs éventuels héritent de l'un de ces groupes.
 
@@ -112,7 +112,7 @@ Le contenu est lu dans le catalogue de la base (commentaires, contraintes, index
 |---|---|
 | `docs/donnees/dictionnaire.html`, `dictionnaire_colonnes.csv`, `domaines.csv` | `scripts/02_etl/dictionnaire.py` |
 | `docs/metadonnees/*.xml` (34 fiches ISO 19115 / 19139, profil INSPIRE) et `index.html` | `scripts/02_etl/metadonnees.py` |
-| `docs/img/mcd_sig_montreuil.svg` / `.png`, `docs/img/mpd_<schema>.svg` / `.png` | `scripts/02_etl/schemas_modele.py` |
+| `docs/img/mcd_sig_M.svg` / `.png`, `docs/img/mpd_<schema>.svg` / `.png` | `scripts/02_etl/schemas_modele.py` |
 | `docs/qualite/rapport_qualite.html`, `anomalies.csv` | `scripts/03_qualite/controle_qualite.py` |
 | `docs/opendata/*` (GeoJSON, CSV, Table Schema, Data Package, fiche ISO, README) | `scripts/04_analyses/08_export_opendata.py` |
 | `docs/analyses/chiffres_cles.json`, `verification.json` | `scripts/04_analyses/09_chiffres_cles.py`, `10_verification.py` |

@@ -31,13 +31,13 @@ RACINE = Path(__file__).resolve().parents[2]
 SORTIE = RACINE / "qgis" / "modeles" / "zone_desserte_a_pied.model3"
 IMAGES = RACINE / "docs" / "img"
 
-app = QgsApplication([], True, tempfile.mkdtemp(prefix="qgis_profil_sig_montreuil_"))
+app = QgsApplication([], True, tempfile.mkdtemp(prefix="qgis_profil_sig_M_"))
 app.initQgis()
 from qgis.analysis import QgsNativeAlgorithms  # noqa: E402
 
 QgsApplication.processingRegistry().addProvider(QgsNativeAlgorithms())
 
-m = QgsProcessingModelAlgorithm("Zone de desserte à pied", "sig_montreuil", "sig_montreuil")
+m = QgsProcessingModelAlgorithm("Zone de desserte à pied", "sig_M", "sig_M")
 m.setHelpContent({
     "ALG_DESC": ("Calcule la zone desservie à pied depuis des points de destination, en suivant le réseau piéton "
                  "(et non à vol d'oiseau), puis sélectionne les bâtiments desservis. Données en Lambert-93 (EPSG:2154). "

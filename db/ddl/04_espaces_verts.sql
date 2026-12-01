@@ -1,5 +1,5 @@
 -- =====================================================================================
--- sig_montreuil — 04 Schéma espaces_verts : espaces verts, arbres, aires de jeux, îlots de chaleur
+-- sig_M — 04 Schéma espaces_verts : espaces verts, arbres, aires de jeux, îlots de chaleur
 -- =====================================================================================
 
 -- ------------------------------------------------------------------ domaines

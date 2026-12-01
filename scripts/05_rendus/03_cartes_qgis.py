@@ -4,7 +4,7 @@ Exécution (Python de QGIS 3.34 LTR, profil QGIS temporaire : le profil de l'uti
   & "C:\\Program Files\\QGIS 3.34.12\\bin\\python-qgis-ltr.bat" scripts\\05_rendus\\03_cartes_qgis.py
 
 Produit :
-- cartes/montreuil_cartes.qgz : projet QGIS (couches PostGIS de sig_montreuil, styles, 5 mises en page) ;
+- cartes/montreuil_cartes.qgz : projet QGIS (couches PostGIS de sig_M, styles, 5 mises en page) ;
 - cartes/modeles/A4_paysage_ville.qpt et A4_paysage_est_ensemble.qpt : modèles de mise en page réutilisables ;
 - cartes/styles/*.qml : un style par couche ;
 - cartes/exports/svg/<carte>.svg et <carte>.json : export SVG par groupes de couches et positions des annotations,
@@ -69,11 +69,11 @@ def _parametres_pg() -> dict:
                     raise RuntimeError("Le fichier .env ne doit pas contenir de mot de passe : utiliser pgpass.")
                 os.environ.setdefault(cle, val)
     return {"host": os.environ.get("PGHOST", "localhost"), "port": os.environ.get("PGPORT", "5432"),
-            "user": os.environ.get("PGUSER", "postgres"), "dbname": os.environ.get("PGDATABASE", "sig_montreuil")}
+            "user": os.environ.get("PGUSER", "postgres"), "dbname": os.environ.get("PGDATABASE", "sig_M")}
 
 
 PG = _parametres_pg()
-profil = tempfile.mkdtemp(prefix="qgis_profil_sig_montreuil_")
+profil = tempfile.mkdtemp(prefix="qgis_profil_sig_M_")
 app = QgsApplication([], True, profil)
 app.initQgis()
 # projet sans nom de compte Windows (saveUser) : réglage du profil temporaire, pas du profil de l'utilisateur
@@ -601,7 +601,7 @@ def depuis_modele(cle: str, nom: str) -> QgsPrintLayout:
 meta = QgsProjectMetadata()
 meta.setTitle("Cartes imprimées – SIG Montreuil (Projet personnel – démonstration)")
 meta.setAbstract("Projet QGIS des cartes imprimées et de l'atlas des quartiers, construit par scripts/05_rendus/03_cartes_qgis.py. "
-                 "Couches lues dans la base PostGIS sig_montreuil (connexion par pgpass, sans mot de passe enregistré). "
+                 "Couches lues dans la base PostGIS sig_M (connexion par pgpass, sans mot de passe enregistré). "
                  f"La couche « Voirie » contient des {FICTIF}.")
 meta.setAuthor(MENTION)
 meta.setHistory(["Licences : code MIT ; données sous Licence Ouverte 2.0 et ODbL selon les couches "

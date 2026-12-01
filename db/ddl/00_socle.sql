@@ -1,5 +1,5 @@
 -- =====================================================================================
--- sig_montreuil — 00 Socle : extensions, schémas, rôles et outils communs
+-- sig_M — 00 Socle : extensions, schémas, rôles et outils communs
 -- Projet personnel – démonstration. Exécuté par scripts/02_etl/etl.py (étape « base »).
 -- Base PostgreSQL 15 / PostGIS 3.5 / pgRouting 3.6. Aucun mot de passe dans ce fichier :
 -- la connexion passe par le fichier pgpass de l'utilisateur (libpq).
@@ -10,9 +10,13 @@ CREATE EXTENSION IF NOT EXISTS pgrouting;
 CREATE EXTENSION IF NOT EXISTS unaccent;
 CREATE EXTENSION IF NOT EXISTS pg_trgm;
 
-COMMENT ON DATABASE sig_montreuil IS
-  'Base SIG de démonstration – Ville de Montreuil (93048) et emprise de 500 m, contexte Est Ensemble. '
-  'Projet personnel – démonstration. Stockage en Lambert-93 (EPSG:2154).';
+-- Le nom de la base n'est écrit nulle part : les commandes visent la base où le script s'exécute (current_database()).
+DO $$
+BEGIN
+  EXECUTE format('COMMENT ON DATABASE %I IS %L', current_database(),
+    'Base SIG de démonstration – Ville de Montreuil (93048) et emprise de 500 m, contexte Est Ensemble. '
+    'Projet personnel – démonstration. Stockage en Lambert-93 (EPSG:2154).');
+END $$;
 
 -- ------------------------------------------------------------------ schémas thématiques
 CREATE SCHEMA IF NOT EXISTS transit;
@@ -42,18 +46,21 @@ COMMENT ON SCHEMA opendata IS 'Jeux publiés en open data : vues de diffusion (E
 -- Rôles de groupe NOLOGIN, donc sans mot de passe. Les comptes nominatifs éventuels en héritent.
 DO $$
 BEGIN
-  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'sig_montreuil_lecture') THEN
-    CREATE ROLE sig_montreuil_lecture NOLOGIN;
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'sig_m_lecture') THEN
+    CREATE ROLE sig_m_lecture NOLOGIN;
   END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'sig_montreuil_edition') THEN
-    CREATE ROLE sig_montreuil_edition NOLOGIN IN ROLE sig_montreuil_lecture;
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'sig_m_edition') THEN
+    CREATE ROLE sig_m_edition NOLOGIN IN ROLE sig_m_lecture;
   END IF;
 END $$;
-COMMENT ON ROLE sig_montreuil_lecture IS 'sig_montreuil : lecture des schémas thématiques et opendata (cartes, tableaux de bord).';
-COMMENT ON ROLE sig_montreuil_edition IS 'sig_montreuil : mise à jour des données métier (hors transit et qualité, réservés à l''ETL).';
+COMMENT ON ROLE sig_m_lecture IS 'sig_M : lecture des schémas thématiques et opendata (cartes, tableaux de bord).';
+COMMENT ON ROLE sig_m_edition IS 'sig_M : mise à jour des données métier (hors transit et qualité, réservés à l''ETL).';
 
-REVOKE ALL ON DATABASE sig_montreuil FROM PUBLIC;
-GRANT CONNECT, TEMPORARY ON DATABASE sig_montreuil TO sig_montreuil_lecture;
+DO $$
+BEGIN
+  EXECUTE format('REVOKE ALL ON DATABASE %I FROM PUBLIC', current_database());
+  EXECUTE format('GRANT CONNECT, TEMPORARY ON DATABASE %I TO sig_m_lecture', current_database());
+END $$;
 
 -- ------------------------------------------------------------------ outils communs (schéma ref)
 -- Création normalisée d'une table de domaine (équivalent d'un domaine de valeurs codées Esri).

@@ -1,5 +1,5 @@
 -- =====================================================================================
--- sig_montreuil — ETL 03 : voirie (BD TOPO, typologie de la Ville, trottoirs APUR, données Ville, OSM)
+-- sig_M — ETL 03 : voirie (BD TOPO, typologie de la Ville, trottoirs APUR, données Ville, OSM)
 -- =====================================================================================
 -- cibles : voirie.troncon_route, voirie.troncon_route_noeud, voirie.troncon_voie, voirie.trottoir
 -- cibles : voirie.passage_pieton, voirie.place_pmr, voirie.stationnement_payant, voirie.mobilier_urbain

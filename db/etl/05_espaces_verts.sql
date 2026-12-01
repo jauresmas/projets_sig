@@ -1,5 +1,5 @@
 -- =====================================================================================
--- sig_montreuil — ETL 05 : espaces verts, arbres, aires de jeux, îlots de chaleur (LCZ)
+-- sig_M — ETL 05 : espaces verts, arbres, aires de jeux, îlots de chaleur (LCZ)
 -- =====================================================================================
 -- cibles : espaces_verts.espace_vert, espaces_verts.arbre, espaces_verts.aire_jeux, espaces_verts.ilot_climatique
 

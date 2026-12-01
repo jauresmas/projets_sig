@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <gmd:MD_Metadata xmlns:gmd="http://www.isotc211.org/2005/gmd" xmlns:gco="http://www.isotc211.org/2005/gco" xmlns:gmx="http://www.isotc211.org/2005/gmx" xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.isotc211.org/2005/gmd http://schemas.opengis.net/csw/2.0.2/profiles/apiso/1.0.0/apiso.xsd">
   <gmd:fileIdentifier>
-    <gco:CharacterString>d507e57e-d6ca-584f-b55c-e86068220e79</gco:CharacterString>
+    <gco:CharacterString>3ab53488-6a26-5d6d-a2e0-aa4e8531311d</gco:CharacterString>
   </gmd:fileIdentifier>
   <gmd:language>
     <gmd:LanguageCode codeList="http://www.loc.gov/standards/iso639-2/" codeListValue="fre">français</gmd:LanguageCode>
@@ -124,7 +124,7 @@
         <gco:CharacterString>voirie.mobilier_urbain : Bancs, corbeilles, fontaines et toilettes publiques (© les contributeurs d'OpenStreetMap, ODbL). Projet personnel – démonstration.</gco:CharacterString>
       </gmd:abstract>
       <gmd:purpose>
-        <gco:CharacterString>Portfolio SIG (projet personnel – démonstration) : base PostGIS sig_montreuil, analyses d'aménagement et de mobilités durables à Montreuil (93048) et dans un tampon de 500 m.</gco:CharacterString>
+        <gco:CharacterString>Portfolio SIG (projet personnel – démonstration) : base PostGIS sig_M, analyses d'aménagement et de mobilités durables à Montreuil (93048) et dans un tampon de 500 m.</gco:CharacterString>
       </gmd:purpose>
       <gmd:status>
         <gmd:MD_ProgressCode codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#MD_ProgressCode" codeListValue="onGoing">onGoing</gmd:MD_ProgressCode>
@@ -309,7 +309,7 @@
       <gmd:lineage>
         <gmd:LI_Lineage>
           <gmd:statement>
-            <gco:CharacterString>Sources : Mobilier urbain (bancs, corbeilles, fontaines, toilettes) (OpenStreetMap (Overpass API), Extraction OSM du 2026-11-30, ODbL 1.0 – © les contributeurs d'OpenStreetMap, https://overpass-api.de/api/interpreter). Collecte automatisée (scripts/01_collecte), chargement en zone de transit puis transformation SQL versionnée (db/etl/03_voirie.sql) : reprojection en Lambert-93 (EPSG:2154), découpage à l'emprise d'étude, typage, codification sur les domaines de valeurs, rattachement aux référentiels. Contrôle qualité (exécution n° 2) : 0 anomalie(s) signalée(s), détail dans docs/qualite/rapport_qualite.html.</gco:CharacterString>
+            <gco:CharacterString>Sources : Mobilier urbain (bancs, corbeilles, fontaines, toilettes) (OpenStreetMap (Overpass API), Extraction OSM du 2026-11-30, ODbL 1.0 – © les contributeurs d'OpenStreetMap, https://overpass-api.de/api/interpreter). Collecte automatisée (scripts/01_collecte), chargement en zone de transit puis transformation SQL versionnée (db/etl/03_voirie.sql) : reprojection en Lambert-93 (EPSG:2154), découpage à l'emprise d'étude, typage, codification sur les domaines de valeurs, rattachement aux référentiels. Contrôle qualité (exécution n° 1) : 0 anomalie(s) signalée(s), détail dans docs/qualite/rapport_qualite.html.</gco:CharacterString>
           </gmd:statement>
         </gmd:LI_Lineage>
       </gmd:lineage>

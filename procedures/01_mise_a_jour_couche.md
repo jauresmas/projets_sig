@@ -8,7 +8,7 @@
 | **Qui** | Le ou la chargé·e de projets SIG exécute ; le référent métier valide les écarts (voir la fiche de gouvernance) |
 | **Quand** | Selon le calendrier de rafraîchissement de la fiche de gouvernance, ou quand la veille signale une nouvelle version utile |
 | **Durée** | Environ 20 minutes de traitements, plus le temps d'expliquer les écarts |
-| **Prérequis** | Environnement `.venv`, base `sig_montreuil` accessible (mot de passe lu dans `pgpass`, jamais dans le dépôt), QGIS 3.34 LTR, Inkscape 1.4, Google Chrome |
+| **Prérequis** | Environnement `.venv`, base `sig_M` accessible (mot de passe lu dans `pgpass`, jamais dans le dépôt), QGIS 3.34 LTR, Inkscape 1.4, Google Chrome |
 | **Exemple suivi** | Aménagements cyclables Geovelo : la veille du 01/12/2026 signale l'extraction `france-20261201` (collectée : `france-20261103`) |
 
 Toutes les commandes se lancent depuis la racine du projet, dans PowerShell. Chaque script écrit une trace dans la

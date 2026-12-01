@@ -1,5 +1,5 @@
 -- =====================================================================================
--- sig_montreuil — 06 Schéma socio : recensement par IRIS, revenus au carreau de 200 m
+-- sig_M — 06 Schéma socio : recensement par IRIS, revenus au carreau de 200 m
 -- =====================================================================================
 
 -- ------------------------------------------------------------------ recensement 2023 par IRIS (INSEE)

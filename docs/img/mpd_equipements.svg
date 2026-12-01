@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1768" height="690" viewBox="0 0 1768 690" font-family="Arial, Helvetica, sans-serif">
-<title>MPD sig_montreuil – schéma equipements</title>
+<title>MPD sig_M – schéma equipements</title>
 <rect width="100%" height="100%" fill="#ffffff"/>
 <rect x="0" y="0" width="1768" height="64" fill="#244BB9"/>
 <text x="24.0" y="30.0" font-size="22" fill="#fff" font-weight="bold" text-anchor="start">Modèle physique de données – schéma equipements</text>
-<text x="24.0" y="52.0" font-size="13" fill="#e5e9f7" text-anchor="start">Équipements · base sig_montreuil · PostgreSQL 15 / PostGIS 3.5 · stockage en Lambert-93 (EPSG:2154)</text>
+<text x="24.0" y="52.0" font-size="13" fill="#e5e9f7" text-anchor="start">Équipements · base sig_M · PostgreSQL 15 / PostGIS 3.5 · stockage en Lambert-93 (EPSG:2154)</text>
 <rect x="1518" y="18" width="226" height="26" rx="3" fill="none" stroke="#fff" stroke-opacity=".75"/>
 <text x="1630.5" y="36.0" font-size="12" fill="#fff" text-anchor="middle">Projet personnel – démonstration</text>
 <line x1="24" y1="660" x2="1744" y2="660" stroke="#d1d5db"/>
-<text x="24.0" y="678.0" font-size="11" fill="#6b7280" text-anchor="start">Source : catalogue PostgreSQL de la base sig_montreuil (PostgreSQL 15 / PostGIS 3.5), généré par scripts/02_etl/schemas_modele.py le 01/12/2026. Code sous licence MIT ; données sous Licence Ouverte 2.0 et ODbL (voir le dictionnaire).</text>
+<text x="24.0" y="678.0" font-size="11" fill="#6b7280" text-anchor="start">Source : catalogue PostgreSQL de la base sig_M (PostgreSQL 15 / PostGIS 3.5), généré par scripts/02_etl/schemas_modele.py le 01/12/2026. Code sous licence MIT ; données sous Licence Ouverte 2.0 et ODbL (voir le dictionnaire).</text>
 <text x="30.0" y="100.0" font-size="14" fill="#8E5DB5" font-weight="bold" text-anchor="start">Tables et clés</text>
 <g id="equipements.equipement_sportif">
 <rect x="30" y="140" width="432" height="357" rx="4" fill="#fff" stroke="#8E5DB5" stroke-width="1.2"/>

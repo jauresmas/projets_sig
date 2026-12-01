@@ -1,7 +1,7 @@
-"""Dessine le MCD (notation Merise) et les MPD (un par schéma) de sig_montreuil en SVG, puis en PNG avec Inkscape.
+"""Dessine le MCD (notation Merise) et les MPD (un par schéma) de sig_M en SVG, puis en PNG avec Inkscape.
 
 Sorties (docs/img/) :
-  - mcd_sig_montreuil.svg / .png   entités, associations et cardinalités des schémas thématiques (1920 × 1080, format diapo)
+  - mcd_sig_M.svg / .png   entités, associations et cardinalités des schémas thématiques (1920 × 1080, format diapo)
   - mpd_<schema>.svg / .png        tables, colonnes, types, clés, références aux domaines, index et contraintes
 
 Tout le contenu vient du catalogue PostgreSQL (clés étrangères, caractère obligatoire, types, index, CHECK) :
@@ -63,7 +63,7 @@ def cartouche(l: float, h: float, titre: str, sous_titre: str) -> list[str]:
             f'<rect x="{l - 250:.0f}" y="18" width="226" height="26" rx="3" fill="none" stroke="#fff" stroke-opacity=".75"/>',
             t(l - 137, 36, "Projet personnel – démonstration", 12, "#fff", ancre="middle"),
             f'<line x1="24" y1="{h - 30:.0f}" x2="{l - 24:.0f}" y2="{h - 30:.0f}" stroke="{TRAIT}"/>',
-            t(24, h - 12, f"Source : catalogue PostgreSQL de la base sig_montreuil (PostgreSQL 15 / PostGIS 3.5), généré par "
+            t(24, h - 12, f"Source : catalogue PostgreSQL de la base sig_M (PostgreSQL 15 / PostGIS 3.5), généré par "
                           f"scripts/02_etl/schemas_modele.py le {date.today():%d/%m/%Y}. Code sous licence MIT ; "
                           "données sous Licence Ouverte 2.0 et ODbL (voir le dictionnaire).", 11, GRIS)]
 
@@ -280,9 +280,9 @@ def dessiner_mpd(schema: str, catalogue: dict) -> Path:
     hauteur_tables = max(b["y"] + b["h"] for b in boites.values())
     hauteur = max(hauteur_tables, y0 + h_dom + 230) + 70
     largeur_totale = max(largeur_totale, 1100)
-    svg = entete_svg(largeur_totale, hauteur, f"MPD sig_montreuil – schéma {schema}")
+    svg = entete_svg(largeur_totale, hauteur, f"MPD sig_M – schéma {schema}")
     titre = f"Modèle physique de données – schéma {schema}" + (" (et opendata)" if schema == "qualite" else "")
-    svg += cartouche(largeur_totale, hauteur, titre, f"{NOMS_SCHEMAS[schema]} · base sig_montreuil · PostgreSQL 15 / PostGIS 3.5 · "
+    svg += cartouche(largeur_totale, hauteur, titre, f"{NOMS_SCHEMAS[schema]} · base sig_M · PostgreSQL 15 / PostGIS 3.5 · "
                                                       "stockage en Lambert-93 (EPSG:2154)")
     svg.append(t(30, 100, "Tables et clés", 14, COULEURS[schema], True))
     svg += svg_corps
@@ -491,11 +491,11 @@ def dessiner_mcd(catalogue: dict) -> Path:
                   "à la demande (ST_Intersects, ST_DWithin). Détail : MPD par schéma et dictionnaire de données."]:
         leg.append(t(lx + 14, yy, ligne, 10.5, GRIS))
         yy += 16
-    svg = entete_svg(L, H, "MCD sig_montreuil")
-    svg += cartouche(L, H, "Modèle conceptuel de données – base sig_montreuil",
+    svg = entete_svg(L, H, "MCD sig_M")
+    svg += cartouche(L, H, "Modèle conceptuel de données – base sig_M",
                      "Entités et associations des schémas thématiques · notation Merise · Montreuil (93048) + 500 m, contexte Est Ensemble")
     svg += svg_zones + svg_assoc + svg_ent + leg + ["</svg>"]
-    chemin = SORTIE / "mcd_sig_montreuil.svg"
+    chemin = SORTIE / "mcd_sig_M.svg"
     chemin.write_text("\n".join(svg), encoding="utf-8")
     return chemin
 

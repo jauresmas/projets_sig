@@ -1,4 +1,4 @@
-"""Exécute les contrôles qualité de la base sig_montreuil et génère le rapport HTML.
+"""Exécute les contrôles qualité de la base sig_M et génère le rapport HTML.
 
 Usage :
   .venv/Scripts/python.exe scripts/03_qualite/controle_qualite.py                 # tous les contrôles + rapport
@@ -85,7 +85,7 @@ def executer(codes: set[str] | None, commentaire: str | None) -> int:
 
 
 def main() -> None:
-    p = argparse.ArgumentParser(description="Contrôles qualité sig_montreuil")
+    p = argparse.ArgumentParser(description="Contrôles qualité sig_M")
     p.add_argument("--codes", help="liste de codes de contrôle à exécuter (par défaut : tous)")
     p.add_argument("--commentaire", help="commentaire enregistré avec l'exécution")
     p.add_argument("--rapport-seul", action="store_true", help="régénérer le rapport de la dernière exécution")

@@ -13,7 +13,6 @@ from pathlib import Path
 import psycopg
 
 RACINE = Path(__file__).resolve().parents[2]
-BASE = os.environ.get("PGDATABASE", "sig_montreuil")
 
 for _flux in (sys.stdout, sys.stderr):  # console Windows : accents et flèches
     if hasattr(_flux, "reconfigure"):
@@ -36,6 +35,7 @@ def _charger_env() -> None:
 
 
 _charger_env()
+BASE = os.environ.get("PGDATABASE", "sig_M")  # après le .env, pour qu'une base choisie dans .env soit bien prise
 
 
 def parametres(base: str | None = None) -> dict:
@@ -44,7 +44,7 @@ def parametres(base: str | None = None) -> dict:
         "port": int(os.environ.get("PGPORT", "5432")),
         "user": os.environ.get("PGUSER", "postgres"),
         "dbname": base or os.environ.get("PGDATABASE", BASE),
-        "application_name": "sig_montreuil_etl",
+        "application_name": "sig_M_etl",
     }
 
 

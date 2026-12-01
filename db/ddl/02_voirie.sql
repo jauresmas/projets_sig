@@ -1,5 +1,5 @@
 -- =====================================================================================
--- sig_montreuil — 02 Schéma voirie : réseau routier, patrimoine de voirie, suivi d'état
+-- sig_M — 02 Schéma voirie : réseau routier, patrimoine de voirie, suivi d'état
 -- =====================================================================================
 
 -- ------------------------------------------------------------------ domaines

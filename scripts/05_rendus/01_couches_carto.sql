@@ -4,6 +4,9 @@
 -- Sources : IGN BD TOPO (tronçons de route, bâtiments) et ADMIN EXPRESS, Licence Ouverte 2.0 ;
 -- annuaire de l'Éducation nationale et Data ES (Licence Ouverte 2.0).
 -- Projet personnel – démonstration.
+-- Reproductibilité : chaque union reçoit ses objets dans un ordre fixé (cleabs) et chaque numérotation suit un tri
+-- explicite. Sans cela, le résultat suit l'ordre physique des lignes, qui change d'une base à l'autre, et QGIS place
+-- autrement certaines étiquettes.
 BEGIN;
 
 CREATE SCHEMA IF NOT EXISTS carto;
@@ -20,32 +23,34 @@ FROM ref.emprise WHERE code = 'montreuil';
 --    3 m au minimum. Sentiers, chemins et escaliers exclus ; tronçons souterrains exclus.
 DROP TABLE IF EXISTS carto.chaussee CASCADE;
 CREATE TABLE carto.chaussee AS
-SELECT row_number() OVER ()::int AS id, d.geom::geometry(Polygon, 2154) AS geom
+SELECT row_number() OVER (ORDER BY ST_AsBinary(d.geom))::int AS id, d.geom::geometry(Polygon, 2154) AS geom
 FROM (
   SELECT (ST_Dump(ST_Union(ST_Buffer(t.geom,
             greatest(coalesce(t.largeur_chaussee_m,
                               CASE t.nature WHEN 'Route à 2 chaussées' THEN 7 WHEN 'Rond-point' THEN 8
                                             WHEN 'Type autoroutier' THEN 12 WHEN 'Bretelle' THEN 6 ELSE 5 END), 3) / 2.0,
-            'quad_segs=4')))).geom
+            'quad_segs=4') ORDER BY t.cleabs))).geom
   FROM voirie.troncon_route t JOIN carto.cadre c ON ST_Intersects(t.geom, c.geom)
   WHERE t.nature IN ('Route à 1 chaussée', 'Route à 2 chaussées', 'Rond-point', 'Bretelle', 'Type autoroutier', 'Route empierrée')
     AND t.position_sol >= 0
-) d;
+) d
+ORDER BY id;
 CREATE INDEX ON carto.chaussee USING gist (geom);
 COMMENT ON TABLE carto.chaussee IS 'Emprise des chaussées : tampon de demi-largeur autour des tronçons BD TOPO (IGN, Licence Ouverte 2.0). Habillage cartographique, pas une donnée de voirie.';
 
 -- 2. Bords de chaussée : contour des chaussées, coupé à la limite communale (noir dans Montreuil, gris au-delà).
 DROP TABLE IF EXISTS carto.bord_chaussee CASCADE;
 CREATE TABLE carto.bord_chaussee AS
-WITH b AS (SELECT ST_Boundary(geom) AS g FROM carto.chaussee),
+WITH b AS (SELECT id, ST_Boundary(geom) AS g FROM carto.chaussee),
      m AS (SELECT geom FROM ref.emprise WHERE code = 'montreuil'),
      z AS (
        SELECT 'montreuil'::text AS zone, ST_Intersection(b.g, m.geom) AS g FROM b, m WHERE ST_Intersects(b.g, m.geom)
        UNION ALL
        SELECT 'voisinage', ST_Difference(b.g, m.geom) FROM b, m)
-SELECT row_number() OVER ()::int AS id, zone, d.geom::geometry(LineString, 2154) AS geom
+SELECT row_number() OVER (ORDER BY zone, ST_AsBinary(d.geom))::int AS id, zone, d.geom::geometry(LineString, 2154) AS geom
 FROM z CROSS JOIN LATERAL ST_Dump(ST_CollectionExtract(z.g, 2)) d
-WHERE ST_Length(d.geom) > 0.5;
+WHERE ST_Length(d.geom) > 0.5
+ORDER BY id;
 CREATE INDEX ON carto.bord_chaussee USING gist (geom);
 COMMENT ON TABLE carto.bord_chaussee IS 'Filaire des bords de chaussée (fond des cartes « Ville ») ; zone = montreuil ou voisinage. Dérivé de la BD TOPO (IGN, Licence Ouverte 2.0).';
 
@@ -53,13 +58,15 @@ COMMENT ON TABLE carto.bord_chaussee IS 'Filaire des bords de chaussée (fond de
 DROP TABLE IF EXISTS carto.nom_voie CASCADE;
 CREATE TABLE carto.nom_voie AS
 WITH s AS (
-  SELECT coalesce(t.nom_voie_gauche, t.nom_voie_droite) AS nom, t.importance, t.geom
+  SELECT coalesce(t.nom_voie_gauche, t.nom_voie_droite) AS nom, t.importance, t.cleabs, t.geom
   FROM voirie.troncon_route t JOIN ref.emprise m ON m.code = 'montreuil' AND ST_Intersects(t.geom, m.geom)
   WHERE coalesce(t.nom_voie_gauche, t.nom_voie_droite) IS NOT NULL AND t.position_sol >= 0
     AND t.nature IN ('Route à 1 chaussée', 'Route à 2 chaussées', 'Rond-point', 'Bretelle', 'Type autoroutier', 'Route empierrée'))
-SELECT row_number() OVER ()::int AS id, x.nom, x.importance, round(ST_Length(x.geom)::numeric, 1) AS longueur_m,
-       x.geom::geometry(LineString, 2154) AS geom
-FROM (SELECT nom, min(importance) AS importance, (ST_Dump(ST_LineMerge(ST_Union(geom)))).geom AS geom FROM s GROUP BY nom) x;
+SELECT row_number() OVER (ORDER BY x.nom, ST_AsBinary(x.geom))::int AS id, x.nom, x.importance,
+       round(ST_Length(x.geom)::numeric, 1) AS longueur_m, x.geom::geometry(LineString, 2154) AS geom
+FROM (SELECT nom, min(importance) AS importance, (ST_Dump(ST_LineMerge(ST_Union(geom ORDER BY cleabs)))).geom AS geom
+      FROM s GROUP BY nom) x
+ORDER BY id;
 CREATE INDEX ON carto.nom_voie USING gist (geom);
 COMMENT ON TABLE carto.nom_voie IS 'Voies fusionnées par nom pour l''étiquetage (noms BD TOPO, IGN, Licence Ouverte 2.0).';
 

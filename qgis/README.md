@@ -9,7 +9,7 @@ Deux modèles du modeleur graphique de QGIS 3.34 LTR, construits par script et v
 
 ## 1. Préparation d'une couche
 
-`modeles/preparation_couche.model3` est un modèle du modeleur graphique de QGIS 3.34 LTR, intitulé « Préparation d'une couche pour sig_montreuil ». Il joue le même rôle qu'un modèle ModelBuilder appelé depuis ArcPy.
+`modeles/preparation_couche.model3` est un modèle du modeleur graphique de QGIS 3.34 LTR, intitulé « Préparation d'une couche pour sig_M ». Il joue le même rôle qu'un modèle ModelBuilder appelé depuis ArcPy.
 
 ![Modèle de préparation d'une couche](../docs/img/modele_preparation_couche.png)
 

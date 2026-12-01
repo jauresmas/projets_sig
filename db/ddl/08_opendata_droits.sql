@@ -1,5 +1,5 @@
 -- =====================================================================================
--- sig_montreuil — 08 Schéma opendata et droits d'accès
+-- sig_M — 08 Schéma opendata et droits d'accès
 -- =====================================================================================
 
 CREATE TABLE opendata.jeu_publie (
@@ -28,15 +28,15 @@ COMMENT ON COLUMN opendata.jeu_publie.mots_cles IS 'Mots-clés';
 
 -- ------------------------------------------------------------------ droits
 -- Lecture : schémas métier, référentiels, qualité (consultation du rapport) et opendata. Pas de transit.
-GRANT USAGE ON SCHEMA ref, voirie, mobilite, espaces_verts, equipements, socio, qualite, opendata TO sig_montreuil_lecture;
-GRANT SELECT ON ALL TABLES IN SCHEMA ref, voirie, mobilite, espaces_verts, equipements, socio, qualite, opendata TO sig_montreuil_lecture;
+GRANT USAGE ON SCHEMA ref, voirie, mobilite, espaces_verts, equipements, socio, qualite, opendata TO sig_m_lecture;
+GRANT SELECT ON ALL TABLES IN SCHEMA ref, voirie, mobilite, espaces_verts, equipements, socio, qualite, opendata TO sig_m_lecture;
 ALTER DEFAULT PRIVILEGES IN SCHEMA ref, voirie, mobilite, espaces_verts, equipements, socio, qualite, opendata
-  GRANT SELECT ON TABLES TO sig_montreuil_lecture;
+  GRANT SELECT ON TABLES TO sig_m_lecture;
 
 -- Édition : données métier des services (voirie, mobilite, espaces_verts, equipements). Les référentiels, les domaines
 -- et la qualité restent alimentés par l'ETL (procédure de mise à jour), ce qui garantit leur traçabilité.
-GRANT INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA voirie, mobilite, espaces_verts, equipements TO sig_montreuil_edition;
-GRANT USAGE ON ALL SEQUENCES IN SCHEMA voirie, mobilite, espaces_verts, equipements TO sig_montreuil_edition;
+GRANT INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA voirie, mobilite, espaces_verts, equipements TO sig_m_edition;
+GRANT USAGE ON ALL SEQUENCES IN SCHEMA voirie, mobilite, espaces_verts, equipements TO sig_m_edition;
 -- Les domaines (dom_*) ne sont modifiables que par la procédure de gouvernance (fichiers db/domaines + ETL).
 DO $$
 DECLARE t record;
@@ -44,6 +44,6 @@ BEGIN
   FOR t IN SELECT schemaname, tablename FROM pg_tables
            WHERE schemaname IN ('voirie', 'mobilite', 'espaces_verts', 'equipements') AND tablename LIKE 'dom\_%'
   LOOP
-    EXECUTE format('REVOKE INSERT, UPDATE, DELETE ON %I.%I FROM sig_montreuil_edition', t.schemaname, t.tablename);
+    EXECUTE format('REVOKE INSERT, UPDATE, DELETE ON %I.%I FROM sig_m_edition', t.schemaname, t.tablename);
   END LOOP;
 END $$;

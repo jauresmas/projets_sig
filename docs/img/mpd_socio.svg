@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1100" height="635" viewBox="0 0 1100 635" font-family="Arial, Helvetica, sans-serif">
-<title>MPD sig_montreuil – schéma socio</title>
+<title>MPD sig_M – schéma socio</title>
 <rect width="100%" height="100%" fill="#ffffff"/>
 <rect x="0" y="0" width="1100" height="64" fill="#244BB9"/>
 <text x="24.0" y="30.0" font-size="22" fill="#fff" font-weight="bold" text-anchor="start">Modèle physique de données – schéma socio</text>
-<text x="24.0" y="52.0" font-size="13" fill="#e5e9f7" text-anchor="start">Socio-démographie · base sig_montreuil · PostgreSQL 15 / PostGIS 3.5 · stockage en Lambert-93 (EPSG:2154)</text>
+<text x="24.0" y="52.0" font-size="13" fill="#e5e9f7" text-anchor="start">Socio-démographie · base sig_M · PostgreSQL 15 / PostGIS 3.5 · stockage en Lambert-93 (EPSG:2154)</text>
 <rect x="850" y="18" width="226" height="26" rx="3" fill="none" stroke="#fff" stroke-opacity=".75"/>
 <text x="963.0" y="36.0" font-size="12" fill="#fff" text-anchor="middle">Projet personnel – démonstration</text>
 <line x1="24" y1="605" x2="1076" y2="605" stroke="#d1d5db"/>
-<text x="24.0" y="623.0" font-size="11" fill="#6b7280" text-anchor="start">Source : catalogue PostgreSQL de la base sig_montreuil (PostgreSQL 15 / PostGIS 3.5), généré par scripts/02_etl/schemas_modele.py le 01/12/2026. Code sous licence MIT ; données sous Licence Ouverte 2.0 et ODbL (voir le dictionnaire).</text>
+<text x="24.0" y="623.0" font-size="11" fill="#6b7280" text-anchor="start">Source : catalogue PostgreSQL de la base sig_M (PostgreSQL 15 / PostGIS 3.5), généré par scripts/02_etl/schemas_modele.py le 01/12/2026. Code sous licence MIT ; données sous Licence Ouverte 2.0 et ODbL (voir le dictionnaire).</text>
 <text x="30.0" y="100.0" font-size="14" fill="#B85F00" font-weight="bold" text-anchor="start">Tables et clés</text>
 <g id="socio.population_iris">
 <rect x="30" y="140" width="248" height="425" rx="4" fill="#fff" stroke="#B85F00" stroke-width="1.2"/>

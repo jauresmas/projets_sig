@@ -1,5 +1,5 @@
 -- =====================================================================================
--- sig_montreuil — ETL 02 : référentiels (communes, emprises, quartiers, IRIS, QPV, adresses, bâtiments)
+-- sig_M — ETL 02 : référentiels (communes, emprises, quartiers, IRIS, QPV, adresses, bâtiments)
 -- =====================================================================================
 -- cibles : ref.commune, ref.emprise, ref.quartier, ref.iris, ref.qpv, ref.adresse, ref.batiment, ref.risque_commune
 

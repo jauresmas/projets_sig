@@ -1,4 +1,4 @@
-"""Chaîne ETL de la base sig_montreuil (Phases 3 et 4) : l'équivalent d'un enchaînement ModelBuilder, en script versionné.
+"""Chaîne ETL de la base sig_M (Phases 3 et 4) : l'équivalent d'un enchaînement ModelBuilder, en script versionné.
 
 Étapes, dans l'ordre :
   base            crée la base si besoin et exécute db/ddl/*.sql (schémas, domaines, tables, droits)
@@ -16,7 +16,7 @@ Usage :
   .venv/Scripts/python.exe scripts/02_etl/etl.py --etapes transit,transformation
   .venv/Scripts/python.exe scripts/02_etl/etl.py --reinitialiser         # supprime puis recrée les schémas du projet
 
---reinitialiser n'agit que dans la base sig_montreuil (DROP SCHEMA … CASCADE des 9 schémas du projet).
+--reinitialiser n'agit que dans la base sig_M (DROP SCHEMA … CASCADE des 9 schémas du projet).
 Chaque opération est tracée dans qualite.journal_etl.
 """
 from __future__ import annotations
@@ -377,7 +377,7 @@ def etape_documentation() -> None:
 
 
 def main() -> None:
-    p = argparse.ArgumentParser(description="Chaîne ETL sig_montreuil (Phases 3 et 4)")
+    p = argparse.ArgumentParser(description="Chaîne ETL sig_M (Phases 3 et 4)")
     p.add_argument("--etapes", default=",".join(ETAPES), help=f"étapes à exécuter parmi {', '.join(ETAPES)}")
     p.add_argument("--reinitialiser", action="store_true", help="supprimer et recréer les schémas du projet")
     a = p.parse_args()

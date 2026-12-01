@@ -1,521 +1,521 @@
 <!DOCTYPE model>
 <Option type="Map">
-  <Option name="children" type="Map">
-    <Option name="bande" type="Map">
-      <Option name="active" type="bool" value="true"/>
+  <Option type="Map" name="children">
+    <Option type="Map" name="bande">
+      <Option type="bool" value="true" name="active"/>
       <Option name="alg_config"/>
-      <Option name="alg_id" type="QString" value="native:buffer"/>
-      <Option name="color" type="QString" value=""/>
-      <Option name="comment" type="Map">
-        <Option name="color" type="QString" value=""/>
-        <Option name="component_description" type="QString" value="Tampon fusionné autour des tronçons atteints (Buffer, Dissolve)"/>
-        <Option name="component_height" type="double" value="54"/>
-        <Option name="component_pos_x" type="double" value="-80"/>
-        <Option name="component_pos_y" type="double" value="260"/>
-        <Option name="component_width" type="double" value="250"/>
-        <Option name="outputs_collapsed" type="bool" value="true"/>
-        <Option name="parameters_collapsed" type="bool" value="true"/>
+      <Option type="QString" value="native:buffer" name="alg_id"/>
+      <Option type="QString" value="" name="color"/>
+      <Option type="Map" name="comment">
+        <Option type="QString" value="" name="color"/>
+        <Option type="QString" value="Tampon fusionné autour des tronçons atteints (Buffer, Dissolve)" name="component_description"/>
+        <Option type="double" value="54" name="component_height"/>
+        <Option type="double" value="-80" name="component_pos_x"/>
+        <Option type="double" value="260" name="component_pos_y"/>
+        <Option type="double" value="250" name="component_width"/>
+        <Option type="bool" value="true" name="outputs_collapsed"/>
+        <Option type="bool" value="true" name="parameters_collapsed"/>
       </Option>
-      <Option name="component_description" type="QString" value="2. Bande d'accès fusionnée"/>
-      <Option name="component_height" type="double" value="32"/>
-      <Option name="component_pos_x" type="double" value="270"/>
-      <Option name="component_pos_y" type="double" value="260"/>
-      <Option name="component_width" type="double" value="280"/>
+      <Option type="QString" value="2. Bande d'accès fusionnée" name="component_description"/>
+      <Option type="double" value="32" name="component_height"/>
+      <Option type="double" value="270" name="component_pos_x"/>
+      <Option type="double" value="260" name="component_pos_y"/>
+      <Option type="double" value="280" name="component_width"/>
       <Option name="dependencies"/>
-      <Option name="id" type="QString" value="bande"/>
-      <Option name="outputs" type="Map">
-        <Option name="zone_desservie" type="Map">
-          <Option name="child_id" type="QString" value="bande"/>
-          <Option name="color" type="QString" value=""/>
-          <Option name="comment" type="Map">
-            <Option name="color" type="QString" value=""/>
-            <Option name="component_description" type="QString" value=""/>
-            <Option name="component_height" type="double" value="60"/>
-            <Option name="component_pos_x" type="double" value="0"/>
-            <Option name="component_pos_y" type="double" value="0"/>
-            <Option name="component_width" type="double" value="100"/>
-            <Option name="outputs_collapsed" type="bool" value="true"/>
-            <Option name="parameters_collapsed" type="bool" value="true"/>
+      <Option type="QString" value="bande" name="id"/>
+      <Option type="Map" name="outputs">
+        <Option type="Map" name="zone_desservie">
+          <Option type="QString" value="bande" name="child_id"/>
+          <Option type="QString" value="" name="color"/>
+          <Option type="Map" name="comment">
+            <Option type="QString" value="" name="color"/>
+            <Option type="QString" value="" name="component_description"/>
+            <Option type="double" value="60" name="component_height"/>
+            <Option type="double" value="0" name="component_pos_x"/>
+            <Option type="double" value="0" name="component_pos_y"/>
+            <Option type="double" value="100" name="component_width"/>
+            <Option type="bool" value="true" name="outputs_collapsed"/>
+            <Option type="bool" value="true" name="parameters_collapsed"/>
           </Option>
-          <Option name="component_description" type="QString" value="Zone desservie"/>
-          <Option name="component_height" type="double" value="32"/>
-          <Option name="component_pos_x" type="double" value="760"/>
-          <Option name="component_pos_y" type="double" value="310"/>
-          <Option name="component_width" type="double" value="250"/>
-          <Option name="default_value" type="invalid"/>
-          <Option name="mandatory" type="bool" value="false"/>
-          <Option name="name" type="QString" value="zone_desservie"/>
-          <Option name="output_name" type="QString" value="OUTPUT"/>
-          <Option name="outputs_collapsed" type="bool" value="true"/>
-          <Option name="parameters_collapsed" type="bool" value="true"/>
+          <Option type="QString" value="Zone desservie" name="component_description"/>
+          <Option type="double" value="32" name="component_height"/>
+          <Option type="double" value="760" name="component_pos_x"/>
+          <Option type="double" value="310" name="component_pos_y"/>
+          <Option type="double" value="250" name="component_width"/>
+          <Option type="invalid" name="default_value"/>
+          <Option type="bool" value="false" name="mandatory"/>
+          <Option type="QString" value="zone_desservie" name="name"/>
+          <Option type="QString" value="OUTPUT" name="output_name"/>
+          <Option type="bool" value="true" name="outputs_collapsed"/>
+          <Option type="bool" value="true" name="parameters_collapsed"/>
         </Option>
       </Option>
-      <Option name="outputs_collapsed" type="bool" value="true"/>
-      <Option name="parameters_collapsed" type="bool" value="true"/>
-      <Option name="params" type="Map">
-        <Option name="DISSOLVE" type="List">
+      <Option type="bool" value="true" name="outputs_collapsed"/>
+      <Option type="bool" value="true" name="parameters_collapsed"/>
+      <Option type="Map" name="params">
+        <Option type="List" name="DISSOLVE">
           <Option type="Map">
-            <Option name="source" type="int" value="2"/>
-            <Option name="static_value" type="bool" value="true"/>
+            <Option type="int" value="2" name="source"/>
+            <Option type="bool" value="true" name="static_value"/>
           </Option>
         </Option>
-        <Option name="DISTANCE" type="List">
+        <Option type="List" name="DISTANCE">
           <Option type="Map">
-            <Option name="parameter_name" type="QString" value="tampon"/>
-            <Option name="source" type="int" value="0"/>
+            <Option type="QString" value="tampon" name="parameter_name"/>
+            <Option type="int" value="0" name="source"/>
           </Option>
         </Option>
-        <Option name="END_CAP_STYLE" type="List">
+        <Option type="List" name="END_CAP_STYLE">
           <Option type="Map">
-            <Option name="source" type="int" value="2"/>
-            <Option name="static_value" type="int" value="0"/>
+            <Option type="int" value="2" name="source"/>
+            <Option type="int" value="0" name="static_value"/>
           </Option>
         </Option>
-        <Option name="INPUT" type="List">
+        <Option type="List" name="INPUT">
           <Option type="Map">
-            <Option name="child_id" type="QString" value="desserte"/>
-            <Option name="output_name" type="QString" value="OUTPUT_LINES"/>
-            <Option name="source" type="int" value="1"/>
+            <Option type="QString" value="desserte" name="child_id"/>
+            <Option type="QString" value="OUTPUT_LINES" name="output_name"/>
+            <Option type="int" value="1" name="source"/>
           </Option>
         </Option>
-        <Option name="SEGMENTS" type="List">
+        <Option type="List" name="SEGMENTS">
           <Option type="Map">
-            <Option name="source" type="int" value="2"/>
-            <Option name="static_value" type="int" value="8"/>
+            <Option type="int" value="2" name="source"/>
+            <Option type="int" value="8" name="static_value"/>
           </Option>
         </Option>
       </Option>
     </Option>
-    <Option name="desserte" type="Map">
-      <Option name="active" type="bool" value="true"/>
+    <Option type="Map" name="desserte">
+      <Option type="bool" value="true" name="active"/>
       <Option name="alg_config"/>
-      <Option name="alg_id" type="QString" value="native:serviceareafromlayer"/>
-      <Option name="color" type="QString" value=""/>
-      <Option name="comment" type="Map">
-        <Option name="color" type="QString" value=""/>
-        <Option name="component_description" type="QString" value="Network Analyst : Service Area. Point de départ accroché au tronçon le plus proche"/>
-        <Option name="component_height" type="double" value="54"/>
-        <Option name="component_pos_x" type="double" value="-80"/>
-        <Option name="component_pos_y" type="double" value="160"/>
-        <Option name="component_width" type="double" value="250"/>
-        <Option name="outputs_collapsed" type="bool" value="true"/>
-        <Option name="parameters_collapsed" type="bool" value="true"/>
+      <Option type="QString" value="native:serviceareafromlayer" name="alg_id"/>
+      <Option type="QString" value="" name="color"/>
+      <Option type="Map" name="comment">
+        <Option type="QString" value="" name="color"/>
+        <Option type="QString" value="Network Analyst : Service Area. Point de départ accroché au tronçon le plus proche" name="component_description"/>
+        <Option type="double" value="54" name="component_height"/>
+        <Option type="double" value="-80" name="component_pos_x"/>
+        <Option type="double" value="160" name="component_pos_y"/>
+        <Option type="double" value="250" name="component_width"/>
+        <Option type="bool" value="true" name="outputs_collapsed"/>
+        <Option type="bool" value="true" name="parameters_collapsed"/>
       </Option>
-      <Option name="component_description" type="QString" value="1. Zone de desserte sur le réseau"/>
-      <Option name="component_height" type="double" value="32"/>
-      <Option name="component_pos_x" type="double" value="270"/>
-      <Option name="component_pos_y" type="double" value="160"/>
-      <Option name="component_width" type="double" value="280"/>
+      <Option type="QString" value="1. Zone de desserte sur le réseau" name="component_description"/>
+      <Option type="double" value="32" name="component_height"/>
+      <Option type="double" value="270" name="component_pos_x"/>
+      <Option type="double" value="160" name="component_pos_y"/>
+      <Option type="double" value="280" name="component_width"/>
       <Option name="dependencies"/>
-      <Option name="id" type="QString" value="desserte"/>
+      <Option type="QString" value="desserte" name="id"/>
       <Option name="outputs"/>
-      <Option name="outputs_collapsed" type="bool" value="true"/>
-      <Option name="parameters_collapsed" type="bool" value="true"/>
-      <Option name="params" type="Map">
-        <Option name="DEFAULT_DIRECTION" type="List">
+      <Option type="bool" value="true" name="outputs_collapsed"/>
+      <Option type="bool" value="true" name="parameters_collapsed"/>
+      <Option type="Map" name="params">
+        <Option type="List" name="DEFAULT_DIRECTION">
           <Option type="Map">
-            <Option name="source" type="int" value="2"/>
-            <Option name="static_value" type="int" value="2"/>
+            <Option type="int" value="2" name="source"/>
+            <Option type="int" value="2" name="static_value"/>
           </Option>
         </Option>
-        <Option name="INCLUDE_BOUNDS" type="List">
+        <Option type="List" name="INCLUDE_BOUNDS">
           <Option type="Map">
-            <Option name="source" type="int" value="2"/>
-            <Option name="static_value" type="bool" value="false"/>
+            <Option type="int" value="2" name="source"/>
+            <Option type="bool" value="false" name="static_value"/>
           </Option>
         </Option>
-        <Option name="INPUT" type="List">
+        <Option type="List" name="INPUT">
           <Option type="Map">
-            <Option name="parameter_name" type="QString" value="reseau"/>
-            <Option name="source" type="int" value="0"/>
+            <Option type="QString" value="reseau" name="parameter_name"/>
+            <Option type="int" value="0" name="source"/>
           </Option>
         </Option>
-        <Option name="START_POINTS" type="List">
+        <Option type="List" name="START_POINTS">
           <Option type="Map">
-            <Option name="parameter_name" type="QString" value="destinations"/>
-            <Option name="source" type="int" value="0"/>
+            <Option type="QString" value="destinations" name="parameter_name"/>
+            <Option type="int" value="0" name="source"/>
           </Option>
         </Option>
-        <Option name="STRATEGY" type="List">
+        <Option type="List" name="STRATEGY">
           <Option type="Map">
-            <Option name="source" type="int" value="2"/>
-            <Option name="static_value" type="int" value="0"/>
+            <Option type="int" value="2" name="source"/>
+            <Option type="int" value="0" name="static_value"/>
           </Option>
         </Option>
-        <Option name="TOLERANCE" type="List">
+        <Option type="List" name="TOLERANCE">
           <Option type="Map">
-            <Option name="source" type="int" value="2"/>
-            <Option name="static_value" type="double" value="0.5"/>
+            <Option type="int" value="2" name="source"/>
+            <Option type="double" value="0.5" name="static_value"/>
           </Option>
         </Option>
-        <Option name="TRAVEL_COST2" type="List">
+        <Option type="List" name="TRAVEL_COST2">
           <Option type="Map">
-            <Option name="parameter_name" type="QString" value="distance"/>
-            <Option name="source" type="int" value="0"/>
+            <Option type="QString" value="distance" name="parameter_name"/>
+            <Option type="int" value="0" name="source"/>
           </Option>
         </Option>
       </Option>
     </Option>
-    <Option name="desservis" type="Map">
-      <Option name="active" type="bool" value="true"/>
+    <Option type="Map" name="desservis">
+      <Option type="bool" value="true" name="active"/>
       <Option name="alg_config"/>
-      <Option name="alg_id" type="QString" value="native:extractbylocation"/>
-      <Option name="color" type="QString" value=""/>
-      <Option name="comment" type="Map">
-        <Option name="color" type="QString" value=""/>
-        <Option name="component_description" type="QString" value="Select Layer By Location : intersecte la zone desservie"/>
-        <Option name="component_height" type="double" value="54"/>
-        <Option name="component_pos_x" type="double" value="-80"/>
-        <Option name="component_pos_y" type="double" value="490"/>
-        <Option name="component_width" type="double" value="250"/>
-        <Option name="outputs_collapsed" type="bool" value="true"/>
-        <Option name="parameters_collapsed" type="bool" value="true"/>
+      <Option type="QString" value="native:extractbylocation" name="alg_id"/>
+      <Option type="QString" value="" name="color"/>
+      <Option type="Map" name="comment">
+        <Option type="QString" value="" name="color"/>
+        <Option type="QString" value="Select Layer By Location : intersecte la zone desservie" name="component_description"/>
+        <Option type="double" value="54" name="component_height"/>
+        <Option type="double" value="-80" name="component_pos_x"/>
+        <Option type="double" value="490" name="component_pos_y"/>
+        <Option type="double" value="250" name="component_width"/>
+        <Option type="bool" value="true" name="outputs_collapsed"/>
+        <Option type="bool" value="true" name="parameters_collapsed"/>
       </Option>
-      <Option name="component_description" type="QString" value="4. Bâtiments desservis"/>
-      <Option name="component_height" type="double" value="32"/>
-      <Option name="component_pos_x" type="double" value="270"/>
-      <Option name="component_pos_y" type="double" value="490"/>
-      <Option name="component_width" type="double" value="280"/>
+      <Option type="QString" value="4. Bâtiments desservis" name="component_description"/>
+      <Option type="double" value="32" name="component_height"/>
+      <Option type="double" value="270" name="component_pos_x"/>
+      <Option type="double" value="490" name="component_pos_y"/>
+      <Option type="double" value="280" name="component_width"/>
       <Option name="dependencies"/>
-      <Option name="id" type="QString" value="desservis"/>
-      <Option name="outputs" type="Map">
-        <Option name="batiments_desservis" type="Map">
-          <Option name="child_id" type="QString" value="desservis"/>
-          <Option name="color" type="QString" value=""/>
-          <Option name="comment" type="Map">
-            <Option name="color" type="QString" value=""/>
-            <Option name="component_description" type="QString" value=""/>
-            <Option name="component_height" type="double" value="60"/>
-            <Option name="component_pos_x" type="double" value="0"/>
-            <Option name="component_pos_y" type="double" value="0"/>
-            <Option name="component_width" type="double" value="100"/>
-            <Option name="outputs_collapsed" type="bool" value="true"/>
-            <Option name="parameters_collapsed" type="bool" value="true"/>
+      <Option type="QString" value="desservis" name="id"/>
+      <Option type="Map" name="outputs">
+        <Option type="Map" name="batiments_desservis">
+          <Option type="QString" value="desservis" name="child_id"/>
+          <Option type="QString" value="" name="color"/>
+          <Option type="Map" name="comment">
+            <Option type="QString" value="" name="color"/>
+            <Option type="QString" value="" name="component_description"/>
+            <Option type="double" value="60" name="component_height"/>
+            <Option type="double" value="0" name="component_pos_x"/>
+            <Option type="double" value="0" name="component_pos_y"/>
+            <Option type="double" value="100" name="component_width"/>
+            <Option type="bool" value="true" name="outputs_collapsed"/>
+            <Option type="bool" value="true" name="parameters_collapsed"/>
           </Option>
-          <Option name="component_description" type="QString" value="Batiments desservis"/>
-          <Option name="component_height" type="double" value="32"/>
-          <Option name="component_pos_x" type="double" value="270"/>
-          <Option name="component_pos_y" type="double" value="600"/>
-          <Option name="component_width" type="double" value="250"/>
-          <Option name="default_value" type="invalid"/>
-          <Option name="mandatory" type="bool" value="false"/>
-          <Option name="name" type="QString" value="batiments_desservis"/>
-          <Option name="output_name" type="QString" value="OUTPUT"/>
-          <Option name="outputs_collapsed" type="bool" value="true"/>
-          <Option name="parameters_collapsed" type="bool" value="true"/>
+          <Option type="QString" value="Batiments desservis" name="component_description"/>
+          <Option type="double" value="32" name="component_height"/>
+          <Option type="double" value="270" name="component_pos_x"/>
+          <Option type="double" value="600" name="component_pos_y"/>
+          <Option type="double" value="250" name="component_width"/>
+          <Option type="invalid" name="default_value"/>
+          <Option type="bool" value="false" name="mandatory"/>
+          <Option type="QString" value="batiments_desservis" name="name"/>
+          <Option type="QString" value="OUTPUT" name="output_name"/>
+          <Option type="bool" value="true" name="outputs_collapsed"/>
+          <Option type="bool" value="true" name="parameters_collapsed"/>
         </Option>
       </Option>
-      <Option name="outputs_collapsed" type="bool" value="true"/>
-      <Option name="parameters_collapsed" type="bool" value="true"/>
-      <Option name="params" type="Map">
-        <Option name="INPUT" type="List">
+      <Option type="bool" value="true" name="outputs_collapsed"/>
+      <Option type="bool" value="true" name="parameters_collapsed"/>
+      <Option type="Map" name="params">
+        <Option type="List" name="INPUT">
           <Option type="Map">
-            <Option name="child_id" type="QString" value="points"/>
-            <Option name="output_name" type="QString" value="OUTPUT"/>
-            <Option name="source" type="int" value="1"/>
+            <Option type="QString" value="points" name="child_id"/>
+            <Option type="QString" value="OUTPUT" name="output_name"/>
+            <Option type="int" value="1" name="source"/>
           </Option>
         </Option>
-        <Option name="INTERSECT" type="List">
+        <Option type="List" name="INTERSECT">
           <Option type="Map">
-            <Option name="child_id" type="QString" value="bande"/>
-            <Option name="output_name" type="QString" value="OUTPUT"/>
-            <Option name="source" type="int" value="1"/>
+            <Option type="QString" value="bande" name="child_id"/>
+            <Option type="QString" value="OUTPUT" name="output_name"/>
+            <Option type="int" value="1" name="source"/>
           </Option>
         </Option>
-        <Option name="PREDICATE" type="List">
+        <Option type="List" name="PREDICATE">
           <Option type="Map">
-            <Option name="source" type="int" value="2"/>
-            <Option name="static_value" type="List">
+            <Option type="int" value="2" name="source"/>
+            <Option type="List" name="static_value">
               <Option type="int" value="0"/>
             </Option>
           </Option>
         </Option>
       </Option>
     </Option>
-    <Option name="points" type="Map">
-      <Option name="active" type="bool" value="true"/>
+    <Option type="Map" name="points">
+      <Option type="bool" value="true" name="active"/>
       <Option name="alg_config"/>
-      <Option name="alg_id" type="QString" value="native:pointonsurface"/>
-      <Option name="color" type="QString" value=""/>
-      <Option name="comment" type="Map">
-        <Option name="color" type="QString" value=""/>
-        <Option name="component_description" type="QString" value="Feature To Point (Inside)"/>
-        <Option name="component_height" type="double" value="54"/>
-        <Option name="component_pos_x" type="double" value="-80"/>
-        <Option name="component_pos_y" type="double" value="380"/>
-        <Option name="component_width" type="double" value="250"/>
-        <Option name="outputs_collapsed" type="bool" value="true"/>
-        <Option name="parameters_collapsed" type="bool" value="true"/>
+      <Option type="QString" value="native:pointonsurface" name="alg_id"/>
+      <Option type="QString" value="" name="color"/>
+      <Option type="Map" name="comment">
+        <Option type="QString" value="" name="color"/>
+        <Option type="QString" value="Feature To Point (Inside)" name="component_description"/>
+        <Option type="double" value="54" name="component_height"/>
+        <Option type="double" value="-80" name="component_pos_x"/>
+        <Option type="double" value="380" name="component_pos_y"/>
+        <Option type="double" value="250" name="component_width"/>
+        <Option type="bool" value="true" name="outputs_collapsed"/>
+        <Option type="bool" value="true" name="parameters_collapsed"/>
       </Option>
-      <Option name="component_description" type="QString" value="3. Point intérieur des bâtiments"/>
-      <Option name="component_height" type="double" value="32"/>
-      <Option name="component_pos_x" type="double" value="270"/>
-      <Option name="component_pos_y" type="double" value="380"/>
-      <Option name="component_width" type="double" value="280"/>
+      <Option type="QString" value="3. Point intérieur des bâtiments" name="component_description"/>
+      <Option type="double" value="32" name="component_height"/>
+      <Option type="double" value="270" name="component_pos_x"/>
+      <Option type="double" value="380" name="component_pos_y"/>
+      <Option type="double" value="280" name="component_width"/>
       <Option name="dependencies"/>
-      <Option name="id" type="QString" value="points"/>
+      <Option type="QString" value="points" name="id"/>
       <Option name="outputs"/>
-      <Option name="outputs_collapsed" type="bool" value="true"/>
-      <Option name="parameters_collapsed" type="bool" value="true"/>
-      <Option name="params" type="Map">
-        <Option name="ALL_PARTS" type="List">
+      <Option type="bool" value="true" name="outputs_collapsed"/>
+      <Option type="bool" value="true" name="parameters_collapsed"/>
+      <Option type="Map" name="params">
+        <Option type="List" name="ALL_PARTS">
           <Option type="Map">
-            <Option name="source" type="int" value="2"/>
-            <Option name="static_value" type="bool" value="false"/>
+            <Option type="int" value="2" name="source"/>
+            <Option type="bool" value="false" name="static_value"/>
           </Option>
         </Option>
-        <Option name="INPUT" type="List">
+        <Option type="List" name="INPUT">
           <Option type="Map">
-            <Option name="parameter_name" type="QString" value="batiments"/>
-            <Option name="source" type="int" value="0"/>
+            <Option type="QString" value="batiments" name="parameter_name"/>
+            <Option type="int" value="0" name="source"/>
           </Option>
         </Option>
       </Option>
     </Option>
   </Option>
   <Option name="designerParameterValues"/>
-  <Option name="groupBoxes" type="List">
+  <Option type="List" name="groupBoxes">
     <Option type="Map">
-      <Option name="color" type="QString" value="240,230,140,90"/>
-      <Option name="component_description" type="QString" value="Analyse de réseau"/>
-      <Option name="component_height" type="double" value="200"/>
-      <Option name="component_pos_x" type="double" value="270"/>
-      <Option name="component_pos_y" type="double" value="210"/>
-      <Option name="component_width" type="double" value="340"/>
-      <Option name="outputs_collapsed" type="bool" value="true"/>
-      <Option name="parameters_collapsed" type="bool" value="true"/>
-      <Option name="uuid" type="QString" value="{540c669a-0887-4284-a059-0957ffefe7a4}"/>
+      <Option type="QString" value="240,230,140,90" name="color"/>
+      <Option type="QString" value="Analyse de réseau" name="component_description"/>
+      <Option type="double" value="200" name="component_height"/>
+      <Option type="double" value="270" name="component_pos_x"/>
+      <Option type="double" value="210" name="component_pos_y"/>
+      <Option type="double" value="340" name="component_width"/>
+      <Option type="bool" value="true" name="outputs_collapsed"/>
+      <Option type="bool" value="true" name="parameters_collapsed"/>
+      <Option type="QString" value="{51ed1406-aba2-43c4-abc8-5cc449c945d5}" name="uuid"/>
     </Option>
   </Option>
-  <Option name="help" type="Map">
-    <Option name="ALG_CREATOR" type="QString" value="Projet personnel – démonstration (portfolio SIG Montreuil)"/>
-    <Option name="ALG_DESC" type="QString" value="Calcule la zone desservie à pied depuis des points de destination, en suivant le réseau piéton (et non à vol d'oiseau), puis sélectionne les bâtiments desservis. Données en Lambert-93 (EPSG:2154). Équivalent d'un modèle ModelBuilder utilisant la zone de desserte de Network Analyst. Projet personnel – démonstration."/>
-    <Option name="ALG_VERSION" type="QString" value="1.0"/>
-    <Option name="batiments" type="QString" value="Bâtiments ou logements (points ou polygones) ; un point intérieur à chaque objet est testé."/>
-    <Option name="destinations" type="QString" value="Points de destination : équipements sportifs en accès libre, entrées de parcs, écoles…"/>
-    <Option name="distance" type="QString" value="Distance maximale à parcourir sur le réseau, en mètres (500 m pour le sport des 6-17 ans, 300 m pour les espaces verts)."/>
-    <Option name="reseau" type="QString" value="Réseau piéton (lignes), topologie nœud à nœud : ici mobilite.reseau_pieton_arc (OpenStreetMap, ODbL)."/>
-    <Option name="tampon" type="QString" value="Largeur de la bande autour des tronçons atteints où un bâtiment est considéré comme desservi (accès depuis la rue)."/>
+  <Option type="Map" name="help">
+    <Option type="QString" value="Projet personnel – démonstration (portfolio SIG Montreuil)" name="ALG_CREATOR"/>
+    <Option type="QString" value="Calcule la zone desservie à pied depuis des points de destination, en suivant le réseau piéton (et non à vol d'oiseau), puis sélectionne les bâtiments desservis. Données en Lambert-93 (EPSG:2154). Équivalent d'un modèle ModelBuilder utilisant la zone de desserte de Network Analyst. Projet personnel – démonstration." name="ALG_DESC"/>
+    <Option type="QString" value="1.0" name="ALG_VERSION"/>
+    <Option type="QString" value="Bâtiments ou logements (points ou polygones) ; un point intérieur à chaque objet est testé." name="batiments"/>
+    <Option type="QString" value="Points de destination : équipements sportifs en accès libre, entrées de parcs, écoles…" name="destinations"/>
+    <Option type="QString" value="Distance maximale à parcourir sur le réseau, en mètres (500 m pour le sport des 6-17 ans, 300 m pour les espaces verts)." name="distance"/>
+    <Option type="QString" value="Réseau piéton (lignes), topologie nœud à nœud : ici mobilite.reseau_pieton_arc (OpenStreetMap, ODbL)." name="reseau"/>
+    <Option type="QString" value="Largeur de la bande autour des tronçons atteints où un bâtiment est considéré comme desservi (accès depuis la rue)." name="tampon"/>
   </Option>
-  <Option name="internal_version" type="QString" value="Version2"/>
+  <Option type="QString" value="Version2" name="internal_version"/>
   <Option name="modelVariables"/>
-  <Option name="model_group" type="QString" value="sig_montreuil"/>
-  <Option name="model_name" type="QString" value="Zone de desserte à pied"/>
-  <Option name="outputGroup" type="QString" value=""/>
+  <Option type="QString" value="sig_M" name="model_group"/>
+  <Option type="QString" value="Zone de desserte à pied" name="model_name"/>
+  <Option type="QString" value="" name="outputGroup"/>
   <Option name="outputOrder"/>
-  <Option name="parameterDefinitions" type="Map">
-    <Option name="batiments" type="Map">
-      <Option name="data_types" type="List">
+  <Option type="Map" name="parameterDefinitions">
+    <Option type="Map" name="batiments">
+      <Option type="List" name="data_types">
         <Option type="int" value="-1"/>
       </Option>
-      <Option name="default" type="invalid"/>
-      <Option name="defaultGui" type="invalid"/>
-      <Option name="description" type="QString" value="Bâtiments ou logements"/>
-      <Option name="flags" type="int" value="0"/>
-      <Option name="help" type="QString" value=""/>
+      <Option type="invalid" name="default"/>
+      <Option type="invalid" name="defaultGui"/>
+      <Option type="QString" value="Bâtiments ou logements" name="description"/>
+      <Option type="int" value="0" name="flags"/>
+      <Option type="QString" value="" name="help"/>
       <Option name="metadata"/>
-      <Option name="name" type="QString" value="batiments"/>
-      <Option name="parameter_type" type="QString" value="source"/>
+      <Option type="QString" value="batiments" name="name"/>
+      <Option type="QString" value="source" name="parameter_type"/>
     </Option>
-    <Option name="batiments_desservis" type="Map">
-      <Option name="create_by_default" type="bool" value="true"/>
-      <Option name="data_type" type="int" value="-1"/>
-      <Option name="default" type="invalid"/>
-      <Option name="defaultGui" type="invalid"/>
-      <Option name="description" type="QString" value="Batiments desservis"/>
-      <Option name="flags" type="int" value="0"/>
-      <Option name="help" type="QString" value=""/>
-      <Option name="metadata" type="Map">
-        <Option name="_modelChildId" type="QString" value="desservis"/>
-        <Option name="_modelChildOutputName" type="QString" value="batiments_desservis"/>
-        <Option name="_modelChildProvider" type="QString" value="native"/>
+    <Option type="Map" name="batiments_desservis">
+      <Option type="bool" value="true" name="create_by_default"/>
+      <Option type="int" value="-1" name="data_type"/>
+      <Option type="invalid" name="default"/>
+      <Option type="invalid" name="defaultGui"/>
+      <Option type="QString" value="Batiments desservis" name="description"/>
+      <Option type="int" value="0" name="flags"/>
+      <Option type="QString" value="" name="help"/>
+      <Option type="Map" name="metadata">
+        <Option type="QString" value="desservis" name="_modelChildId"/>
+        <Option type="QString" value="batiments_desservis" name="_modelChildOutputName"/>
+        <Option type="QString" value="native" name="_modelChildProvider"/>
       </Option>
-      <Option name="name" type="QString" value="batiments_desservis"/>
-      <Option name="parameter_type" type="QString" value="sink"/>
-      <Option name="supports_append" type="bool" value="false"/>
-      <Option name="supports_non_file_outputs" type="bool" value="true"/>
+      <Option type="QString" value="batiments_desservis" name="name"/>
+      <Option type="QString" value="sink" name="parameter_type"/>
+      <Option type="bool" value="false" name="supports_append"/>
+      <Option type="bool" value="true" name="supports_non_file_outputs"/>
     </Option>
-    <Option name="destinations" type="Map">
-      <Option name="data_types" type="List">
+    <Option type="Map" name="destinations">
+      <Option type="List" name="data_types">
         <Option type="int" value="0"/>
       </Option>
-      <Option name="default" type="invalid"/>
-      <Option name="defaultGui" type="invalid"/>
-      <Option name="description" type="QString" value="Points de destination"/>
-      <Option name="flags" type="int" value="0"/>
-      <Option name="help" type="QString" value=""/>
+      <Option type="invalid" name="default"/>
+      <Option type="invalid" name="defaultGui"/>
+      <Option type="QString" value="Points de destination" name="description"/>
+      <Option type="int" value="0" name="flags"/>
+      <Option type="QString" value="" name="help"/>
       <Option name="metadata"/>
-      <Option name="name" type="QString" value="destinations"/>
-      <Option name="parameter_type" type="QString" value="source"/>
+      <Option type="QString" value="destinations" name="name"/>
+      <Option type="QString" value="source" name="parameter_type"/>
     </Option>
-    <Option name="distance" type="Map">
-      <Option name="data_type" type="int" value="1"/>
-      <Option name="default" type="int" value="500"/>
-      <Option name="defaultGui" type="invalid"/>
-      <Option name="default_unit" type="int" value="10"/>
-      <Option name="description" type="QString" value="Distance à pied maximale (m)"/>
-      <Option name="flags" type="int" value="0"/>
-      <Option name="help" type="QString" value=""/>
-      <Option name="max" type="double" value="5000"/>
+    <Option type="Map" name="distance">
+      <Option type="int" value="1" name="data_type"/>
+      <Option type="int" value="500" name="default"/>
+      <Option type="invalid" name="defaultGui"/>
+      <Option type="int" value="10" name="default_unit"/>
+      <Option type="QString" value="Distance à pied maximale (m)" name="description"/>
+      <Option type="int" value="0" name="flags"/>
+      <Option type="QString" value="" name="help"/>
+      <Option type="double" value="5000" name="max"/>
       <Option name="metadata"/>
-      <Option name="min" type="double" value="10"/>
-      <Option name="name" type="QString" value="distance"/>
-      <Option name="parameter_type" type="QString" value="distance"/>
-      <Option name="parent" type="QString" value="reseau"/>
+      <Option type="double" value="10" name="min"/>
+      <Option type="QString" value="distance" name="name"/>
+      <Option type="QString" value="distance" name="parameter_type"/>
+      <Option type="QString" value="reseau" name="parent"/>
     </Option>
-    <Option name="reseau" type="Map">
-      <Option name="data_types" type="List">
+    <Option type="Map" name="reseau">
+      <Option type="List" name="data_types">
         <Option type="int" value="1"/>
       </Option>
-      <Option name="default" type="invalid"/>
-      <Option name="defaultGui" type="invalid"/>
-      <Option name="description" type="QString" value="Réseau piéton (lignes)"/>
-      <Option name="flags" type="int" value="0"/>
-      <Option name="help" type="QString" value=""/>
+      <Option type="invalid" name="default"/>
+      <Option type="invalid" name="defaultGui"/>
+      <Option type="QString" value="Réseau piéton (lignes)" name="description"/>
+      <Option type="int" value="0" name="flags"/>
+      <Option type="QString" value="" name="help"/>
       <Option name="metadata"/>
-      <Option name="name" type="QString" value="reseau"/>
-      <Option name="parameter_type" type="QString" value="source"/>
+      <Option type="QString" value="reseau" name="name"/>
+      <Option type="QString" value="source" name="parameter_type"/>
     </Option>
-    <Option name="tampon" type="Map">
-      <Option name="data_type" type="int" value="1"/>
-      <Option name="default" type="int" value="30"/>
-      <Option name="defaultGui" type="invalid"/>
-      <Option name="default_unit" type="int" value="10"/>
-      <Option name="description" type="QString" value="Bande d'accès autour des rues (m)"/>
-      <Option name="flags" type="int" value="0"/>
-      <Option name="help" type="QString" value=""/>
-      <Option name="max" type="double" value="200"/>
+    <Option type="Map" name="tampon">
+      <Option type="int" value="1" name="data_type"/>
+      <Option type="int" value="30" name="default"/>
+      <Option type="invalid" name="defaultGui"/>
+      <Option type="int" value="10" name="default_unit"/>
+      <Option type="QString" value="Bande d'accès autour des rues (m)" name="description"/>
+      <Option type="int" value="0" name="flags"/>
+      <Option type="QString" value="" name="help"/>
+      <Option type="double" value="200" name="max"/>
       <Option name="metadata"/>
-      <Option name="min" type="double" value="0"/>
-      <Option name="name" type="QString" value="tampon"/>
-      <Option name="parameter_type" type="QString" value="distance"/>
-      <Option name="parent" type="QString" value="reseau"/>
+      <Option type="double" value="0" name="min"/>
+      <Option type="QString" value="tampon" name="name"/>
+      <Option type="QString" value="distance" name="parameter_type"/>
+      <Option type="QString" value="reseau" name="parent"/>
     </Option>
-    <Option name="zone_desservie" type="Map">
-      <Option name="create_by_default" type="bool" value="true"/>
-      <Option name="data_type" type="int" value="2"/>
-      <Option name="default" type="invalid"/>
-      <Option name="defaultGui" type="invalid"/>
-      <Option name="description" type="QString" value="Zone desservie"/>
-      <Option name="flags" type="int" value="0"/>
-      <Option name="help" type="QString" value=""/>
-      <Option name="metadata" type="Map">
-        <Option name="_modelChildId" type="QString" value="bande"/>
-        <Option name="_modelChildOutputName" type="QString" value="zone_desservie"/>
-        <Option name="_modelChildProvider" type="QString" value="native"/>
+    <Option type="Map" name="zone_desservie">
+      <Option type="bool" value="true" name="create_by_default"/>
+      <Option type="int" value="2" name="data_type"/>
+      <Option type="invalid" name="default"/>
+      <Option type="invalid" name="defaultGui"/>
+      <Option type="QString" value="Zone desservie" name="description"/>
+      <Option type="int" value="0" name="flags"/>
+      <Option type="QString" value="" name="help"/>
+      <Option type="Map" name="metadata">
+        <Option type="QString" value="bande" name="_modelChildId"/>
+        <Option type="QString" value="zone_desservie" name="_modelChildOutputName"/>
+        <Option type="QString" value="native" name="_modelChildProvider"/>
       </Option>
-      <Option name="name" type="QString" value="zone_desservie"/>
-      <Option name="parameter_type" type="QString" value="sink"/>
-      <Option name="supports_append" type="bool" value="true"/>
-      <Option name="supports_non_file_outputs" type="bool" value="true"/>
+      <Option type="QString" value="zone_desservie" name="name"/>
+      <Option type="QString" value="sink" name="parameter_type"/>
+      <Option type="bool" value="true" name="supports_append"/>
+      <Option type="bool" value="true" name="supports_non_file_outputs"/>
     </Option>
   </Option>
   <Option name="parameterOrder"/>
-  <Option name="parameters" type="Map">
-    <Option name="batiments" type="Map">
-      <Option name="color" type="QString" value=""/>
-      <Option name="comment" type="Map">
-        <Option name="color" type="QString" value=""/>
-        <Option name="component_description" type="QString" value=""/>
-        <Option name="component_height" type="double" value="60"/>
-        <Option name="component_pos_x" type="double" value="0"/>
-        <Option name="component_pos_y" type="double" value="0"/>
-        <Option name="component_width" type="double" value="100"/>
-        <Option name="outputs_collapsed" type="bool" value="true"/>
-        <Option name="parameters_collapsed" type="bool" value="true"/>
+  <Option type="Map" name="parameters">
+    <Option type="Map" name="batiments">
+      <Option type="QString" value="" name="color"/>
+      <Option type="Map" name="comment">
+        <Option type="QString" value="" name="color"/>
+        <Option type="QString" value="" name="component_description"/>
+        <Option type="double" value="60" name="component_height"/>
+        <Option type="double" value="0" name="component_pos_x"/>
+        <Option type="double" value="0" name="component_pos_y"/>
+        <Option type="double" value="100" name="component_width"/>
+        <Option type="bool" value="true" name="outputs_collapsed"/>
+        <Option type="bool" value="true" name="parameters_collapsed"/>
       </Option>
-      <Option name="component_description" type="QString" value="Bâtiments ou logements"/>
-      <Option name="component_height" type="double" value="32"/>
-      <Option name="component_pos_x" type="double" value="760"/>
-      <Option name="component_pos_y" type="double" value="420"/>
-      <Option name="component_width" type="double" value="250"/>
-      <Option name="name" type="QString" value="batiments"/>
-      <Option name="outputs_collapsed" type="bool" value="true"/>
-      <Option name="parameters_collapsed" type="bool" value="true"/>
+      <Option type="QString" value="Bâtiments ou logements" name="component_description"/>
+      <Option type="double" value="32" name="component_height"/>
+      <Option type="double" value="760" name="component_pos_x"/>
+      <Option type="double" value="420" name="component_pos_y"/>
+      <Option type="double" value="250" name="component_width"/>
+      <Option type="QString" value="batiments" name="name"/>
+      <Option type="bool" value="true" name="outputs_collapsed"/>
+      <Option type="bool" value="true" name="parameters_collapsed"/>
     </Option>
-    <Option name="destinations" type="Map">
-      <Option name="color" type="QString" value=""/>
-      <Option name="comment" type="Map">
-        <Option name="color" type="QString" value=""/>
-        <Option name="component_description" type="QString" value=""/>
-        <Option name="component_height" type="double" value="60"/>
-        <Option name="component_pos_x" type="double" value="0"/>
-        <Option name="component_pos_y" type="double" value="0"/>
-        <Option name="component_width" type="double" value="100"/>
-        <Option name="outputs_collapsed" type="bool" value="true"/>
-        <Option name="parameters_collapsed" type="bool" value="true"/>
+    <Option type="Map" name="destinations">
+      <Option type="QString" value="" name="color"/>
+      <Option type="Map" name="comment">
+        <Option type="QString" value="" name="color"/>
+        <Option type="QString" value="" name="component_description"/>
+        <Option type="double" value="60" name="component_height"/>
+        <Option type="double" value="0" name="component_pos_x"/>
+        <Option type="double" value="0" name="component_pos_y"/>
+        <Option type="double" value="100" name="component_width"/>
+        <Option type="bool" value="true" name="outputs_collapsed"/>
+        <Option type="bool" value="true" name="parameters_collapsed"/>
       </Option>
-      <Option name="component_description" type="QString" value="Points de destination"/>
-      <Option name="component_height" type="double" value="32"/>
-      <Option name="component_pos_x" type="double" value="440"/>
-      <Option name="component_pos_y" type="double" value="40"/>
-      <Option name="component_width" type="double" value="250"/>
-      <Option name="name" type="QString" value="destinations"/>
-      <Option name="outputs_collapsed" type="bool" value="true"/>
-      <Option name="parameters_collapsed" type="bool" value="true"/>
+      <Option type="QString" value="Points de destination" name="component_description"/>
+      <Option type="double" value="32" name="component_height"/>
+      <Option type="double" value="440" name="component_pos_x"/>
+      <Option type="double" value="40" name="component_pos_y"/>
+      <Option type="double" value="250" name="component_width"/>
+      <Option type="QString" value="destinations" name="name"/>
+      <Option type="bool" value="true" name="outputs_collapsed"/>
+      <Option type="bool" value="true" name="parameters_collapsed"/>
     </Option>
-    <Option name="distance" type="Map">
-      <Option name="color" type="QString" value=""/>
-      <Option name="comment" type="Map">
-        <Option name="color" type="QString" value=""/>
-        <Option name="component_description" type="QString" value=""/>
-        <Option name="component_height" type="double" value="60"/>
-        <Option name="component_pos_x" type="double" value="0"/>
-        <Option name="component_pos_y" type="double" value="0"/>
-        <Option name="component_width" type="double" value="100"/>
-        <Option name="outputs_collapsed" type="bool" value="true"/>
-        <Option name="parameters_collapsed" type="bool" value="true"/>
+    <Option type="Map" name="distance">
+      <Option type="QString" value="" name="color"/>
+      <Option type="Map" name="comment">
+        <Option type="QString" value="" name="color"/>
+        <Option type="QString" value="" name="component_description"/>
+        <Option type="double" value="60" name="component_height"/>
+        <Option type="double" value="0" name="component_pos_x"/>
+        <Option type="double" value="0" name="component_pos_y"/>
+        <Option type="double" value="100" name="component_width"/>
+        <Option type="bool" value="true" name="outputs_collapsed"/>
+        <Option type="bool" value="true" name="parameters_collapsed"/>
       </Option>
-      <Option name="component_description" type="QString" value="Distance à pied maximale (m)"/>
-      <Option name="component_height" type="double" value="32"/>
-      <Option name="component_pos_x" type="double" value="760"/>
-      <Option name="component_pos_y" type="double" value="40"/>
-      <Option name="component_width" type="double" value="250"/>
-      <Option name="name" type="QString" value="distance"/>
-      <Option name="outputs_collapsed" type="bool" value="true"/>
-      <Option name="parameters_collapsed" type="bool" value="true"/>
+      <Option type="QString" value="Distance à pied maximale (m)" name="component_description"/>
+      <Option type="double" value="32" name="component_height"/>
+      <Option type="double" value="760" name="component_pos_x"/>
+      <Option type="double" value="40" name="component_pos_y"/>
+      <Option type="double" value="250" name="component_width"/>
+      <Option type="QString" value="distance" name="name"/>
+      <Option type="bool" value="true" name="outputs_collapsed"/>
+      <Option type="bool" value="true" name="parameters_collapsed"/>
     </Option>
-    <Option name="reseau" type="Map">
-      <Option name="color" type="QString" value=""/>
-      <Option name="comment" type="Map">
-        <Option name="color" type="QString" value=""/>
-        <Option name="component_description" type="QString" value=""/>
-        <Option name="component_height" type="double" value="60"/>
-        <Option name="component_pos_x" type="double" value="0"/>
-        <Option name="component_pos_y" type="double" value="0"/>
-        <Option name="component_width" type="double" value="100"/>
-        <Option name="outputs_collapsed" type="bool" value="true"/>
-        <Option name="parameters_collapsed" type="bool" value="true"/>
+    <Option type="Map" name="reseau">
+      <Option type="QString" value="" name="color"/>
+      <Option type="Map" name="comment">
+        <Option type="QString" value="" name="color"/>
+        <Option type="QString" value="" name="component_description"/>
+        <Option type="double" value="60" name="component_height"/>
+        <Option type="double" value="0" name="component_pos_x"/>
+        <Option type="double" value="0" name="component_pos_y"/>
+        <Option type="double" value="100" name="component_width"/>
+        <Option type="bool" value="true" name="outputs_collapsed"/>
+        <Option type="bool" value="true" name="parameters_collapsed"/>
       </Option>
-      <Option name="component_description" type="QString" value="Réseau piéton (lignes)"/>
-      <Option name="component_height" type="double" value="32"/>
-      <Option name="component_pos_x" type="double" value="140"/>
-      <Option name="component_pos_y" type="double" value="40"/>
-      <Option name="component_width" type="double" value="250"/>
-      <Option name="name" type="QString" value="reseau"/>
-      <Option name="outputs_collapsed" type="bool" value="true"/>
-      <Option name="parameters_collapsed" type="bool" value="true"/>
+      <Option type="QString" value="Réseau piéton (lignes)" name="component_description"/>
+      <Option type="double" value="32" name="component_height"/>
+      <Option type="double" value="140" name="component_pos_x"/>
+      <Option type="double" value="40" name="component_pos_y"/>
+      <Option type="double" value="250" name="component_width"/>
+      <Option type="QString" value="reseau" name="name"/>
+      <Option type="bool" value="true" name="outputs_collapsed"/>
+      <Option type="bool" value="true" name="parameters_collapsed"/>
     </Option>
-    <Option name="tampon" type="Map">
-      <Option name="color" type="QString" value=""/>
-      <Option name="comment" type="Map">
-        <Option name="color" type="QString" value=""/>
-        <Option name="component_description" type="QString" value=""/>
-        <Option name="component_height" type="double" value="60"/>
-        <Option name="component_pos_x" type="double" value="0"/>
-        <Option name="component_pos_y" type="double" value="0"/>
-        <Option name="component_width" type="double" value="100"/>
-        <Option name="outputs_collapsed" type="bool" value="true"/>
-        <Option name="parameters_collapsed" type="bool" value="true"/>
+    <Option type="Map" name="tampon">
+      <Option type="QString" value="" name="color"/>
+      <Option type="Map" name="comment">
+        <Option type="QString" value="" name="color"/>
+        <Option type="QString" value="" name="component_description"/>
+        <Option type="double" value="60" name="component_height"/>
+        <Option type="double" value="0" name="component_pos_x"/>
+        <Option type="double" value="0" name="component_pos_y"/>
+        <Option type="double" value="100" name="component_width"/>
+        <Option type="bool" value="true" name="outputs_collapsed"/>
+        <Option type="bool" value="true" name="parameters_collapsed"/>
       </Option>
-      <Option name="component_description" type="QString" value="Bande d'accès autour des rues (m)"/>
-      <Option name="component_height" type="double" value="32"/>
-      <Option name="component_pos_x" type="double" value="760"/>
-      <Option name="component_pos_y" type="double" value="200"/>
-      <Option name="component_width" type="double" value="250"/>
-      <Option name="name" type="QString" value="tampon"/>
-      <Option name="outputs_collapsed" type="bool" value="true"/>
-      <Option name="parameters_collapsed" type="bool" value="true"/>
+      <Option type="QString" value="Bande d'accès autour des rues (m)" name="component_description"/>
+      <Option type="double" value="32" name="component_height"/>
+      <Option type="double" value="760" name="component_pos_x"/>
+      <Option type="double" value="200" name="component_pos_y"/>
+      <Option type="double" value="250" name="component_width"/>
+      <Option type="QString" value="tampon" name="name"/>
+      <Option type="bool" value="true" name="outputs_collapsed"/>
+      <Option type="bool" value="true" name="parameters_collapsed"/>
     </Option>
   </Option>
 </Option>

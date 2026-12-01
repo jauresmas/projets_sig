@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="2726" height="1042" viewBox="0 0 2726 1042" font-family="Arial, Helvetica, sans-serif">
-<title>MPD sig_montreuil – schéma mobilite</title>
+<title>MPD sig_M – schéma mobilite</title>
 <rect width="100%" height="100%" fill="#ffffff"/>
 <rect x="0" y="0" width="2726" height="64" fill="#244BB9"/>
 <text x="24.0" y="30.0" font-size="22" fill="#fff" font-weight="bold" text-anchor="start">Modèle physique de données – schéma mobilite</text>
-<text x="24.0" y="52.0" font-size="13" fill="#e5e9f7" text-anchor="start">Mobilités · base sig_montreuil · PostgreSQL 15 / PostGIS 3.5 · stockage en Lambert-93 (EPSG:2154)</text>
+<text x="24.0" y="52.0" font-size="13" fill="#e5e9f7" text-anchor="start">Mobilités · base sig_M · PostgreSQL 15 / PostGIS 3.5 · stockage en Lambert-93 (EPSG:2154)</text>
 <rect x="2476" y="18" width="226" height="26" rx="3" fill="none" stroke="#fff" stroke-opacity=".75"/>
 <text x="2589.2" y="36.0" font-size="12" fill="#fff" text-anchor="middle">Projet personnel – démonstration</text>
 <line x1="24" y1="1012" x2="2702" y2="1012" stroke="#d1d5db"/>
-<text x="24.0" y="1030.0" font-size="11" fill="#6b7280" text-anchor="start">Source : catalogue PostgreSQL de la base sig_montreuil (PostgreSQL 15 / PostGIS 3.5), généré par scripts/02_etl/schemas_modele.py le 01/12/2026. Code sous licence MIT ; données sous Licence Ouverte 2.0 et ODbL (voir le dictionnaire).</text>
+<text x="24.0" y="1030.0" font-size="11" fill="#6b7280" text-anchor="start">Source : catalogue PostgreSQL de la base sig_M (PostgreSQL 15 / PostGIS 3.5), généré par scripts/02_etl/schemas_modele.py le 01/12/2026. Code sous licence MIT ; données sous Licence Ouverte 2.0 et ODbL (voir le dictionnaire).</text>
 <text x="30.0" y="100.0" font-size="14" fill="#C84F44" font-weight="bold" text-anchor="start">Tables et clés</text>
 <g id="mobilite.accident">
 <rect x="30" y="140" width="363" height="425" rx="4" fill="#fff" stroke="#C84F44" stroke-width="1.2"/>
@@ -663,11 +663,11 @@
 <path d="M908.75,372.5 H926.75 V174.5 H906.0" fill="none" stroke="#C84F44" stroke-width="1.3" stroke-opacity=".85"/>
 <path d="M918.75,372.5 L908.75,367.5 M918.75,372.5 L908.75,377.5 M918.75,372.5 L908.75,372.5" stroke="#C84F44" stroke-width="1.4" fill="none"/><circle cx="923.75" cy="372.5" r="3.2" fill="#fff" stroke="#C84F44" stroke-width="1.3"/>
 <path d="M912.0,169.5 v10 M916.0,169.5 v10" stroke="#C84F44" stroke-width="1.4" fill="none"/>
-<path d="M1483.25,191.5 H1423.25 V174.5 H1277.0" fill="none" stroke="#C84F44" stroke-width="1.3" stroke-opacity=".85"/>
-<path d="M1473.25,191.5 L1483.25,186.5 M1473.25,191.5 L1483.25,196.5 M1473.25,191.5 L1483.25,191.5" stroke="#C84F44" stroke-width="1.4" fill="none"/>
-<path d="M1283.0,169.5 v10 M1287.0,169.5 v10" stroke="#C84F44" stroke-width="1.4" fill="none"/>
 <path d="M1483.25,208.5 H1423.25 V174.5 H1277.0" fill="none" stroke="#C84F44" stroke-width="1.3" stroke-opacity=".85"/>
 <path d="M1473.25,208.5 L1483.25,203.5 M1473.25,208.5 L1483.25,213.5 M1473.25,208.5 L1483.25,208.5" stroke="#C84F44" stroke-width="1.4" fill="none"/>
+<path d="M1283.0,169.5 v10 M1287.0,169.5 v10" stroke="#C84F44" stroke-width="1.4" fill="none"/>
+<path d="M1483.25,191.5 H1423.25 V174.5 H1277.0" fill="none" stroke="#C84F44" stroke-width="1.3" stroke-opacity=".85"/>
+<path d="M1473.25,191.5 L1483.25,186.5 M1473.25,191.5 L1483.25,196.5 M1473.25,191.5 L1483.25,191.5" stroke="#C84F44" stroke-width="1.4" fill="none"/>
 <path d="M1283.0,169.5 v10 M1287.0,169.5 v10" stroke="#C84F44" stroke-width="1.4" fill="none"/>
 <rect x="2492.25" y="140" width="224" height="454" rx="4" fill="#f6f7f9" stroke="#d1d5db"/>
 <text x="2504.2" y="160.0" font-size="12" fill="#C84F44" font-weight="bold" text-anchor="start">Domaines de valeurs (24)</text>

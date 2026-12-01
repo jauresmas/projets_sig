@@ -87,7 +87,7 @@ def exporter(cx) -> dict:
     choisis = gpd.GeoDataFrame(np.concatenate([t.values for t in tirage]), columns=candidats.columns, geometry="geometry", crs=2154)
     debut = datetime(2026, 11, 16, 9, 0)
     releves = gpd.GeoDataFrame({
-        "uuid": [str(uuid.uuid5(uuid.NAMESPACE_URL, f"sig_montreuil/qfield/demo/{n}")) for n in choisis.n_sq_tv],
+        "uuid": [str(uuid.uuid5(uuid.NAMESPACE_URL, f"sig_M/qfield/demo/{n}")) for n in choisis.n_sq_tv],
         "date_releve": [debut + timedelta(days=int(k // 4) + 2 * int(k // 8), minutes=int(37 * k % 360)) for k in range(len(choisis))],
         "agent": ["Agent A (fictif)" if k % 2 == 0 else "Agent B (fictif)" for k in range(len(choisis))],
         "n_sq_tv": choisis.n_sq_tv.astype("int64"),

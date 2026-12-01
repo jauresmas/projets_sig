@@ -20,7 +20,7 @@ GABARITS = Path(__file__).resolve().parent / "gabarits"
 LARGEUR_CARTE = 760  # px
 
 SOURCES_CARTE = ("Fonds : IGN Admin Express (limites communales), Ville de Montreuil (quartiers). "
-                 "Anomalies : contrôles sig_montreuil sur données BAN, IGN BD TOPO, INSEE, ONISR, IDFM, Ville de Montreuil "
+                 "Anomalies : contrôles sig_M sur données BAN, IGN BD TOPO, INSEE, ONISR, IDFM, Ville de Montreuil "
                  "(Licence Ouverte 2.0) et OpenStreetMap, Géovélo, APUR (ODbL, © les contributeurs d'OpenStreetMap).")
 
 

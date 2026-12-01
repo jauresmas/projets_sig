@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| **Objet** | Vérifier la base `sig_montreuil` avant toute publication, décider quoi corriger, documenter le reste |
+| **Objet** | Vérifier la base `sig_M` avant toute publication, décider quoi corriger, documenter le reste |
 | **Qui** | Le ou la chargé·e de projets SIG lance et lit les contrôles ; le référent métier tranche sur un échec MAJEUR |
 | **Quand** | À chaque intégration (étape `qualite` de la chaîne ETL), avant chaque publication, et une revue mensuelle des tendances |
 | **Durée** | 10 secondes de calcul ; 15 à 30 minutes de lecture selon le nombre d'alertes |

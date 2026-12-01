@@ -1,5 +1,5 @@
 -- =====================================================================================
--- sig_montreuil — ETL 04 : mobilité (vélo, transports en commun, accidents, recharge, réseau piéton)
+-- sig_M — ETL 04 : mobilité (vélo, transports en commun, accidents, recharge, réseau piéton)
 -- =====================================================================================
 -- cibles : mobilite.amenagement_cyclable, mobilite.itineraire_vif, mobilite.stationnement_velo, mobilite.station_velib
 -- cibles : mobilite.arret_tc, mobilite.gare, mobilite.ligne_tc

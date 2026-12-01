@@ -41,7 +41,7 @@
         <thead><tr><th scope="col">Étape</th><th scope="col">Ce qui est fait</th><th scope="col">Scripts</th><th scope="col">Équivalent ArcGIS</th></tr></thead>
         <tbody>
           <tr><td>1. Collecte</td><td>Téléchargement des jeux ouverts (IGN, INSEE, Ville, APUR, OSM, ONISR…), avec source, licence et date consignées dans un catalogue</td><td><code>scripts/01_collecte</code></td><td>Scripts ArcPy, Data Interoperability</td></tr>
-          <tr><td>2. Intégration</td><td>Base PostgreSQL/PostGIS <code>sig_montreuil</code> : schémas thématiques, domaines de valeurs, métadonnées, journal d'exécution</td><td><code>scripts/02_etl</code></td><td>Géodatabase d'entreprise, domaines, ArcPy</td></tr>
+          <tr><td>2. Intégration</td><td>Base PostgreSQL/PostGIS <code>sig_M</code> : schémas thématiques, domaines de valeurs, métadonnées, journal d'exécution</td><td><code>scripts/02_etl</code></td><td>Géodatabase d'entreprise, domaines, ArcPy</td></tr>
           <tr><td>3. Qualité</td><td>Contrôles de géométrie, de topologie, de doublons et de complétude, consignés dans le schéma <code>qualite</code> (<a href="../qualite/rapport_qualite.html">rapport de la dernière exécution</a>)</td><td><code>scripts/03_qualite</code></td><td>Data Reviewer, règles d'attribut</td></tr>
           <tr><td>4. Analyses</td><td>Quatre cas d'usage en SQL et pgRouting, puis 42 contrôles indépendants des chiffres publiés</td><td><code>scripts/04_analyses</code></td><td>Network Analyst, outils de géotraitement</td></tr>
           <tr><td>5. Rendus</td><td>Cartes QGIS et atlas, finition Inkscape, pages web MapLibre et ECharts, modèle QGIS, projet QField</td><td><code>scripts/05_rendus</code>, <code>qgis/</code>, <code>qfield/</code></td><td>ArcGIS Pro (mises en page, atlas), Dashboards, StoryMaps, Field Maps</td></tr>
@@ -53,11 +53,11 @@
   <h2 class="titre-section" id="modele-donnees" style="font-size:24px">Modèle de données</h2>
   <div class="deux-colonnes">
     <figure class="bloc">
-      <a href="../img/mcd_sig_montreuil.svg"><img src="../img/mcd_sig_montreuil.png" alt="Modèle conceptuel de la base sig_montreuil : entités, relations et cardinalités" loading="lazy"></a>
-      <figcaption>Modèle conceptuel de la base <code>sig_montreuil</code> (cliquer pour la version vectorielle).</figcaption>
+      <a href="../img/mcd_sig_M.svg"><img src="../img/mcd_sig_M.png" alt="Modèle conceptuel de la base sig_M : entités, relations et cardinalités" loading="lazy"></a>
+      <figcaption>Modèle conceptuel de la base <code>sig_M</code> (cliquer pour la version vectorielle).</figcaption>
     </figure>
     <div class="bloc">
-      <h3>Base PostGIS sig_montreuil</h3>
+      <h3>Base PostGIS sig_M</h3>
       <p>Un schéma par thème : <code>ref</code>, <code>voirie</code>, <code>mobilite</code>, <code>espaces_verts</code>,
         <code>equipements</code>, <code>socio</code>, <code>qualite</code>, plus un schéma <code>transit</code> pour le chargement.</p>
       <p>Les listes de valeurs sont des tables de domaine, comme les domaines d'une géodatabase. Les tables et les colonnes sont commentées dans la base,

@@ -1,4 +1,4 @@
-"""Construit le modèle graphique QGIS « Préparation d'une couche pour sig_montreuil » (équivalent ModelBuilder).
+"""Construit le modèle graphique QGIS « Préparation d'une couche pour sig_M » (équivalent ModelBuilder).
 
 Le modèle est écrit par script pour rester versionné et reproductible : on ne le dessine pas à la main.
 Il s'ouvre ensuite normalement dans le Concepteur de modèles de QGIS (Traitement > Concepteur de modèles > Ouvrir).
@@ -31,16 +31,16 @@ RACINE = Path(__file__).resolve().parents[2]
 SORTIE = RACINE / "qgis" / "modeles" / "preparation_couche.model3"
 IMAGES = RACINE / "docs" / "img"
 
-profil = tempfile.mkdtemp(prefix="qgis_profil_sig_montreuil_")
+profil = tempfile.mkdtemp(prefix="qgis_profil_sig_M_")
 app = QgsApplication([], True, profil)
 app.initQgis()
 from qgis.analysis import QgsNativeAlgorithms  # noqa: E402
 
 QgsApplication.processingRegistry().addProvider(QgsNativeAlgorithms())
 
-m = QgsProcessingModelAlgorithm("Préparation d'une couche pour sig_montreuil", "sig_montreuil", "sig_montreuil")
+m = QgsProcessingModelAlgorithm("Préparation d'une couche pour sig_M", "sig_M", "sig_M")
 m.setHelpContent({
-    "ALG_DESC": ("Prépare une couche source avant son chargement dans la base sig_montreuil : reprojection en "
+    "ALG_DESC": ("Prépare une couche source avant son chargement dans la base sig_M : reprojection en "
                  "Lambert-93 (EPSG:2154), réparation des géométries, extraction sur l'emprise d'étude (Montreuil + 500 m), "
                  "suppression des géométries en double, ajout des champs « source » et « date_import ». "
                  "Équivalent d'un modèle ModelBuilder ; exécutable en ligne de commande avec qgis_process. "

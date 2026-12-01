@@ -1,5 +1,5 @@
 -- =====================================================================================
--- sig_montreuil — 07 Schéma qualite : contrôles, exécutions, résultats, anomalies, journal ETL
+-- sig_M — 07 Schéma qualite : contrôles, exécutions, résultats, anomalies, journal ETL
 -- =====================================================================================
 
 CALL ref.creer_domaine('qualite', 'dom_famille_controle', 'famille de contrôle qualité');

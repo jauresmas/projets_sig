@@ -624,9 +624,52 @@ Pages) attend l'accord de l'utilisateur.
 - Le README est écrit pour l'affichage de GitHub et n'a pas pu être prévisualisé hors de GitHub.
 
 ### En attente
-Accord de l'utilisateur pour publier :
-- création du dépôt vide sur GitHub ;
-- envoi du dépôt ;
-- activation de Pages.
+- Dépôt créé sur GitHub et envoyé le 01/12/2026 (branche `main`), commits sans ligne de co-auteur.
+- Reste à activer Pages (Settings → Pages → Deploy from a branch → `main` → `/docs`), puis à tester le site en ligne.
 
 Ensuite : Phase 8 (plan de la présentation).
+
+## Changement de base : `sig_M` (01/12/2026)
+
+### Démarche
+L'utilisateur a créé dans son PostgreSQL une base vide, `sig_M`, et l'a désignée comme base du projet. La chaîne ETL l'a
+remplie, puis tous les rendus ont été régénérés depuis elle. L'ancienne base `sig_montreuil` n'a pas été modifiée. Elle
+reste en place jusqu'à ce que l'utilisateur autorise sa suppression. Plus haut dans ce JOURNAL, les mentions de
+`sig_montreuil` décrivent l'historique et sont conservées telles quelles.
+
+### Modifications
+- **Script de création indépendant du nom de la base** (`db/ddl/00_socle.sql`) : `COMMENT ON DATABASE`, `REVOKE` et
+  `GRANT CONNECT` visent `current_database()`. Le nom y était écrit en dur : remplir une autre base aurait modifié les
+  droits de `sig_montreuil`.
+- **`connexion.py`** : base par défaut `sig_M`. La constante `BASE`, qui sert à créer la base, est lue après le fichier
+  `.env` ; avant, une base indiquée dans `.env` était ignorée à cette étape.
+- **Rôles** `sig_m_lecture` et `sig_m_edition` (sans connexion). Les rôles PostgreSQL sont communs à tout le serveur :
+  les anciens rôles `sig_montreuil_*` restent attachés à l'ancienne base.
+- **Nom remplacé dans 47 fichiers sources** : scripts, SQL, modèles QGIS, projet QField, procédures, pages. Le MCD
+  devient `docs/img/mcd_sig_M.svg` / `.png`.
+- **Identifiants des fiches ISO 19139** (`fileIdentifier`) : calculés à partir du nom de la base, ils changent. Le site
+  n'est pas encore en ligne, donc aucun lien extérieur ne les cite.
+- **Couches d'habillage reproductibles** (`scripts/05_rendus/01_couches_carto.sql`) : unions et numérotations suivent un
+  ordre fixé (voir le tableau des problèmes).
+
+### Vérifications
+- **Base** : 198 tables et vues comparées entre les deux bases (lignes, surfaces, longueurs, sommets) ; toutes sont
+  identiques, sauf l'historique des contrôles qualité (2 exécutions dans l'ancienne base, 1 dans `sig_M`). L'état
+  simulé des 1 637 tronçons (DONNÉES FICTIVES) est identique tronçon par tronçon.
+- **Chiffres** : 189 chiffres clés sans écart avec la version publiée ; 42/42 vérifications ; 45/45 chiffres du récit ;
+  modèle QGIS d'accord à 99,96 % avec PostGIS ; 19/19 contrôles QField.
+- **Droits** : `sig_m_lecture` peut se connecter à `sig_M` ; les droits de `sig_montreuil` sont inchangés.
+- **Site et publication** : 755 liens, 18 pages en bureau et en mobile, 42 vérifications du catalogue, 0 échec. Aucune
+  mention de `sig_montreuil` hors du JOURNAL ; scan de confidentialité des 141 fichiers modifiés : 0 constat.
+- **Cartes imprimées** : comparées pixel par pixel à la version précédente, puis relues. Seules des étiquettes de noms
+  de rue changent de place, sur les cartes vélo et voirie (0,3 % des pixels).
+
+### Problèmes rencontrés et traitement
+| Problème | Traitement |
+|---|---|
+| Nom de l'ancienne base écrit en dur dans le script de création | Commandes appliquées à `current_database()` |
+| Dans la nouvelle base, QGIS plaçait autrement des noms de rue : la couche des noms était fusionnée et numérotée dans l'ordre physique des lignes, qui change d'une base à l'autre | Ordre fixé (`cleabs`, tri explicite) pour les noms de voies, les chaussées et les bords de chaussée. Résultat identique après déplacement de la moitié des lignes, testé dans une transaction annulée. Cartes régénérées et relues |
+| QGIS réécrit ses styles avec un ordre d'attributs, des identifiants internes et des couleurs de profil altimétrique tirés au hasard | Aucun effet sur les cartes : les 23 styles et les 2 modèles de mise en page, comparés sous forme canonique, gardent leur version précédente |
+
+### Limites
+- `sig_montreuil` et ses deux rôles restent sur le poste. Leur suppression attend l'accord de l'utilisateur.

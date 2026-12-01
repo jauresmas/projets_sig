@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<title>Rapport qualité sig_montreuil</title>
-<meta name="description" content="Rapport de contrôle qualité de la base PostGIS sig_montreuil – Projet personnel – démonstration">
+<title>Rapport qualité sig_M</title>
+<meta name="description" content="Rapport de contrôle qualité de la base PostGIS sig_M – Projet personnel – démonstration">
 <style>
   :root {
     --encre: #1f2430; --encre-2: #555c6b; --fond: #f6f4f0; --carte: #ffffff; --trait: #dcd7cf;
@@ -57,8 +57,8 @@
 <body>
 <header>
   <div class="contenu">
-    <h1>Rapport de contrôle qualité – base sig_montreuil</h1>
-    <p>Exécution n° 2 du 01/12/2026 à 18:51 · rôle <code style="background:rgba(255,255,255,.15);color:#fff">postgres</code> · chaîne ETL du 01/12/2026 18:50</p>
+    <h1>Rapport de contrôle qualité – base sig_M</h1>
+    <p>Exécution n° 1 du 01/12/2026 à 20:23 · rôle <code style="background:rgba(255,255,255,.15);color:#fff">postgres</code> · chaîne ETL du 01/12/2026 20:22</p>
     <p>Emprise : Montreuil (INSEE 93048) et tampon de 500 m · Lambert-93 (EPSG:2154)</p>
     <span class="mention">Projet personnel – démonstration</span>
     <p><a href="../" style="color:inherit">← Portfolio SIG – Montreuil</a></p>
@@ -436,8 +436,8 @@
         <p class="note">Une anomalie est localisée au point de l'objet (milieu d'une ligne, point intérieur d'une surface).
           Les anomalies sans géométrie et celles situées hors de l'emprise ne sont pas cartographiées.
           Classes : familles de contrôle (données qualitatives, pas de discrétisation).</p>
-        <p class="note"><strong>Source :</strong> Fonds : IGN Admin Express (limites communales), Ville de Montreuil (quartiers). Anomalies : contrôles sig_montreuil sur données BAN, IGN BD TOPO, INSEE, ONISR, IDFM, Ville de Montreuil (Licence Ouverte 2.0) et OpenStreetMap, Géovélo, APUR (ODbL, © les contributeurs d&#39;OpenStreetMap).<br>
-          <strong>Date :</strong> contrôles du 01/12/2026 à 18:51<br>
+        <p class="note"><strong>Source :</strong> Fonds : IGN Admin Express (limites communales), Ville de Montreuil (quartiers). Anomalies : contrôles sig_M sur données BAN, IGN BD TOPO, INSEE, ONISR, IDFM, Ville de Montreuil (Licence Ouverte 2.0) et OpenStreetMap, Géovélo, APUR (ODbL, © les contributeurs d&#39;OpenStreetMap).<br>
+          <strong>Date :</strong> contrôles du 01/12/2026 à 20:23<br>
           <strong>Licence :</strong> Licence Ouverte 2.0 et ODbL selon les sources.<br>
           Projet personnel – démonstration.</p>
         <p class="note"><a href="anomalies.csv">Télécharger les 3 273 anomalies (CSV, Lambert-93 et WGS84)</a></p>
@@ -452,7 +452,7 @@
         <span class="pastille" style="background: #1A9641; color: #fff">Conforme</span>
         8 anomalies</summary>
       <p>Validité OGC (ST_IsValid) de chaque géométrie des couches reçues, avant transformation. Les géométries invalides sont corrigées par l&#39;ETL (ST_MakeValid) ou restent en transit (MOS).</p>
-      <p class="note">Table : <code>transit.*</code> · objets contrôlés : 248 423 · anomalies localisées : 8 · durée : 1.30 s</p>
+      <p class="note">Table : <code>transit.*</code> · objets contrôlés : 248 423 · anomalies localisées : 8 · durée : 1.17 s</p>
       <div class="defile">
       <table>
         <thead><tr><th>Table</th><th>Objet</th><th>Anomalie</th><th>X ; Y (Lambert-93)</th></tr></thead>
@@ -474,14 +474,14 @@
         <span class="pastille" style="background: #1A9641; color: #fff">Conforme</span>
         0 anomalie</summary>
       <p>Validité OGC de toutes les géométries des schémas ref, voirie, mobilite, espaces_verts, equipements et socio. Les contraintes CHECK (ST_IsValid) l&#39;imposent : toute anomalie signale une contrainte manquante.</p>
-      <p class="note">Table : <code>schémas métier</code> · objets contrôlés : 148 027 · anomalies localisées : 0 · durée : 0.65 s</p>
+      <p class="note">Table : <code>schémas métier</code> · objets contrôlés : 148 027 · anomalies localisées : 0 · durée : 0.58 s</p>
     </details>
     <details id="GEO_03">
       <summary><code>GEO_03</code> Objets sans géométrie dans les données reçues —
         <span class="pastille" style="background: #1A9641; color: #fff">Conforme</span>
         28 anomalies</summary>
       <p>Enregistrements dont la géométrie est nulle ou vide : ils ne peuvent pas être chargés dans la base métier (géométrie obligatoire) et sont écartés par l&#39;ETL avec un avertissement.</p>
-      <p class="note">Table : <code>transit.*</code> · objets contrôlés : 248 451 · anomalies localisées : 0 · durée : 0.27 s</p>
+      <p class="note">Table : <code>transit.*</code> · objets contrôlés : 248 451 · anomalies localisées : 0 · durée : 0.24 s</p>
       <div class="defile">
       <table>
         <thead><tr><th>Table</th><th>Objet</th><th>Anomalie</th><th>X ; Y (Lambert-93)</th></tr></thead>
@@ -510,7 +510,7 @@
         <span class="pastille" style="background: #1A9641; color: #fff">Conforme</span>
         6 anomalies</summary>
       <p>Unicité de l&#39;identifiant du producteur (BAN, IRVE, BD TOPO, Géovélo, Data ES, annuaire, IDFM, IPR, BAAC, Vélib&#39;, OSM, Ville). Les doublons sont résolus par l&#39;ETL (version la plus récente ou première occurrence).</p>
-      <p class="note">Table : <code>transit.*</code> · objets contrôlés : 93 323 · anomalies localisées : 6 · durée : 0.53 s</p>
+      <p class="note">Table : <code>transit.*</code> · objets contrôlés : 93 323 · anomalies localisées : 6 · durée : 0.52 s</p>
       <div class="defile">
       <table>
         <thead><tr><th>Table</th><th>Objet</th><th>Anomalie</th><th>X ; Y (Lambert-93)</th></tr></thead>
@@ -530,7 +530,7 @@
         <span class="pastille" style="background: #2B83BA; color: #fff">Information</span>
         317 anomalies</summary>
       <p>Plusieurs enregistrements au même point. Le jeu de la Ville localise les arbres à l&#39;adresse : plusieurs essences peuvent partager un point. Signalé pour vérification terrain, sans suppression automatique.</p>
-      <p class="note">Table : <code>espaces_verts.arbre</code> · objets contrôlés : 480 · anomalies localisées : 317 · durée : 0.02 s</p>
+      <p class="note">Table : <code>espaces_verts.arbre</code> · objets contrôlés : 480 · anomalies localisées : 317 · durée : 0.01 s</p>
       <div class="defile">
       <table>
         <thead><tr><th>Table</th><th>Objet</th><th>Anomalie</th><th>X ; Y (Lambert-93)</th></tr></thead>
@@ -552,7 +552,7 @@
         <span class="pastille" style="background: #1A9641; color: #fff">Conforme</span>
         4 anomalies</summary>
       <p>Deux objets d&#39;une même source à la même position exacte dans les couches ponctuelles : passages piétons, places PMR, mobilier urbain, stationnement vélo, aires de jeux, centres de santé.</p>
-      <p class="note">Table : <code>voirie, mobilite, espaces_verts, equipements</code> · objets contrôlés : 4 060 · anomalies localisées : 4 · durée : 0.01 s</p>
+      <p class="note">Table : <code>voirie, mobilite, espaces_verts, equipements</code> · objets contrôlés : 4 060 · anomalies localisées : 4 · durée : 0.02 s</p>
       <div class="defile">
       <table>
         <thead><tr><th>Table</th><th>Objet</th><th>Anomalie</th><th>X ; Y (Lambert-93)</th></tr></thead>
@@ -570,7 +570,7 @@
         <span class="pastille" style="background: #1A9641; color: #fff">Conforme</span>
         2 anomalies</summary>
       <p>Composantes connexes du graphe des tronçons en service (pgr_connectedComponents). Les composantes qui touchent la limite de l&#39;emprise sont un effet de découpage et ne sont pas comptées comme anomalies.</p>
-      <p class="note">Table : <code>voirie.troncon_route</code> · objets contrôlés : 4 523 · anomalies localisées : 2 · durée : 0.13 s · 4 composantes connexes, dont 3 touchant la limite d&#39;emprise ; la principale regroupe 99.8 % des nœuds</p>
+      <p class="note">Table : <code>voirie.troncon_route</code> · objets contrôlés : 4 523 · anomalies localisées : 2 · durée : 0.11 s · 4 composantes connexes, dont 3 touchant la limite d&#39;emprise ; la principale regroupe 99.8 % des nœuds</p>
       <div class="defile">
       <table>
         <thead><tr><th>Table</th><th>Objet</th><th>Anomalie</th><th>X ; Y (Lambert-93)</th></tr></thead>
@@ -593,7 +593,7 @@
         <span class="pastille" style="background: #2B83BA; color: #fff">Information</span>
         451 anomalies</summary>
       <p>Nœuds de degré 1 à plus de 25 m de la limite d&#39;emprise : impasses réelles ou raccordements manquants.</p>
-      <p class="note">Table : <code>voirie.troncon_route_noeud</code> · objets contrôlés : 4 557 · anomalies localisées : 451 · durée : 0.01 s</p>
+      <p class="note">Table : <code>voirie.troncon_route_noeud</code> · objets contrôlés : 4 557 · anomalies localisées : 451 · durée : 0.02 s</p>
       <div class="defile">
       <table>
         <thead><tr><th>Table</th><th>Objet</th><th>Anomalie</th><th>X ; Y (Lambert-93)</th></tr></thead>
@@ -615,7 +615,7 @@
         <span class="pastille" style="background: #FDAE61; color: #1f2430">Alerte</span>
         15 anomalies</summary>
       <p>Extrémité libre située à moins de 1 m d&#39;un autre tronçon sans le toucher (« undershoot ») : raccordement probablement manquant dans le graphe.</p>
-      <p class="note">Table : <code>voirie.troncon_route</code> · objets contrôlés : 526 · anomalies localisées : 15 · durée : 0.02 s</p>
+      <p class="note">Table : <code>voirie.troncon_route</code> · objets contrôlés : 526 · anomalies localisées : 15 · durée : 0.01 s</p>
       <div class="defile">
       <table>
         <thead><tr><th>Table</th><th>Objet</th><th>Anomalie</th><th>X ; Y (Lambert-93)</th></tr></thead>
@@ -657,7 +657,7 @@
         <span class="pastille" style="background: #2B83BA; color: #fff">Information</span>
         11 anomalies</summary>
       <p>Différence entre l&#39;union des quartiers (Ville) et la commune (IGN Admin Express) : trous et débords de plus de 500 m², dus à des référentiels de précision différente.</p>
-      <p class="note">Table : <code>ref.quartier / ref.commune</code> · objets contrôlés : 187 · anomalies localisées : 11 · durée : 0.03 s · trous : 1.05 ha ; débords : 1.36 ha</p>
+      <p class="note">Table : <code>ref.quartier / ref.commune</code> · objets contrôlés : 187 · anomalies localisées : 11 · durée : 0.02 s · trous : 1.05 ha ; débords : 1.36 ha</p>
       <div class="defile">
       <table>
         <thead><tr><th>Table</th><th>Objet</th><th>Anomalie</th><th>X ; Y (Lambert-93)</th></tr></thead>
@@ -679,7 +679,7 @@
         <span class="pastille" style="background: #FDAE61; color: #1f2430">Alerte</span>
         164 anomalies</summary>
       <p>Le nom est repris du tronçon BD TOPO nommé le plus proche (moins de 5 m du milieu du tronçon). Un tronçon sans nom ne peut pas être restitué par rue dans le tableau de bord patrimoine.</p>
-      <p class="note">Table : <code>voirie.troncon_voie</code> · objets contrôlés : 1 695 · anomalies localisées : 164 · durée : 0.01 s</p>
+      <p class="note">Table : <code>voirie.troncon_voie</code> · objets contrôlés : 1 695 · anomalies localisées : 164 · durée : 0.00 s</p>
       <div class="defile">
       <table>
         <thead><tr><th>Table</th><th>Objet</th><th>Anomalie</th><th>X ; Y (Lambert-93)</th></tr></thead>
@@ -745,7 +745,7 @@
         <span class="pastille" style="background: #FDAE61; color: #1f2430">Alerte</span>
         1 593 anomalies</summary>
       <p>Essence (nom scientifique) absente : l&#39;arbre ne peut pas être qualifié (allergénicité, ombrage, résilience).</p>
-      <p class="note">Table : <code>espaces_verts.arbre</code> · objets contrôlés : 3 413 · anomalies localisées : 1 593 · durée : 0.05 s</p>
+      <p class="note">Table : <code>espaces_verts.arbre</code> · objets contrôlés : 3 413 · anomalies localisées : 1 593 · durée : 0.04 s</p>
       <div class="defile">
       <table>
         <thead><tr><th>Table</th><th>Objet</th><th>Anomalie</th><th>X ; Y (Lambert-93)</th></tr></thead>
@@ -767,14 +767,14 @@
         <span class="pastille" style="background: #1A9641; color: #fff">Conforme</span>
         0 anomalie</summary>
       <p>Chaque IRIS intersectant l&#39;emprise d&#39;étude doit avoir sa population 2023, base des indicateurs par habitant.</p>
-      <p class="note">Table : <code>socio.population_iris</code> · objets contrôlés : 117 · anomalies localisées : 0 · durée : 0.02 s</p>
+      <p class="note">Table : <code>socio.population_iris</code> · objets contrôlés : 117 · anomalies localisées : 0 · durée : 0.01 s</p>
     </details>
     <details id="COH_01">
       <summary><code>COH_01</code> Adresses BAN sans tronçon BD TOPO de la même voie —
         <span class="pastille" style="background: #1A9641; color: #fff">Conforme</span>
         261 anomalies</summary>
       <p>Pour chaque adresse de Montreuil, un tronçon BD TOPO portant le même identifiant de voie BAN doit exister à moins de 50 m. Sinon : voie privée, lieu-dit, adresse mal positionnée ou décalage de millésime.</p>
-      <p class="note">Table : <code>ref.adresse / voirie.troncon_route</code> · objets contrôlés : 14 183 · anomalies localisées : 261 · durée : 0.24 s</p>
+      <p class="note">Table : <code>ref.adresse / voirie.troncon_route</code> · objets contrôlés : 14 183 · anomalies localisées : 261 · durée : 0.34 s</p>
       <div class="defile">
       <table>
         <thead><tr><th>Table</th><th>Objet</th><th>Anomalie</th><th>X ; Y (Lambert-93)</th></tr></thead>
@@ -796,7 +796,7 @@
         <span class="pastille" style="background: #1A9641; color: #fff">Conforme</span>
         4 anomalies</summary>
       <p>Pour un même identifiant de voie, le libellé BAN et le libellé porté par la BD TOPO sont comparés après normalisation (majuscules, accents, abréviations : ref.normaliser_nom_voie).</p>
-      <p class="note">Table : <code>ref.adresse / voirie.troncon_route</code> · objets contrôlés : 430 · anomalies localisées : 4 · durée : 3.49 s</p>
+      <p class="note">Table : <code>ref.adresse / voirie.troncon_route</code> · objets contrôlés : 430 · anomalies localisées : 4 · durée : 5.54 s</p>
       <div class="defile">
       <table>
         <thead><tr><th>Table</th><th>Objet</th><th>Anomalie</th><th>X ; Y (Lambert-93)</th></tr></thead>
@@ -814,7 +814,7 @@
         <span class="pastille" style="background: #D7191C; color: #fff">Échec</span>
         46 anomalies</summary>
       <p>Le jeu de la Ville référence le tronçon BD TOPO porteur (cleabs). Un identifiant absent de la BD TOPO actuelle révèle un tronçon modifié depuis la saisie : la jointure par identifiant n&#39;est plus fiable.</p>
-      <p class="note">Table : <code>voirie.stationnement_payant</code> · objets contrôlés : 877 · anomalies localisées : 46 · durée : 0.00 s</p>
+      <p class="note">Table : <code>voirie.stationnement_payant</code> · objets contrôlés : 877 · anomalies localisées : 46 · durée : 0.01 s</p>
       <div class="defile">
       <table>
         <thead><tr><th>Table</th><th>Objet</th><th>Anomalie</th><th>X ; Y (Lambert-93)</th></tr></thead>
@@ -836,7 +836,7 @@
         <span class="pastille" style="background: #1A9641; color: #fff">Conforme</span>
         7 anomalies</summary>
       <p>Libellé abrégé de la Ville (ex. « R COLMET LEPINAY ») comparé au libellé BAN du tronçon BD TOPO référencé, avec une clé tolérante (ref.cle_nom_voie : normalisation, sans articles). Seuls les tronçons BD TOPO nommés sont comparés.</p>
-      <p class="note">Table : <code>voirie.stationnement_payant</code> · objets contrôlés : 803 · anomalies localisées : 7 · durée : 0.05 s</p>
+      <p class="note">Table : <code>voirie.stationnement_payant</code> · objets contrôlés : 803 · anomalies localisées : 7 · durée : 0.04 s</p>
       <div class="defile">
       <table>
         <thead><tr><th>Table</th><th>Objet</th><th>Anomalie</th><th>X ; Y (Lambert-93)</th></tr></thead>
@@ -857,7 +857,7 @@
         <span class="pastille" style="background: #1A9641; color: #fff">Conforme</span>
         31 anomalies</summary>
       <p>La commune saisie dans le BAAC est comparée à la commune (ou à l&#39;arrondissement) contenant le point géolocalisé.</p>
-      <p class="note">Table : <code>mobilite.accident</code> · objets contrôlés : 1 772 · anomalies localisées : 31 · durée : 0.07 s</p>
+      <p class="note">Table : <code>mobilite.accident</code> · objets contrôlés : 1 772 · anomalies localisées : 31 · durée : 0.16 s</p>
       <div class="defile">
       <table>
         <thead><tr><th>Table</th><th>Objet</th><th>Anomalie</th><th>X ; Y (Lambert-93)</th></tr></thead>
@@ -922,14 +922,16 @@
 
   <section>
     <h2>Chaîne ETL – dernier lancement</h2>
-    <p class="note">Lancement du 01/12/2026 à 18:50 (<code>scripts/02_etl/etl.py</code>), tracé dans <code>qualite.journal_etl</code>.</p>
+    <p class="note">Lancement du 01/12/2026 à 20:22 (<code>scripts/02_etl/etl.py</code>), tracé dans <code>qualite.journal_etl</code>.</p>
     <div class="defile">
     <table>
       <thead><tr><th>Étape</th><th>Opérations</th><th>Lignes chargées</th><th>Avertissements</th><th>Erreurs</th><th>Durée</th></tr></thead>
       <tbody>
-        <tr><td>transit</td><td class="n">59</td><td class="n">273 811</td><td class="n">0</td><td class="n">0</td><td class="n">54.9 s</td></tr>
-        <tr><td>transformation</td><td class="n">58</td><td class="n">155 830</td><td class="n">4</td><td class="n">0</td><td class="n">22.1 s</td></tr>
-        <tr><td>qualite</td><td class="n">1</td><td class="n">–</td><td class="n">1</td><td class="n">0</td><td class="n">7.2 s</td></tr>
+        <tr><td>base</td><td class="n">10</td><td class="n">–</td><td class="n">0</td><td class="n">0</td><td class="n">2.8 s</td></tr>
+        <tr><td>domaines</td><td class="n">61</td><td class="n">368</td><td class="n">0</td><td class="n">0</td><td class="n">1.0 s</td></tr>
+        <tr><td>transit</td><td class="n">59</td><td class="n">273 811</td><td class="n">0</td><td class="n">0</td><td class="n">64.1 s</td></tr>
+        <tr><td>transformation</td><td class="n">58</td><td class="n">155 830</td><td class="n">4</td><td class="n">0</td><td class="n">21.4 s</td></tr>
+        <tr><td>qualite</td><td class="n">1</td><td class="n">–</td><td class="n">1</td><td class="n">0</td><td class="n">9.2 s</td></tr>
       </tbody>
     </table>
     </div>
@@ -943,12 +945,12 @@
       « anomalies » par contrôle) et exécutés par <code>scripts/03_qualite/controle_qualite.py</code>, qui enregistre le catalogue
       (<code>qualite.controle</code>), l'exécution, les résultats et les anomalies localisées, puis régénère cette page.</p>
     <p>Relancer : <code>.venv/Scripts/python.exe scripts/03_qualite/controle_qualite.py</code>. Les anomalies s'ouvrent dans QGIS
-      depuis la table <code>qualite.anomalie</code> (filtre sur <code>id_execution = 2</code>).</p>
+      depuis la table <code>qualite.anomalie</code> (filtre sur <code>id_execution = 1</code>).</p>
   </section>
 </main>
 <footer>
   <div class="contenu">
-    Rapport généré le 01/12/2026 à 18:51 · Projet personnel – démonstration, sans lien avec les services de la Ville de Montreuil
+    Rapport généré le 01/12/2026 à 20:23 · Projet personnel – démonstration, sans lien avec les services de la Ville de Montreuil
     ni d'Est Ensemble · Données ouvertes : Licence Ouverte 2.0 (IGN, INSEE, BAN, ONISR, IDFM, Éducation nationale, Ville de Montreuil,
     Institut Paris Region) et ODbL (© les contributeurs d'OpenStreetMap, Géovélo, APUR).
   </div>

@@ -46,7 +46,7 @@ URL_PLAN_IGN = ("https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION
                 "&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}")
 DISTANCE_ACCROCHE = 30  # m : un relevé est rattaché au tronçon le plus proche dans ce rayon
 
-app = QgsApplication([], True, tempfile.mkdtemp(prefix="qgis_profil_sig_montreuil_"))
+app = QgsApplication([], True, tempfile.mkdtemp(prefix="qgis_profil_sig_M_"))
 app.initQgis()
 # projet anonymisé : QGIS n'y inscrit ni le nom du compte Windows ni l'auteur par défaut
 QgsSettings().setValue("projects/anonymize_saved_projects", True, QgsSettings.Core)

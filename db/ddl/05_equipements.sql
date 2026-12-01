@@ -1,5 +1,5 @@
 -- =====================================================================================
--- sig_montreuil — 05 Schéma equipements : équipements sportifs, BPE, établissements scolaires, santé
+-- sig_M — 05 Schéma equipements : équipements sportifs, BPE, établissements scolaires, santé
 -- =====================================================================================
 
 -- ------------------------------------------------------------------ domaines

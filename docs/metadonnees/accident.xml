@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <gmd:MD_Metadata xmlns:gmd="http://www.isotc211.org/2005/gmd" xmlns:gco="http://www.isotc211.org/2005/gco" xmlns:gmx="http://www.isotc211.org/2005/gmx" xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.isotc211.org/2005/gmd http://schemas.opengis.net/csw/2.0.2/profiles/apiso/1.0.0/apiso.xsd">
   <gmd:fileIdentifier>
-    <gco:CharacterString>51545028-26cc-5930-bdea-a86260392d60</gco:CharacterString>
+    <gco:CharacterString>8bce663b-facf-53ff-bb54-80475c8e02a1</gco:CharacterString>
   </gmd:fileIdentifier>
   <gmd:language>
     <gmd:LanguageCode codeList="http://www.loc.gov/standards/iso639-2/" codeListValue="fre">français</gmd:LanguageCode>
@@ -124,7 +124,7 @@
         <gco:CharacterString>mobilite.accident : Accidents corporels de la circulation 2021-2025 dans l'emprise (BAAC, ONISR – ministère de l'Intérieur). mobilite.accident_vehicule : Véhicules impliqués dans les accidents (BAAC) – relation 1-n avec mobilite.accident. mobilite.accident_usager : Usagers impliqués dans les accidents (BAAC) – relation 1-n avec mobilite.accident ; un piéton est rattaché au véhicule qui l'a heurté. Projet personnel – démonstration.</gco:CharacterString>
       </gmd:abstract>
       <gmd:purpose>
-        <gco:CharacterString>Portfolio SIG (projet personnel – démonstration) : base PostGIS sig_montreuil, analyses d'aménagement et de mobilités durables à Montreuil (93048) et dans un tampon de 500 m.</gco:CharacterString>
+        <gco:CharacterString>Portfolio SIG (projet personnel – démonstration) : base PostGIS sig_M, analyses d'aménagement et de mobilités durables à Montreuil (93048) et dans un tampon de 500 m.</gco:CharacterString>
       </gmd:purpose>
       <gmd:status>
         <gmd:MD_ProgressCode codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#MD_ProgressCode" codeListValue="onGoing">onGoing</gmd:MD_ProgressCode>
@@ -306,7 +306,7 @@
       <gmd:lineage>
         <gmd:LI_Lineage>
           <gmd:statement>
-            <gco:CharacterString>Sources : Accidents corporels de la circulation (BAAC) 2021-2025 (Ministère de l'Intérieur (ONISR), Accidents 2021-2025, Licence Ouverte 2.0 (Etalab), https://static.data.gouv.fr/resources/bases-de-donnees-annuelles-des-accidents-corporels-de-la-circulation-routiere-annees-de-2005-a-2020/20221024-113743/carcteristiques-2021.csv). Collecte automatisée (scripts/01_collecte), chargement en zone de transit puis transformation SQL versionnée (db/etl/04_mobilite.sql) : reprojection en Lambert-93 (EPSG:2154), découpage à l'emprise d'étude, typage, codification sur les domaines de valeurs, rattachement aux référentiels. Contrôle qualité (exécution n° 2) : 31 anomalie(s) signalée(s) par les contrôles COH_05, détail dans docs/qualite/rapport_qualite.html.</gco:CharacterString>
+            <gco:CharacterString>Sources : Accidents corporels de la circulation (BAAC) 2021-2025 (Ministère de l'Intérieur (ONISR), Accidents 2021-2025, Licence Ouverte 2.0 (Etalab), https://static.data.gouv.fr/resources/bases-de-donnees-annuelles-des-accidents-corporels-de-la-circulation-routiere-annees-de-2005-a-2020/20221024-113743/carcteristiques-2021.csv). Collecte automatisée (scripts/01_collecte), chargement en zone de transit puis transformation SQL versionnée (db/etl/04_mobilite.sql) : reprojection en Lambert-93 (EPSG:2154), découpage à l'emprise d'étude, typage, codification sur les domaines de valeurs, rattachement aux référentiels. Contrôle qualité (exécution n° 1) : 31 anomalie(s) signalée(s) par les contrôles COH_05, détail dans docs/qualite/rapport_qualite.html.</gco:CharacterString>
           </gmd:statement>
         </gmd:LI_Lineage>
       </gmd:lineage>

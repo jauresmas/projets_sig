@@ -90,7 +90,7 @@
       "lecture": "Les 8 résidus sont tous à moins de 0,17 m de la limite des 30 m : effets de bord géométriques (tampon QGIS en polygone inscrit, flèche ≤ 0,14 m ; tolérance topologique du graphe de 0,5 m). Aucun écart de calcul de réseau."
     }
   },
-  "duree_modele_s": 104.6,
+  "duree_modele_s": 98.3,
   "sources": [
     {
       "jeu": "Réseau piéton",

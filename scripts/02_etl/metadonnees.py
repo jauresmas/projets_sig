@@ -214,7 +214,7 @@ def construire_fiche(ident: str, titre: str, theme: str, categorie: str, info: d
     racine = etree.Element(q("gmd:MD_Metadata"), nsmap=NS)
     racine.set(q("xsi:schemaLocation"), "http://www.isotc211.org/2005/gmd "
                "http://schemas.opengis.net/csw/2.0.2/profiles/apiso/1.0.0/apiso.xsd")
-    el(racine, "gmd:fileIdentifier", str(uuid.uuid5(uuid.NAMESPACE_URL, f"sig_montreuil/metadonnees/{ident}")))
+    el(racine, "gmd:fileIdentifier", str(uuid.uuid5(uuid.NAMESPACE_URL, f"sig_M/metadonnees/{ident}")))
     langue(racine, "gmd:language")
     code(racine, "gmd:characterSet", "MD_CharacterSetCode", "utf8")
     code(racine, "gmd:hierarchyLevel", "MD_ScopeCode", "dataset")
@@ -248,7 +248,7 @@ def construire_fiche(ident: str, titre: str, theme: str, categorie: str, info: d
     if fictif:
         resume = "DONNÉES FICTIVES – démonstration. Aucune donnée réelle : jeu simulé pour illustrer un cas d'usage interne. " + resume
     el(di, "gmd:abstract", resume + " Projet personnel – démonstration.")
-    el(di, "gmd:purpose", "Portfolio SIG (projet personnel – démonstration) : base PostGIS sig_montreuil, analyses "
+    el(di, "gmd:purpose", "Portfolio SIG (projet personnel – démonstration) : base PostGIS sig_M, analyses "
                           "d'aménagement et de mobilités durables à Montreuil (93048) et dans un tampon de 500 m.")
     code(di, "gmd:status", "MD_ProgressCode", "onGoing")
     contact(di, "gmd:pointOfContact", "pointOfContact", CONTACT["organisation"], CONTACT["courriel"])
@@ -369,7 +369,7 @@ def ecrire_index(fiches: list[dict]) -> None:
         f"<td>{e(', '.join(f['licences']) or 'MIT (simulé)')}</td></tr>" for f in fiches)
     (SORTIE / "index.html").write_text(f"""<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Métadonnées sig_montreuil</title>
+<title>Métadonnées sig_M</title>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <style>
 body {{ margin:0; background:#f6f4f0; color:#1f2430; font:15px/1.5 system-ui,"Segoe UI",Roboto,Arial,sans-serif; }}
@@ -381,7 +381,7 @@ table {{ border-collapse:collapse; width:100%; font-size:.9rem; }} th, td {{ pad
 th {{ background:#efece6; }} code {{ font-family:Consolas,monospace; font-size:.88em; }}
 .fictif {{ background:#C84F44; color:#fff; font-size:.75rem; padding:1px 6px; border-radius:3px; }}
 </style></head><body>
-<header><div><h1>Catalogue de métadonnées – sig_montreuil</h1>
+<header><div><h1>Catalogue de métadonnées – sig_M</h1>
 <p>{len(fiches)} fiches ISO 19115 / 19139, profil INSPIRE · générées le {date.today():%d/%m/%Y}</p>
 <span class="mention">Projet personnel – démonstration</span>
 <p><a href="../" style="color:inherit">← Portfolio SIG – Montreuil</a></p></div></header>

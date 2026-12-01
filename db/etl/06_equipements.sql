@@ -1,5 +1,5 @@
 -- =====================================================================================
--- sig_montreuil — ETL 06 : équipements (sportifs, BPE, établissements scolaires, centres de santé)
+-- sig_M — ETL 06 : équipements (sportifs, BPE, établissements scolaires, centres de santé)
 -- =====================================================================================
 -- cibles : equipements.equipement_sportif, equipements.equipement_bpe, equipements.etablissement_scolaire, equipements.centre_sante
 

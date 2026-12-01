@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <gmd:MD_Metadata xmlns:gmd="http://www.isotc211.org/2005/gmd" xmlns:gco="http://www.isotc211.org/2005/gco" xmlns:gmx="http://www.isotc211.org/2005/gmx" xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.isotc211.org/2005/gmd http://schemas.opengis.net/csw/2.0.2/profiles/apiso/1.0.0/apiso.xsd">
   <gmd:fileIdentifier>
-    <gco:CharacterString>3dc28522-63ac-50fa-aa43-a67a0041591a</gco:CharacterString>
+    <gco:CharacterString>d3a6018b-3753-51b0-8226-7e42bdb2692c</gco:CharacterString>
   </gmd:fileIdentifier>
   <gmd:language>
     <gmd:LanguageCode codeList="http://www.loc.gov/standards/iso639-2/" codeListValue="fre">français</gmd:LanguageCode>
@@ -145,7 +145,7 @@
         <gco:CharacterString>opendata.v_accident_pieton_cycliste : Accidents corporels de la circulation routière localisés à Montreuil (93048) de 2021 à 2025 et impliquant au moins un piéton ou un cycliste : date, heure, gravité, nombre de piétons et de cyclistes impliqués et tués ou hospitalisés, éclairage, type d'intersection, quartier et zone d'accumulation. Extrait et enrichi des bases annuelles BAAC de l'ONISR. Ce n'est pas une publication de la Ville de Montreuil. Projet personnel – démonstration.</gco:CharacterString>
       </gmd:abstract>
       <gmd:purpose>
-        <gco:CharacterString>Portfolio SIG (projet personnel – démonstration) : base PostGIS sig_montreuil, analyses d'aménagement et de mobilités durables à Montreuil (93048) et dans un tampon de 500 m.</gco:CharacterString>
+        <gco:CharacterString>Portfolio SIG (projet personnel – démonstration) : base PostGIS sig_M, analyses d'aménagement et de mobilités durables à Montreuil (93048) et dans un tampon de 500 m.</gco:CharacterString>
       </gmd:purpose>
       <gmd:status>
         <gmd:MD_ProgressCode codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#MD_ProgressCode" codeListValue="onGoing">onGoing</gmd:MD_ProgressCode>

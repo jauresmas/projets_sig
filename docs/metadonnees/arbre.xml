@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <gmd:MD_Metadata xmlns:gmd="http://www.isotc211.org/2005/gmd" xmlns:gco="http://www.isotc211.org/2005/gco" xmlns:gmx="http://www.isotc211.org/2005/gmx" xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.isotc211.org/2005/gmd http://schemas.opengis.net/csw/2.0.2/profiles/apiso/1.0.0/apiso.xsd">
   <gmd:fileIdentifier>
-    <gco:CharacterString>180b54d4-14de-52f1-b28e-8eb8c3d27872</gco:CharacterString>
+    <gco:CharacterString>4c04c05c-69c7-51d8-84d5-6b0b2a680aac</gco:CharacterString>
   </gmd:fileIdentifier>
   <gmd:language>
     <gmd:LanguageCode codeList="http://www.loc.gov/standards/iso639-2/" codeListValue="fre">français</gmd:LanguageCode>
@@ -145,7 +145,7 @@
         <gco:CharacterString>espaces_verts.arbre : Arbres : patrimoine arboré de voirie de la Ville et arbres cartographiés dans OpenStreetMap. Sources non exhaustives et qui se recouvrent : à utiliser par source, les doublons probables sont mesurés par le contrôle qualité. Projet personnel – démonstration.</gco:CharacterString>
       </gmd:abstract>
       <gmd:purpose>
-        <gco:CharacterString>Portfolio SIG (projet personnel – démonstration) : base PostGIS sig_montreuil, analyses d'aménagement et de mobilités durables à Montreuil (93048) et dans un tampon de 500 m.</gco:CharacterString>
+        <gco:CharacterString>Portfolio SIG (projet personnel – démonstration) : base PostGIS sig_M, analyses d'aménagement et de mobilités durables à Montreuil (93048) et dans un tampon de 500 m.</gco:CharacterString>
       </gmd:purpose>
       <gmd:status>
         <gmd:MD_ProgressCode codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#MD_ProgressCode" codeListValue="onGoing">onGoing</gmd:MD_ProgressCode>
@@ -333,7 +333,7 @@
       <gmd:lineage>
         <gmd:LI_Lineage>
           <gmd:statement>
-            <gco:CharacterString>Sources : Arbres de la voirie communale (Ville de Montreuil, Mise à jour sur le portail : 2019-07-16, Licence Ouverte 2.0 (Etalab), https://data.montreuil.fr/explore/dataset/arbres-voirie-communale/) ; Arbres isolés (natural=tree) (OpenStreetMap (Overpass API), Extraction OSM du 2026-11-30, ODbL 1.0 – © les contributeurs d'OpenStreetMap, https://overpass-api.de/api/interpreter). Collecte automatisée (scripts/01_collecte), chargement en zone de transit puis transformation SQL versionnée (db/etl/05_espaces_verts.sql) : reprojection en Lambert-93 (EPSG:2154), découpage à l'emprise d'étude, typage, codification sur les domaines de valeurs, rattachement aux référentiels. Contrôle qualité (exécution n° 2) : 1918 anomalie(s) signalée(s) par les contrôles COH_06, CPL_04, DBL_02, détail dans docs/qualite/rapport_qualite.html.</gco:CharacterString>
+            <gco:CharacterString>Sources : Arbres de la voirie communale (Ville de Montreuil, Mise à jour sur le portail : 2019-07-16, Licence Ouverte 2.0 (Etalab), https://data.montreuil.fr/explore/dataset/arbres-voirie-communale/) ; Arbres isolés (natural=tree) (OpenStreetMap (Overpass API), Extraction OSM du 2026-11-30, ODbL 1.0 – © les contributeurs d'OpenStreetMap, https://overpass-api.de/api/interpreter). Collecte automatisée (scripts/01_collecte), chargement en zone de transit puis transformation SQL versionnée (db/etl/05_espaces_verts.sql) : reprojection en Lambert-93 (EPSG:2154), découpage à l'emprise d'étude, typage, codification sur les domaines de valeurs, rattachement aux référentiels. Contrôle qualité (exécution n° 1) : 1918 anomalie(s) signalée(s) par les contrôles COH_06, CPL_04, DBL_02, détail dans docs/qualite/rapport_qualite.html.</gco:CharacterString>
           </gmd:statement>
         </gmd:LI_Lineage>
       </gmd:lineage>

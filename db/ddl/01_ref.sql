@@ -1,5 +1,5 @@
 -- =====================================================================================
--- sig_montreuil — 01 Schéma ref : sources, licences, référentiels administratifs et adresses
+-- sig_M — 01 Schéma ref : sources, licences, référentiels administratifs et adresses
 -- =====================================================================================
 
 -- ------------------------------------------------------------------ domaines

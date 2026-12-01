@@ -31,7 +31,7 @@ ECharts 5.6, Inkscape 1.4.
 
 | ArcGIS | Open source | Dans ce dépôt | Écart à connaître |
 |---|---|---|---|
-| Géodatabase d'entreprise | PostgreSQL 15 et PostGIS 3.5 | `db/ddl/`, base `sig_montreuil` | Pas de versionnement des données en base. L'historique est tenu par Git (fichiers publiés) et par la photo avant mise à jour |
+| Géodatabase d'entreprise | PostgreSQL 15 et PostGIS 3.5 | `db/ddl/`, base `sig_M` | Pas de versionnement des données en base. L'historique est tenu par Git (fichiers publiés) et par la photo avant mise à jour |
 | Domaines de valeurs codées | Tables `dom_*` et clés étrangères | `db/domaines/*.csv` (72 domaines, 725 valeurs) | Même effet : la base refuse une valeur hors liste. Les domaines « plage » sont des contraintes CHECK |
 | Règles attributaires | Contraintes CHECK (géométrie valide, non vide, valeurs bornées) | `db/ddl/*.sql` | Contrôle à l'écriture ; pas de règle de calcul automatique en place (possible par déclencheur) |
 | Topologie de géodatabase | Contrôles SQL PostGIS (familles TOP et GEO) | `scripts/03_qualite/controles.py` | Détection et carte des anomalies, mais pas d'inspecteur d'erreurs intégré. QGIS a un vérificateur de topologie |

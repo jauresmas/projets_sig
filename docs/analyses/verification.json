@@ -1,7 +1,7 @@
 {
   "titre": "Vérification indépendante des analyses (Phase 4)",
   "mention": "Projet personnel – démonstration",
-  "date": "2026-12-01T18:52:00",
+  "date": "2026-12-01T20:24:04",
   "reussis": 42,
   "total": 42,
   "controles": [
@@ -183,7 +183,7 @@
       "obtenu": 100.0,
       "tolerance": 1.0,
       "ok": true,
-      "detail": "écart médian 0.26 m, max 0.60 m, 0 désaccord(s) sur l'atteignabilité"
+      "detail": "écart médian 0.26 m, max 0.66 m, 0 désaccord(s) sur l'atteignabilité"
     },
     {
       "cas": "espaces verts",
@@ -210,7 +210,7 @@
       "obtenu": 100.0,
       "tolerance": 1.0,
       "ok": true,
-      "detail": "écart médian 0.26 m, max 0.50 m, 0 désaccord(s) sur l'atteignabilité"
+      "detail": "écart médian 0.25 m, max 0.50 m, 0 désaccord(s) sur l'atteignabilité"
     },
     {
       "cas": "sport",
@@ -255,7 +255,7 @@
       "obtenu": 0.358,
       "tolerance": 0.002,
       "ok": true,
-      "detail": "p = 0.0221, n = 41"
+      "detail": "p = 0.0218, n = 41"
     },
     {
       "cas": "open data",

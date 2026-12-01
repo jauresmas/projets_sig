@@ -1,5 +1,5 @@
 -- =====================================================================================
--- sig_montreuil — ETL 01 : domaines dérivés des couples code/libellé publiés par les producteurs
+-- sig_M — ETL 01 : domaines dérivés des couples code/libellé publiés par les producteurs
 -- (Institut Paris Region, Data ES, annuaire de l'Éducation nationale). Les domaines figés sont
 -- dans db/domaines/*.csv ; ceux-ci suivent les nomenclatures de la source à chaque mise à jour.
 -- Une valeur disparue de la source reste dans le domaine (historique) : seule la procédure de

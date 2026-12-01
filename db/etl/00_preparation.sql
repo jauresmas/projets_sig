@@ -1,5 +1,5 @@
 -- =====================================================================================
--- sig_montreuil — ETL 00 : fonctions utilitaires du schéma transit et vidage des tables métier
+-- sig_M — ETL 00 : fonctions utilitaires du schéma transit et vidage des tables métier
 -- Exécuté par scripts/02_etl/etl.py (étape transformation), une transaction par fichier.
 -- Les domaines (dom_*), ref.source, ref.nomenclature, le schéma qualite et opendata sont conservés.
 -- =====================================================================================

@@ -1,4 +1,4 @@
-"""Catalogue des contrôles qualité de la base sig_montreuil.
+"""Catalogue des contrôles qualité de la base sig_M.
 
 Chaque contrôle déclare :
   - son code (famille en 3 lettres + numéro), son libellé, sa famille, sa sévérité, la table visée ;

@@ -1,4 +1,4 @@
-"""Génère le dictionnaire de données de sig_montreuil à partir du catalogue PostgreSQL.
+"""Génère le dictionnaire de données de sig_M à partir du catalogue PostgreSQL.
 
 Sorties (docs/donnees/) :
   - dictionnaire.html          page autonome (GitHub Pages) : schémas, tables, colonnes, clés, domaines, sources et licences
@@ -166,9 +166,9 @@ def ecrire_html(modele: dict) -> None:
                         + "</section>")
     page = f"""<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dictionnaire sig_montreuil</title>
+<title>Dictionnaire sig_M</title>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<meta name="description" content="Dictionnaire de données de la base PostGIS sig_montreuil – Projet personnel – démonstration">
+<meta name="description" content="Dictionnaire de données de la base PostGIS sig_M – Projet personnel – démonstration">
 <style>
 :root {{ --encre:#1f2430; --encre-2:#555c6b; --fond:#f6f4f0; --carte:#fff; --trait:#dcd7cf; --accent:#244BB9; --brique:#C84F44; }}
 * {{ box-sizing:border-box; }}
@@ -197,7 +197,7 @@ td code, th code {{ overflow-wrap:normal; }}
 details summary {{ cursor:pointer; color:var(--accent); font-size:.9rem; }}
 footer {{ padding:18px 16px 30px; color:var(--encre-2); font-size:.85rem; }}
 </style></head><body>
-<header><div class="contenu"><h1>Dictionnaire de données – base sig_montreuil</h1>
+<header><div class="contenu"><h1>Dictionnaire de données – base sig_M</h1>
 <p>{len(metier)} tables métier, {len(domaines)} domaines de valeurs, {len(analyses)} résultats d’analyse et vues, {nb_col} colonnes · généré le {datetime.now():%d/%m/%Y à %H:%M}</p>
 <span class="mention">Projet personnel – démonstration</span>
 <p><a href="../" style="color:inherit">← Portfolio SIG – Montreuil</a></p></div></header>

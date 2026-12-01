@@ -1,6 +1,6 @@
 # Chaîne ETL, contrôle qualité, analyses et documentation (Phases 3 et 4)
 
-Cette chaîne joue le rôle d'un enchaînement ModelBuilder, mais en script versionné : une seule commande reconstruit la base `sig_montreuil` à partir des couches collectées en Phase 2.
+Cette chaîne joue le rôle d'un enchaînement ModelBuilder, mais en script versionné : une seule commande reconstruit la base `sig_M` à partir des couches collectées en Phase 2.
 
 ```powershell
 # chaîne complète, base recréée de zéro (environ 3 minutes)
@@ -31,7 +31,7 @@ Cette chaîne joue le rôle d'un enchaînement ModelBuilder, mais en script vers
 | `etl.py` | Orchestrateur des 7 étapes et journal |
 | `dictionnaire.py` | `docs/donnees/dictionnaire.html`, `dictionnaire_colonnes.csv`, `domaines.csv` |
 | `metadonnees.py` | `docs/metadonnees/<jeu>.xml` et `index.html`. Les éléments obligatoires INSPIRE sont vérifiés à chaque génération |
-| `schemas_modele.py` | `docs/img/mcd_sig_montreuil.*` (Merise) et `docs/img/mpd_<schema>.*`. Mise en page en Python pur, sans Graphviz ; PNG produit par Inkscape |
+| `schemas_modele.py` | `docs/img/mcd_sig_M.*` (Merise) et `docs/img/mpd_<schema>.*`. Mise en page en Python pur, sans Graphviz ; PNG produit par Inkscape |
 | `executer_modele_qgis.py` | Exécute le modèle graphique QGIS `qgis/modeles/preparation_couche.model3` par `qgis_process` (voir `qgis/README.md`) |
 
 ## Équivalences ArcGIS

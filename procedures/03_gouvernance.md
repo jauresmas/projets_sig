@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| **Objet** | Dire qui décide, qui produit et qui publie chaque donnée de la base `sig_montreuil`, à quel rythme, et selon quelles règles |
+| **Objet** | Dire qui décide, qui produit et qui publie chaque donnée de la base `sig_M`, à quel rythme, et selon quelles règles |
 | **Périmètre** | 51 sources du catalogue (`data/catalogue_sources.csv`), base PostGIS, rendus publiés dans `docs/` |
 | **Statut** | Proposition de travail. Les rôles sont à ajuster à l'organisation réelle du service et du SIG mutualisé d'Est Ensemble |
 | **Procédures liées** | [01 – Mise à jour d'une couche](01_mise_a_jour_couche.md), [02 – Contrôle qualité](02_controle_qualite.md) |
@@ -99,8 +99,8 @@ Le détail est dans `db/README.md` ; l'essentiel :
 
 | Rôle PostgreSQL | Droits | Pour qui |
 |---|---|---|
-| `sig_montreuil_lecture` | Lecture des schémas thématiques, `qualite` et `opendata` | Postes QGIS, outils de consultation |
-| `sig_montreuil_edition` | Lecture, plus écriture sur `voirie`, `mobilite`, `espaces_verts`, `equipements`, sauf les domaines | Agents qui saisissent des données produites par la Ville |
+| `sig_m_lecture` | Lecture des schémas thématiques, `qualite` et `opendata` | Postes QGIS, outils de consultation |
+| `sig_m_edition` | Lecture, plus écriture sur `voirie`, `mobilite`, `espaces_verts`, `equipements`, sauf les domaines | Agents qui saisissent des données produites par la Ville |
 | Propriétaire de la base | Tout, dont `transit`, `qualite` et les domaines | Chaîne ETL et administrateur SIG uniquement |
 
 - Les deux rôles n'ont pas de connexion : chaque agent a un compte nominatif rattaché à l'un d'eux. Le mot de passe est

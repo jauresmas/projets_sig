@@ -1,5 +1,5 @@
 -- =====================================================================================
--- sig_montreuil — ETL 07 : socio-démographie (recensement 2023 à l'IRIS, Filosofi 2019 carroyé)
+-- sig_M — ETL 07 : socio-démographie (recensement 2023 à l'IRIS, Filosofi 2019 carroyé)
 -- =====================================================================================
 -- cibles : socio.population_iris, socio.carreau_filosofi
 

@@ -59,7 +59,7 @@ VIGNETTES = {
     "qfield": (DOCS / "img" / "qfield_apercu_carte.png", "cover", "center 35%"),
     "opendata": (CAPTURES / "opendata.jpg", "cover", "top left"),
     "couches": (CAPTURES / "couches.jpg", "cover", "top left"),
-    "modele-donnees": (DOCS / "img" / "mcd_sig_montreuil.png", "cover", "center"),
+    "modele-donnees": (DOCS / "img" / "mcd_sig_M.png", "cover", "center"),
     "metadonnees": (CAPTURES / "metadonnees.jpg", "cover", "top left"),
 }
 # planche → capture du gabarit d'origine (références internes, non publiées)
