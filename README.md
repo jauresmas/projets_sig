@@ -3,7 +3,7 @@
 **Projet personnel – démonstration.** La Ville de Montreuil et Est Ensemble n'ont ni produit ni validé ce travail. Il
 n'utilise que des données ouvertes, citées avec leur licence, et ne reprend aucun logo ni aucune charte officielle.
 
-**Site : <https://jauresmas.github.io/montreuil-sig-portfolio/>**
+**Site : <https://jauresmas.github.io/sig-portfolio-M/>**
 
 Ce dépôt montre, sur un territoire réel, le travail d'un·e chargé·e de projets SIG dans un service Aménagement et
 mobilités durables :
@@ -18,25 +18,25 @@ Tout est fait avec des logiciels libres. Une fiche relie chaque outil à son éq
 **Territoire** : Montreuil (Seine-Saint-Denis, code INSEE 93048) avec une bande de 500 m, Est Ensemble en contexte.
 Stockage et calculs en Lambert-93 (EPSG:2154), diffusion web en WGS 84.
 
-[![Portail du portfolio : catalogue des rendus](docs/img/captures/portail.jpg)](https://jauresmas.github.io/montreuil-sig-portfolio/)
+[![Portail du portfolio : catalogue des rendus](docs/img/captures/portail.jpg)](https://jauresmas.github.io/sig-portfolio-M/)
 
 ## Les rendus
 
 | | |
 |---|---|
-| [![Carte web « Le vélo à Montreuil »](docs/img/captures/carte-velo.jpg)](https://jauresmas.github.io/montreuil-sig-portfolio/cartes/velo/) | [![Tableau de bord des quartiers](docs/img/captures/tableau-de-bord.jpg)](https://jauresmas.github.io/montreuil-sig-portfolio/tableau-de-bord/) |
-| **[Le vélo à Montreuil](https://jauresmas.github.io/montreuil-sig-portfolio/cartes/velo/)** : aménagements cyclables, chaînons manquants, desserte des gares et des écoles, accidents ; recherche d'adresse, mesure, export | **[Tableau de bord des 14 quartiers](https://jauresmas.github.io/montreuil-sig-portfolio/tableau-de-bord/)** : espaces verts, chaleur nocturne, sport, accidents ; tableau triable, export CSV |
-| [![Récit « Montreuil à hauteur de piéton »](docs/img/captures/recit.jpg)](https://jauresmas.github.io/montreuil-sig-portfolio/recit/) | [![Carte imprimée des aménagements cyclables](docs/cartes-imprimees/velo_amenagements_chainons.png)](https://jauresmas.github.io/montreuil-sig-portfolio/cartes-imprimees/velo_amenagements_chainons.pdf) |
-| **[Montreuil à hauteur de piéton](https://jauresmas.github.io/montreuil-sig-portfolio/recit/)** : récit cartographique en neuf étapes | **Cartes imprimées A4** (QGIS, finition Inkscape) : 4 cartes et un [atlas des 14 quartiers](https://jauresmas.github.io/montreuil-sig-portfolio/cartes-imprimees/atlas_quartiers_velo_accidents.pdf) |
+| [![Carte web « Le vélo à Montreuil »](docs/img/captures/carte-velo.jpg)](https://jauresmas.github.io/sig-portfolio-M/cartes/velo/) | [![Tableau de bord des quartiers](docs/img/captures/tableau-de-bord.jpg)](https://jauresmas.github.io/sig-portfolio-M/tableau-de-bord/) |
+| **[Le vélo à Montreuil](https://jauresmas.github.io/sig-portfolio-M/cartes/velo/)** : aménagements cyclables, chaînons manquants, desserte des gares et des écoles, accidents ; recherche d'adresse, mesure, export | **[Tableau de bord des 14 quartiers](https://jauresmas.github.io/sig-portfolio-M/tableau-de-bord/)** : espaces verts, chaleur nocturne, sport, accidents ; tableau triable, export CSV |
+| [![Récit « Montreuil à hauteur de piéton »](docs/img/captures/recit.jpg)](https://jauresmas.github.io/sig-portfolio-M/recit/) | [![Carte imprimée des aménagements cyclables](docs/cartes-imprimees/velo_amenagements_chainons.png)](https://jauresmas.github.io/sig-portfolio-M/cartes-imprimees/velo_amenagements_chainons.pdf) |
+| **[Montreuil à hauteur de piéton](https://jauresmas.github.io/sig-portfolio-M/recit/)** : récit cartographique en neuf étapes | **Cartes imprimées A4** (QGIS, finition Inkscape) : 4 cartes et un [atlas des 14 quartiers](https://jauresmas.github.io/sig-portfolio-M/cartes-imprimees/atlas_quartiers_velo_accidents.pdf) |
 
 Également publiés :
-- la carte [Espaces verts et fraîcheur](https://jauresmas.github.io/montreuil-sig-portfolio/cartes/fraicheur/) ;
-- un [jeu open data des accidents de piétons et de cyclistes](https://jauresmas.github.io/montreuil-sig-portfolio/opendata/) (CSV, GeoJSON, Table Schema, Data Package, fiche ISO 19139) ;
-- les [couches web](https://jauresmas.github.io/montreuil-sig-portfolio/couches/) ;
-- le [dictionnaire de données](https://jauresmas.github.io/montreuil-sig-portfolio/donnees/dictionnaire.html) et les [métadonnées ISO 19139](https://jauresmas.github.io/montreuil-sig-portfolio/metadonnees/) ;
-- le [rapport qualité](https://jauresmas.github.io/montreuil-sig-portfolio/qualite/rapport_qualite.html) ;
-- la page [Méthode](https://jauresmas.github.io/montreuil-sig-portfolio/methode/) : modèle QGIS contre-validé, projet QField de relevé terrain ;
-- les [procédures](https://jauresmas.github.io/montreuil-sig-portfolio/procedures/) et le [guide utilisateur](https://jauresmas.github.io/montreuil-sig-portfolio/guide/).
+- la carte [Espaces verts et fraîcheur](https://jauresmas.github.io/sig-portfolio-M/cartes/fraicheur/) ;
+- un [jeu open data des accidents de piétons et de cyclistes](https://jauresmas.github.io/sig-portfolio-M/opendata/) (CSV, GeoJSON, Table Schema, Data Package, fiche ISO 19139) ;
+- les [couches web](https://jauresmas.github.io/sig-portfolio-M/couches/) ;
+- le [dictionnaire de données](https://jauresmas.github.io/sig-portfolio-M/donnees/dictionnaire.html) et les [métadonnées ISO 19139](https://jauresmas.github.io/sig-portfolio-M/metadonnees/) ;
+- le [rapport qualité](https://jauresmas.github.io/sig-portfolio-M/qualite/rapport_qualite.html) ;
+- la page [Méthode](https://jauresmas.github.io/sig-portfolio-M/methode/) : modèle QGIS contre-validé, projet QField de relevé terrain ;
+- les [procédures](https://jauresmas.github.io/sig-portfolio-M/procedures/) et le [guide utilisateur](https://jauresmas.github.io/sig-portfolio-M/guide/).
 
 ## Cas d'usage
 

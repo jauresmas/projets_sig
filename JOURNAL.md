@@ -571,7 +571,7 @@ cloné, puis le site est testé depuis ce clone. La publication sur GitHub (cré
 Pages) attend l'accord de l'utilisateur.
 
 ### Contenu
-- **Dépôt `montreuil-sig-portfolio`, branche `main`** : 359 fichiers au premier commit, dont 45 Mo pour `docs/`. Aucun
+- **Dépôt `jauresmas/sig-portfolio-M`, branche `main`** : 359 fichiers au premier commit, dont 45 Mo pour `docs/`. Aucun
   fichier ne dépasse 5 Mo.
 - **Exclus par `.gitignore`** :
   - `references/` (captures et fichiers des sites officiels) ;
@@ -585,7 +585,7 @@ Pages) attend l'accord de l'utilisateur.
   - `LICENCES-DONNEES.md` : licence par producteur, par produit publié et par bibliothèque copiée ;
   - `data/README.md`.
 - **Site** : GitHub Pages servira le dossier `docs/` de `main` (fichier `.nojekyll` présent), à l'adresse
-  `https://jauresmas.github.io/montreuil-sig-portfolio/`. Les pages des procédures et le pied des pages Portail et
+  `https://jauresmas.github.io/sig-portfolio-M/`. Les pages des procédures et le pied des pages Portail et
   Méthode renvoient vers le dépôt.
 
 ### Vérifications
@@ -604,8 +604,9 @@ Pages) attend l'accord de l'utilisateur.
 - **Identité Git propre au dépôt** : `jauresmas` avec l'adresse « noreply » de GitHub. La configuration globale du poste
   contient le nom réel et l'e-mail, qui seraient sinon publiés dans l'historique. Commits sans ligne de co-auteur, à la
   demande de l'utilisateur.
-- **Nom du dépôt** `montreuil-sig-portfolio` : minuscules et tirets, pour une adresse de site lisible. Il peut être
-  changé : seuls `DEPOT` dans `12_procedures.py`, le README et deux pieds de page le citent.
+- **Nom du dépôt** `sig-portfolio-M`, choisi par l'utilisateur. Le nom proposé d'abord (`montreuil-sig-portfolio`) a
+  été remplacé dans `DEPOT` (`12_procedures.py`), le README et les pieds de page. L'adresse du site garde la majuscule
+  du nom du dépôt : `…/sig-portfolio-M/`.
 - **`scripts/00_references/` reste versionné**, comme décidé en Phase 1 : ce sont des outils génériques. Leurs
   résultats (captures, JSON) restent dans `references/`, hors du dépôt.
 - **Liens vers le dépôt réservés aux chemins versionnés**, vérifiés par `git check-ignore` : un chemin du poste comme
