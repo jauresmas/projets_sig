@@ -560,5 +560,72 @@ Rejouée sur les données déjà collectées. Deux étapes n'ont pas été rejou
 - Guide utilisateur non testé auprès d'un agent.
 
 ### En attente
-Feu vert de l'utilisateur pour la Phase 7 (dépôt GitHub et Pages), et décision sur l'application de la nouvelle
-extraction Geovelo et des 7 autres nouvelles versions.
+Feu vert pour la Phase 7 donné le 01/12/2026, avec le nom du compte GitHub. La décision sur la nouvelle extraction
+Geovelo et les 7 autres nouvelles versions reste en attente.
+
+## Phase 7 — Dépôt Git et GitHub Pages (01/12/2026)
+
+### Démarche
+Le dépôt est préparé et vérifié en local avant toute publication : les fichiers à publier sont scannés, le dépôt est
+cloné, puis le site est testé depuis ce clone. La publication sur GitHub (création du dépôt, envoi, activation de
+Pages) attend l'accord de l'utilisateur.
+
+### Contenu
+- **Dépôt `montreuil-sig-portfolio`, branche `main`** : 359 fichiers au premier commit, dont 45 Mo pour `docs/`. Aucun
+  fichier ne dépasse 5 Mo.
+- **Exclus par `.gitignore`** :
+  - `references/` (captures et fichiers des sites officiels) ;
+  - `.env`, `.venv/` et les caches ;
+  - `data/raw/` (3,8 Go) et `data/interim/`, reconstruits par les scripts ;
+  - `cartes/exports/` (rendus intermédiaires).
+- **Ajoutés** :
+  - `README.md` vitrine : contexte, captures de nos rendus, liens vers le site, cas d'usage, chaîne de traitement,
+    reproduction, données fictives, licences ;
+  - `LICENSE` (MIT, au nom du compte `jauresmas`) ;
+  - `LICENCES-DONNEES.md` : licence par producteur, par produit publié et par bibliothèque copiée ;
+  - `data/README.md`.
+- **Site** : GitHub Pages servira le dossier `docs/` de `main` (fichier `.nojekyll` présent), à l'adresse
+  `https://jauresmas.github.io/montreuil-sig-portfolio/`. Les pages des procédures et le pied des pages Portail et
+  Méthode renvoient vers le dépôt.
+
+### Vérifications
+- **Scan de confidentialité** des 359 fichiers : textes, binaires, archives zip et projets qgz dépliés, flux
+  compressés des PDF. On y cherche les chemins du poste, le nom réel, l'e-mail et les mots de passe : 0 constat après
+  correction.
+- **Clone propre** :
+  - tests du site lancés depuis le clone : 755 liens, 18 pages en bureau et en mobile, 42 vérifications du catalogue,
+    3 dates, 0 échec ;
+  - liens vers le dépôt : tous visent des fichiers versionnés ;
+  - chemins et images cités dans les README : tous présents.
+- **Nouveau test de casse** dans `11_tester_portail.py` : GitHub Pages distingue majuscules et minuscules, Windows non.
+  Un lien écrit avec une autre casse que le fichier est signalé. Essai sur un lien volontairement faux : détecté.
+
+### Décisions
+- **Identité Git propre au dépôt** : `jauresmas` avec l'adresse « noreply » de GitHub. La configuration globale du poste
+  contient le nom réel et l'e-mail, qui seraient sinon publiés dans l'historique. Commits sans ligne de co-auteur, à la
+  demande de l'utilisateur.
+- **Nom du dépôt** `montreuil-sig-portfolio` : minuscules et tirets, pour une adresse de site lisible. Il peut être
+  changé : seuls `DEPOT` dans `12_procedures.py`, le README et deux pieds de page le citent.
+- **`scripts/00_references/` reste versionné**, comme décidé en Phase 1 : ce sont des outils génériques. Leurs
+  résultats (captures, JSON) restent dans `references/`, hors du dépôt.
+- **Liens vers le dépôt réservés aux chemins versionnés**, vérifiés par `git check-ignore` : un chemin du poste comme
+  `data/interim/` n'a pas de page sur GitHub.
+
+### Problèmes rencontrés et traitement
+| Problème | Traitement |
+|---|---|
+| Chemins du poste dans les 2 modèles de mise en page (`.qpt`, pictogramme du nord) et dans le JOURNAL (Phase 0) | Modèles écrits et relus avec des chemins relatifs au fichier (`QgsPathResolver`), contrôle ajouté dans `03_cartes_qgis.py`, cartes régénérées ; JOURNAL reformulé |
+| Liens des procédures vers des dossiers absents du dépôt (`data/interim/`) | Liens limités aux chemins versionnés |
+| Faux échec des tests : le serveur local de test refusait des connexions (file d'attente de 5 requêtes) | File portée à 128 dans les trois scripts qui servent `docs/` ; tests relancés sans échec |
+
+### Limites
+- Le site en ligne n'est pas encore testé : il le sera après publication.
+- Le README est écrit pour l'affichage de GitHub et n'a pas pu être prévisualisé hors de GitHub.
+
+### En attente
+Accord de l'utilisateur pour publier :
+- création du dépôt vide sur GitHub ;
+- envoi du dépôt ;
+- activation de Pages.
+
+Ensuite : Phase 8 (plan de la présentation).
