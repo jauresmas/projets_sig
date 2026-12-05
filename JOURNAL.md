@@ -1203,3 +1203,9 @@ la carte, le classement et le tableau, tri, CSV, lien « Méthode »), aucune er
 Diapositive 12 : l'utilisateur a retouché le surtitre dans PowerPoint (« Mission 4 · Proposition » au lieu de
 « Mission 4 · Proposer aux élus »). C'est la seule différence de texte avec le deck généré : elle est reportée dans
 `construire_presentation.py` pour survivre à la prochaine génération.
+
+Après l'envoi : l'utilisateur voyait encore l'ancien tableau de bord. Le site en ligne servait bien la nouvelle
+version, mais GitHub Pages autorise les navigateurs à garder chaque fichier 10 minutes, et le script portait le même
+nom. Les liens vers le script et la feuille de style portent désormais un numéro de version (`?v=2026-12-05`), repris
+par le script pour `donnees.json` : à changer à chaque mise à jour du tableau de bord (commentaire en tête de
+`tableau-de-bord.js`).

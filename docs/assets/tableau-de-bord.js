@@ -3,10 +3,14 @@
    Disposition : les chiffres clés servent d'onglets. La carte, le classement des quartiers et le détail du territoire
    suivent l'indicateur choisi ; le tableau complet, la voirie (DONNÉES FICTIVES) et la méthode sont repliés en bas.
    Couleurs validées avec validate_palette.js (voir JOURNAL.md, Phase 5 et revue du tableau de bord).
+   Version : le paramètre ?v= du lien vers ce script (tableau-de-bord/index.html) est repris pour donnees.json.
+   À changer, avec celui de la feuille de style, à chaque mise à jour : les navigateurs gardent sinon l'ancienne
+   version en cache.
    Projet personnel – démonstration. Code sous licence MIT. */
 (function () {
   "use strict";
   const S = window.SIG;
+  const VERSION = new URL(document.currentScript.src).searchParams.get("v") || "";
   const GLYPHES = "https://data.geopf.fr/annexes/ressources/vectorTiles/fonts/{fontstack}/{range}.pbf";
   const C = {
     surface: "#2B2B2B", encre: "#F0EFEC", encre2: "#C3C2B7", encre3: "#A3A19A", grille: "#3D3D3A", axe: "#55554F",
@@ -772,7 +776,7 @@
   async function demarrer() {
     const app = document.getElementById("app");
     const [donnees, quartiersGeo, communeGeo] = await Promise.all([
-      S.charger("donnees.json"), S.charger("../couches/quartiers.geojson"), S.charger("../couches/commune_montreuil.geojson")]);
+      S.charger("donnees.json" + (VERSION ? "?v=" + VERSION : "")), S.charger("../couches/quartiers.geojson"), S.charger("../couches/commune_montreuil.geojson")]);
     geoQuartiers = quartiersGeo;
     D = preparer(donnees, quartiersGeo);
     construire(app, communeGeo);
