@@ -275,6 +275,8 @@ def entree_accidents(cx) -> dict:
 # 1re colonne des requêtes GROUPING SETS : 0 pour le total communal, -1 pour les objets hors quartier, sinon le quartier.
 # Sans GROUPING(), un objet hors quartier (id_quartier NULL) se confondait avec la ligne du total communal (NULL aussi).
 ENTITE = "CASE WHEN GROUPING(id_quartier) = 1 THEN 0 ELSE coalesce(id_quartier, -1) END"
+# réseau cyclable structurant, comme dans scripts/04_analyses/04_velo.sql (les doubles sens forment le réseau « apaisé »)
+STRUCTURANT = {"PISTE", "BANDE", "BUS_VELO", "VOIE_VERTE", "VELORUE", "MIXTE"}
 
 
 def _par_entite(cx, sql: str) -> dict:
@@ -314,10 +316,16 @@ def donnees_tableau_de_bord(cx) -> dict:
     # Vélo : linéaire par catégorie (intersection exacte avec la commune ou le quartier)
     velo = _par_entite(cx, """WITH z AS (SELECT id, geom FROM ref.quartier
                                          UNION ALL SELECT NULL, geom FROM ref.emprise WHERE code = 'montreuil')
-                              SELECT z.id, d.libelle, d.couleur, round((sum(ST_Length(ST_Intersection(a.geom, z.geom))) / 1000)::numeric, 2)
+                              SELECT z.id, a.categorie, d.libelle, d.couleur, round((sum(ST_Length(ST_Intersection(a.geom, z.geom))) / 1000)::numeric, 2)
                               FROM mobilite.amenagement_cyclable a JOIN mobilite.dom_categorie_cyclable d ON d.code = a.categorie
                               JOIN z ON ST_Intersects(a.geom, z.geom)
-                              WHERE a.categorie <> 'AUCUN' GROUP BY z.id, d.libelle, d.couleur, d.ordre ORDER BY 1, d.ordre""")
+                              WHERE a.categorie <> 'AUCUN' GROUP BY z.id, a.categorie, d.libelle, d.couleur, d.ordre ORDER BY 1, d.ordre""")
+    # Vélo : chaînons manquants (cas 2) qui touchent la commune ou le quartier ; longueur de leur union (sans double compte
+    # des tracés qui se recouvrent). Un chaînon à cheval sur deux quartiers compte dans les deux.
+    chainons = _par_entite(cx, """WITH z AS (SELECT id, geom FROM ref.quartier
+                                             UNION ALL SELECT NULL, geom FROM ref.emprise WHERE code = 'montreuil')
+                                  SELECT z.id, count(*), round((ST_Length(ST_Union(c.geom)) / 1000)::numeric, 2), array_agg(c.id ORDER BY c.id)
+                                  FROM mobilite.ana_discontinuite_cyclable c JOIN z ON ST_Intersects(c.geom, z.geom) GROUP BY z.id""")
     # Accidents par année et usager vulnérable (commune = toutes les lignes, y compris hors quartier)
     accidents = _par_entite(cx, """SELECT ENTITE, annee, mode_actif, count(*),
                                           sum(nb_pietons_tues_hospitalises + nb_cyclistes_tues_hospitalises)
@@ -345,7 +353,10 @@ def donnees_tableau_de_bord(cx) -> dict:
                                                  / sum(p for _, p in chaleur.get(i, [])), 1)},
             "sport": {"classes": classes_sport, "part_6_17_acces_500m": round(100 * acces_sport / sum(classes_sport.values()), 1),
                       "nb_equipements_libres": sum(nb_sport.values()) if i == 0 else nb_sport.get(i, 0)},
-            "velo": {"km_par_categorie": [{"categorie": c, "couleur": col, "km": km} for c, col, km in velo.get(i, [])],
+            "velo": {"km_par_categorie": [{"code": k, "categorie": c, "couleur": col, "km": km} for k, c, col, km in velo.get(i, [])],
+                     # réseau structurant : mêmes catégories que l'analyse de continuité (04_velo.sql)
+                     "km_structurant": round(sum(km for k, _, _, km in velo.get(i, []) if k in STRUCTURANT), 2),
+                     "chainons": dict(zip(("nb", "km", "ids"), chainons[i][0])) if i in chainons else {"nb": 0, "km": 0, "ids": []},
                      "accidents": [{"annee": a, "usagers": m, "nb": n, "tues_hospitalises": g} for a, m, n, g in accidents.get(i, [])]},
             "voirie_fictif": {"p1_km": p1, "p2_km": p2, "p3_km": p3, "lineaire_km": lin, "mention": FICTIF},
         })

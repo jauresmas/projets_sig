@@ -430,6 +430,29 @@ mobilite;ana_discontinuite_cyclable;voie;text;non;;;;Voie BD TOPO la plus proche
 mobilite;ana_discontinuite_cyclable;id_quartier;smallint;non;;;;Quartier du milieu du chaînon (NULL hors Montreuil)
 mobilite;ana_discontinuite_cyclable;trace_sur_reseau;boolean;non;;;;"Vrai si le chaînon suit le réseau routier ; faux = segment direct (nœuds confondus)"
 mobilite;ana_discontinuite_cyclable;geom;geometry(Geometry,2154);non;;;;Tracé du chaînon (Lambert-93)
+mobilite;ana_velo_candidat;id;text;oui;oui;;;C = chaînon manquant, A = axe sans aménagement, suivi du rang dans la famille
+mobilite;ana_velo_candidat;famille;text;non;;;;Chaînon manquant ou Axe sans aménagement (classées séparément)
+mobilite;ana_velo_candidat;rang;integer;non;;;;Rang dans la famille avec les poids de référence (1 = priorité la plus forte)
+mobilite;ana_velo_candidat;nature;text;non;;;;Coupure en carrefour, liaison à créer, ou voie principale sans aménagement structurant
+mobilite;ana_velo_candidat;voie;text;non;;;;Nom de la voie (BD TOPO)
+mobilite;ana_velo_candidat;id_quartier;smallint;non;;;;Quartier d'un point du tronçon (ref.quartier)
+mobilite;ana_velo_candidat;longueur_m;numeric;non;;;;"Longueur à aménager, m (union des chaînons sans double compte ; une chaussée séparée compte pour moitié)"
+mobilite;ana_velo_candidat;nb_chainons;integer;non;;;;Chaînons de ana_discontinuite_cyclable regroupés dans le candidat (0 pour un axe)
+mobilite;ana_velo_candidat;gestionnaire;text;non;;;;Département si plus de la moitié du tronçon suit une route départementale, sinon Ville
+mobilite;ana_velo_candidat;largeur_chaussee_m;numeric;non;;;;Largeur de chaussée moyenne BD TOPO, m (indicative, souvent absente)
+mobilite;ana_velo_candidat;reseau_km;numeric;non;;;;Critère continuité : km de réseau structurant existant raccordé
+mobilite;ana_velo_candidat;accidents_velo;integer;non;;;;Critère sécurité : accidents impliquant un vélo à 20 m, 2021-2025
+mobilite;ana_velo_candidat;habitants_300m;integer;non;;;;Critère habitants : population estimée à 300 m
+mobilite;ana_velo_candidat;poles_300m;integer;non;;;;Critère pôles : établissements et gares à desserte insuffisante ou partielle à 300 m
+mobilite;ana_velo_candidat;qpv;boolean;non;;;;Critère équité : touche un quartier prioritaire
+mobilite;ana_velo_candidat;proche_vif;boolean;non;;;;Critère réseau régional : à 500 m au plus d'une ligne Vélo Île-de-France
+mobilite;ana_velo_candidat;score;integer;non;;;;Score sur 100 avec les poids de référence (rangs centiles dans la famille)
+mobilite;ana_velo_candidat;rang_poids_egaux;integer;non;;;;Rang dans la famille si les six critères pèsent autant
+mobilite;ana_velo_candidat;rang_securite;integer;non;;;;Rang dans la famille avec la sécurité d'abord (20/40/20/10/5/5)
+mobilite;ana_velo_candidat;rang_sans_accidents;integer;non;;;;Rang dans la famille sans le critère accidents (40/0/30/20/5/5)
+mobilite;ana_velo_candidat;stable;boolean;non;;;;Vrai si le candidat reste dans les 10 premiers de sa famille dans les quatre jeux de poids
+mobilite;ana_velo_candidat;id_source;text;non;;;;Origine : chainons:<id de ana_discontinuite_cyclable, …> ou axe:<voie>:<groupe>
+mobilite;ana_velo_candidat;geom;geometry(MultiLineString,2154);non;;;;Tracé à aménager (Lambert-93)
 mobilite;ana_zone_accumulation;id;integer;oui;oui;;;Identifiant de la zone
 mobilite;ana_zone_accumulation;nb_accidents;integer;non;;;;Accidents de la zone
 mobilite;ana_zone_accumulation;nb_avec_pieton;integer;non;;;;Accidents impliquant un piéton

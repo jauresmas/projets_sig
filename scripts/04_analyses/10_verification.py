@@ -252,7 +252,7 @@ def verifier_velo_candidats(cx, verif, chiffres):
         t = c.assign(_n=note).sort_values(["famille", "_n", "longueur_m", "id_source"], ascending=[True, False, True, True])
         rang = t.groupby("famille").cumcount() + 1
         verif("vélo (candidats)", f"{col} recalculé, lignes différentes", 0, int((rang.sort_index() != c[col]).sum()))
-    stable = c[["rang", "rang_poids_egaux", "rang_securite", "rang_sans_accidents"]].max(axis=1) <= 10
+    stable = c[["rang", "rang_poids_egaux", "rang_securite", "rang_sans_accidents"]].max(axis=1) <= 5
     verif("vélo (candidats)", "indicateur stable recalculé, lignes différentes", 0, int((stable != c.stable).sum()))
     verif("vélo (candidats)", "chiffre clé candidats_chainons", len(ch), chiffres["velo"]["candidats_chainons"]["valeur"])
     verif("vélo (candidats)", "chiffre clé candidats_axes", int((c.famille == "Axe sans aménagement").sum()),

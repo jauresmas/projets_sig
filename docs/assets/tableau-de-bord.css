@@ -1,11 +1,13 @@
 /* Tableau de bord des quartiers – gabarit « tableau de bord sombre » (bandeau noir, fond gris, panneaux anthracite).
-   Couleurs des graphiques validées avec validate_palette.js (voir JOURNAL.md, Phase 5).
+   Les chiffres clés servent d'onglets ; carte, classement et détail tiennent sur un écran ; le reste est replié.
+   Couleurs des graphiques et des cartes validées avec validate_palette.js (voir JOURNAL.md).
    Projet personnel – démonstration. Code sous licence MIT. */
 :root {
   --entete: #1A1A1A;
   --page: #D6D6D6;
   --panneau: #2B2B2B;
-  --panneau-2: #333331;
+  --panneau-survol: #323230;
+  --panneau-actif: #383835;
   --actif: #009AEB;
   --encre: #F0EFEC;
   --encre-2: #C3C2B7;
@@ -14,14 +16,8 @@
   --encre-page-2: #4A4946;
   --filet: rgba(255, 255, 255, 0.10);
   --grille: #3D3D3A;
-  --serie-1: #3987e5;
-  --serie-2: #d95926;
-  --serie-3: #199e70;
-  --ordinal-1: #9ec5f4;
-  --ordinal-2: #5598e7;
-  --ordinal-3: #256abf;
-  --hors-priorite: #4A4A46;
   --rayon: 6px;
+  --sortie: cubic-bezier(.16, 1, .3, 1);
   --police: "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 * { box-sizing: border-box; }
@@ -29,6 +25,7 @@ html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--page); color: var(--encre-page); font-family: var(--police); font-size: 15px; line-height: 1.45; }
 a { color: inherit; }
 button, select { font: inherit; }
+::selection { background: rgba(0, 154, 235, .35); }
 :focus-visible { outline: 2px solid var(--actif); outline-offset: 2px; }
 .visuellement-cache { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -40,97 +37,113 @@ button, select { font: inherit; }
 .entete nav a { text-decoration: none; font-size: 14px; font-weight: 700; padding: 7px 12px; border-radius: var(--rayon); color: var(--encre); }
 .entete nav a:hover { background: rgba(255, 255, 255, .08); }
 
-/* ---------------------------------------------------------------- filtres */
-.filtres { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; padding: 14px 20px 4px; }
+main { padding: 14px 20px 20px; display: grid; gap: 12px; }
+
+/* ---------------------------------------------------------------- territoire et choix */
+.territoire { display: flex; align-items: center; justify-content: space-between; gap: 10px 24px; flex-wrap: wrap; }
+.territoire h2 { margin: 0; font-size: 24px; font-weight: 800; line-height: 1.15; }
+.territoire p { margin: 2px 0 0; font-size: 14px; color: var(--encre-page-2); }
+.filtres { display: flex; align-items: center; gap: 8px 10px; flex-wrap: wrap; }
 .filtres label { font-weight: 800; font-size: 14px; }
 .filtres select { min-width: 280px; padding: 7px 34px 7px 11px; border: 1px solid #8F8E89; border-radius: var(--rayon); background: #FFFFFF; color: var(--encre-page);
   appearance: none; background-image: linear-gradient(45deg, transparent 50%, #1A1A1A 50%), linear-gradient(135deg, #1A1A1A 50%, transparent 50%);
-  background-position: calc(100% - 17px) 50%, calc(100% - 12px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
+  background-position: calc(100% - 17px) 50%, calc(100% - 12px) 50%; background-size: 5px 5px; background-repeat: no-repeat; cursor: pointer; }
 .filtres .bouton-clair { border: 1px solid #8F8E89; background: #FFFFFF; color: var(--encre-page); border-radius: var(--rayon); padding: 7px 12px; cursor: pointer; font-weight: 700; font-size: 14px; }
 .filtres .bouton-clair:hover { background: #F2F2F2; }
-.filtres .aide { margin: 0; font-size: 13.5px; color: var(--encre-page-2); }
 
-main { padding: 8px 20px 20px; display: grid; gap: 12px; }
-
-/* ---------------------------------------------------------------- titre du territoire et chiffres clés */
-.territoire { display: flex; align-items: baseline; gap: 4px 14px; flex-wrap: wrap; margin: 4px 0 0; }
-.territoire h2 { margin: 0; font-size: 24px; font-weight: 800; }
-.territoire p { margin: 0; font-size: 14px; color: var(--encre-page-2); }
-.kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
-.kpi { background: var(--panneau); color: var(--encre); border-radius: var(--rayon); padding: 14px 16px 15px; min-height: 128px; display: flex; flex-direction: column; }
-.kpi h3 { margin: 0; font-size: 13.5px; font-weight: 700; color: var(--encre-2); line-height: 1.3; }
-.kpi .valeur { margin: 8px 0 4px; font-size: 32px; font-weight: 800; line-height: 1.05; letter-spacing: -.3px; }
-.kpi .valeur small { font-size: 17px; font-weight: 700; }
-.kpi .detail { margin: auto 0 0; font-size: 13px; color: var(--encre-2); line-height: 1.35; }
-.kpi .detail strong { color: var(--encre); font-weight: 700; }
+/* ---------------------------------------------------------------- tuiles : chiffres clés qui choisissent l'indicateur */
+.indicateurs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.tuile { appearance: none; border: 0; margin: 0; text-align: left; cursor: pointer; background: var(--panneau); color: var(--encre);
+  border-radius: var(--rayon); padding: 11px 14px 12px; display: flex; flex-direction: column; min-width: 0;
+  transition: background-color .18s var(--sortie), box-shadow .18s var(--sortie); }
+.tuile:hover { background: var(--panneau-survol); }
+.tuile[aria-pressed="true"] { background: var(--panneau-actif); box-shadow: inset 0 0 0 2px var(--teinte); }
+.tuile-tete { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13.5px; font-weight: 800; color: var(--encre-2); }
+.tuile[aria-pressed="true"] .tuile-tete { color: var(--encre); }
+.pastilles { display: inline-flex; gap: 2px; flex: none; line-height: 0; }
+.pastilles i { width: 7px; height: 11px; border-radius: 2px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .3); }
+.tuile .valeur { margin: 5px 0 1px; font-size: 30px; font-weight: 800; line-height: 1.05; letter-spacing: -.3px; font-variant-numeric: tabular-nums; }
+.tuile .valeur small { font-size: 16px; font-weight: 700; letter-spacing: 0; }
+.tuile .definition { font-size: 12.5px; color: var(--encre-2); line-height: 1.3; }
+.tuile .detail { margin-top: auto; padding-top: 7px; font-size: 12.5px; color: var(--encre-3); line-height: 1.35; }
+.tuile .detail strong { color: var(--encre); font-weight: 700; }
 
 /* ---------------------------------------------------------------- panneaux */
-.grille { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 12px; }
+.grille { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 12px; }
+.colonne { display: grid; gap: 12px; align-content: start; min-width: 0; }
 .panneau { background: var(--panneau); color: var(--encre); border-radius: var(--rayon); padding: 14px 16px 12px; display: flex; flex-direction: column; min-width: 0; }
-.panneau > header { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 6px; }
+.panneau > header { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
 .panneau > header > div:first-child { flex: 1; min-width: 0; }
-.panneau h3 { margin: 0; font-size: 15.5px; font-weight: 800; line-height: 1.3; }
-.panneau .sous-titre { margin: 2px 0 0; font-size: 13px; color: var(--encre-2); line-height: 1.35; }
-.panneau .note { margin: 8px 0 0; font-size: 12.5px; color: var(--encre-3); line-height: 1.4; }
+.panneau h3, .repli h3 { margin: 0; font-size: 15.5px; font-weight: 800; line-height: 1.3; }
+.sous-titre { margin: 2px 0 0; font-size: 13px; color: var(--encre-2); line-height: 1.35; }
+.note { margin: 8px 0 0; font-size: 12.5px; color: var(--encre-3); line-height: 1.4; }
 .bouton-vue { flex: none; border: 1px solid var(--filet); background: transparent; color: var(--encre-2); border-radius: var(--rayon); padding: 4px 9px;
   font-size: 12.5px; font-weight: 700; cursor: pointer; }
 .bouton-vue:hover { color: var(--encre); background: rgba(255, 255, 255, .06); }
 .bouton-vue[aria-pressed="true"] { color: var(--encre); border-color: var(--actif); }
-.graphique { width: 100%; min-height: 200px; }
+.graphique { width: 100%; }
 .vue-tableau { overflow-x: auto; }
 .vue-tableau table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
 .vue-tableau caption { text-align: left; color: var(--encre-2); font-size: 12.5px; padding-bottom: 4px; }
 .vue-tableau th, .vue-tableau td { padding: 5px 8px; border-bottom: 1px solid var(--grille); text-align: right; }
 .vue-tableau th:first-child, .vue-tableau td:first-child { text-align: left; }
 .vue-tableau thead th { color: var(--encre-2); font-weight: 700; }
-
-.p-carte { grid-column: span 6; grid-row: span 2; }
-.p-ev, .p-chaleur, .p-sport, .p-accidents { grid-column: span 3; }
-/* titres et sous-titres sur deux lignes réservées : les graphiques voisins commencent à la même hauteur */
-.p-ev h3, .p-chaleur h3, .p-sport h3, .p-accidents h3 { min-height: 2.6em; }
-.p-ev .sous-titre, .p-chaleur .sous-titre, .p-sport .sous-titre, .p-accidents .sous-titre { min-height: 2.7em; }
-.p-velo, .p-voirie { grid-column: span 6; }
-.p-tableau, .p-methode { grid-column: 1 / -1; }
+.p-classement .graphique { cursor: pointer; }
 
 /* ---------------------------------------------------------------- carte */
-.choix-indicateur { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 10px; padding: 3px; background: #222221; border-radius: 8px; width: fit-content; max-width: 100%; }
-.choix-indicateur button { border: 0; background: transparent; color: var(--encre-2); padding: 6px 11px; border-radius: 6px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
-.choix-indicateur button:hover { color: var(--encre); background: rgba(255, 255, 255, .06); }
-.choix-indicateur button[aria-pressed="true"] { background: var(--actif); color: #0B0B0B; }
-.cadre-carte { position: relative; flex: 1; min-height: 430px; border-radius: 4px; overflow: hidden; background: #EFEFEF; }
+.cadre-carte { position: relative; flex: 1; min-height: 460px; border-radius: 4px; overflow: hidden; background: #EFEFEF; }
 #carte { position: absolute; inset: 0; }
 .infobulle-carte { position: absolute; z-index: 3; pointer-events: none; background: #1A1A1A; color: var(--encre); border: 1px solid rgba(255, 255, 255, .16);
   border-radius: 6px; padding: 7px 10px; font-size: 12.5px; line-height: 1.35; max-width: 240px; }
 .infobulle-carte strong { display: block; font-size: 15px; }
 .infobulle-carte span { color: var(--encre-2); }
-.legende-carte { display: grid; grid-template-columns: auto 1fr; gap: 10px 18px; align-items: start; margin-top: 10px; font-size: 13px; }
-.legende-carte h4 { margin: 0 0 4px; font-size: 13px; font-weight: 800; }
-.legende-carte ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; }
-.legende-carte li { display: flex; align-items: center; gap: 8px; color: var(--encre-2); font-variant-numeric: tabular-nums; }
+.legende-carte { margin-top: 10px; display: grid; gap: 6px; font-size: 12.5px; }
+.legende-carte ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 5px 16px; }
+.legende-carte li { display: flex; align-items: center; gap: 7px; color: var(--encre-2); font-variant-numeric: tabular-nums; }
 .legende-carte i { width: 22px; height: 13px; border-radius: 2px; flex: none; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .55); }
+/* traits du vélo : posés sur une pastille couleur du fond de carte, comme sur la carte */
+.legende-carte i.trait { background: linear-gradient(var(--c), var(--c)) center / 100% 3px no-repeat, #EDEDED; box-shadow: none; }
+.legende-carte i.chainon { background: repeating-linear-gradient(90deg, #1A1A1A 0 5px, transparent 5px 8px) center / 100% 3px no-repeat, #EDEDED; }
 .legende-carte .selection i { background: #FFFFFF; box-shadow: inset 0 0 0 3px #1A1A1A; }
-.legende-carte .methode-classes { color: var(--encre-3); font-size: 12.5px; margin: 0; }
+.legende-carte .note-legende { margin: 0; color: var(--encre-3); line-height: 1.4; }
 .chargement-carte { position: absolute; inset: 0; display: grid; place-items: center; color: #4A4946; font-size: 14px; }
 .maplibregl-ctrl-attrib { font-family: var(--police); font-size: 11px; }
 
+/* ---------------------------------------------------------------- blocs repliables */
+.replis { display: grid; gap: 12px; }
+.repli { background: var(--panneau); color: var(--encre); border-radius: var(--rayon); }
+.repli > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: var(--rayon);
+  transition: background-color .18s var(--sortie); }
+.repli > summary::-webkit-details-marker { display: none; }
+.repli > summary:hover { background: var(--panneau-survol); }
+.repli-titre { flex: 1; min-width: 0; }
+.repli-titre p { margin: 2px 0 0; font-size: 13px; color: var(--encre-2); }
+.chevron { display: block; color: var(--encre-2); transition: transform .25s var(--sortie); }
+.repli[open] .chevron { transform: rotate(180deg); }
+.repli-corps { padding: 2px 16px 14px; }
+.etiquette-fictif { flex: none; padding: 3px 8px; border-radius: 4px; font-weight: 800; font-size: 12px; letter-spacing: .3px; color: #0B0B0B;
+  background: repeating-linear-gradient(135deg, #F2D24B 0 10px, #E9C531 10px 20px); }
+
 /* ---------------------------------------------------------------- voirie (FICTIF) */
-.bandeau-fictif { margin: 0 0 10px; padding: 6px 10px; border-radius: 4px; font-weight: 800; font-size: 13.5px; letter-spacing: .3px; color: #0B0B0B;
+.bandeau-fictif { margin: 0 0 8px; padding: 6px 10px; border-radius: 4px; font-weight: 800; font-size: 13.5px; letter-spacing: .3px; color: #0B0B0B;
   background: repeating-linear-gradient(135deg, #F2D24B 0 12px, #E9C531 12px 24px); }
-.segmente { display: flex; gap: 2px; height: 26px; margin: 8px 0 12px; }
+.segmente { display: flex; gap: 2px; height: 26px; margin: 12px 0; }
 .segmente span { min-width: 3px; }
 .segmente span:first-child { border-radius: 4px 0 0 4px; }
 .segmente span:last-child { border-radius: 0 4px 4px 0; }
-.chiffres-fictifs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0; }
+.chiffres-fictifs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0; max-width: 760px; }
 .chiffres-fictifs div { border-top: 1px solid var(--grille); padding-top: 7px; }
 .chiffres-fictifs dt { display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--encre-2); }
 .chiffres-fictifs dt i { width: 12px; height: 12px; border-radius: 2px; flex: none; }
 .chiffres-fictifs dd { margin: 3px 0 0; font-size: 22px; font-weight: 800; }
 .chiffres-fictifs dd small { font-size: 13px; font-weight: 700; color: var(--encre-2); }
+.p-voirie .segmente, .p-voirie .note { max-width: 760px; }
 
 /* ---------------------------------------------------------------- tableau des quartiers */
-.p-tableau .outils-tableau { display: flex; gap: 8px; }
+.outils-tableau { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+.outils-tableau .sous-titre { margin: 0; }
 .defilement { overflow-x: auto; }
-.tableau-quartiers { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; min-width: 980px; }
+.tableau-quartiers { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; min-width: 1080px; }
 .tableau-quartiers th, .tableau-quartiers td { padding: 7px 9px; text-align: right; border-bottom: 1px solid var(--grille); }
 .tableau-quartiers th:first-child, .tableau-quartiers td:first-child { text-align: left; min-width: 200px; }
 .tableau-quartiers thead th { vertical-align: bottom; font-size: 12.5px; color: var(--encre-2); font-weight: 700; }
@@ -141,42 +154,51 @@ main { padding: 8px 20px 20px; display: grid; gap: 12px; }
 .tableau-quartiers th[aria-sort="descending"] button::after { content: "↓"; opacity: 1; }
 .tableau-quartiers tbody tr:hover { background: rgba(255, 255, 255, .04); }
 .tableau-quartiers tr.choisi { background: rgba(0, 154, 235, .14); }
-.tableau-quartiers tr.choisi td:first-child { box-shadow: inset 3px 0 0 var(--actif); }
+.tableau-quartiers tr.choisi td:first-child button { text-decoration: underline; text-underline-offset: 3px; }
 .tableau-quartiers td:first-child button { all: unset; cursor: pointer; font-weight: 700; color: var(--encre); }
 .tableau-quartiers td:first-child button:hover { text-decoration: underline; }
 .tableau-quartiers td:first-child button:focus-visible { outline: 2px solid var(--actif); outline-offset: 2px; }
 .tableau-quartiers tfoot td { font-weight: 800; border-bottom: 0; border-top: 2px solid #55554F; }
 
 /* ---------------------------------------------------------------- méthode et pied de page */
-.p-methode h3 { margin-bottom: 8px; }
 .p-methode dl { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 28px; }
 .p-methode dt { font-weight: 800; font-size: 14px; }
 .p-methode dd { margin: 3px 0 0; font-size: 13.5px; color: var(--encre-2); }
-.p-methode a { color: #8CCBF5; }
+.p-methode a, .p-voirie a { color: #8CCBF5; }
 .pied { padding: 4px 20px 26px; font-size: 13px; color: var(--encre-page-2); line-height: 1.5; }
 .pied p { margin: 0 0 4px; }
 .pied .mention { font-weight: 800; color: var(--encre-page); }
 
 /* ---------------------------------------------------------------- adaptation à la largeur */
-@media (max-width: 1240px) {
-  .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .p-carte { grid-column: 1 / -1; grid-row: auto; }
-  .p-ev, .p-chaleur, .p-sport, .p-accidents { grid-column: span 6; }
+@media (max-width: 1279px) {
+  .grille { grid-template-columns: minmax(0, 1fr); }
+  .colonne { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cadre-carte { min-height: 440px; }
+}
+@media (max-width: 1000px) {
+  /* trois tuiles puis deux plus larges : pas de case vide */
+  .indicateurs { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .tuile { grid-column: span 2; }
+  .tuile:nth-child(n+4) { grid-column: span 3; }
 }
 @media (max-width: 760px) {
   .entete { flex-wrap: wrap; padding: 10px 16px; }
   .entete nav { margin-left: -12px; }
-  .filtres, main, .pied { padding-left: 16px; padding-right: 16px; }
-  .filtres select { min-width: 0; width: 100%; }
-  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .kpi:last-child { grid-column: 1 / -1; }
-  .kpi .valeur { font-size: 27px; }
-  .p-ev, .p-chaleur, .p-sport, .p-accidents, .p-velo, .p-voirie { grid-column: 1 / -1; }
+  main, .pied { padding-left: 16px; padding-right: 16px; }
+  .filtres, .filtres select { width: 100%; }
+  .filtres select { min-width: 0; flex: 1; }
+  .indicateurs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tuile, .tuile:nth-child(n+4) { grid-column: auto; }
+  .tuile:last-child { grid-column: 1 / -1; }
+  .tuile .valeur { font-size: 26px; }
+  .colonne { grid-template-columns: minmax(0, 1fr); }
   .cadre-carte { min-height: 360px; }
-  .legende-carte { grid-template-columns: 1fr; }
   .chiffres-fictifs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .p-methode dl { grid-template-columns: 1fr; }
 }
+@media (prefers-reduced-motion: reduce) {
+  .tuile, .repli > summary, .chevron { transition: none; }
+}
 @media (forced-colors: active) {
-  .choix-indicateur button[aria-pressed="true"], .bouton-vue[aria-pressed="true"] { outline: 2px solid CanvasText; }
+  .tuile[aria-pressed="true"], .bouton-vue[aria-pressed="true"] { outline: 2px solid CanvasText; }
 }

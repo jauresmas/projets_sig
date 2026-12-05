@@ -124,7 +124,7 @@ def executer(cx) -> str:
         velo[f"candidats_{cle}"] = chiffre(fam[f]["n"], "candidats", f"Tronçons candidats : {f.lower()}", src_c)
         velo[f"candidats_{cle}_m"] = chiffre(fam[f]["m"], "m", f"Longueur à aménager : {f.lower()} (sans double compte)", src_c)
         velo[f"candidats_{cle}_stables"] = chiffre(fam[f]["stables"], "candidats",
-                                                   f"{f} : candidats dans les 10 premiers avec les quatre jeux de poids", src_c)
+                                                   f"{f} : candidats dans les 5 premiers avec les quatre jeux de poids", src_c)
         velo[f"candidats_{cle}_departement"] = chiffre(fam[f]["rd"], "candidats", f"{f} : candidats sur route départementale", src_c)
     velo["candidats_top5"] = chiffre(top, None, "Cinq premiers candidats de chaque famille (poids de référence)", src_c)
 

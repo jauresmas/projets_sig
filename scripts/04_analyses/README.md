@@ -115,7 +115,8 @@ Résultat fictif : 22 tronçons en P1 (3,2 km).
 - **Tronçons candidats à aménager** (`04_velo_candidats.sql`) : une aide à la décision construite avec les seules
   données déjà réunies. Deux familles, classées séparément :
   - chaînons manquants touchant Montreuil, réunis quand ils suivent les mêmes rues (`ST_ClusterDBSCAN`, 2 m) :
-    26 candidats, 3,1 km sans double compte ;
+    26 candidats, 3,1 km sans double compte. Ils regroupent 53 des 64 chaînons du diagnostic ; les 11 autres sont
+    entièrement hors de Montreuil, dans la bande de 500 m (730 m) ;
   - axes sans aménagement : voies principales BD TOPO de Montreuil (importance 1 à 3, au sol, publiques) sans
     aménagement structurant ni chaînon à 15 m ; morceaux d'une même voie réunis à 40 m, gardés à partir de 100 m :
     14 candidats, 7,2 km.
@@ -123,8 +124,9 @@ Résultat fictif : 22 tronçons en P1 (3,2 km).
   Six critères, notés en rang centile dans chaque famille : continuité (km de réseau raccordé, 30), accidents
   impliquant un vélo à 20 m (25), habitants à 300 m (20), pôles mal desservis à 300 m (15), quartier prioritaire (5),
   réseau Vélo Île-de-France à 500 m (5). Trois autres jeux de poids testent la robustesse (poids égaux, sécurité
-  d'abord, sans les accidents) : 16 candidats restent dans les 10 premiers de leur famille avec les quatre jeux
-  (9 axes, 7 chaînons). La domanialité BD TOPO donne le gestionnaire probable : 11 axes et 8 chaînons sont surtout
+  d'abord, sans les accidents). Sur les dix candidats mis en avant (cinq par famille), cinq restent dans les 5
+  premiers avec les quatre jeux (A1, A2, A3, C1, C4) et les dix restent dans les 10 premiers. Le seuil de 5 est
+  voulu : un top 10 ne testerait presque rien pour une famille de 14 axes. La domanialité BD TOPO donne le gestionnaire probable : 11 axes et 8 chaînons sont surtout
   sur route départementale. Carte : `docs/cartes-imprimees/velo_troncons_candidats.pdf`.
 
   Comparaison manuelle avec le Plan vélo 2023-2026 de la Ville (publié en PDF seulement, voir `JOURNAL.md`,

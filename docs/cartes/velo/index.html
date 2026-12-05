@@ -126,7 +126,9 @@
           { forme: "cercle", couleur: CANDIDAT, contour: "#FFFFFF", rayon: 7, libelle: "Repère : A axe sans aménagement, C chaînon manquant" }],
         info: { titre: (p) => `${p.repere} · ${p.voie}`,
           champs: (p) => [["Famille", p.famille], ["Rang", `${p.rang} sur ${p.nb_famille}, score ${p.score} sur 100`],
-            ["Classement", p.stable ? "stable avec les quatre jeux de poids" : "sensible au choix des poids"],
+            ["Rang selon les quatre jeux de poids", ((a, b) => (a === b ? `${a} dans les quatre cas` : `de ${a} à ${b}`))(
+              Math.min(p.rang, p.rang_poids_egaux, p.rang_securite, p.rang_sans_accidents),
+              Math.max(p.rang, p.rang_poids_egaux, p.rang_securite, p.rang_sans_accidents))],
             ["Longueur", n(p.longueur_m, 0, "m")], ["Gestionnaire probable", p.gestionnaire],
             ["Accidents vélo à 20 m (2021-2025)", p.accidents_velo], ["Habitants à 300 m", n(p.habitants_300m, 0)],
             ["Écoles et gares mal desservies à 300 m", p.poles_300m], ["Réseau structurant raccordé", n(p.reseau_km, 1, "km")],

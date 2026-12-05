@@ -324,11 +324,10 @@ REPERES_CARTE = [
 ]  # « À propos » (bandeau) n'a pas de pastille : aucune place libre sans masquer la mention du bandeau
 REPERES_TDB = [
     (1, "#choix-territoire", "nw", 8, -2),
-    (2, ".kpis .kpi", "ne", 0, 0),
-    (3, ".choix-indicateur button", "w", -18, 0),
-    (4, ".p-carte canvas", "nw", 72, 24),  # haut de la carte : le bas est hors du cadrage
-    (5, ".p-ev", "nw", -1, -1),
-    (6, ".p-ev .bouton-vue", "s", 0, 16),
+    (2, ".indicateurs .tuile", "ne", 0, 0),  # tuiles : chiffres clés et choix de l'indicateur
+    (3, ".p-carte canvas", "nw", 72, 24),  # haut de la carte : le bas est hors du cadrage
+    (4, ".p-classement", "nw", -1, -1),
+    (5, ".p-classement .bouton-vue", "s", 0, 16),
 ]
 
 
@@ -369,7 +368,7 @@ def capture_tableau_de_bord(ctx, base: str, sortie: Path) -> None:
     absents = page.evaluate(PASTILLES_JS, [list(r) for r in REPERES_TDB])
     if absents:
         raise RuntimeError(f"repères introuvables sur le tableau de bord : {absents}")
-    hauteur = page.evaluate("() => Math.round(document.querySelector('.p-ev').getBoundingClientRect().bottom + 12)")
+    hauteur = page.evaluate("() => Math.round(document.querySelector('.p-classement').getBoundingClientRect().bottom + 12)")
     page.screenshot(path=str(sortie), clip={"x": 0, "y": 0, "width": 1280, "height": hauteur})
     page.close()
 

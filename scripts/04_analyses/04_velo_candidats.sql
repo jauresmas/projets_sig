@@ -19,8 +19,9 @@
 --   QPV         5 : touche un quartier prioritaire de la politique de la ville (2024) ;
 --   VIF         5 : à 500 m au plus d'une ligne du réseau Vélo Île-de-France.
 -- Score sur 100. Sensibilité : rang avec des poids égaux, avec la sécurité d'abord (20/40/20/10/5/5) et sans les
--- accidents (40/0/30/20/5/5). Un candidat est « stable » s'il reste dans les 10 premiers de sa famille dans les
--- quatre jeux de poids.
+-- accidents (40/0/30/20/5/5). Un candidat est « stable » s'il reste dans les 5 premiers de sa famille dans les
+-- quatre jeux de poids : ce sont les cinq mis en avant par famille sur les cartes. Un seuil de 10 ne testerait presque
+-- rien pour une famille de 14 axes.
 -- Faisabilité, non notée : gestionnaire (route départementale ou Ville) et largeur de chaussée BD TOPO (indicative).
 -- Limites : pas croisé par script avec le Plan vélo 2023-2026 (publié en PDF seulement ; comparaison manuelle dans
 -- JOURNAL.md, 05/12/2026), ni avec des comptages, le stationnement ou les lignes de bus. C'est une aide à la
@@ -167,7 +168,7 @@ SELECT CASE famille WHEN 'Chaînon manquant' THEN 'C' ELSE 'A' END || lpad(rang:
        poles_300m, qpv, proche_vif,
        round(ref::numeric)::int AS score,
        rang_poids_egaux::int, rang_securite::int, rang_sans_accidents::int,
-       greatest(rang, rang_poids_egaux, rang_securite, rang_sans_accidents) <= 10 AS stable,
+       greatest(rang, rang_poids_egaux, rang_securite, rang_sans_accidents) <= 5 AS stable,
        id_source,
        geom::geometry(MultiLineString, 2154) AS geom
 FROM r;
@@ -199,7 +200,7 @@ COMMENT ON COLUMN mobilite.ana_velo_candidat.score IS 'Score sur 100 avec les po
 COMMENT ON COLUMN mobilite.ana_velo_candidat.rang_poids_egaux IS 'Rang dans la famille si les six critères pèsent autant';
 COMMENT ON COLUMN mobilite.ana_velo_candidat.rang_securite IS 'Rang dans la famille avec la sécurité d''abord (20/40/20/10/5/5)';
 COMMENT ON COLUMN mobilite.ana_velo_candidat.rang_sans_accidents IS 'Rang dans la famille sans le critère accidents (40/0/30/20/5/5)';
-COMMENT ON COLUMN mobilite.ana_velo_candidat.stable IS 'Vrai si le candidat reste dans les 10 premiers de sa famille dans les quatre jeux de poids';
+COMMENT ON COLUMN mobilite.ana_velo_candidat.stable IS 'Vrai si le candidat reste dans les 5 premiers de sa famille dans les quatre jeux de poids';
 COMMENT ON COLUMN mobilite.ana_velo_candidat.id_source IS 'Origine : chainons:<id de ana_discontinuite_cyclable, …> ou axe:<voie>:<groupe>';
 COMMENT ON COLUMN mobilite.ana_velo_candidat.geom IS 'Tracé à aménager (Lambert-93)';
 
@@ -209,7 +210,7 @@ BEGIN
   FOR r IN SELECT famille, count(*) AS n, round(sum(longueur_m) / 1000, 1) AS km, count(*) FILTER (WHERE stable) AS stables,
                   count(*) FILTER (WHERE gestionnaire LIKE 'Département%') AS rd
            FROM mobilite.ana_velo_candidat GROUP BY 1 ORDER BY 1 LOOP
-    RAISE NOTICE '% : % candidats (% km), % stables dans le top 10, % sur route départementale', r.famille, r.n, r.km, r.stables, r.rd;
+    RAISE NOTICE '% : % candidats (% km), % stables dans le top 5, % sur route départementale', r.famille, r.n, r.km, r.stables, r.rd;
   END LOOP;
   FOR r IN SELECT id, voie, score, longueur_m, stable FROM mobilite.ana_velo_candidat WHERE rang <= 5 ORDER BY id LOOP
     RAISE NOTICE '% % : score %, % m%', r.id, r.voie, r.score, r.longueur_m, CASE WHEN r.stable THEN ', stable' ELSE '' END;

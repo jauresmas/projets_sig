@@ -13,6 +13,7 @@ un clic), puis une diapositive « résultat » montre le rendu, avec un bouton q
 Usage :
     .venv/Scripts/python.exe presentation/construire_presentation.py          # PowerPoint + plan
     .venv/Scripts/python.exe presentation/construire_presentation.py --png    # + une image PNG 1920 × 1080 par diapositive
+    .venv/Scripts/python.exe presentation/construire_presentation.py --pdf    # + le PDF à envoyer (sans les notes)
 """
 from __future__ import annotations
 
@@ -752,12 +753,22 @@ def construire(d: dict) -> tuple[Presentation, list[dict]]:
         if fictif:
             bandeau_fictif(s, x0, y)
             y += 0.62
-        yb = 6.31 - 0.56 * (len(liens) - 1)
+        # boutons groupés par rangée tant qu'ils tiennent jusqu'à la marge droite : les chiffres gardent leur place
+        rangees, xr = [[]], 0.0
+        for lien in liens:
+            w = largeur_bouton(lien[0])
+            if rangees[-1] and xr + w > L - MARGE - x0:
+                rangees.append([])
+                xr = 0.0
+            rangees[-1].append(lien)
+            xr += w + 0.1
+        yb = 6.31 - 0.56 * (len(rangees) - 1)
         pas = min(1.2, (yb - 0.12 - y) / len(stats))
         for val, lib, est_fictif in stats:
             stat(s, x0, y, 4.3, val, lib, taille=26, h=pas - 0.05, fictif=est_fictif)
             y += pas
-        boutons_empiles(s, x0, liens)
+        for k, rangee in enumerate(rangees):
+            boutons(s, x0, yb + 0.56 * k, rangee, ecart=0.1)
         pied(s, numero, TOTAL, sources)
 
     resultat_carte(
@@ -765,7 +776,8 @@ def construire(d: dict) -> tuple[Presentation, list[dict]]:
         "Une carte des priorités par tronçon, une programmation, et un relevé terrain pour mettre l'état à jour",
         "voirie_priorites_DONNEES_FICTIVES.png",
         [(f"{nombre(vo('lineaire_total_km'))} km", "de voies analysées, dont "
-          f"{nombre(vo('lineaire_departemental_km'))} km départementales", False),
+          f"{nombre(vo('lineaire_departemental_km'))} km départementales, classées à part (gérées par le Département)",
+          False),
          (f"{vo('p1_troncons')} tronçons", f"en priorité 1, soit {nombre(vo('p1_km'))} km", True),
          (f"{nombre(vo('cout_programme_2027_meur'), 2)} M€", "de travaux programmés en 2027", True)],
         [("Carte A4 (PDF)", u("cartes-imprimees/voirie_priorites_DONNEES_FICTIVES.pdf")),
@@ -809,8 +821,8 @@ def construire(d: dict) -> tuple[Presentation, list[dict]]:
                 ["docs/img/captures/concepteur-desserte.png"], liens_chaine(etapes) + boutons_m,
                 "Quatrième mission, l'aide à la décision. Je place d'abord la population dans les bâtiments "
                 "d'habitation. Je construis ensuite le réseau piéton, puis je calcule les distances le long des rues "
-                "avec pgRouting, l'équivalent de Network Analyst. Le même graphe montre les chaînons cyclables "
-                "manquants, et un regroupement repère les zones d'accidents. Enfin, je croise avec les revenus et je "
+                "avec pgRouting, l'équivalent de Network Analyst. Sur le graphe routier de la BD TOPO, je trace les "
+                "chaînons cyclables manquants, et un regroupement repère les zones d'accidents. Enfin, je croise avec les revenus et je "
                 "recalcule les distances avec un autre outil. Le calcul du sport existe aussi en modèle graphique "
                 f"QGIS : {accord} % d'accord avec pgRouting.", 40)
     chaine(s, etapes)
@@ -830,13 +842,14 @@ def construire(d: dict) -> tuple[Presentation, list[dict]]:
         {"image": DOCS / "cartes-imprimees" / "velo_amenagements_chainons.png",
          "lien_image": u("cartes-imprimees/velo_amenagements_chainons.pdf"),
          "titre": "Vélo : où le réseau est coupé", "valeur": f"{ve('chainons_manquants')} chaînons",
-         "texte": f"manquants ({nombre(ve('chainons_longueur_m') / 1000)} km) ; le plus grand réseau continu porte "
-                  f"{nombre(ve('part_plus_grand_reseau'), 0)} % du linéaire",
+         "texte": f"manquants ({nombre(ve('chainons_longueur_m') / 1000)} km), dans Montreuil et à 500 m autour ; le "
+                  f"plus grand réseau continu ne porte que {nombre(ve('part_plus_grand_reseau'), 0)} % du linéaire",
          "bouton": "Carte web vélo", "lien": u("cartes/velo/")},
         {"image": DOCS / "cartes-imprimees" / "espaces_verts_acces_a_pied.png",
          "lien_image": u("cartes-imprimees/espaces_verts_acces_a_pied.pdf"),
          "titre": "Espaces verts à 300 m à pied", "valeur": f"{nombre(ev('part_acces_300m'))} %",
-         "texte": f"des habitants ; {nombre(ev('part_acces_1ha_300m'))} % pour un espace de 1 ha ou plus",
+         "texte": f"des habitants ont un espace vert public à 300 m à pied ; {nombre(ev('part_acces_1ha_300m'))} % "
+                  "pour 1 ha ou plus, proche du repère OMS",
          "bouton": "Carte web fraîcheur", "lien": u("cartes/fraicheur/")},
         {"image": DOCS / "cartes-imprimees" / "sport_desserte_pauvrete.png",
          "lien_image": u("cartes-imprimees/sport_desserte_pauvrete.pdf"),
@@ -850,40 +863,48 @@ def construire(d: dict) -> tuple[Presentation, list[dict]]:
                 [f"docs/cartes-imprimees/{it['image'].name}" for it in items],
                 [(it["bouton"], it["lien"]) for it in items] + [("Carte A4 – " + it["titre"], it["lien_image"])
                                                                  for it in items],
-                f"Trois résultats. À vélo, le réseau est morcelé : {ve('chainons_manquants')} chaînons manquants, et "
-                f"le plus grand réseau continu ne porte que {nombre(ve('part_plus_grand_reseau'), 0)} % du linéaire. "
-                f"{nombre(ev('part_acces_300m'), 0)} % des habitants ont un espace vert à 300 mètres, mais seulement "
-                f"{nombre(ev('part_acces_1ha_300m'), 0)} % pour un espace d'un hectare. La moitié des 6-17 ans a un "
-                "équipement sportif libre à 500 mètres, avec de forts écarts entre quartiers ; les IRIS les plus "
-                f"pauvres sont plutôt mieux desservis, rho égal à {nombre(rho['rho'], 2)}. Clic sur « Carte web "
-                "vélo » pour la démonstration.", 45)
+                f"Trois résultats. À vélo, autour de Montreuil, le réseau est morcelé : {ve('chainons_manquants')} "
+                "chaînons manquants, et le plus grand réseau continu ne porte que "
+                f"{nombre(ve('part_plus_grand_reseau'), 0)} % du linéaire. {nombre(ev('part_acces_300m'), 0)} % des "
+                "habitants ont un espace vert public à 300 mètres à pied, mais seulement "
+                f"{nombre(ev('part_acces_1ha_300m'))} % pour un espace d'au moins un hectare, proche du repère de "
+                "l'OMS Europe. La moitié des 6-17 ans a un équipement sportif libre à 500 mètres, avec de forts écarts entre "
+                "quartiers ; les IRIS les plus pauvres sont plutôt mieux desservis : corrélation de rang de "
+                f"{nombre(rho['rho'], 2)} sur {rho['n']} IRIS. Clic sur « Carte web vélo » pour la démonstration.", 45)
     trois_colonnes(s, items)
-    pied(s, 11, TOTAL, "Geovelo / OSM (ODbL) ; ONISR, L'Institut Paris Region, INSEE, Data ES, IGN (LO 2.0) · "
-         "seuil de 300 m : OMS Europe")
+    # repère OMS Europe : Annerstedt van den Bosch et al., Scand. J. Public Health, 2016 (0,5 à 1 ha, 300 m à vol d'oiseau)
+    pied(s, 11, TOTAL, "Geovelo / OSM (ODbL) ; IGN, L'Institut Paris Region, INSEE, Data ES, ANCT (LO 2.0) · OMS "
+         "Europe : 0,5 à 1 ha à 300 m à vol d'oiseau")
 
-    # 12 ---------------------------------------------------------------- mission 4 : proposer aux élus
+    # 12 ---------------------------------------------------------------- mission 4 : proposition
     # « 7 sur 10 » : lecture manuelle du Plan vélo 2023-2026 de la Ville (procédure et liste dans JOURNAL.md, 05/12/2026)
     plan_velo_axes = "7 sur 10"
+    # robustesse : candidats mis en avant (cinq par famille) qui restent dans les 5 premiers avec les quatre jeux de poids
     stables = ve("candidats_axes_stables") + ve("candidats_chainons_stables")
+    mis_en_avant = sum(len(liste) for liste in ve("candidats_top5").values())
     resultat_carte(
-        12, "Mission 4 · Proposer aux élus", "Quels tronçons cyclables aménager ensuite ?",
+        12, "Mission 4 · Proposition", "Quels tronçons cyclables aménager ensuite ?",
         "Deux listes classées sur six critères explicites : une aide à la décision, à valider sur le terrain",
         "velo_troncons_candidats.png",
-        [(f"{ve('candidats_axes')} axes", f"sans aménagement cyclable, {nombre(ve('candidats_axes_m') / 1000)} km, "
+        [(f"{ve('candidats_axes')} axes", f"sans aménagement cyclable ({nombre(ve('candidats_axes_m') / 1000)} km), "
           f"dont {ve('candidats_axes_departement')} sur route départementale", False),
-         (f"{ve('candidats_chainons')} chaînons", f"manquants à combler, {nombre(ve('candidats_chainons_m') / 1000)} km "
-          "au total", False),
-         (f"{stables} candidats", "restent dans les 10 premiers de leur famille avec les quatre jeux de poids", False),
+         (f"{ve('candidats_chainons')} tronçons", "pour combler les chaînons manquants qui touchent Montreuil, regroupés "
+          f"par rue ({nombre(ve('candidats_chainons_m') / 1000)} km)", False),
+         (f"{stables} sur {mis_en_avant}", "des tronçons mis en avant (A1 à A5, C1 à C5) restent dans les 5 premiers "
+          "avec les quatre jeux de poids", False),
          (plan_velo_axes, "des 10 premiers axes déjà cités dans le Plan vélo 2023-2026 de la Ville", False)],
         [("Carte A4 (PDF)", u("cartes-imprimees/velo_troncons_candidats.pdf")),
+         ("Carte web", u("cartes/velo/")),
          ("Script du classement", gh("scripts/04_analyses/04_velo_candidats.sql"))],
-        "Geovelo / OSM (ODbL) ; IGN, ONISR, INSEE, ANCT, Éducation nationale, Région (LO 2.0) · Plan vélo "
+        "Geovelo / OSM (ODbL) ; IGN, ONISR, INSEE, IDFM, ANCT, Éducation nationale, Région (LO 2.0) · Plan vélo "
         "2023-2026 : lecture manuelle",
-        "Et pour proposer aux élus ? Avec les mêmes données, je classe deux familles de tronçons : les axes sans "
-        "aménagement et les chaînons manquants, selon six critères, d'abord la continuité et les accidents. "
-        f"{stables} candidats restent en tête avec les quatre jeux de poids testés. Sept des dix premiers axes "
-        f"figurent déjà au Plan vélo de la Ville. {ve('candidats_axes_departement')} axes sont départementaux : la "
-        "décision se partage avec le Département. C'est une aide à la décision, à croiser avec le terrain.", 35)
+        "Pour proposer aux élus, je classe séparément deux familles : "
+        f"{ve('candidats_axes')} axes sans aménagement, et {ve('candidats_chainons')} tronçons qui regroupent par rue "
+        "les chaînons manquants de Montreuil. Six critères, d'abord la continuité et les accidents. Avec trois autres "
+        f"jeux de poids, {stables} des {mis_en_avant} tronçons mis en avant restent dans les cinq premiers. Sept des "
+        f"dix premiers axes sont déjà au Plan vélo de la Ville ; {ve('candidats_axes_departement')} axes sont "
+        "départementaux, la décision se partage donc avec le Département. C'est une aide à la décision, à valider "
+        "sur le terrain ; chaque tronçon a sa fiche sur la carte web.", 35)
 
     # 13 ---------------------------------------------------------------- mission 5 : les traitements
     rendus = lambda f: gh("scripts/05_rendus/" + f)  # noqa: E731
@@ -941,8 +962,8 @@ def construire(d: dict) -> tuple[Presentation, list[dict]]:
                 "Pour les agents, les élus et le public, sur les fonds de l'IGN, sans licence logicielle",
                 [f"docs/img/captures/{it['image'].name}" for it in items], [(it["bouton"], it["lien"]) for it in items],
                 "Les résultats en ligne. Un tableau de bord par quartier, l'équivalent d'ArcGIS Dashboards : on "
-                "choisit un quartier, tout se met à jour, et le tableau s'exporte. Une carte web avec recherche "
-                "d'adresse et export d'image. Et un récit en neuf étapes, l'équivalent d'une StoryMap, dont les "
+                "choisit un quartier, tout se met à jour, et le tableau s'exporte. Une carte web avec les tronçons "
+                "candidats, la recherche d'adresse et l'export d'image. Et un récit en neuf étapes, l'équivalent d'une StoryMap, dont les "
                 "chiffres sont vérifiés automatiquement. Je peux en ouvrir un en direct.", 30)
     trois_colonnes(s, items)
     pied(s, 14, TOTAL, "Fonds Plan IGN v2 et photographies aériennes © IGN (LO 2.0) · indicateurs INSEE, L'Institut "
@@ -1146,30 +1167,35 @@ def ecrire_plan(plan: list[dict], d: dict) -> Path:
 
 
 # ------------------------------------------------------------------ images PNG
-def exporter_png(pptx: Path, n: int) -> Path:
-    """Une image 1920 × 1080 par diapositive : LibreOffice produit un PDF (profil temporaire, sans toucher au profil
-    de l'utilisateur), puis Inkscape rend chaque page. L'export PNG direct de LibreOffice ne sait rendre que la
-    première diapositive."""
+def convertir_pdf(pptx: Path, dossier: Path) -> Path:
+    """PDF de LibreOffice, avec un profil temporaire pour ne pas toucher au profil de l'utilisateur. Une page par
+    diapositive, sans les notes de l'orateur ; les boutons gardent leurs liens."""
     soffice = shutil.which("soffice") or r"C:\Program Files\LibreOffice\program\soffice.exe"
+    with tempfile.TemporaryDirectory(prefix="lo_profil_") as profil:
+        subprocess.run([soffice, f"-env:UserInstallation={Path(profil).as_uri()}", "--headless",
+                        "--convert-to", "pdf", "--outdir", str(dossier), str(pptx)], check=True, capture_output=True)
+    return dossier / f"{pptx.stem}.pdf"
+
+
+def exporter_png(pdf: Path, n: int) -> Path:
+    """Une image 1920 × 1080 par diapositive : Inkscape rend chaque page du PDF. L'export PNG direct de LibreOffice
+    ne sait rendre que la première diapositive."""
     inkscape = shutil.which("inkscape") or r"C:\Program Files\Inkscape\bin\inkscape.com"
     dossier = SORTIE / "png"
     dossier.mkdir(exist_ok=True)
     for ancien in dossier.glob("diapo_*.png"):
         ancien.unlink()
-    with tempfile.TemporaryDirectory(prefix="lo_profil_") as profil, tempfile.TemporaryDirectory() as tmp:
-        subprocess.run([soffice, f"-env:UserInstallation={Path(profil).as_uri()}", "--headless",
-                        "--convert-to", "pdf", "--outdir", tmp, str(pptx)], check=True, capture_output=True)
-        pdf = Path(tmp) / f"{pptx.stem}.pdf"
-        for i in range(1, n + 1):
-            subprocess.run([inkscape, "--pdf-poppler", f"--pages={i}", str(pdf), "--export-type=png",
-                            "--export-width=1920", "--export-background=#FFFFFF", "--export-background-opacity=1",
-                            f"--export-filename={dossier / f'diapo_{i:02d}.png'}"], check=True, capture_output=True)
+    for i in range(1, n + 1):
+        subprocess.run([inkscape, "--pdf-poppler", f"--pages={i}", str(pdf), "--export-type=png",
+                        "--export-width=1920", "--export-background=#FFFFFF", "--export-background-opacity=1",
+                        f"--export-filename={dossier / f'diapo_{i:02d}.png'}"], check=True, capture_output=True)
     return dossier
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--png", action="store_true", help="exporter aussi une image PNG 1920 × 1080 par diapositive")
+    ap.add_argument("--pdf", action="store_true", help="exporter aussi le PDF à envoyer, sans les notes de l'orateur")
     args = ap.parse_args()
     d = charger()
     prs, plan = construire(d)
@@ -1178,8 +1204,14 @@ def main() -> int:
     print(f"{FICHIER.relative_to(RACINE)} : {len(plan)} diapositives, "
           f"{sum(len(p['liens']) for p in plan)} liens, {sum(p['duree'] for p in plan)} s de parole")
     print(ecrire_plan(plan, d).relative_to(RACINE))
-    if args.png:
-        print(exporter_png(FICHIER, len(plan)).relative_to(RACINE), "(PNG 1920 × 1080)")
+    if args.png or args.pdf:
+        with tempfile.TemporaryDirectory() as tmp:
+            pdf = convertir_pdf(FICHIER, Path(tmp))
+            if args.pdf:
+                shutil.copyfile(pdf, FICHIER.with_suffix(".pdf"))
+                print(FICHIER.with_suffix(".pdf").relative_to(RACINE), "(PDF sans les notes)")
+            if args.png:
+                print(exporter_png(pdf, len(plan)).relative_to(RACINE), "(PNG 1920 × 1080)")
     return 0
 
 

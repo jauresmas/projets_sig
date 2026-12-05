@@ -1060,7 +1060,8 @@ Montreuil », sur demande de l'utilisateur.
   - capture et vignette de la carte ;
   - deck : diapositive 14 refaite avec la nouvelle capture. Le deck était ouvert dans PowerPoint : la génération a
     attendu sa fermeture par l'utilisateur, et le fichier était identique à la version commitée (aucune retouche à
-    reporter).
+    reporter). Ensuite, sur demande : bouton « Carte web » sur la diapositive 12, à côté de la carte A4 ; les notes des
+    diapositives 12 et 14 citent les tronçons candidats de la carte web. Les durées de parole ne changent pas.
 
 Vérifications (Chrome piloté par Playwright, ordinateur 1600 × 1000 et téléphone 390 × 844) :
 - aucune erreur JavaScript ;
@@ -1068,3 +1069,137 @@ Vérifications (Chrome piloté par Playwright, ordinateur 1600 × 1000 et télé
 - légende et export PNG relus ;
 - même clic que le guide : fiche de l'accident, plus celle du tronçon ;
 - tests du site : 769 liens, 18 pages × 2 affichages, 0 échec ; récit : 45 chiffres sur 45.
+
+## Revue exigeante des analyses du deck (05/12/2026)
+
+Demande de l'utilisateur avant envoi : relire les analyses des 18 diapositives avec exigence. Chaque chiffre a été
+recalculé en base ou relu dans `docs/analyses/chiffres_cles.json`, puis comparé d'une diapositive à l'autre.
+
+Constats corrigés :
+- **Robustesse du classement vélo** : « stable » voulait dire « dans les 10 premiers de sa famille avec les quatre
+  jeux de poids ». Pour une famille de 14 axes, ce seuil ne teste presque rien (10 sur 14). Le seuil passe à 5, soit
+  les cinq candidats mis en avant par famille sur les cartes. Résultat : 5 des 10 restent dans les 5 premiers (A1,
+  A2, A3, C1, C4), et les 10 restent dans les 10 premiers. Corrélation de rang entre le classement de référence et
+  les variantes : 0,85 à 0,98.
+  - Mis à jour : `04_velo_candidats.sql` (relancé seul : `analyses.py 04_velo_c`), `09_chiffres_cles.py`,
+    `10_verification.py` (toujours 55 sur 55), README des analyses, couche web.
+  - Fiche web : « stable / sensible » est remplacé par le rang minimal et maximal selon les quatre jeux de poids
+    (C1 : de 1 à 3).
+  - Diapositive 12 : « 5 sur 10 » remplace « 16 candidats ».
+- **64 chaînons (diapositive 11) contre 26 (diapositive 12)** : les deux chiffres ne couvrent pas le même périmètre.
+  - Les 64 chaînons (3,9 km) couvrent Montreuil et sa bande de 500 m.
+  - Les candidats ne gardent que les 53 chaînons qui touchent Montreuil. Les 11 autres (730 m) sont entièrement
+    hors de la commune.
+  - Les 53 chaînons sont regroupés par rue en 26 tronçons (3,1 km). Par exemple, 13 chaînons sur le boulevard
+    Henri Barbusse.
+  - Le périmètre est maintenant écrit sur les deux diapositives et dans le README des analyses. La valeur de la
+    diapositive 12 devient « 26 tronçons ».
+- **Repère de l'OMS Europe** : il retient un espace vert d'au moins 0,5 à 1 ha (1 ha par défaut dans l'article
+  d'origine) à 300 m à vol d'oiseau. Annerstedt van den Bosch et al., *Scandinavian Journal of Public Health*, 2016 :
+  https://pubmed.ncbi.nlm.nih.gov/26573907/.
+  - Le 71,4 % (tout espace vert public, à pied) n'est donc pas l'indicateur de l'OMS. Le 20,5 % (1 ha ou plus) en
+    est proche, et plus exigeant puisque mesuré à pied.
+  - Précisé sur la diapositive 11 (texte, notes, pied de page), dans le récit (chapitre « Respirer », capture
+    refaite) et dans l'accueil de la carte fraîcheur.
+  - La fiche d'entretien le disait déjà correctement.
+- **Dictionnaire en retard sur la base** : la table `mobilite.ana_velo_candidat` (créée le 05/12) en était absente.
+  Or la diapositive 7 affirme que la documentation n'est jamais en retard.
+  - `etl.py --etapes documentation` relancé : 17 résultats d'analyse et vues, 1 237 colonnes.
+  - Les fiches ISO et les schémas, réécrits avec la seule date du jour, sont restaurés.
+- **Précisions** :
+  - diapositive 9 : les 24,4 km de routes départementales sont classés à part (gérés par le Département) ;
+  - diapositive 10, notes : les chaînons sont tracés sur le graphe routier BD TOPO, pas sur le graphe piéton ;
+  - diapositive 12 : « 7,2 km, dont 11 sur route départementale » pouvait se lire en km, d'où « 14 axes
+    (7,2 km), dont 11 sur route départementale » ;
+  - sources : IDFM ajouté sur la diapositive 12 (gares), ANCT sur la 11 (QPV de la carte sport), ONISR retiré de
+    la 11 (aucun chiffre d'accident) ;
+  - notes de la diapositive 11 : 20,5 % n'est plus arrondi à 20 %, et la corrélation est donnée avec son effectif
+    (0,36 sur 41 IRIS ; p = 0,02 dans les chiffres clés).
+
+Vérifiés sans changement :
+- population (111 934 habitants, 18 447 bâtiments) ;
+- règles et poids de la priorisation voirie (P1 si état ≥ 4 et enjeu ≥ 0,5 ; score 60 / 40) ;
+- 152,2 km, 22 tronçons P1, 3,2 km et 1,79 M€ (ces trois derniers fictifs) ;
+- 25 contrôles (14 + 6 + 1 + 4) ;
+- licences : 41 + 10 = 51 ;
+- desserte sport (51,5 % ; de 6 % à 88 %) et espaces verts (71,4 % ; 20,5 %) ;
+- 296 accidents ; 99,96 % d'accord avec pgRouting ; 45 chiffres du récit.
+
+Rendu et envoi :
+- diapositive 11 : après ces précisions, le texte de la carte « Espaces verts » débordait sur son bouton et le pied
+  de page passait sur deux lignes. Les deux sont raccourcis, sans perte d'information (le repère OMS complet reste
+  dans le pied de page et les notes) ;
+- captures refaites : dictionnaire (diapositive 7, nouvel en-tête : 17 résultats d'analyse et vues, 1 237 colonnes)
+  et chapitre « Respirer » du récit (diapositive 14) ;
+- `construire_presentation.py --pdf` garde le PDF produit par LibreOffice :
+  `presentation/portfolio_SIG_Montreuil_missions.pdf`, 18 pages, sans les notes de l'orateur. C'est la version à
+  envoyer, puisque le PowerPoint contient le script oral. Les 52 adresses web du deck y sont cliquables. Les six
+  renvois du sommaire (diapositive 2) vers les missions ne le sont pas : LibreOffice n'exporte pas ces sauts de
+  diapositive. Les signets du PDF (une entrée par diapositive) les remplacent ;
+- métadonnées du PDF : titre, sujet et mots-clés du deck, aucun auteur ;
+- tests : site (769 liens internes, 18 pages × 2 affichages, catalogue, dates : 0 erreur), récit (45 sur 45),
+  vérifications (55 sur 55).
+
+Non traité : les formulations reprises telles quelles des retouches de l'utilisateur (diapositives 2, 6 et 13,
+voir 04/12/2026).
+
+## Tableau de bord : refonte (05/12/2026)
+
+Demande de l'utilisateur : toutes les cartes avaient la même couleur, des éléments utiles étaient tout en bas de la
+page, et le tableau de bord ne montrait rien sur le vélo. Parmi les dispositions proposées, l'utilisateur a choisi
+« tout sur un écran ».
+
+Disposition :
+- les tuiles des chiffres clés servent d'onglets : un clic choisit l'indicateur de la carte et du classement ;
+- à gauche la carte des quartiers, à droite le classement des 14 quartiers et, dessous, le détail du territoire
+  choisi. Un clic sur une barre ou un nom du classement affiche le quartier ;
+- en bas, trois blocs repliés : le tableau des 14 quartiers (tri, export CSV), les priorités de voirie (titre,
+  bandeau et étiquette « DONNÉES FICTIVES – démonstration ») et la méthode. Le lien « Méthode » de l'en-tête ouvre
+  son bloc ;
+- à 1 440 × 900, carte, classement et détail tiennent dans l'écran. En dessous de 1 280 px, une colonne ; sur
+  téléphone, deux tuiles par ligne.
+
+Couleurs : une rampe séquentielle à 4 classes par indicateur, du clair au foncé (quartiles, comme avant), calculée
+en OKLCH puis validée par `validate_palette.js --ordinal --mode light --surface "#F2F2F2"` (toutes les
+vérifications passent : écart de clarté, chroma, daltonisme entre classes voisines, contraste).
+- espaces verts : vert `#62bb78` `#319751` `#197037` `#024b1f` ;
+- chaleur nocturne : orangé `#f38c48` `#d26707` `#a24e04` `#713401` ;
+- sport des 6-17 ans : violet `#b396e8` `#926bcf` `#7044ac` `#4d267d` ;
+- accidents : rouge `#f98e88` `#e15151` `#b3222b` `#7c0213` ;
+- vélo : bleu `#6da7ec` `#2a78d6` `#1c5cab` `#0d366b` (barres du classement seulement, voir ci-dessous).
+
+Indicateur vélo (`02_export_web.py`, données déjà en base, aucune nouvelle source) :
+- valeur classée : km de réseau structurant par km² de quartier. Structurant = piste, bande, voie bus-vélo, voie
+  verte, vélorue, mixte, comme dans `04_velo.sql` ;
+- Montreuil : 28,49 km de réseau structurant sur 75,1 km d'aménagements cyclables (Geovelo d'après OpenStreetMap, ODbL), 53 chaînons
+  manquants (3,12 km, longueur de leur union) ;
+- la carte ne colore pas les quartiers : elle trace les aménagements dans les couleurs de la carte vélo et les
+  53 chaînons en tirets noirs sur halo blanc. Le détail donne les km par type d'aménagement ;
+- un chaînon à cheval sur deux quartiers compte dans les deux : la somme des quartiers (62) dépasse donc le total de
+  Montreuil (53). Une note le dit sous le tableau.
+
+Autres changements :
+- méthode du tableau de bord : le texte sur les espaces verts reprend la formulation corrigée du repère de l'OMS
+  Europe (0,5 à 1 ha à 300 m à vol d'oiseau, mesuré ici à pied ; voir la revue ci-dessus) ; nouvelles entrées
+  « Vélo » et « Carte » (une teinte par indicateur) ;
+- la tuile population disparaît : la population passe dans le sous-titre du territoire ;
+- guide utilisateur (page 2) : cinq repères au lieu de six, textes et recette « quartier le moins bien desservi »
+  réécrits (`12_procedures.py`, capture annotée refaite, PDF toujours sur 2 pages) ;
+- captures et vignette du portail refaites, README (ligne du tableau de bord) et date de la fiche mis à jour.
+
+Problèmes rencontrés et traitement :
+- les propriétés CSS personnalisées passées par `style` étaient ignorées (anneau de la tuile active, traits de
+  légende invisibles) : l'aide `el()` utilise maintenant `setProperty` pour les noms en `--` ;
+- au passage à l'onglet vélo, les quartiers clignotaient en bleu : la couleur de remplissage n'est plus changée
+  pour cet indicateur, seule l'opacité passe à 0 ;
+- un nom de quartier était coupé à gauche du classement (marge élargie) ; une case vide apparaissait à 900 px
+  (grille à 6 colonnes) ; la ligne active du tableau portait une bande latérale signalée par le détecteur de
+  défauts de mise en page (remplacée par le nom souligné).
+
+Vérifications : dans le navigateur à 1 440 × 900, 900 × 800 et 375 px (cinq indicateurs, choix d'un quartier par
+la carte, le classement et le tableau, tri, CSV, lien « Méthode »), aucune erreur de console ; tests du site
+(772 liens internes, 18 pages × 2 affichages, 42 vérifications du catalogue, dates : 0 erreur) ; récit (45 sur 45).
+
+Diapositive 12 : l'utilisateur a retouché le surtitre dans PowerPoint (« Mission 4 · Proposition » au lieu de
+« Mission 4 · Proposer aux élus »). C'est la seule différence de texte avec le deck généré : elle est reportée dans
+`construire_presentation.py` pour survivre à la prochaine génération.

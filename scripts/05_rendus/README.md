@@ -106,7 +106,7 @@ mise en page à partir d'un modèle). Styles : `cartes/styles/*.qml`. Projet : `
 |---|---|---|
 | `docs/cartes/velo/` | application cartographique de la Ville (fenêtre d'accueil, outils à droite) | aménagements cyclables, chaînons manquants, tronçons candidats à aménager, desserte des gares et des établissements scolaires, accidents et zones d'accumulation ; recherche d'adresse (Géoplateforme), mesure, export |
 | `docs/cartes/fraicheur/` | idem | îlots de chaleur, espaces verts et accès à pied |
-| `docs/tableau-de-bord/` | tableau de bord sombre de l'intercommunalité | commune et 14 quartiers : chiffres clés, carte choroplèthe, graphiques, tableau, export CSV |
+| `docs/tableau-de-bord/` | tableau de bord sombre de l'intercommunalité | commune et 14 quartiers : chiffres clés qui choisissent l'indicateur, carte (une teinte par indicateur ; réseau cyclable et chaînons manquants pour le vélo), classement des quartiers, détail du territoire ; tableau, voirie fictive et méthode repliés en bas ; export CSV |
 | `docs/recit/` | récit cartographique en défilement | « Montreuil à hauteur de piéton » : cartes synchronisées au texte |
 | `docs/index.html` et pages Données | portail d'applications de l'intercommunalité | catalogue filtrable de 16 rendus, pages Méthode, Gabarits, Couches, Open data |
 
@@ -114,7 +114,8 @@ mise en page à partir d'un modèle). Styles : `cartes/styles/*.qml`. Projet : `
   sur le fond réel de chaque rendu, pas à l'œil.
 - **Choroplèthes du tableau de bord : quartiles des 14 quartiers** (3 ou 4 quartiers par classe). Avec 14 unités,
   des seuils ronds laisseraient des classes vides. La légende affiche les plages réelles et précise que la carte
-  montre un rang relatif ; les valeurs exactes sont dans le tableau.
+  montre un rang relatif ; les valeurs exactes sont dans le classement, à côté de la carte, et dans le tableau.
+  Chaque indicateur a sa rampe d'une seule teinte (vert, orange, violet, rouge), validée sur le fond de carte.
 - **Étiquettes des quartiers** : placées au point le plus éloigné des bords (pôle d'inaccessibilité, calculé dans
   `docs/assets/commun.js`), pas au centroïde, qui peut tomber hors d'un quartier en croissant.
 - **Export CSV du tableau de bord** : indicateurs réels uniquement. La voirie (**DONNÉES FICTIVES**) reste affichée

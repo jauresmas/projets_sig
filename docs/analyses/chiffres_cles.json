@@ -205,9 +205,9 @@
       "source": "Geovelo / BNAC (ODbL), © contributeurs OpenStreetMap, IGN BD TOPO, BAAC 2021-2025 (ONISR, Licence Ouverte 2.0), INSEE, Éducation nationale, ANCT, IDFM / Région"
     },
     "candidats_chainons_stables": {
-      "valeur": 7,
+      "valeur": 2,
       "unite": "candidats",
-      "libelle": "Chaînon manquant : candidats dans les 10 premiers avec les quatre jeux de poids",
+      "libelle": "Chaînon manquant : candidats dans les 5 premiers avec les quatre jeux de poids",
       "source": "Geovelo / BNAC (ODbL), © contributeurs OpenStreetMap, IGN BD TOPO, BAAC 2021-2025 (ONISR, Licence Ouverte 2.0), INSEE, Éducation nationale, ANCT, IDFM / Région"
     },
     "candidats_chainons_departement": {
@@ -229,9 +229,9 @@
       "source": "Geovelo / BNAC (ODbL), © contributeurs OpenStreetMap, IGN BD TOPO, BAAC 2021-2025 (ONISR, Licence Ouverte 2.0), INSEE, Éducation nationale, ANCT, IDFM / Région"
     },
     "candidats_axes_stables": {
-      "valeur": 9,
+      "valeur": 3,
       "unite": "candidats",
-      "libelle": "Axe sans aménagement : candidats dans les 10 premiers avec les quatre jeux de poids",
+      "libelle": "Axe sans aménagement : candidats dans les 5 premiers avec les quatre jeux de poids",
       "source": "Geovelo / BNAC (ODbL), © contributeurs OpenStreetMap, IGN BD TOPO, BAAC 2021-2025 (ONISR, Licence Ouverte 2.0), INSEE, Éducation nationale, ANCT, IDFM / Région"
     },
     "candidats_axes_departement": {
@@ -285,7 +285,7 @@
             "gestionnaire": "Département (route départementale)",
             "accidents_velo": 3,
             "score": 57,
-            "stable": true
+            "stable": false
           },
           {
             "id": "A05",
@@ -296,7 +296,7 @@
             "gestionnaire": "Département (route départementale)",
             "accidents_velo": 0,
             "score": 48,
-            "stable": true
+            "stable": false
           }
         ],
         "Chaînon manquant": [
@@ -320,7 +320,7 @@
             "gestionnaire": "Ville",
             "accidents_velo": 3,
             "score": 66,
-            "stable": true
+            "stable": false
           },
           {
             "id": "C03",
@@ -331,7 +331,7 @@
             "gestionnaire": "Département (route départementale)",
             "accidents_velo": 0,
             "score": 66,
-            "stable": true
+            "stable": false
           },
           {
             "id": "C04",
@@ -353,7 +353,7 @@
             "gestionnaire": "Ville",
             "accidents_velo": 3,
             "score": 60,
-            "stable": true
+            "stable": false
           }
         ]
       },
