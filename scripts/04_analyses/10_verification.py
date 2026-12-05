@@ -10,7 +10,10 @@ Contrôles :
   voirie          linéaire recalculé sur les géométries ; enjeu, score et classe de priorité recalculés ligne à ligne ;
                   nombre d'accidents à 20 m recompté par jointure spatiale ; mention fictive sur toutes les lignes
   vélo            réseaux continus recomptés par union de tampons de 0,5 m (équivalent DBSCAN 1 m) ; écart des chaînons
-                  manquants recalculé entre les deux réseaux ; accidents recomptés depuis mobilite.accident
+                  manquants recalculé entre les deux réseaux ; longueur des chaînons sans double compte (union des
+                  tracés) ; accidents recomptés depuis mobilite.accident
+  vélo, candidats accidents à 20 m, habitants à 300 m et contact QPV recomptés par jointure spatiale ; longueur des
+                  chaînons regroupés recalculée par union ; notes centiles, score, quatre rangs et stabilité recalculés
   réseau piéton   distances à pied recalculées avec NetworkX (Dijkstra) sur un échantillon de 400 bâtiments, pour les
                   espaces verts (cas 3) et les équipements sportifs (cas 4)
   indicateurs     parts d'habitants desservis et corrélation de Spearman recalculées et comparées à chiffres_cles.json
@@ -195,6 +198,9 @@ def verifier_velo(cx, verif, chiffres):
     geo = {k: g.union_all() for k, g in c.groupby("composante").geometry}
     ecarts = np.array([geo[r.comp_a].distance(geo[r.comp_b]) - r.ecart_m for r in ch.itertuples()])
     verif("vélo", "écart des chaînons manquants recalculé, écart maximal (m)", 0.0, round(float(np.abs(ecarts).max()), 2), 0.5)
+    tr = gdf(cx, "SELECT ST_AsBinary(geom) AS geom FROM mobilite.ana_discontinuite_cyclable")
+    verif("vélo", "chiffre clé chainons_longueur_m (union des tracés, sans double compte)", round(tr.union_all().length),
+          chiffres["velo"]["chainons_longueur_m"]["valeur"], 1)
 
     commune = gdf(cx, "SELECT ST_AsBinary(geom) AS geom FROM ref.commune WHERE code_insee = '93048'")
     a = gdf(cx, "SELECT num_acc, pieton_implique, velo_implique, ST_AsBinary(geom) AS geom FROM mobilite.accident")
@@ -206,6 +212,51 @@ def verifier_velo(cx, verif, chiffres):
     verif("vélo", "dont avec piéton", int(a.pieton_implique.sum()), int(ana.p))
     verif("vélo", "dont avec vélo", int(a.velo_implique.sum()), int(ana.v))
     verif("vélo", "chiffre clé accidents_mode_actif", len(a), chiffres["velo"]["accidents_mode_actif"]["valeur"])
+
+
+def verifier_velo_candidats(cx, verif, chiffres):
+    c = gdf(cx, """SELECT id, famille, rang, longueur_m::float, nb_chainons, reseau_km::float, accidents_velo, habitants_300m,
+                   poles_300m, qpv, proche_vif, score, rang_poids_egaux, rang_securite, rang_sans_accidents, stable, id_source,
+                   ST_AsBinary(geom) AS geom FROM mobilite.ana_velo_candidat""")
+    # critères recomptés par jointure spatiale, depuis les tables d'entrée
+    commune = gdf(cx, "SELECT ST_AsBinary(geom) AS geom FROM ref.commune WHERE code_insee = '93048'").geometry.iloc[0]
+    a = gdf(cx, "SELECT num_acc, ST_AsBinary(geom) AS geom FROM mobilite.accident WHERE velo_implique")
+    a = a[a.within(commune)]
+    n20 = gpd.sjoin(c[["id", "geometry"]], a, predicate="dwithin", distance=20).groupby("id").size()
+    verif("vélo (candidats)", "accidents vélo à 20 m recomptés, lignes différentes", 0,
+          int((n20.reindex(c.id, fill_value=0).to_numpy() != c.accidents_velo.to_numpy()).sum()))
+    b = gdf(cx, "SELECT population::float AS pop, ST_AsBinary(geom) AS geom FROM socio.ana_population_batiment")
+    h = gpd.sjoin(c[["id", "geometry"]], b, predicate="dwithin", distance=300).groupby("id")["pop"].sum()
+    verif("vélo (candidats)", "habitants à 300 m recomptés, écart maximal (habitants)", 0.0,
+          round(float((h.reindex(c.id, fill_value=0).round().to_numpy() - c.habitants_300m.to_numpy()).__abs__().max()), 1), 1.0)
+    q = gdf(cx, "SELECT code_qp, ST_AsBinary(geom) AS geom FROM ref.qpv")
+    en_qpv = c.id.isin(gpd.sjoin(c[["id", "geometry"]], q, predicate="intersects").id)
+    verif("vélo (candidats)", "contact avec un QPV recalculé, lignes différentes", 0, int((en_qpv != c.qpv).sum()))
+    ch = c[c.famille == "Chaînon manquant"]
+    d = gdf(cx, "SELECT id, ST_AsBinary(geom) AS geom FROM mobilite.ana_discontinuite_cyclable")
+    union = {r.id: d[d.id.isin([int(x) for x in r.id_source.split(":")[1].split(",")])].union_all().length for r in ch.itertuples()}
+    verif("vélo (candidats)", "longueur des chaînons regroupés (union sans double compte), écart maximal (m)", 0.0,
+          round(max(abs(union[r.id] - r.longueur_m) for r in ch.itertuples()), 1), 0.5)
+    # notes et rangs recalculés ligne à ligne
+    def centile(s):
+        return (s.rank(method="min") - 1) / (len(s) - 1)
+    g = c.groupby("famille")
+    n = {k: g[col].transform(centile) for k, col in
+         [("c", "reseau_km"), ("s", "accidents_velo"), ("h", "habitants_300m"), ("p", "poles_300m")]}
+    bonus = 5 * c.qpv.astype(int) + 5 * c.proche_vif.astype(int)
+    jeux = {"rang": (30, 25, 20, 15), "rang_securite": (20, 40, 20, 10), "rang_sans_accidents": (40, 0, 30, 20)}
+    notes = {k: w[0] * n["c"] + w[1] * n["s"] + w[2] * n["h"] + w[3] * n["p"] + bonus for k, w in jeux.items()}
+    notes["rang_poids_egaux"] = 100 * (n["c"] + n["s"] + n["h"] + n["p"] + c.qpv.astype(int) + c.proche_vif.astype(int)) / 6
+    verif("vélo (candidats)", "score recalculé, lignes différentes", 0, int((np.floor(notes["rang"] + 0.5).astype(int) != c.score).sum()))
+    for col, note in notes.items():
+        t = c.assign(_n=note).sort_values(["famille", "_n", "longueur_m", "id_source"], ascending=[True, False, True, True])
+        rang = t.groupby("famille").cumcount() + 1
+        verif("vélo (candidats)", f"{col} recalculé, lignes différentes", 0, int((rang.sort_index() != c[col]).sum()))
+    stable = c[["rang", "rang_poids_egaux", "rang_securite", "rang_sans_accidents"]].max(axis=1) <= 10
+    verif("vélo (candidats)", "indicateur stable recalculé, lignes différentes", 0, int((stable != c.stable).sum()))
+    verif("vélo (candidats)", "chiffre clé candidats_chainons", len(ch), chiffres["velo"]["candidats_chainons"]["valeur"])
+    verif("vélo (candidats)", "chiffre clé candidats_axes", int((c.famille == "Axe sans aménagement").sum()),
+          chiffres["velo"]["candidats_axes"]["valeur"])
 
 
 def verifier_espaces_verts(cx, verif, chiffres, reseau):
@@ -351,6 +402,7 @@ def executer(cx) -> str:
     verifier_population(cx, verif, chiffres)
     verifier_voirie(cx, verif, chiffres)
     verifier_velo(cx, verif, chiffres)
+    verifier_velo_candidats(cx, verif, chiffres)
     reseau = ReseauPieton(cx)
     verifier_espaces_verts(cx, verif, chiffres, reseau)
     verifier_sport(cx, verif, chiffres, reseau)

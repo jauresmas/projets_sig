@@ -24,7 +24,7 @@ ECharts 5.6, Inkscape 1.4.
 | StoryMaps | Récit HTML avec carte qui suit la lecture | `docs/recit/` | Mise en forme libre, mais rédaction dans le code |
 | ArcGIS Hub, open data | Portail statique avec catalogue filtrable ; jeu open data (Data Package, Table Schema, fiche ISO) | `docs/index.html`, `docs/opendata/` | Pas de moissonnage automatique. Publication possible sur data.gouv.fr |
 | Groupes et partage | Rôles PostgreSQL pour la base ; site Pages public | `db/ddl/08_opendata_droits.sql` | Pages ne sait pas restreindre l'accès : un contenu interne demande un autre hébergement |
-| **ArcGIS Dashboards** | Page HTML et ECharts | `docs/tableau-de-bord/` | Dashboards se configure sans code et lit les couches en direct ; ici, les chiffres sont recalculés par la chaîne, puis exportés en JSON. En contrepartie, chaque chiffre est vérifié (42 contrôles) et la page fonctionne sans licence |
+| **ArcGIS Dashboards** | Page HTML et ECharts | `docs/tableau-de-bord/` | Dashboards se configure sans code et lit les couches en direct ; ici, les chiffres sont recalculés par la chaîne, puis exportés en JSON. En contrepartie, chaque chiffre est vérifié (55 contrôles) et la page fonctionne sans licence |
 | **ArcPy** | PyQGIS pour les projets et les mises en page ; GeoPandas, pyogrio, psycopg pour les données | `scripts/05_rendus/03_cartes_qgis.py`, `scripts/01_collecte`, `scripts/02_etl` | `arcpy.mp` ↔ `QgsLayout` ; curseurs ArcPy ↔ GeoDataFrame ou SQL. Le traitement lourd est fait en SQL dans PostGIS |
 
 ## 2. Gestion de la donnée

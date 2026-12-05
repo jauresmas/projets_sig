@@ -18,7 +18,7 @@ Quatre niveaux de contrôle se suivent, de la donnée reçue jusqu'au rendu publ
 |---|---|---|
 | Données reçues | Géométries invalides, vides, doublons, nombre d'objets, licence | `scripts/01_collecte/collecter.py` (colonne `remarques_qualite` du catalogue) |
 | Base | 25 contrôles : géométrie, topologie, doublons, complétude, cohérence | `scripts/03_qualite/controle_qualite.py` |
-| Analyses | 42 chiffres recalculés indépendamment, en Python, sans réutiliser le SQL | `scripts/04_analyses/10_verification.py` |
+| Analyses | 55 chiffres recalculés indépendamment, en Python, sans réutiliser le SQL | `scripts/04_analyses/10_verification.py` |
 | Rendus | Chiffres du récit, dates citées, liens, pages en bureau et en mobile | `06_verifier_recit.py`, `11_tester_portail.py` |
 
 La base elle-même empêche une partie des défauts : géométries typées en Lambert-93, valides et non vides (contraintes

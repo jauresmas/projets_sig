@@ -8,10 +8,13 @@ Chrome est piloté par Playwright sur un petit serveur HTTP local lancé par le 
   **Usage interne uniquement** : references/ est exclu du dépôt et du PowerPoint. Étape ignorée si references/ est absent.
 
 Usage : .venv/Scripts/python.exe scripts/05_rendus/10_captures_portail.py
+        .venv/Scripts/python.exe scripts/05_rendus/10_captures_portail.py --pages rapport-qualite,dictionnaire
+        (captures de ces pages seulement : ni vignettes, ni portail, ni planches)
 Projet personnel – démonstration.
 """
 from __future__ import annotations
 
+import argparse
 import base64
 import functools
 import http.server
@@ -35,6 +38,7 @@ LARGEUR, HAUTEUR = 1600, 1000
 PAGES = [
     ("tableau-de-bord", "tableau-de-bord/", True),
     ("recit", "recit/", True),
+    ("recit-chapitre", "recit/", True, 'section[data-chapitre="respirer"]'),  # récit avec sa carte (diaporama)
     ("carte-velo", "cartes/velo/?sans-accueil", True),
     ("carte-fraicheur", "cartes/fraicheur/?sans-accueil", True),
     ("couches", "couches/", False),
@@ -43,6 +47,8 @@ PAGES = [
     ("methode", "methode/", False),
     ("procedures", "procedures/", False),
     ("guide", "guide/", False),
+    ("rapport-qualite", "qualite/rapport_qualite.html", False),  # pour le support de présentation
+    ("dictionnaire", "donnees/dictionnaire.html", False),
 ]
 # vignette → (image source, ajustement, cadrage)
 VIGNETTES = {
@@ -51,6 +57,7 @@ VIGNETTES = {
     "carte-velo": (CAPTURES / "carte-velo.jpg", "cover", "center"),
     "carte-fraicheur": (CAPTURES / "carte-fraicheur.jpg", "cover", "center"),
     "carte-imprimee-velo": (DOCS / "cartes-imprimees" / "velo_amenagements_chainons.png", "cover", "35% center"),
+    "carte-imprimee-velo-candidats": (DOCS / "cartes-imprimees" / "velo_troncons_candidats.png", "cover", "35% center"),
     "carte-imprimee-espaces-verts": (DOCS / "cartes-imprimees" / "espaces_verts_acces_a_pied.png", "cover", "35% center"),
     "carte-imprimee-sport": (DOCS / "cartes-imprimees" / "sport_desserte_pauvrete.png", "cover", "35% center"),
     "carte-imprimee-voirie": (DOCS / "cartes-imprimees" / "voirie_priorites_DONNEES_FICTIVES.png", "cover", "35% center"),
@@ -107,7 +114,7 @@ def attendre_images(page) -> None:
     page.wait_for_function("() => Array.from(document.images).every((i) => i.complete && i.naturalWidth > 0)", timeout=30000)
 
 
-def capturer(ctx, base: str, ident: str, chemin: str, carte: bool, erreurs: list) -> None:
+def capturer(ctx, base: str, ident: str, chemin: str, carte: bool, erreurs: list, defiler: str | None = None) -> None:
     page = ctx.new_page()
     page.on("pageerror", lambda e: erreurs.append(f"{ident} : {e}"))
     page.on("console", lambda m: erreurs.append(f"{ident} : {m.text}") if m.type == "error" else None)
@@ -122,6 +129,11 @@ def capturer(ctx, base: str, ident: str, chemin: str, carte: bool, erreurs: list
             page.wait_for_load_state("networkidle", timeout=30000)
         except Exception:
             pass  # page statique déjà chargée ; seules les requêtes tardives sont ignorées
+    if defiler:  # descendre jusqu'à un chapitre : la carte du récit suit la lecture
+        page.evaluate("(s) => document.querySelector(s).scrollIntoView({block: 'center'})", defiler)
+        time.sleep(3.0)  # vol de la caméra (1,8 s)
+        if carte and not attendre_carte(page):
+            erreurs.append(f"{ident} : tuiles non chargées après défilement")
     time.sleep(2.0)  # fin des transitions (graphiques, caméra)
     page.screenshot(path=str(CAPTURES / f"{ident}.jpg"), type="jpeg", quality=82)
     page.close()
@@ -164,6 +176,13 @@ def planches(ctx, base: str, internes: bool) -> list[str]:
 
 
 def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--pages", help="identifiants de pages séparés par des virgules : captures de ces pages seulement")
+    args = ap.parse_args()
+    choix = args.pages.split(",") if args.pages else None
+    inconnus = set(choix or []) - {p[0] for p in PAGES}
+    if inconnus:
+        ap.error("pages inconnues : " + ", ".join(sorted(inconnus)))
     for d in (CAPTURES, MINIATURES, PLANCHES):
         d.mkdir(parents=True, exist_ok=True)
     srv, base = demarrer_serveur()
@@ -172,9 +191,13 @@ def main() -> int:
         with sync_playwright() as p:
             nav = p.chromium.launch(channel="chrome", headless=True, args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader"])
             ctx = nav.new_context(viewport={"width": LARGEUR, "height": HAUTEUR}, locale="fr-FR", reduced_motion="reduce")
-            for ident, chemin, carte in PAGES:
-                capturer(ctx, base, ident, chemin, carte, erreurs)
-            print(f"captures : {len(PAGES)} pages → {CAPTURES.relative_to(RACINE)}")
+            pages = [p for p in PAGES if choix is None or p[0] in choix]
+            for ident, chemin, carte, *defiler in pages:
+                capturer(ctx, base, ident, chemin, carte, erreurs, *defiler)
+            print(f"captures : {len(pages)} pages → {CAPTURES.relative_to(RACINE)}")
+            if choix is not None:
+                nav.close()
+                return 1 if erreurs else 0
             for ident, (source, ajustement, cadrage) in VIGNETTES.items():
                 vignette(ctx, ident, source, ajustement, cadrage)
             print(f"vignettes : {len(VIGNETTES)} → {MINIATURES.relative_to(RACINE)}")

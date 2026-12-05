@@ -1,9 +1,9 @@
 {
   "titre": "Vérification indépendante des analyses (Phase 4)",
   "mention": "Projet personnel – démonstration",
-  "date": "2026-12-01T20:24:04",
-  "reussis": 42,
-  "total": 42,
+  "date": "2026-12-05T03:36:12",
+  "reussis": 55,
+  "total": 55,
   "controles": [
     {
       "cas": "population",
@@ -142,6 +142,15 @@
     },
     {
       "cas": "vélo",
+      "controle": "chiffre clé chainons_longueur_m (union des tracés, sans double compte)",
+      "attendu": 3852,
+      "obtenu": 3852,
+      "tolerance": 1,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "cas": "vélo",
       "controle": "accidents piéton ou vélo recomptés dans la commune",
       "attendu": 296,
       "obtenu": 296,
@@ -172,6 +181,114 @@
       "controle": "chiffre clé accidents_mode_actif",
       "attendu": 296,
       "obtenu": 296,
+      "tolerance": 0.0,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "cas": "vélo (candidats)",
+      "controle": "accidents vélo à 20 m recomptés, lignes différentes",
+      "attendu": 0,
+      "obtenu": 0,
+      "tolerance": 0.0,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "cas": "vélo (candidats)",
+      "controle": "habitants à 300 m recomptés, écart maximal (habitants)",
+      "attendu": 0.0,
+      "obtenu": 0.0,
+      "tolerance": 1.0,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "cas": "vélo (candidats)",
+      "controle": "contact avec un QPV recalculé, lignes différentes",
+      "attendu": 0,
+      "obtenu": 0,
+      "tolerance": 0.0,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "cas": "vélo (candidats)",
+      "controle": "longueur des chaînons regroupés (union sans double compte), écart maximal (m)",
+      "attendu": 0.0,
+      "obtenu": 0.5,
+      "tolerance": 0.5,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "cas": "vélo (candidats)",
+      "controle": "score recalculé, lignes différentes",
+      "attendu": 0,
+      "obtenu": 0,
+      "tolerance": 0.0,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "cas": "vélo (candidats)",
+      "controle": "rang recalculé, lignes différentes",
+      "attendu": 0,
+      "obtenu": 0,
+      "tolerance": 0.0,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "cas": "vélo (candidats)",
+      "controle": "rang_securite recalculé, lignes différentes",
+      "attendu": 0,
+      "obtenu": 0,
+      "tolerance": 0.0,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "cas": "vélo (candidats)",
+      "controle": "rang_sans_accidents recalculé, lignes différentes",
+      "attendu": 0,
+      "obtenu": 0,
+      "tolerance": 0.0,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "cas": "vélo (candidats)",
+      "controle": "rang_poids_egaux recalculé, lignes différentes",
+      "attendu": 0,
+      "obtenu": 0,
+      "tolerance": 0.0,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "cas": "vélo (candidats)",
+      "controle": "indicateur stable recalculé, lignes différentes",
+      "attendu": 0,
+      "obtenu": 0,
+      "tolerance": 0.0,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "cas": "vélo (candidats)",
+      "controle": "chiffre clé candidats_chainons",
+      "attendu": 26,
+      "obtenu": 26,
+      "tolerance": 0.0,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "cas": "vélo (candidats)",
+      "controle": "chiffre clé candidats_axes",
+      "attendu": 14,
+      "obtenu": 14,
       "tolerance": 0.0,
       "ok": true,
       "detail": ""

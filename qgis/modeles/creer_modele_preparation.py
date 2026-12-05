@@ -15,8 +15,12 @@ from __future__ import annotations
 import os
 import sys
 import tempfile
+import uuid
 from pathlib import Path
 
+# Ordre des attributs XML du .model3 stable d'une exécution à l'autre (Qt le tire sinon au hasard) : le fichier
+# versionné ne change que si le modèle change.
+os.environ["QT_HASH_SEED"] = "0"
 
 from qgis.core import (  # noqa: E402
     QgsApplication, QgsCoordinateReferenceSystem, QgsProcessing, QgsProcessingContext,
@@ -53,9 +57,14 @@ m.setHelpContent({
 })
 
 
+# Décalage horizontal de tout le modèle : le Concepteur de modèles de QGIS ne montre rien à gauche de l'origine,
+# et les commentaires, placés à gauche des étapes, y seraient coupés. Bord gauche du modèle à x = 40.
+DX = 300
+
+
 def parametre(param, x: float, y: float, description: str = "") -> None:
     p = QgsProcessingModelParameter(param.name())
-    p.setPosition(QPointF(x, y))
+    p.setPosition(QPointF(x + DX, y))
     p.setSize(QSizeF(290, 32))
     p.setDescription(description or param.description())
     m.addModelParameter(param, p)
@@ -72,13 +81,13 @@ def enfant(id_: str, algo: str, description: str, x: float, y: float, sources: d
     c = QgsProcessingModelChildAlgorithm(algo)
     c.setChildId(id_)
     c.setDescription(description)
-    c.setPosition(QPointF(x, y))
+    c.setPosition(QPointF(x + DX, y))
     c.setSize(QSizeF(270, 32))
     for nom, src in sources.items():
         c.addParameterSources(nom, [src])
     if commentaire:
         c.comment().setDescription(commentaire)
-        c.comment().setPosition(QPointF(x - 340, y))  # commentaires à gauche, paramètres à droite
+        c.comment().setPosition(QPointF(x + DX - 340, y))  # commentaires à gauche, paramètres à droite
         c.comment().setSize(QSizeF(240, 50))
     m.addChildAlgorithm(c)
     return c
@@ -119,17 +128,20 @@ horodater = enfant("horodater", "native:fieldcalculator", "6. Ajouter la date d'
 sortie = QgsProcessingModelOutput("couche_de_sortie", "Couche de sortie")  # QGIS dérive le nom du paramètre du libellé : rester en ASCII
 sortie.setChildId("horodater")
 sortie.setChildOutputName("OUTPUT")
-sortie.setPosition(QPointF(200, 830))
+sortie.setPosition(QPointF(200 + DX, 830))
 sortie.setSize(QSizeF(270, 32))
 horodater = m.childAlgorithm("horodater")
 horodater.setModelOutputs({"couche_de_sortie": sortie})
 m.setChildAlgorithm(horodater)
 
 boite = QgsProcessingModelGroupBox("Contrôles géométriques")
-boite.setPosition(QPointF(200, 378))
+boite.setPosition(QPointF(200 + DX, 378))
 boite.setSize(QSizeF(330, 340))
 boite.setColor(QColor(225, 177, 170, 90))
 boite.setDescription("Contrôles géométriques")
+v = boite.toVariant()  # identifiant fixe, dérivé du nom du modèle : QGIS le tire sinon au hasard à chaque exécution
+v["uuid"] = "{" + str(uuid.uuid5(uuid.NAMESPACE_URL, "sig_M/qgis/modeles/preparation_couche/groupe")) + "}"
+boite.loadVariant(v)
 m.addGroupBox(boite)
 
 m.updateDestinationParameters()

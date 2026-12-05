@@ -2,7 +2,7 @@
   "titre": "Chiffres clés des cas d'usage – portfolio SIG Montreuil",
   "mention": "Projet personnel – démonstration",
   "date_donnees": "2026-12-01",
-  "genere_le": "2026-12-01",
+  "genere_le": "2026-12-05",
   "emprise": "Montreuil (INSEE 93048), tampon de 500 m pour les équipements et réseaux",
   "avertissement_fictif": "Les chiffres marqués « fictif » dépendent de données fictives – démonstration et ne décrivent pas la réalité.",
   "general": {
@@ -115,9 +115,9 @@
       "source": "Geovelo / BNAC (ODbL), © contributeurs OpenStreetMap, IGN BD TOPO"
     },
     "chainons_longueur_m": {
-      "valeur": 5519,
+      "valeur": 3852,
       "unite": "m",
-      "libelle": "Longueur cumulée des chaînons à créer",
+      "libelle": "Longueur des chaînons à créer, sans double compte (plusieurs chaînons suivent les mêmes rues)",
       "source": "Geovelo / BNAC (ODbL), © contributeurs OpenStreetMap, IGN BD TOPO"
     },
     "coupures_carrefour": {
@@ -129,16 +129,16 @@
     "desserte_poles": {
       "valeur": {
         "Gare|Bonne": 7,
-        "Lycée|Partielle": 7,
-        "École|Partielle": 21,
+        "Gare|Partielle": 4,
         "Lycée|Insuffisante": 1,
+        "École|Bonne": 18,
         "Collège|Bonne": 5,
         "Collège|Partielle": 5,
-        "École|Insuffisante": 17,
+        "Lycée|Partielle": 7,
+        "Lycée|Bonne": 3,
+        "École|Partielle": 21,
         "Collège|Insuffisante": 5,
-        "Gare|Partielle": 4,
-        "École|Bonne": 18,
-        "Lycée|Bonne": 3
+        "École|Insuffisante": 17
       },
       "unite": null,
       "libelle": "Pôles par niveau de desserte cyclable (type|niveau : nombre)",
@@ -191,6 +191,175 @@
       "unite": null,
       "libelle": "Quartier au taux le plus élevé (14.29 accidents pour 10 000 habitants par an)",
       "source": "BAAC 2021-2025 (ONISR, Licence Ouverte 2.0), INSEE"
+    },
+    "candidats_chainons": {
+      "valeur": 26,
+      "unite": "candidats",
+      "libelle": "Tronçons candidats : chaînon manquant",
+      "source": "Geovelo / BNAC (ODbL), © contributeurs OpenStreetMap, IGN BD TOPO, BAAC 2021-2025 (ONISR, Licence Ouverte 2.0), INSEE, Éducation nationale, ANCT, IDFM / Région"
+    },
+    "candidats_chainons_m": {
+      "valeur": 3122,
+      "unite": "m",
+      "libelle": "Longueur à aménager : chaînon manquant (sans double compte)",
+      "source": "Geovelo / BNAC (ODbL), © contributeurs OpenStreetMap, IGN BD TOPO, BAAC 2021-2025 (ONISR, Licence Ouverte 2.0), INSEE, Éducation nationale, ANCT, IDFM / Région"
+    },
+    "candidats_chainons_stables": {
+      "valeur": 7,
+      "unite": "candidats",
+      "libelle": "Chaînon manquant : candidats dans les 10 premiers avec les quatre jeux de poids",
+      "source": "Geovelo / BNAC (ODbL), © contributeurs OpenStreetMap, IGN BD TOPO, BAAC 2021-2025 (ONISR, Licence Ouverte 2.0), INSEE, Éducation nationale, ANCT, IDFM / Région"
+    },
+    "candidats_chainons_departement": {
+      "valeur": 8,
+      "unite": "candidats",
+      "libelle": "Chaînon manquant : candidats sur route départementale",
+      "source": "Geovelo / BNAC (ODbL), © contributeurs OpenStreetMap, IGN BD TOPO, BAAC 2021-2025 (ONISR, Licence Ouverte 2.0), INSEE, Éducation nationale, ANCT, IDFM / Région"
+    },
+    "candidats_axes": {
+      "valeur": 14,
+      "unite": "candidats",
+      "libelle": "Tronçons candidats : axe sans aménagement",
+      "source": "Geovelo / BNAC (ODbL), © contributeurs OpenStreetMap, IGN BD TOPO, BAAC 2021-2025 (ONISR, Licence Ouverte 2.0), INSEE, Éducation nationale, ANCT, IDFM / Région"
+    },
+    "candidats_axes_m": {
+      "valeur": 7240,
+      "unite": "m",
+      "libelle": "Longueur à aménager : axe sans aménagement (sans double compte)",
+      "source": "Geovelo / BNAC (ODbL), © contributeurs OpenStreetMap, IGN BD TOPO, BAAC 2021-2025 (ONISR, Licence Ouverte 2.0), INSEE, Éducation nationale, ANCT, IDFM / Région"
+    },
+    "candidats_axes_stables": {
+      "valeur": 9,
+      "unite": "candidats",
+      "libelle": "Axe sans aménagement : candidats dans les 10 premiers avec les quatre jeux de poids",
+      "source": "Geovelo / BNAC (ODbL), © contributeurs OpenStreetMap, IGN BD TOPO, BAAC 2021-2025 (ONISR, Licence Ouverte 2.0), INSEE, Éducation nationale, ANCT, IDFM / Région"
+    },
+    "candidats_axes_departement": {
+      "valeur": 11,
+      "unite": "candidats",
+      "libelle": "Axe sans aménagement : candidats sur route départementale",
+      "source": "Geovelo / BNAC (ODbL), © contributeurs OpenStreetMap, IGN BD TOPO, BAAC 2021-2025 (ONISR, Licence Ouverte 2.0), INSEE, Éducation nationale, ANCT, IDFM / Région"
+    },
+    "candidats_top5": {
+      "valeur": {
+        "Axe sans aménagement": [
+          {
+            "id": "A01",
+            "voie": "Rue de Stalingrad",
+            "quartier": "Jean-Moulin - Beaumonts",
+            "longueur_m": 446,
+            "nb_chainons": 0,
+            "gestionnaire": "Ville",
+            "accidents_velo": 2,
+            "score": 84,
+            "stable": true
+          },
+          {
+            "id": "A02",
+            "voie": "Rue de Paris",
+            "quartier": "Etienne-Marcel - Chanzy",
+            "longueur_m": 628,
+            "nb_chainons": 0,
+            "gestionnaire": "Département (route départementale)",
+            "accidents_velo": 9,
+            "score": 76,
+            "stable": true
+          },
+          {
+            "id": "A03",
+            "voie": "Rue de Paris",
+            "quartier": "Bas-Montreuil - République",
+            "longueur_m": 671,
+            "nb_chainons": 0,
+            "gestionnaire": "Département (route départementale)",
+            "accidents_velo": 2,
+            "score": 66,
+            "stable": true
+          },
+          {
+            "id": "A04",
+            "voie": "Avenue du Président Wilson",
+            "quartier": "Solidarité - Carnot",
+            "longueur_m": 169,
+            "nb_chainons": 0,
+            "gestionnaire": "Département (route départementale)",
+            "accidents_velo": 3,
+            "score": 57,
+            "stable": true
+          },
+          {
+            "id": "A05",
+            "voie": "Rue de Stalingrad",
+            "quartier": "Solidarité - Carnot",
+            "longueur_m": 352,
+            "nb_chainons": 0,
+            "gestionnaire": "Département (route départementale)",
+            "accidents_velo": 0,
+            "score": 48,
+            "stable": true
+          }
+        ],
+        "Chaînon manquant": [
+          {
+            "id": "C01",
+            "voie": "Rue Condorcet",
+            "quartier": "Solidarité - Carnot",
+            "longueur_m": 16,
+            "nb_chainons": 1,
+            "gestionnaire": "Ville",
+            "accidents_velo": 2,
+            "score": 72,
+            "stable": true
+          },
+          {
+            "id": "C02",
+            "voie": "Rue Colmet Lépinay / Avenue du Président Wilson",
+            "quartier": "Solidarité - Carnot",
+            "longueur_m": 220,
+            "nb_chainons": 2,
+            "gestionnaire": "Ville",
+            "accidents_velo": 3,
+            "score": 66,
+            "stable": true
+          },
+          {
+            "id": "C03",
+            "voie": "Rue de Villiers / Avenue Faidherbe",
+            "quartier": "Villiers - Barbusse",
+            "longueur_m": 145,
+            "nb_chainons": 4,
+            "gestionnaire": "Département (route départementale)",
+            "accidents_velo": 0,
+            "score": 66,
+            "stable": true
+          },
+          {
+            "id": "C04",
+            "voie": "Boulevard Henri Barbusse / Place Francois Mitterrand",
+            "quartier": "Centre-ville",
+            "longueur_m": 377,
+            "nb_chainons": 13,
+            "gestionnaire": "Ville",
+            "accidents_velo": 2,
+            "score": 66,
+            "stable": true
+          },
+          {
+            "id": "C05",
+            "voie": "Rue Baudin / Rue Victor Beausse",
+            "quartier": "Signac - Murs-à-Pêches",
+            "longueur_m": 426,
+            "nb_chainons": 3,
+            "gestionnaire": "Ville",
+            "accidents_velo": 3,
+            "score": 60,
+            "stable": true
+          }
+        ]
+      },
+      "unite": null,
+      "libelle": "Cinq premiers candidats de chaque famille (poids de référence)",
+      "source": "Geovelo / BNAC (ODbL), © contributeurs OpenStreetMap, IGN BD TOPO, BAAC 2021-2025 (ONISR, Licence Ouverte 2.0), INSEE, Éducation nationale, ANCT, IDFM / Région"
     }
   },
   "espaces_verts": {

@@ -14,6 +14,8 @@ démonstration », un nord et une échelle pour les cartes. Tout est produit par
 .venv\Scripts\python.exe -c "import sys; sys.path.insert(0, 'scripts/02_etl'); from connexion import connecter; cx = connecter(); cx.execute(open('scripts/05_rendus/01_couches_carto.sql', encoding='utf-8').read()); cx.commit()"
 .venv\Scripts\python.exe scripts\05_rendus\02_export_web.py                # couches web et données du tableau de bord
 & "C:\Program Files\QGIS 3.34.12\bin\python-qgis-ltr.bat" scripts\05_rendus\03_cartes_qgis.py   # cartes et atlas (~1 min)
+# export de quelques cartes seulement : $env:CARTES_A_EXPORTER = "velo_troncons_candidats" (« atlas » pour l'atlas)
+# avant la commande QGIS, puis 04_finition.py velo_troncons_candidats ; le projet QGIS est toujours réécrit en entier
 .venv\Scripts\python.exe scripts\05_rendus\04_finition.py                  # finition Inkscape, PDF et PNG (~45 s)
 .venv\Scripts\python.exe scripts\05_rendus\06_verifier_recit.py            # chiffres du récit = données publiées
 .venv\Scripts\python.exe scripts\05_rendus\07_modele_desserte.py           # modèle QGIS « zone de desserte » + contre-validation (~2 min)
@@ -39,13 +41,14 @@ Le script QGIS tourne dans un profil temporaire : il n'ajoute ni connexion ni r�
 | `vendor.py` | Copie locale de MapLibre GL, ECharts et des polices (versions figées, empreintes dans `MANIFEST.json`) | `docs/vendor/` |
 | `01_couches_carto.sql` | Couches d'habillage dérivées : chaussées, bords de chaussée, noms de voies fusionnés, bâtiments d'équipement, masques, couverture de l'atlas | schéma `carto` |
 | `02_export_web.py` | Couches GeoJSON (RFC 7946, WGS84) avec titre, sources et licence ; catalogue ; données du tableau de bord | `docs/couches/`, `docs/tableau-de-bord/donnees.json` |
-| `03_cartes_qgis.py` | Styles, deux modèles de mise en page, quatre cartes, atlas des 14 quartiers, projet QGIS | `cartes/`, `docs/cartes-imprimees/atlas_quartiers_velo_accidents.pdf` |
+| `03_cartes_qgis.py` | Styles, deux modèles de mise en page, cinq cartes, atlas des 14 quartiers, projet QGIS (vue de départ : Montreuil et sa bande de 500 m) | `cartes/`, `docs/cartes-imprimees/atlas_quartiers_velo_accidents.pdf` |
+| `nettoyer_projet_qgis.py` | À lancer après tout enregistrement de `cartes/montreuil_cartes.qgz` depuis QGIS Desktop : retire le nom du compte Windows et la date d'enregistrement, remplace les chemins absolus par des chemins relatifs ; s'arrête si un chemin local reste | `cartes/montreuil_cartes.qgz` (en place) |
 | `04_finition.py` | Reprise des SVG (équivalent scripté de la reprise sous Illustrator) : découpe au cadre, pastilles numérotées, encadré de lecture, métadonnées ; export PDF et PNG | `docs/cartes-imprimees/*.pdf`, `*.png` |
 | `06_verifier_recit.py` | Recalcule chaque chiffre cité dans le récit depuis les données publiées ; échoue si l'un manque | contrôle (code de sortie) |
 | `07_modele_desserte.py` | Exécute le modèle graphique QGIS « Zone de desserte à pied » (`qgis_process`) et le compare aux résultats pgRouting de la Phase 4 | `docs/analyses/contre_validation_desserte.json`, journal |
 | `08_projet_qfield.py` | Projet QField de relevé de l'état de la chaussée : référentiel, couche de relevés **DONNÉES FICTIVES**, formulaire, 19 contrôles automatiques | `qfield/`, `docs/img/qfield_*.png` |
 | `09_pages_portail.py` | Pages « Couches web » et « Open data » ; projet QField zippé et modèles `.model3` à télécharger ; `.nojekyll` | `docs/couches/index.html`, `docs/opendata/index.html`, `docs/telechargements/` |
-| `10_captures_portail.py` | Captures des pages web (Chrome piloté par Playwright), vignettes du catalogue, planches « gabarit d'origine \| notre version » | `docs/img/captures/`, `docs/img/miniatures/`, `docs/img/planches/` (versions internes dans `references/`, non publiées) |
+| `10_captures_portail.py` | Captures des pages web (Chrome piloté par Playwright), vignettes du catalogue, planches « gabarit d'origine \| notre version » ; `--pages a,b` ne refait que les captures de ces pages | `docs/img/captures/`, `docs/img/miniatures/`, `docs/img/planches/` (versions internes dans `references/`, non publiées) |
 | `11_tester_portail.py` | Tests du site : liens et ancres, erreurs JavaScript, ressources en erreur, mention, langue, débordement en mobile, catalogue du portail, dates écrites dans les pages comparées au catalogue des sources, casse exacte des chemins (GitHub Pages distingue majuscules et minuscules) | contrôle (code de sortie), journal |
 | `12_procedures.py` | Phase 6 : conversion de `procedures/*.md` en pages du portail ; captures annotées de la carte vélo et du tableau de bord (pastilles placées sur les éléments réels de la page) ; PDF du guide utilisateur, qui doit faire exactement 2 pages sans contenu coupé | `docs/procedures/`, `docs/img/guide/`, `docs/guide/guide_utilisateur.pdf` |
 
@@ -54,6 +57,7 @@ Le script QGIS tourne dans un profil temporaire : il n'ajoute ni connexion ni r�
 | Carte | Modèle | Échelle | Données |
 |---|---|---|---|
 | Aménagements cyclables et chaînons manquants | Ville A4 paysage | 1/20 000 | réelles |
+| Tronçons cyclables candidats à aménager (aide à la décision) | Ville A4 paysage | 1/20 000 | réelles ; classement du projet |
 | Priorités de travaux de voirie | Ville A4 paysage | 1/20 000 | **DONNÉES FICTIVES – démonstration** (état et interventions simulés) |
 | Accès à pied aux espaces verts publics | Est Ensemble A4 paysage | 1/23 000 | réelles |
 | Équipements sportifs : desserte des 6-17 ans et pauvreté | Est Ensemble A4 paysage | 1/23 000 | réelles |
@@ -61,7 +65,7 @@ Le script QGIS tourne dans un profil temporaire : il n'ajoute ni connexion ni r�
 
 Modèles réutilisables : `cartes/modeles/A4_paysage_ville.qpt` et `A4_paysage_est_ensemble.qpt` (Projet > Nouvelle
 mise en page à partir d'un modèle). Styles : `cartes/styles/*.qml`. Projet : `cartes/montreuil_cartes.qgz`
-(chemins relatifs, 5 mises en page).
+(chemins relatifs, 6 mises en page).
 
 ### Discrétisations
 
@@ -78,6 +82,9 @@ mise en page à partir d'un modèle). Styles : `cartes/styles/*.qml`. Projet : `
   les catégories présentes à Montreuil figurent en légende.
 - **Accidents : gravité la plus forte parmi les piétons et cyclistes** de l'accident (tué ou hospitalisé / blessé
   léger) ; zones d'accumulation = DBSCAN 50 m, 3 accidents au moins (seuils du projet, non réglementaires).
+- **Tronçons candidats : rang dans la famille, pas de discrétisation.** Les cinq premiers de chaque famille sont
+  épaissis et numérotés (A1 à A5 pour les axes, C1 à C5 pour les chaînons) ; les autres restent visibles en trait
+  fin. Le réseau structurant existant est en vert pâle pour situer les raccordements.
 
 ### Points techniques
 

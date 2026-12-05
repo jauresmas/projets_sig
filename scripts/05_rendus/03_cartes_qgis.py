@@ -4,13 +4,17 @@ Exécution (Python de QGIS 3.34 LTR, profil QGIS temporaire : le profil de l'uti
   & "C:\\Program Files\\QGIS 3.34.12\\bin\\python-qgis-ltr.bat" scripts\\05_rendus\\03_cartes_qgis.py
 
 Produit :
-- cartes/montreuil_cartes.qgz : projet QGIS (couches PostGIS de sig_M, styles, 5 mises en page) ;
+- cartes/montreuil_cartes.qgz : projet QGIS (couches PostGIS de sig_M, styles, 6 mises en page) ;
 - cartes/modeles/A4_paysage_ville.qpt et A4_paysage_est_ensemble.qpt : modèles de mise en page réutilisables ;
 - cartes/styles/*.qml : un style par couche ;
 - cartes/exports/svg/<carte>.svg et <carte>.json : export SVG par groupes de couches et positions des annotations,
   repris par 04_finition.py (finition Inkscape, équivalent de la reprise Illustrator du service) ;
 - cartes/exports/apercu/<carte>.png : aperçu brut avant finition ;
 - docs/cartes-imprimees/atlas_quartiers_velo_accidents.pdf : atlas des 14 quartiers (une page par quartier).
+
+Export sélectif : la variable d'environnement CARTES_A_EXPORTER (identifiants séparés par des virgules, « atlas » pour
+l'atlas) limite les exports à ces cartes ; le projet QGIS est toujours réécrit en entier. Exemple :
+  $env:CARTES_A_EXPORTER = "velo_troncons_candidats"
 
 Connexion PostGIS sans mot de passe : libpq lit le fichier pgpass de l'utilisateur ; aucun identifiant n'est écrit
 dans le projet. Le fond Plan IGN des cartes « Est Ensemble » est lu sur le service de tuiles de la Géoplateforme
@@ -35,7 +39,7 @@ from qgis.core import (
     QgsLayoutItemPicture, QgsLayoutItemScaleBar, QgsLayoutItemShape, QgsLayoutPoint, QgsLayoutSize,
     QgsLegendRenderer, QgsLegendStyle, QgsLineSymbol, QgsMarkerSymbol, QgsNullSymbolRenderer, QgsPalLayerSettings,
     QgsPathResolver, QgsPointPatternFillSymbolLayer, QgsPrintLayout, QgsProject, QgsProjectMetadata, QgsRasterLayer,
-    QgsReadWriteContext,
+    QgsReadWriteContext, QgsReferencedRectangle,
     QgsRectangle, QgsRendererCategory, QgsRuleBasedRenderer, QgsScaleBarSettings, QgsSettings, QgsSimpleFillSymbolLayer,
     QgsTextBufferSettings, QgsTextFormat, QgsUnitTypes, QgsVectorLayer, QgsVectorLayerSimpleLabeling,
 )
@@ -54,6 +58,7 @@ NORD = MODELES / "nord.svg"
 DATE_EXPORT = date.today().strftime("%d/%m/%Y")
 MENTION = "Projet personnel – démonstration"
 FICTIF = "DONNÉES FICTIVES – démonstration"
+A_EXPORTER = {x.strip() for x in os.environ.get("CARTES_A_EXPORTER", "").split(",") if x.strip()}
 MM = QgsUnitTypes.LayoutMillimeters
 
 
@@ -297,6 +302,20 @@ enregistrer("accident_mode_actif", c, g_velo)
 c = couche_pg("Zones d'accumulation d'accidents", "mobilite", "ana_zone_accumulation", "id", geom="emprise")
 c.setRenderer(regles([(surface(None, "#1A1A1A", 0.35, tirets="1"), "", "Zone d'accumulation (3 accidents ou plus à moins de 50 m)")]))
 enregistrer("zone_accumulation", c, g_velo)
+
+c = couche_pg("Réseau cyclable structurant existant", "mobilite", "ana_continuite_cyclable", "id_local", "a_montreuil",
+              type_geom=Qgis.WkbType.LineString)
+c.setRenderer(regles([(ligne("#8DB89A", 1.0), "", "Aménagement cyclable structurant existant")]))
+enregistrer("reseau_structurant", c, g_velo)
+
+c = couche_pg("Tronçons cyclables candidats", "mobilite", "ana_velo_candidat", "id", type_geom=Qgis.WkbType.MultiLineString)
+c.setRenderer(regles([
+    (ligne("#E7A59D", 1.3), "\"famille\" LIKE 'Axe%' AND \"rang\" > 5", "Autre axe sans aménagement"),
+    (ligne("#1F2937", 0.9, "1.6;1", cap="flat"), "\"famille\" LIKE 'Chaînon%' AND \"rang\" > 5", "Autre chaînon manquant"),
+    (ligne("#C0392B", 2.2), "\"famille\" LIKE 'Axe%' AND \"rang\" <= 5", "Axe sans aménagement : 5 premiers (A1 à A5)"),
+    (ligne("#1F2937", 2.2), "\"famille\" LIKE 'Chaînon%' AND \"rang\" <= 5", "Chaînon manquant : 5 premiers (C1 à C5)"),
+]))
+enregistrer("candidat_velo", c, g_velo)
 
 # --- Voirie : priorités SIMULÉES -----------------------------------------------------------------------------
 PRIORITES = [
@@ -751,6 +770,9 @@ def en_mm(carte: QgsLayoutItemMap, x: float, y: float) -> tuple[float, float]:
 
 
 def exporter(lay: QgsPrintLayout, ident: str, annotations: dict, dpi: int = 300):
+    if A_EXPORTER and ident not in A_EXPORTER:
+        print(f"non exporté (CARTES_A_EXPORTER) : {ident}")
+        return
     exp = QgsLayoutExporter(lay)
     s = QgsLayoutExporter.SvgExportSettings()
     s.dpi = dpi
@@ -797,7 +819,7 @@ legende(lay, [("amenagement_cyclable", None), ("chainon_manquant", None), ("parc
 textes(lay, titre="Aménagements cyclables et chaînons manquants du réseau",
        sources="Sources : aménagements cyclables Geovelo d'après OpenStreetMap, extraction du 03/11/2026 "
                "(© contributeurs OpenStreetMap, ODbL) ; espaces verts : L'Institut Paris Region (LO 2.0). "
-               "Chaînons manquants : calcul du projet sur le réseau cyclable et le réseau piéton OSM ; "
+               "Chaînons manquants : calcul du projet, plus court chemin entre deux réseaux sur les routes BD TOPO ; "
                "seuils de 30 et 300 m (cas d'usage 2). " + SOURCE_FOND_VILLE + " Catégories : nomenclature de la carte "
                "du service (2022), complétée pour les double-sens et voies vertes.")
 pied(lay, NOM)
@@ -815,6 +837,38 @@ ENCADRE = [8, 8, 52, 40]
 carte.setLayers([etiquettes_voisines(lay, carte, "velo", [ENCADRE])] + carte.layers())
 exporter(lay, "velo_amenagements_chainons", {"titre_encadre": "Chaînons au meilleur gain de continuité",
                                               "encadre_mm": ENCADRE, "annotations": annot})
+
+# --- Carte 1 bis : vélo, tronçons candidats classés (modèle Ville) ----------------------------------------
+NOM = "Vélo – tronçons candidats à aménager"
+lay = depuis_modele("ville", NOM)
+carte = lay.itemById("carte")
+carte.setLayers([COUCHES[k] for k in ("nom_voie", "candidat_velo", "reseau_structurant", "batiment_equipement",
+                                      "parc_trame", "bord_chaussee", "limite_commune")])
+carte.setKeepLayerSet(True)
+cadrer(carte, 20000, gauche_mm=30, haut_mm=9)
+legende(lay, [("reseau_structurant", None), ("candidat_velo", None), ("parc_trame", None), ("batiment_equipement", None)])
+textes(lay, titre="Tronçons cyclables candidats : une aide à la décision",
+       sources="Sources : aménagements cyclables Geovelo d'après OpenStreetMap, extraction du 03/11/2026 "
+               "(© contributeurs OpenStreetMap, ODbL) ; accidents BAAC 2021-2025 (ONISR), population INSEE 2023, "
+               "établissements scolaires, QPV 2024 (ANCT), réseau Vélo Île-de-France (Région), Licence Ouverte 2.0. "
+               "Classement du projet par famille : continuité 30, sécurité 25, habitants 20, pôles 15, QPV 5, VIF 5 "
+               "(cas d'usage 2). À croiser avec le Plan vélo et le terrain. " + SOURCE_FOND_VILLE)
+pied(lay, NOM)
+annot = []
+for f in sorted(COUCHES["candidat_velo"].getFeatures(), key=lambda f: (str(f["id"])[0], int(f["rang"]))):
+    if int(f["rang"]) > 5:
+        continue
+    # pastille au milieu de la plus longue partie du tracé
+    parties = sorted(f.geometry().asGeometryCollection(), key=lambda g: -g.length())
+    p = parties[0].interpolate(parties[0].length() / 2).asPoint()
+    voie = str(f["voie"]).split(" / ")[0]
+    rd = " – Département" if str(f["gestionnaire"]).startswith("Département") else ""
+    annot.append({"num": str(f["id"])[0] + str(int(f["rang"])), "xy_mm": en_mm(carte, p.x(), p.y()),
+                  "texte": f"{voie}, {round(float(f['longueur_m']))} m{rd}"})
+ENCADRE = [8, 8, 70, 44]
+carte.setLayers([etiquettes_voisines(lay, carte, "velo_candidats", [ENCADRE])] + carte.layers())
+exporter(lay, "velo_troncons_candidats", {"titre_encadre": "Cinq premiers candidats par famille",
+                                          "encadre_mm": ENCADRE, "annotations": annot})
 
 # --- Carte 2 : voirie, priorités SIMULÉES (modèle Ville) ---------------------------------------------------
 NOM = f"Voirie – priorités de travaux – {FICTIF}"
@@ -1003,40 +1057,46 @@ sb.attemptMove(QgsLayoutPoint(148, 189, MM))
 lay.itemById("nord").attemptMove(QgsLayoutPoint(169, 187, MM))
 pied(lay, NOM)
 
-pdf = QgsLayoutExporter.PdfExportSettings()
-pdf.dpi = 300
-pdf.forceVectorOutput = True
-pdf.exportMetadata = True
-try:
-    pdf.textRenderFormat = Qgis.TextRenderFormat.AlwaysText
-except AttributeError:
-    pass
-res, err = QgsLayoutExporter.exportToPdf(atlas, str(PUBLIC / "atlas_quartiers_velo_accidents.pdf"), pdf)
-if res != QgsLayoutExporter.Success:
-    raise RuntimeError(f"échec de l'export de l'atlas : {err}")
-# L'export d'un atlas laisse le dictionnaire d'information du PDF vide : titre, auteur et licences écrits par GDAL
-# (mise à jour incrémentale, le contenu des pages n'est pas modifié).
-from osgeo import gdal  # noqa: E402
-gdal.UseExceptions()
-ds = gdal.Open(str(PUBLIC / "atlas_quartiers_velo_accidents.pdf"), gdal.GA_Update)
-for cle, valeur in {"TITLE": "Atlas des quartiers – vélo et accidents piéton ou vélo 2021-2025 – Montreuil",
-                    "AUTHOR": MENTION, "CREATOR": "QGIS 3.34 (scripts/05_rendus/03_cartes_qgis.py)",
-                    "SUBJECT": "Données : Geovelo d'après OpenStreetMap (ODbL) ; ONISR, IGN, INSEE, L'Institut Paris Region "
-                               "(Licence Ouverte 2.0)",
-                    "KEYWORDS": "Montreuil; vélo; accidents; atlas; SIG"}.items():
-    ds.SetMetadataItem(cle, valeur)
-ds = None
-img = QgsLayoutExporter.ImageExportSettings()
-img.dpi = 110
-res, err = QgsLayoutExporter.exportToImage(atlas, str(EXPORTS / "atlas" / "atlas"), "png", img)
-if res != QgsLayoutExporter.Success:
-    raise RuntimeError(f"échec de l'export des pages de l'atlas : {err}")
-print("exporté : atlas des 14 quartiers")
+if A_EXPORTER and "atlas" not in A_EXPORTER:
+    print("non exporté (CARTES_A_EXPORTER) : atlas")
+else:
+    pdf = QgsLayoutExporter.PdfExportSettings()
+    pdf.dpi = 300
+    pdf.forceVectorOutput = True
+    pdf.exportMetadata = True
+    try:
+        pdf.textRenderFormat = Qgis.TextRenderFormat.AlwaysText
+    except AttributeError:
+        pass
+    res, err = QgsLayoutExporter.exportToPdf(atlas, str(PUBLIC / "atlas_quartiers_velo_accidents.pdf"), pdf)
+    if res != QgsLayoutExporter.Success:
+        raise RuntimeError(f"échec de l'export de l'atlas : {err}")
+    # L'export d'un atlas laisse le dictionnaire d'information du PDF vide : titre, auteur et licences écrits par GDAL
+    # (mise à jour incrémentale, le contenu des pages n'est pas modifié).
+    from osgeo import gdal  # noqa: E402
+    gdal.UseExceptions()
+    ds = gdal.Open(str(PUBLIC / "atlas_quartiers_velo_accidents.pdf"), gdal.GA_Update)
+    for cle, valeur in {"TITLE": "Atlas des quartiers – vélo et accidents piéton ou vélo 2021-2025 – Montreuil",
+                        "AUTHOR": MENTION, "CREATOR": "QGIS 3.34 (scripts/05_rendus/03_cartes_qgis.py)",
+                        "SUBJECT": "Données : Geovelo d'après OpenStreetMap (ODbL) ; ONISR, IGN, INSEE, L'Institut Paris Region "
+                                   "(Licence Ouverte 2.0)",
+                        "KEYWORDS": "Montreuil; vélo; accidents; atlas; SIG"}.items():
+        ds.SetMetadataItem(cle, valeur)
+    ds = None
+    img = QgsLayoutExporter.ImageExportSettings()
+    img.dpi = 110
+    res, err = QgsLayoutExporter.exportToImage(atlas, str(EXPORTS / "atlas" / "atlas"), "png", img)
+    if res != QgsLayoutExporter.Success:
+        raise RuntimeError(f"échec de l'export des pages de l'atlas : {err}")
+    print("exporté : atlas des 14 quartiers")
 
 # ==========================================================================================================
 # Projet
 # ==========================================================================================================
 projet.writeEntryBool("Paths", "/Absolute", False)
+# Vue de départ à l'ouverture dans QGIS : Montreuil et sa bande de 500 m (sans elle, QGIS ouvre le projet hors de la
+# commune). Un enregistrement depuis QGIS la remplace par la vue du moment : voir nettoyer_projet_qgis.py.
+projet.viewSettings().setDefaultViewExtent(QgsReferencedRectangle(EMPRISE_COMMUNE.buffered(500), projet.crs()))
 if not projet.write(str(PROJET_QGZ)):
     raise RuntimeError("échec de l'écriture du projet QGIS")
 # Les cartes des mises en page mémorisent la source de chaque couche en chemin absolu (QgsLayoutItemMap, <LayerSet>),

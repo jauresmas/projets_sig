@@ -57,7 +57,7 @@ veille → collecte → intégration → contrôle → analyse et publication �
 | **Veille** | Comparer la version en ligne à la version collectée, sans télécharger | `veille.py` → `data/interim/veille_sources.csv` |
 | **Collecte** | Télécharger, reprojeter en Lambert-93, découper à l'emprise (Montreuil + 500 m) | `collecter.py` → `data/raw/`, catalogue des sources |
 | **Intégration** | Copie brute (`transit`), puis typage, domaines, rattachement aux quartiers | `etl.py`, `db/etl/*.sql` → `qualite.journal_etl` |
-| **Contrôle** | 25 contrôles en base, 42 vérifications des analyses | procédure 02 → `qualite.resultat`, rapport |
+| **Contrôle** | 25 contrôles en base, 55 vérifications des analyses | procédure 02 → `qualite.resultat`, rapport |
 | **Analyse et publication** | Chiffres clés, cartes, tableau de bord, jeu open data, métadonnées | `scripts/04_analyses`, `scripts/05_rendus` → `docs/` |
 | **Mise à jour** | Nouvelle version d'une source, écarts expliqués avant publication | procédure 01 → `ecarts_mise_a_jour.csv`, JOURNAL |
 | **Archivage** | La version précédente est photographiée avant chaque mise à jour ; l'historique des fichiers publiés est dans Git | `data/interim/avant_mise_a_jour/` (hors dépôt), étiquette Git par publication |

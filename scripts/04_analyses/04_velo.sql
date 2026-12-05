@@ -292,8 +292,9 @@ BEGIN
          round(100 * sum(longueur_m) FILTER (WHERE rang_composante = 1) / sum(longueur_m), 1) AS part1
     INTO r FROM mobilite.ana_continuite_cyclable;
   RAISE NOTICE 'réseau structurant de l''emprise : % km en % réseaux distincts, le plus long en porte % %%', r.km, r.n, r.part1;
-  SELECT count(*) AS n, round(sum(longueur_chainon_m)) AS m FROM mobilite.ana_discontinuite_cyclable INTO r;
-  RAISE NOTICE 'chaînons manquants de 300 m au plus : %, soit % m à aménager', r.n, r.m;
+  -- longueur de l'union des tracés : plusieurs chaînons suivent souvent les mêmes rues (pas de double compte)
+  SELECT count(*) AS n, round(ST_Length(ST_Union(geom))) AS m FROM mobilite.ana_discontinuite_cyclable INTO r;
+  RAISE NOTICE 'chaînons manquants de 300 m au plus : %, soit % m de voies à aménager (sans double compte)', r.n, r.m;
   FOR r IN SELECT type_pole, desserte, count(*) AS n FROM mobilite.ana_desserte_pole GROUP BY 1, 2 ORDER BY 1, 2 LOOP
     RAISE NOTICE 'desserte % : % = %', r.type_pole, r.desserte, r.n;
   END LOOP;

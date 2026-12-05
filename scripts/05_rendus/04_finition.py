@@ -44,6 +44,11 @@ CARTES = {
         police="Arial, Liberation Sans, sans-serif", fond="#1F2937", texte_pastille="#FFFFFF", bord="#1F2937",
         titre="Aménagements cyclables et chaînons manquants du réseau – Montreuil",
         licences="Geovelo d'après OpenStreetMap (ODbL) ; IGN BD TOPO et L'Institut Paris Region (Licence Ouverte 2.0)"),
+    "velo_troncons_candidats": dict(
+        police="Arial, Liberation Sans, sans-serif", fond="#1F2937", texte_pastille="#FFFFFF", bord="#1F2937",
+        titre="Tronçons cyclables candidats à aménager, classés pour une aide à la décision – Montreuil",
+        licences="Geovelo d'après OpenStreetMap (ODbL) ; ONISR, INSEE, IGN BD TOPO, Éducation nationale, ANCT, Région "
+                 "Île-de-France et L'Institut Paris Region (Licence Ouverte 2.0)"),
     "voirie_priorites_DONNEES_FICTIVES": dict(
         police="Arial, Liberation Sans, sans-serif", fond="#B2182B", texte_pastille="#FFFFFF", bord="#B2182B",
         titre="Priorités de travaux de voirie – DONNÉES FICTIVES – démonstration – Montreuil",
@@ -162,7 +167,9 @@ def finir(ident: str) -> None:
         g = sous(parent, SVG, "g")
         sous(g, SVG, "circle", cx=round(x_mm * k, 2), cy=round(y_mm * k, 2), r=round(rayon * k, 2),
              fill=reglage["fond"], stroke="#FFFFFF", stroke_width=round(0.35 * k, 2))
-        texte(g, x_mm, y_mm + 0.95, str(num), 6.5, True, reglage["texte_pastille"], "middle")
+        # un repère de deux caractères (« A1 ») est réduit dans les petites pastilles de l'encadré
+        corps = 6.5 if len(str(num)) == 1 or rayon >= 2.1 else 5.0
+        texte(g, x_mm, y_mm + 0.95 * corps / 6.5, str(num), corps, True, reglage["texte_pastille"], "middle")
 
     # Pastilles sur la carte (écartées si elles se chevauchent, avec un trait de rappel)
     points = [(a["num"], a["xy_mm"][0], a["xy_mm"][1]) for a in annotations["annotations"] if a["xy_mm"]]

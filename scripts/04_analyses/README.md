@@ -15,6 +15,7 @@ Les fichiers `NN_*.sql` / `NN_*.py` sont exécutés dans l'ordre par `analyses.p
 `qualite.journal_etl` (étape `analyses`). Les scripts SQL suivent la convention de `db/etl` : une transaction par
 fichier, en-tête `-- cibles :`, et un `RAISE NOTICE 'ATTENTION …'` qui fait passer l'étape en avertissement.
 `04_velo.sql` supprime en cascade la vue de publication open data ; `07_opendata.sql` la recrée : lancer les deux.
+`04_velo_candidats.sql` se relance seul (`analyses.py 04_velo_`) : il lit les tables de `04_velo.sql` sans les modifier.
 
 | Fichier | Rôle | Tables ou fichiers produits |
 |---|---|---|
@@ -22,6 +23,7 @@ fichier, en-tête `-- cibles :`, et un `RAISE NOTICE 'ATTENTION …'` qui fait p
 | `02_simulation_voirie_fictif.py` | **DONNÉES FICTIVES – démonstration** : état des chaussées et interventions | `voirie.releve_etat_fictif`, `voirie.intervention_fictif` |
 | `03_voirie_priorisation.sql` | Cas 1 – patrimoine de voirie et priorisation des travaux | `voirie.ana_lineaire_voirie`, `voirie.ana_priorite_troncon_fictif`, `voirie.ana_priorite_quartier_fictif` |
 | `04_velo.sql` | Cas 2 – continuité cyclable, desserte des pôles, accidents | `mobilite.ana_continuite_cyclable`, `ana_discontinuite_cyclable`, `ana_desserte_pole`, `ana_accident_mode_actif`, `ana_zone_accumulation`, `ana_accident_quartier` |
+| `04_velo_candidats.sql` | Cas 2, suite – tronçons cyclables candidats à aménager, classés pour une aide à la décision | `mobilite.ana_velo_candidat` |
 | `05_espaces_verts.sql` | Cas 3 – accès à pied aux espaces verts et îlots de chaleur | `espaces_verts.ana_acces_ev_batiment`, `ana_quartier_ev_chaleur` |
 | `06_sport.sql` | Cas 4 – équipements sportifs en accès libre × pauvreté | `equipements.ana_acces_sport_batiment`, `ana_sport_iris`, `ana_sport_quartier` |
 | `07_opendata.sql` | Cas 5 – vue de publication et catalogue | `opendata.v_accident_pieton_cycliste`, `opendata.jeu_publie` |
@@ -98,7 +100,9 @@ Résultat fictif : 22 tronçons en P1 (3,2 km).
   - coupure en carrefour (moins de 30 m) ;
   - liaison à créer (30 à 300 m).
 
-  Les chaînons sont classés par gain (km raccordés par mètre à créer) : 64 chaînons, 5,5 km au total.
+  Les chaînons sont classés par gain (km raccordés par mètre à créer) : 64 chaînons, 3,9 km au total.
+  La longueur est celle de l'union des tracés : plusieurs chaînons suivent souvent les mêmes rues, et leur somme
+  (5,5 km) comptait ces rues plusieurs fois.
 - **Desserte des pôles** : gares (11 pôles) et établissements scolaires. Pour chacun, on mesure :
   - la distance au réseau structurant ;
   - le nombre de places de stationnement vélo (rayon de 150 m pour une gare, 100 m pour un établissement) ;
@@ -108,6 +112,25 @@ Résultat fictif : 22 tronçons en P1 (3,2 km).
 - **Accidents** : 296 accidents corporels 2021-2025 impliquant un piéton (191) ou un cycliste (111), BAAC. Les
   « zones d'accumulation » regroupent au moins 3 accidents à 50 m les uns des autres (25 zones). Ce ne sont **pas**
   des ZAAC réglementaires. Le taux par quartier est exprimé pour 10 000 habitants et par an.
+- **Tronçons candidats à aménager** (`04_velo_candidats.sql`) : une aide à la décision construite avec les seules
+  données déjà réunies. Deux familles, classées séparément :
+  - chaînons manquants touchant Montreuil, réunis quand ils suivent les mêmes rues (`ST_ClusterDBSCAN`, 2 m) :
+    26 candidats, 3,1 km sans double compte ;
+  - axes sans aménagement : voies principales BD TOPO de Montreuil (importance 1 à 3, au sol, publiques) sans
+    aménagement structurant ni chaînon à 15 m ; morceaux d'une même voie réunis à 40 m, gardés à partir de 100 m :
+    14 candidats, 7,2 km.
+
+  Six critères, notés en rang centile dans chaque famille : continuité (km de réseau raccordé, 30), accidents
+  impliquant un vélo à 20 m (25), habitants à 300 m (20), pôles mal desservis à 300 m (15), quartier prioritaire (5),
+  réseau Vélo Île-de-France à 500 m (5). Trois autres jeux de poids testent la robustesse (poids égaux, sécurité
+  d'abord, sans les accidents) : 16 candidats restent dans les 10 premiers de leur famille avec les quatre jeux
+  (9 axes, 7 chaînons). La domanialité BD TOPO donne le gestionnaire probable : 11 axes et 8 chaînons sont surtout
+  sur route départementale. Carte : `docs/cartes-imprimees/velo_troncons_candidats.pdf`.
+
+  Comparaison manuelle avec le Plan vélo 2023-2026 de la Ville (publié en PDF seulement, voir `JOURNAL.md`,
+  05/12/2026) : 7 des 10 premiers axes et 7 des 10 premiers chaînons sont sur des voies que le plan cite. Limites :
+  emprise disponible, stationnement, lignes de bus, trafic et projets en cours ne sont pas connus ; le classement
+  ordonne des candidats, il ne décide pas.
 
 ## Cas 3 – Espaces verts à moins de 300 m à pied et îlots de chaleur
 
@@ -156,6 +179,7 @@ le jeu. Les zones d'accumulation sont renumérotées de 1 (la plus chargée) à 
 | `pgr_drivingDistance` depuis un nœud virtuel | Network Analyst : zone de desserte ou installation la plus proche, multi-installations |
 | `ST_ClusterDBSCAN` | Outil Classification fondée sur la densité (DBSCAN) |
 | Jointures `ST_DWithin` | Jointure spatiale (« à une distance de ») |
-| Répartition au prorata de la surface de plancher | Répartition dasymétrique, outil Répartir à l'aide de surfaces |
+| Répartition au prorata de la surface de plancher | Outil Polygone de répartition (Apportion Polygon), pondéré par la surface de plancher |
+| Score pondéré sur rangs centiles (`percent_rank`), quatre jeux de poids | Outil Calculate Composite Index (boîte Statistiques spatiales, ArcGIS Pro 3.1 et plus), relancé pour chaque jeu de poids |
 | Terciles bivariés | Symbologie Couleurs bivariées |
 | Export GeoJSON / CSV + métadonnées | Entités vers JSON, Table vers Excel, éditeur de métadonnées ISO 19139 |

@@ -110,7 +110,7 @@ contrôle BLOQUANT en échec, et chaque contrôle MAJEUR en échec corrigé ou d
 ```
 
 - `analyses` recalcule les cas d'usage, les chiffres clés et le jeu open data, puis lance la vérification
-  indépendante (`scripts/04_analyses/10_verification.py`, 42 contrôles recalculés en Python).
+  indépendante (`scripts/04_analyses/10_verification.py`, 55 contrôles recalculés en Python).
 - `documentation` régénère le dictionnaire de données et les fiches de métadonnées : dates et effectifs suivent.
 - `ecarts_mise_a_jour.py` compare les effectifs des tables (deux derniers passages du journal) et chaque chiffre clé
   à la photo. Tout écart de plus de 5 % est marqué « À EXPLIQUER ».

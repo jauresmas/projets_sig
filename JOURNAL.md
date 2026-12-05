@@ -625,7 +625,8 @@ Pages) attend l'accord de l'utilisateur.
 
 ### En attente
 - Dépôt créé sur GitHub et envoyé le 01/12/2026 (branche `main`), commits sans ligne de co-auteur.
-- Reste à activer Pages (Settings → Pages → Deploy from a branch → `main` → `/docs`), puis à tester le site en ligne.
+- Pages activé par l'utilisateur : le site est en ligne à `https://jauresmas.github.io/sig-portfolio-M/`. Les 24
+  adresses citées dans la présentation répondent (Phase 8). Le test complet du site en ligne reste à faire.
 
 Ensuite : Phase 8 (plan de la présentation).
 
@@ -673,3 +674,354 @@ reste en place jusqu'à ce que l'utilisateur autorise sa suppression. Plus haut 
 
 ### Limites
 - `sig_montreuil` et ses deux rôles restent sur le poste. Leur suppression attend l'accord de l'utilisateur.
+
+## Phase 8 — Présentation (01/12/2026)
+
+### Démarche
+La présentation suit l'offre d'emploi : chaque attente de l'offre renvoie vers un rendu consultable en ligne, d'un
+clic. Le fichier PowerPoint est généré par un script versionné. Les chiffres sont relus à chaque construction dans
+`docs/analyses/chiffres_cles.json`, `verification.json` et `data/catalogue_sources.csv`.
+
+### Contenu
+- **`presentation/construire_presentation.py`** produit trois sorties :
+  - `portfolio_SIG_Montreuil.pptx` : 16 diapositives, 10 minutes de notes orales ;
+  - `plan_slides.md` : pour chaque diapositive, titre, message clé, durée, visuels, liens et notes ;
+  - avec `--png`, `png/diapo_01.png` à `diapo_16.png` en 1920 × 1080 (LibreOffice vers PDF, puis Inkscape vers PNG).
+- **Déroulé** :
+  1. titre ;
+  2. ce que le poste demande, ce que je montre (6 attentes de l'offre) ;
+  3. observation des sites publics, sans capture ;
+  4. sources ;
+  5. base et qualité ;
+  6. à 9. les quatre cas d'usage ;
+  10. modèle graphique QGIS, l'équivalent de ModelBuilder (capture du Concepteur de modèles) ;
+  11. tableau de bord ;
+  12. carte web et récit ;
+  13. gouvernance, documentation, open data, accompagnement ;
+  14. équivalences ArcGIS ;
+  15. proposition pour les trois premiers mois ;
+  16. remerciements et liens.
+- **39 liens cliquables vers 26 adresses** : boutons, cartes et images ouvrent la page ou le PDF du site, ou le dépôt.
+- **Mentions** :
+  - « Projet personnel – démonstration » en pied de chaque diapositive, avec les sources et leur licence ;
+  - sur le cas voirie, bandeau « DONNÉES FICTIVES – démonstration » et « (fictif) » après chaque chiffre simulé ;
+  - aucun logo officiel ; aucune image issue de `references/`.
+- **Nouvelle capture** `docs/img/captures/recit-chapitre.jpg` (chapitre « Respirer » du récit). Pour la produire,
+  `10_captures_portail.py` sait désormais faire défiler une page jusqu'à un élément avant la capture.
+- **Propriétés du fichier** : auteur vide, langue française.
+
+### Vérifications
+- **Format** : validateur de la compétence PowerPoint (schéma, relations, types de contenu, graphique) : aucune
+  erreur. Sa dépendance `defusedxml` n'est pas installée sur le poste. Je ne l'ai pas installée : une cale temporaire,
+  hors du dépôt, la remplace, ce qui est sans risque pour un fichier produit par nos scripts.
+- **Liens** : les 26 adresses répondent en ligne (code 200, contenu non vide).
+- **Rendu** : les diapositives relues en image, en deux tours, puis après chaque correction. Aucun débordement ni
+  chevauchement.
+- **Chiffres** :
+  - lus dans les fichiers du projet à chaque construction ;
+  - valeurs écrites dans le script recoupées avec `sig_M` et le site : 72 domaines et 725 valeurs, 25 contrôles,
+    137 tables du dictionnaire (49 + 72 + 16), 34 fiches ISO 19139, 9 étapes du récit, guide de 2 pages, desserte
+    sportive de 6,3 % à 87,5 % selon le quartier.
+- **Confidentialité** :
+  - mention présente sur chaque diapositive ;
+  - nom réel et e-mail absents ;
+  - aucun chemin du poste dans le XML ;
+  - aucune image commune avec `references/` (comparaison des empreintes SHA-256).
+- **Site après la nouvelle capture** : 755 liens, 18 pages en bureau et en mobile, 42 vérifications du catalogue,
+  3 dates, 0 échec.
+
+### Décisions
+- **python-pptx** plutôt que pptxgenjs, qui n'est pas installé.
+- **Liens posés sur les formes**, pas sur le texte : un lien sur le texte prend la couleur du thème (bleu souligné).
+- **L'offre est résumée** en six attentes, sans la recopier.
+- **Diapositive 3** : constats chiffrés sur la partie publique des sites, sans capture, puisque les captures restent
+  une référence interne.
+- **Trois premiers mois** : présentés comme une proposition à ajuster avec le service, pas comme un engagement.
+- **Captures du site gardées dans leur version publiée.** La relance du script de captures avait réécrit 5 images. Les
+  écarts touchaient au plus 0,19 % des pixels, dans la mini-carte de situation, selon le chargement des tuiles. Seule
+  la capture du récit est ajoutée.
+
+### Problèmes rencontrés et traitement
+| Problème | Traitement |
+|---|---|
+| L'export PNG de LibreOffice rendait 15 fois la première diapositive | PDF par LibreOffice, puis une image par page avec Inkscape |
+| Relecture visuelle : coupures de ligne mal placées (« 500 / m », « Lambert- / 93 »), boutons hors cadre ou sur le pied de page, cartes vides, frise qui traversait les titres | Espaces insécables posés par le script ; largeur des boutons calculée, avec passage à la ligne ; boutons empilés sur la diapositive de la base ; diapositives voirie, carte web et récit, gouvernance et trois premiers mois recomposées ; tout relu en image |
+| Libellé inexact « 9 schémas thématiques » : la base compte 10 schémas, dont la zone de transit de l'ETL, et trois ne sont pas thématiques (qualité, open data, habillage) | Libellé « par thème ou par usage, hors zone de transit » |
+
+### Limites
+- **Rendu vérifié avec LibreOffice, pas avec PowerPoint.** La police Arial est commune aux deux, mais de légers écarts
+  de mise en page restent possibles.
+- **Liens et connexion** : les liens exigent une connexion. Sans réseau, les diapositives restent lisibles, mais les
+  pages ne s'ouvrent pas.
+- **Nom du candidat** : absent du fichier. Il est à ajouter sur la diapositive 1 si l'utilisateur le souhaite.
+
+### Captures du modeleur graphique (demande de l'utilisateur, 01/12/2026)
+L'utilisateur a relevé l'absence de captures des modèles graphiques dans le dépôt et la présentation. Les schémas
+existants (`docs/img/modele_*.png`) n'étaient que des exports nus du dessin. Ils n'étaient montrés que par
+`qgis/README.md` et la page Méthode.
+
+- **`qgis/modeles/capturer_concepteur.py`** (nouveau) : il ouvre la vraie fenêtre du Concepteur de modèles de QGIS,
+  en français, avec le modèle chargé, puis la capture.
+  - La fenêtre n'est jamais affichée et le profil QGIS est temporaire : la session QGIS ouverte n'est pas touchée.
+  - Les panneaux latéraux sont masqués : le menu et la barre d'outils restent, et le modèle occupe toute la largeur.
+  - Sorties : `docs/img/captures/concepteur-desserte.png` et `concepteur-preparation.png`, en 1920 × 1140.
+    Deux exécutions donnent des fichiers identiques.
+- **Où elles apparaissent** :
+  - README d'accueil : une ligne de plus dans le tableau des rendus ;
+  - `qgis/README.md` : les captures remplacent les schémas, qui restent liés en SVG ;
+  - page Méthode : la capture remplace le schéma, avec un lien vers le schéma SVG ;
+  - présentation : nouvelle diapositive 10, après le cas 4, dont le modèle refait le calcul. Elle annonce 4 étapes,
+    99,96 % d'accord avec pgRouting à règle identique (8 bâtiments sur 18 447) et 2 modèles. Ces chiffres sont lus
+    dans `contre_validation_desserte.json`.
+- **Durée** : la nouvelle diapositive compte 35 s. Pour rester à 10 minutes, 5 s ont été retirées à sept
+  diapositives dont le débit était le plus lent ; toutes restent sous 115 mots par minute.
+- **Tableau des équivalences** : « Modeleur QGIS » devient « Modeleur graphique QGIS ».
+
+| Problème | Traitement |
+|---|---|
+| Commentaires des modèles à des abscisses négatives : le Concepteur ne montre rien à gauche de l'origine, ils étaient coupés à l'ouverture dans QGIS | Tout le modèle décalé vers la droite dans `creer_modele_*.py`. Comparaison sous forme canonique : seules les abscisses et l'identifiant du cadre de groupe changent, le calcul est identique |
+| `.model3` différents à chaque exécution : ordre des attributs XML et identifiant du cadre de groupe tirés au hasard | Graine de hachage de Qt fixée (`QT_HASH_SEED=0`) et identifiant dérivé du nom du modèle (UUID v5) : deux exécutions donnent des fichiers identiques |
+| Interface en anglais, titre du groupe « Analyse de réseau » sur l'entrée de l'étape 1, modèle trop petit dans la fenêtre | Traductions de QGIS et de Qt chargées ; cadre du groupe agrandi vers le haut ; cadrage centré sur le modèle et panneaux latéraux masqués |
+
+Vérifications :
+- tests du site : 759 liens, 18 pages en bureau et en mobile, 42 vérifications du catalogue, 0 échec ;
+- validateur PowerPoint : aucune erreur ;
+- scan de confidentialité des 38 fichiers modifiés : 0 constat ;
+- images régénérées par la relance des captures du portail : seule la miniature du modèle de desserte change (titre du
+  groupe déplacé), les autres écarts sont du bruit de tuiles et gardent leur version publiée.
+
+Limite : 16 diapositives au lieu des 12 à 15 prévues par le plan initial, à la demande de l'utilisateur.
+
+### Restructuration par mission (demande de l'utilisateur, 02/12/2026)
+L'utilisateur a demandé que, pour chaque mission de l'offre, la présentation montre d'abord les traitements qui mènent
+au résultat, pour prouver qu'il sait les faire. Le plan lui a été soumis et validé : 17 diapositives, 10 minutes.
+
+- **Déroulé** :
+  1. titre ;
+  2. les six missions de l'offre, chacune en deux temps : chaque carte renvoie à la diapositive de sa mission ;
+  3. observation des sites publics ;
+  4. et 5. acquérir et structurer : les traitements, puis la base `sig_M` ;
+  6. et 7. qualité et documentation : les traitements, puis rapport qualité, dictionnaire et métadonnées ;
+  8. et 9. patrimoine de voirie, DONNÉES FICTIVES : les traitements, puis la carte des priorités ;
+  10. et 11. aide à la décision : les traitements, puis vélo, espaces verts et sport sur une même diapositive ;
+  12. et 13. cartes, web maps, tableaux de bord : les traitements, puis tableau de bord, carte web et récit ;
+  14. gouvernance et accompagnement : la procédure de mise à jour, chronométrée, puis gouvernance, open data et guide ;
+  15. équivalences ArcGIS ;
+  16. trois premiers mois ;
+  17. remerciements.
+- **Diapositive « traitements »** (fonction `chaine()` du script) :
+  - 5 étapes lues de haut en bas, reliées par un fil ;
+  - chaque rangée dit ce que fait l'étape, l'outil libre utilisé et son équivalent ArcGIS, et ouvre le script de
+    l'étape sur GitHub ;
+  - la colonne de droite apporte une preuve : capture du Concepteur de modèles (missions 1 et 4), statuts du dernier
+    contrôle qualité (2), poids des enjeux en graphique natif sous le bandeau DONNÉES FICTIVES (3), volume des
+    rendus (5), fiches de gouvernance, d'open data et de guide (6).
+- **Chiffres lus à la construction**, en plus des sources déjà utilisées :
+  - statuts du rapport qualité et code du contrôle en échec, effectifs du dictionnaire, nombre de fiches ISO, lus
+    dans les pages publiées de `docs/` ;
+  - poids du score voirie vérifiés dans l'en-tête de `03_voirie_priorisation.sql` : la construction s'arrête s'ils
+    changent ;
+  - durées de la diapositive 14 : tableau de la répétition du 01/12/2026 (procédure 01).
+- **Deux nouvelles captures** : `docs/img/captures/rapport-qualite.jpg` et `dictionnaire.jpg`.
+  `10_captures_portail.py` accepte désormais `--pages a,b` pour ne refaire que ces captures, sans réécrire les autres
+  images.
+- **Liens** : 50 adresses, 28 vers le dépôt, 21 vers le site, 1 vers le SIG territorial ; 6 renvois internes depuis
+  la diapositive 2.
+
+| Problème | Traitement |
+|---|---|
+| Relecture en image : descriptions d'étapes sur trois lignes, hors de leur rangée ; noms d'outils coupés sur quatre lignes ; titres des diapositives 7 et 12 sur deux lignes, par-dessus le message | Colonne des outils élargie, descriptions ramenées à deux lignes, titres raccourcis, texte agrandi sous les vignettes ; tout relu en image |
+| Script d'essai lancé avec un argument mal placé : un dossier `--png` créé à la racine du projet | Supprimé aussitôt ; il ne contenait que la copie d'essai |
+| Fichier final verrouillé : PowerPoint l'a rouvert pendant les contrôles | Construction et contrôles faits sur une copie d'essai, avec le même script ; à la demande de l'utilisateur, la version finale porte un nouveau nom, `portfolio_SIG_Montreuil_missions.pptx`, sortie par défaut du script ; son fichier de verrou `~$…` ajouté au `.gitignore` pour qu'il n'entre pas dans un commit |
+
+Vérifications (copie d'essai) :
+- validateur PowerPoint : aucune erreur ;
+- liens : les 50 adresses répondent en 200 ; les renvois mènent aux diapositives 4, 6, 8, 10, 12 et 14 ;
+- mention « Projet personnel – démonstration » sur les 17 diapositives ; « DONNÉES FICTIVES – démonstration » sur les
+  diapositives 8 et 9 seulement ; auteur vide ;
+- chiffres recoupés : 51 jeux = 41 sous Licence Ouverte + 10 sous ODbL ; 42 vérifications sur 42 ; explication de
+  COH_03 conforme à sa définition dans `controles.py` ; durées conformes au tableau de la procédure 01 ;
+- confidentialité : script, nouvelles captures et XML du PowerPoint déplié, 128 fichiers, 0 constat.
+
+Fichier final `presentation/portfolio_SIG_Montreuil_missions.pptx` (02/12/2026), avec son plan et ses 17 images :
+validateur sans erreur ; mêmes textes, notes et formes que la copie d'essai sur les 17 diapositives ; images
+identiques au pixel près, sauf 7 pixels de lissage sur la diapositive 17 ; 50 adresses en 200 (GitHub a d'abord
+répondu 503 sur 9 d'entre elles, interrogées en parallèle ; toutes en 200 une fois retestées une par une) ; mentions,
+renvois et auteur conformes.
+
+Limites :
+- 600 s de notes pour 17 diapositives : aucune marge pour les démonstrations en direct, à prendre sur les
+  diapositives 3 et 15 si besoin ;
+- les diapositives « traitements » sont denses (texte en 12 points) : elles se commentent, elles ne se lisent pas
+  en entier.
+
+### Projet QGIS ouvert et enregistré depuis QGIS Desktop (demande de l'utilisateur, 02/12/2026)
+- `cartes/montreuil_cartes.qgz` ouvert dans le QGIS déjà lancé de l'utilisateur (projet vide, sans titre et non
+  modifié auparavant : rien perdu), puis enregistré en place. La vue est centrée sur Montreuil : le projet écrit par
+  `03_cartes_qgis.py` n'avait pas de vue de départ, et QGIS l'ouvrait hors de la commune, à 1:2 000 000 environ.
+- Écarts réels avec la version versionnée (comparaison du XML mis en forme canonique, attributs triés) :
+  - vue du canevas sur Montreuil ;
+  - état du panneau des couches (groupes repliés, couche active) ;
+  - adresse du Plan IGN réécrite par QGIS sous une forme équivalente ;
+  - largeur des barres d'échelle recalculée (0,3 mm d'écart) ;
+  - séparateur `\` devenu `/` dans deux chemins relatifs.
+  Ni les couches, ni les styles, ni les mises en page ne changent. Les quelque 8 300 lignes de différence brute
+  viennent de l'ordre des attributs XML, que QGIS écrit différemment à chaque session.
+- **Nouveau script** `scripts/05_rendus/nettoyer_projet_qgis.py` : procédure écrite pour tout enregistrement depuis
+  QGIS Desktop. Il retire `saveUser`, `saveUserFull` et `saveDateTime`, ajoutés par QGIS, et remplace les chemins
+  absolus des mises en page par des chemins relatifs, comme `03_cartes_qgis.py`.
+- **`03_cartes_qgis.py`** : vue de départ fixée à Montreuil et sa bande de 500 m
+  (`QgsProjectViewSettings.setDefaultViewExtent`), pour qu'une régénération garde une ouverture sur la commune.
+
+| Problème | Traitement |
+|---|---|
+| Un enregistrement depuis QGIS ajoute le nom du compte Windows et deux chemins absolus vers le disque | Retirés par `nettoyer_projet_qgis.py` ; le nom git de l'utilisateur n'apparaissait pas |
+| Projet sans vue de départ : ouverture hors de la commune | Vue enregistrée, et vue de départ ajoutée au script |
+
+Vérifications :
+- projet nettoyé rouvert dans un QGIS séparé (profil temporaire) : 24 couches valides, 5 mises en page, aucune
+  couche manquante dans leurs cartes ;
+- vue de départ testée sur une copie du projet versionné, rouverte dans un canevas de carte : elle couvre la
+  commune et sa bande de 500 m ;
+- script de nettoyage testé sur une copie salie exprès (3 attributs, 4 chemins absolus) : XML rendu identique à
+  l'original ; sur le projet réel, aucun changement ;
+- confidentialité : projet déplié, script, README et `.gitignore`, 0 constat.
+
+Limite : `03_cartes_qgis.py` n'a pas été relancé, ce qui aurait refait toutes les cartes à la date du jour ; la vue
+de départ n'a été testée que sur une copie.
+
+### En attente
+- L'ancienne version de 16 diapositives, `presentation/portfolio_SIG_Montreuil.pptx`, reste ouverte dans PowerPoint :
+  à ne pas versionner, et à supprimer une fois fermée, sur accord de l'utilisateur.
+- Accord de l'utilisateur pour versionner et envoyer :
+  - `presentation/` (script, `portfolio_SIG_Montreuil_missions.pptx`, plan, images), sans l'ancienne version ;
+  - `10_captures_portail.py`, son README et les captures du récit, du rapport qualité et du dictionnaire ;
+  - les modèles QGIS, leurs schémas, leur script de capture et les deux captures du Concepteur ;
+  - le projet QGIS enregistré, `03_cartes_qgis.py` et `nettoyer_projet_qgis.py` ;
+  - les README, la page Méthode, le `.gitignore` et ce JOURNAL.
+
+## Correction : nom d'un outil ArcGIS (03/12/2026)
+
+- `scripts/04_analyses/README.md`, tableau des équivalences ArcGIS : pour la répartition de la population, l'outil
+  était appelé « Répartir à l'aide de surfaces ». Ce nom n'existe pas dans la documentation Esri. Il est remplacé par
+  « Polygone de répartition » (Apportion Polygon), pondéré par la surface de plancher. Nom vérifié sur
+  https://pro.arcgis.com/fr/pro-app/latest/tool-reference/analysis/apportion-polygon.htm. La présentation citait
+  déjà « Apportion Polygon ».
+- Chiffres de la population au bâtiment recalculés dans `sig_M` : 18 447 bâtiments, 111 934 habitants, écart maximal
+  de 0,018 habitant par IRIS.
+- Limite à ajouter : 3 913 bâtiments (21 %) n'ont ni nombre d'étages ni hauteur et sont comptés à 1 niveau. Les
+  9 506 autres prennent leur nombre d'étages et 5 028 leur hauteur divisée par 3 m. Un bâtiment plus haut qu'indiqué
+  reçoit trop peu d'habitants au profit de ses voisins. Le total de chaque IRIS reste juste.
+
+## Cas vélo : tronçons cyclables candidats à aménager (05/12/2026)
+
+Demande : proposer aux élus, avec les seules données déjà réunies, des tronçons cyclables à réaliser. Ajouté au cas
+vélo : un script, une carte A4, une diapositive, une fiche du portail.
+
+### Méthode (détail dans `scripts/04_analyses/README.md`, cas 2)
+- `04_velo_candidats.sql` → `mobilite.ana_velo_candidat`. Deux familles classées séparément :
+  - chaînons manquants touchant Montreuil, réunis quand ils suivent les mêmes rues (DBSCAN 2 m) ;
+  - axes sans aménagement : voies principales BD TOPO (importance 1 à 3, au sol, publiques), sans aménagement
+    structurant ni chaînon à 15 m ; morceaux réunis par voie à 40 m, gardés à partir de 100 m.
+- Six critères en rang centile : continuité 30, accidents impliquant un vélo à 20 m 25, habitants à 300 m 20, pôles
+  mal desservis à 300 m 15, QPV 5, Vélo Île-de-France à 500 m 5. Trois autres jeux de poids pour la robustesse.
+- Résultats : 14 axes (7,2 km, 11 surtout sur route départementale) et 26 chaînons (3,1 km sans double compte,
+  8 départementaux) ; 16 candidats restent dans les 10 premiers avec les quatre jeux de poids (9 axes, 7 chaînons).
+- `09_chiffres_cles.py` publie ces chiffres et les 5 premiers de chaque famille ; `10_verification.py` les recalcule
+  (accidents, habitants, QPV, longueurs en union, notes, scores, rangs, stabilité) : 54 vérifications sur 54.
+
+### Comparaison avec le Plan vélo 2023-2026 (procédure manuelle)
+1. Source : *Plan Vélo de Montreuil 2023-2026*, Ville de Montreuil (DGST / DEPM / SAMD), juin 2023 (V5), PDF public
+   de 18 pages : https://www.montreuil.fr/sites/default/files/medias/document/2025/05/montreuil_plan_velo_2023_2026.pdf.
+   Copie dans `references/montreuil/pdf/`, non versionnée.
+2. Texte extrait avec Ghostscript (`gswin64c -sDEVICE=txtwrite`) ; recherche du nom de chaque voie des 10 premiers
+   candidats de chaque famille ; lecture du passage pour retenir les seules mentions de demandes des cyclistes
+   (baromètre) ou d'aménagements prévus et non réalisés.
+3. Résultat :
+   - axes : 7 sur 10 cités (A01 à A06, A08) ; non cités : A07 boulevard de la Boissière, A09 boulevard Théophile
+     Sueur, A10 D186 (voie sans nom, à vérifier sur place) ;
+   - chaînons : 7 sur 10 cités (C01, C02, C04, C07 à C10) ; non cités : C03 rue de Villiers / avenue Faidherbe,
+     C05 rue Baudin / rue Victor Beausse, C06 rue de la Demi-Lune.
+4. Aucune donnée tirée du PDF n'est versionnée ; seul le décompte « 7 sur 10 » est cité (diapositive 12 et notes),
+   avec la mention « lecture manuelle ».
+
+### Carte, diapositive, portail
+- Carte « Tronçons cyclables candidats à aménager » (modèle Ville, 1/20 000) : 5 premiers de chaque famille
+  épaissis et numérotés A1 à A5 et C1 à C5, autres candidats en trait fin, réseau structurant en vert pâle.
+  `docs/cartes-imprimees/velo_troncons_candidats.pdf` et `.png`. Projet QGIS : 6 mises en page.
+- `03_cartes_qgis.py` : la variable `CARTES_A_EXPORTER` limite l'export aux cartes nommées, pour ne pas refaire les
+  autres à la date du jour.
+- Présentation : diapositive 12 « Quels tronçons cyclables aménager ensuite ? », 18 diapositives, toujours
+  10 minutes. Les 35 s de la nouvelle diapositive sont prises sur six diapositives au débit le plus lent : 5, 9
+  (10 s), 10, 14, 15 et 17. Mission 5 : « 5 cartes et un atlas ».
+- Retouches faites à la main dans PowerPoint le 04/12 reportées dans le générateur, sinon perdues à la régénération :
+  - message des diapositives 2 et 3 ;
+  - étape 1 de la diapositive 6 ;
+  - notes de la diapositive 8 (classes d'état) ;
+  - « Polygone de répartition » (diapositive 10) ;
+  - étape 3 de la diapositive 13 et texte de la diapositive 14 ;
+  - titre, tableau et encadré de la diapositive 16.
+
+  Texte gardé tel que saisi, sauf « QGIS » en capitales, espaces et accents des notes. Deux zones de texte vides
+  ne sont pas reprises. Copie du deck retouché gardée hors du dépôt avant régénération.
+- Portail : fiche de la nouvelle carte (16 rendus) et sa vignette ; récit : « Cinq cartes A4 ».
+- Nombre de vérifications des analyses passé de 42 à 54 dans les procédures 01 à 04 et la page Méthode. Les
+  mesures datées du 01/12 restent telles quelles.
+
+| Problème | Traitement |
+|---|---|
+| Les mêmes rues listées jusqu'à 13 fois parmi les chaînons (une paire par fragment de réseau) | Chaînons réunis par DBSCAN à 2 m ; longueur de leur union |
+| Une chaussée sans nom doublait le boulevard Théophile Sueur | Une chaussée sans nom prend le nom de la voie qu'elle longe sur plus de la moitié de sa longueur, à 20 m |
+| QGIS réécrit 25 styles et modèles à chaque passage (ordre des attributs, identifiants, couleurs aléatoires des symboles de profil, date) | Fichiers restaurés ; seuls les 3 nouveaux styles, le projet et le GeoPackage des étiquettes sont gardés |
+| Repères « A1 » trop larges pour les petites pastilles de l'encadré | Corps réduit à 5 pt pour un repère de deux caractères (`04_finition.py`) ; cartes déjà publiées inchangées |
+
+Vérifications :
+- carte ouverte et relue (encadré, pastilles, légende, sources, mention) ;
+- texte du PDF : mention, titre et licences présents ;
+- deck rendu en images : les 18 diapositives sont relues, les renvois du sommaire mènent aux diapositives 4, 6, 8,
+  10, 13 et 15 ;
+- comparaison au deck retouché : les seules différences sont les ajouts voulus ;
+- tests du site : 767 liens, 18 pages × 2 affichages, 42 vérifications du catalogue, 0 échec ;
+- récit : 45 chiffres sur 45 conformes.
+
+Limites :
+- ni l'emprise disponible, ni le stationnement, ni les bus, ni le trafic, ni les projets en cours ne sont connus ;
+- la longueur n'est pas notée : un chaînon de 16 m (C01, rue Condorcet) peut passer devant un de 400 m. C'est un
+  petit coût pour un raccordement utile, à dire ;
+- la comparaison au Plan vélo est manuelle et ne vaut que pour les 10 premiers de chaque famille.
+
+### Constats sur l'existant, non corrigés (décision de l'utilisateur)
+- « 64 chaînons, 5,5 km » (chiffres clés, diapositive 11, site, fiche d'entretien) additionne des chaînons qui se
+  recouvrent. Longueur réelle, en union : 3,85 km, dont 3,12 km pour ceux qui touchent Montreuil.
+- Sources de la carte vélo : chaînons calculés « sur le réseau cyclable et le réseau piéton OSM », alors que le plus
+  court chemin est calculé sur la voirie BD TOPO.
+- Retouches PowerPoint : deux accords semblent à revoir, « valeur hors de son domaine refusé » (diapositive 6) et
+  « pastilles et encadré de lecture ajoutée » (diapositive 13).
+
+## Correction : longueur des chaînons manquants et source de la carte vélo (05/12/2026)
+
+Les deux premiers constats ci-dessus sont corrigés, sur accord de l'utilisateur.
+
+- **Longueur des chaînons** : 3 852 m, soit 3,9 km, au lieu de 5 519 m. La longueur publiée est celle de l'union des
+  tracés : plusieurs chaînons suivent les mêmes rues, et la somme les comptait plusieurs fois. Le nombre de chaînons
+  (64) et de coupures en carrefour (26) ne change pas.
+  - `09_chiffres_cles.py` : `ST_Length(ST_Union(geom))` au lieu de la somme ; libellé précisé.
+  - `10_verification.py` : nouveau contrôle, union des tracés recalculée avec Shapely : 55 vérifications sur 55.
+  - `04_velo.sql` : message de fin de script aligné. La table n'est pas recalculée, ce qui aurait supprimé la vue
+    open data.
+  - Mis à jour : récit (contrôlé : 45 sur 45), README des analyses, diapositive 11, fiche d'entretien.
+- **Source de la carte vélo** : « calcul du projet sur le réseau cyclable et le réseau piéton OSM » devient « plus
+  court chemin entre deux réseaux sur les routes BD TOPO », ce que fait `04_velo.sql` (`pgr_dijkstra` sur
+  `voirie.troncon_route`). Carte réexportée seule (`CARTES_A_EXPORTER`), datée du 05/12/2026 ; vignette du portail
+  et deck refaits. Les styles et modèles réécrits par QGIS sans changement utile sont restaurés.
+- **Nombre de vérifications** : 55 dans les procédures 01 à 04, la page Méthode, le deck et la fiche d'entretien.
+  La fiche passe aussi à « 18 diapositives ». Les mesures datées du 01/12 restent telles quelles.
+
+Vérifications :
+- tests du site : 767 liens, 18 pages × 2 affichages, 0 échec ;
+- carte relue : le bloc des sources tient en 5 lignes ;
+- deck relu : diapositive 6 à 55 chiffres, diapositive 11 à 3,9 km.
+
+Limite : les planches « gabarit d'origine | notre version » (`docs/img/planches/`) gardent l'ancienne image de la
+carte vélo. La source y est illisible à cette taille ; elles seront refaites au prochain passage complet de
+`10_captures_portail.py`.

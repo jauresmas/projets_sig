@@ -11,7 +11,9 @@ Deux modèles du modeleur graphique de QGIS 3.34 LTR, construits par script et v
 
 `modeles/preparation_couche.model3` est un modèle du modeleur graphique de QGIS 3.34 LTR, intitulé « Préparation d'une couche pour sig_M ». Il joue le même rôle qu'un modèle ModelBuilder appelé depuis ArcPy.
 
-![Modèle de préparation d'une couche](../docs/img/modele_preparation_couche.png)
+![Modèle « Préparation d'une couche » ouvert dans le Concepteur de modèles de QGIS](../docs/img/captures/concepteur-preparation.png)
+
+*Le modèle ouvert dans le Concepteur de modèles de QGIS 3.34. Schéma seul, en vectoriel : [SVG](../docs/img/modele_preparation_couche.svg).*
 
 | # | Étape (algorithme QGIS) | Équivalent ArcGIS Pro |
 |---|---|---|
@@ -41,6 +43,14 @@ Le script écrit le `.model3`, valide chaque algorithme enfant et exporte le sch
 
 Il tourne dans un **profil QGIS temporaire** : le profil de l'utilisateur, ses connexions et ses modèles ne sont ni lus ni modifiés.
 
+Les captures du Concepteur de modèles (`docs/img/captures/concepteur-*.png`) se refont ensuite, pour les deux modèles :
+
+```powershell
+& "C:\Program Files\QGIS 3.34.12\bin\python-qgis-ltr.bat" qgis\modeles\capturer_concepteur.py
+```
+
+Le script ouvre la vraie fenêtre du Concepteur, en français, sans l'afficher à l'écran, puis la capture. Il tourne lui aussi dans un profil temporaire et ne touche pas à une session QGIS ouverte.
+
 ### Exécuter le modèle depuis la chaîne Python
 
 ```powershell
@@ -69,7 +79,9 @@ Il tourne dans un **profil QGIS temporaire** : le profil de l'utilisateur, ses c
 
 `modeles/zone_desserte_a_pied.model3` calcule la zone desservie à pied depuis des points de destination en suivant le réseau piéton (et non à vol d'oiseau), puis sélectionne les bâtiments desservis. C'est la version « bureau » du calcul pgRouting de la Phase 4 : un agent peut la relancer dans QGIS sur d'autres destinations (écoles, entrées de parcs, arrêts de bus) sans écrire de SQL.
 
-![Modèle de zone de desserte à pied](../docs/img/modele_zone_desserte.png)
+![Modèle « Zone de desserte à pied » ouvert dans le Concepteur de modèles de QGIS](../docs/img/captures/concepteur-desserte.png)
+
+*Le modèle ouvert dans le Concepteur de modèles de QGIS 3.34. Schéma seul, en vectoriel : [SVG](../docs/img/modele_zone_desserte.svg).*
 
 | # | Étape (algorithme QGIS) | Équivalent ArcGIS Pro |
 |---|---|---|

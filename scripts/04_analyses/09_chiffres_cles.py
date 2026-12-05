@@ -79,7 +79,7 @@ def executer(cx) -> str:
     # cas 2 – vélo
     km, nb_res, km_max = _un(cx, "SELECT round(sum(longueur_m) / 1000, 1), count(DISTINCT composante), "
                                  "max(longueur_composante_km) FROM mobilite.ana_continuite_cyclable")
-    nb_ch, m_ch, nb_coupures = _un(cx, "SELECT count(*), round(sum(longueur_chainon_m)), count(*) FILTER (WHERE type_chainon LIKE 'Coupure%%') "
+    nb_ch, m_ch, nb_coupures = _un(cx, "SELECT count(*), round(ST_Length(ST_Union(geom)))::int, count(*) FILTER (WHERE type_chainon LIKE 'Coupure%%') "
                                        "FROM mobilite.ana_discontinuite_cyclable")
     desserte = {f"{r['type_pole']}|{r['desserte']}": r["n"] for r in _lignes(
         cx, "SELECT type_pole, desserte, count(*) AS n FROM mobilite.ana_desserte_pole GROUP BY 1, 2")}
@@ -96,7 +96,8 @@ def executer(cx) -> str:
         "nb_reseaux": chiffre(nb_res, "réseaux", "Réseaux cyclables disjoints touchant Montreuil", src_b),
         "part_plus_grand_reseau": chiffre(round(100 * km_max / km, 1), "%", "Part du linéaire dans le plus grand réseau continu", src_b),
         "chainons_manquants": chiffre(nb_ch, "chaînons", "Discontinuités de 5 à 300 m entre deux réseaux", src_b + ", IGN BD TOPO"),
-        "chainons_longueur_m": chiffre(m_ch, "m", "Longueur cumulée des chaînons à créer", src_b + ", IGN BD TOPO"),
+        "chainons_longueur_m": chiffre(m_ch, "m", "Longueur des chaînons à créer, sans double compte (plusieurs chaînons "
+                                     "suivent les mêmes rues)", src_b + ", IGN BD TOPO"),
         "coupures_carrefour": chiffre(nb_coupures, "chaînons", "Dont coupures en carrefour (moins de 30 m)", src_b),
         "desserte_poles": chiffre(desserte, None, "Pôles par niveau de desserte cyclable (type|niveau : nombre)",
                                   src_b + ", IDFM, Éducation nationale, Ville de Montreuil"),
@@ -109,6 +110,23 @@ def executer(cx) -> str:
         "zone_max": chiffre(za["voie"], None, f"Zone la plus accidentogène ({za['nb_accidents']} accidents)", src_a),
         "quartier_taux_max": chiffre(qa["quartier"], None, f"Quartier au taux le plus élevé ({qa['accidents_par_10000_hab_an']} accidents pour 10 000 habitants par an)", src_a + ", INSEE"),
     }
+    # cas 2, suite – tronçons candidats (04_velo_candidats.sql)
+    src_c = src_b + ", IGN BD TOPO, " + src_a + ", INSEE, Éducation nationale, ANCT, IDFM / Région"
+    fam = {r["famille"]: r for r in _lignes(cx, """SELECT famille, count(*) AS n, round(sum(longueur_m)) AS m,
+        count(*) FILTER (WHERE stable) AS stables, count(*) FILTER (WHERE gestionnaire LIKE 'Département%%') AS rd
+        FROM mobilite.ana_velo_candidat GROUP BY 1""")}
+    top = {}
+    for r in _lignes(cx, """SELECT c.famille, c.id, c.voie, q.nom AS quartier, c.longueur_m, c.nb_chainons, c.gestionnaire,
+            c.accidents_velo, c.score, c.stable FROM mobilite.ana_velo_candidat c LEFT JOIN ref.quartier q ON q.id = c.id_quartier
+            WHERE c.rang <= 5 ORDER BY c.id"""):
+        top.setdefault(r.pop("famille"), []).append(r)
+    for cle, f in [("chainons", "Chaînon manquant"), ("axes", "Axe sans aménagement")]:
+        velo[f"candidats_{cle}"] = chiffre(fam[f]["n"], "candidats", f"Tronçons candidats : {f.lower()}", src_c)
+        velo[f"candidats_{cle}_m"] = chiffre(fam[f]["m"], "m", f"Longueur à aménager : {f.lower()} (sans double compte)", src_c)
+        velo[f"candidats_{cle}_stables"] = chiffre(fam[f]["stables"], "candidats",
+                                                   f"{f} : candidats dans les 10 premiers avec les quatre jeux de poids", src_c)
+        velo[f"candidats_{cle}_departement"] = chiffre(fam[f]["rd"], "candidats", f"{f} : candidats sur route départementale", src_c)
+    velo["candidats_top5"] = chiffre(top, None, "Cinq premiers candidats de chaque famille (poids de référence)", src_c)
 
     # cas 3 – espaces verts et chaleur
     p300, p1ha, p_chaleur = _un(cx, """SELECT round(100 * sum(population) FILTER (WHERE acces_300m) / sum(population), 1),

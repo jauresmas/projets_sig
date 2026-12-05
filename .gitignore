@@ -23,6 +23,9 @@ data/interim/
 *.qgs~
 .qgis_auth.db
 
+# Fichiers de verrou d'Office (document ouvert dans PowerPoint, Word, Excel)
+~$*
+
 # Système
 Thumbs.db
 desktop.ini
@@ -35,3 +38,6 @@ cartes/exports/
 .idea/
 *.log
 .DS_Store
+
+# Documents personnels, hors dépôt public
+personnel/

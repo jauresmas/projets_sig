@@ -15,9 +15,15 @@ Projet personnel – démonstration.
 """
 from __future__ import annotations
 
+import os
 import sys
 import tempfile
+import uuid
 from pathlib import Path
+
+# Ordre des attributs XML du .model3 stable d'une exécution à l'autre (Qt le tire sinon au hasard) : le fichier
+# versionné ne change que si le modèle change.
+os.environ["QT_HASH_SEED"] = "0"
 
 from qgis.core import (  # noqa: E402
     QgsApplication, QgsProcessing, QgsProcessingContext, QgsProcessingModelAlgorithm, QgsProcessingModelChildAlgorithm,
@@ -53,9 +59,14 @@ m.setHelpContent({
 })
 
 
+# Décalage horizontal de tout le modèle : le Concepteur de modèles de QGIS ne montre rien à gauche de l'origine,
+# et les commentaires, placés à gauche des étapes, y seraient coupés. Bord gauche du modèle à x = 45.
+DX = 250
+
+
 def parametre(param, x: float, y: float) -> None:
     p = QgsProcessingModelParameter(param.name())
-    p.setPosition(QPointF(x, y))
+    p.setPosition(QPointF(x + DX, y))
     p.setSize(QSizeF(250, 32))
     p.setDescription(param.description())
     m.addModelParameter(param, p)
@@ -74,13 +85,13 @@ def enfant(id_: str, algo: str, description: str, x: float, y: float, sources: d
     c = QgsProcessingModelChildAlgorithm(algo)
     c.setChildId(id_)
     c.setDescription(description)
-    c.setPosition(QPointF(x, y))
+    c.setPosition(QPointF(x + DX, y))
     c.setSize(QSizeF(280, 32))
     for nom, src in sources.items():
         c.addParameterSources(nom, [src])
     if commentaire:
         c.comment().setDescription(commentaire)
-        c.comment().setPosition(QPointF(x - 350, y))
+        c.comment().setPosition(QPointF(x + DX - 350, y))
         c.comment().setSize(QSizeF(250, 54))
     m.addChildAlgorithm(c)
     return c
@@ -116,7 +127,7 @@ def sortie(child: str, nom: str, libelle: str, x: float, y: float) -> None:
     s = QgsProcessingModelOutput(nom, libelle)
     s.setChildId(child)
     s.setChildOutputName("OUTPUT")
-    s.setPosition(QPointF(x, y))
+    s.setPosition(QPointF(x + DX, y))
     s.setSize(QSizeF(250, 32))
     c = m.childAlgorithm(child)
     sorties = c.modelOutputs()
@@ -129,10 +140,13 @@ sortie("bande", "zone_desservie", "Zone desservie", 760, 310)
 sortie("desservis", "batiments_desservis", "Batiments desservis", 270, 600)  # ASCII : QGIS dérive le nom du libellé
 
 boite = QgsProcessingModelGroupBox("Réseau")
-boite.setPosition(QPointF(270, 210))
-boite.setSize(QSizeF(340, 200))
+boite.setPosition(QPointF(270 + DX, 195))  # haut du cadre au-dessus de l'entrée de l'étape 1 : titre lisible
+boite.setSize(QSizeF(340, 230))
 boite.setColor(QColor(240, 230, 140, 90))
 boite.setDescription("Analyse de réseau")
+v = boite.toVariant()  # identifiant fixe, dérivé du nom du modèle : QGIS le tire sinon au hasard à chaque exécution
+v["uuid"] = "{" + str(uuid.uuid5(uuid.NAMESPACE_URL, "sig_M/qgis/modeles/zone_desserte_a_pied/groupe")) + "}"
+boite.loadVariant(v)
 m.addGroupBox(boite)
 m.updateDestinationParameters()
 
