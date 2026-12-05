@@ -72,12 +72,30 @@ COUCHES = [
                 WHERE a.categorie <> 'AUCUN' ORDER BY d.ordre, a.id_local"""),
     dict(id="chainons_manquants", theme="Vélo", titre="Chaînons manquants du réseau cyclable",
          description="Liaisons à créer entre réseaux cyclables disjoints (cas d'usage 2), classées par gain de continuité.",
-         sources=["geovelo_amenagements_cyclables", "osm_reseau_pieton"], licence="ODBL",
-         attribution=f"Calcul du projet d'après Geovelo et {OSM}", simplif=0.5,
+         sources=["geovelo_amenagements_cyclables", "ign_bdtopo_troncon_route"], licence="ODBL",
+         attribution=f"Calcul du projet d'après Geovelo ({OSM}) et IGN BD TOPO", simplif=0.5,
          sql="""SELECT c.id, c.voie, c.type_chainon, round(c.ecart_m::numeric) AS ecart_m,
                        round(c.longueur_chainon_m::numeric) AS longueur_chainon_m, round(c.km_raccordes::numeric, 1) AS km_raccordes,
                        round(c.gain_par_metre::numeric, 2) AS gain_par_metre, q.nom AS quartier, c.geom
                 FROM mobilite.ana_discontinuite_cyclable c LEFT JOIN ref.quartier q ON q.id = c.id_quartier ORDER BY c.id"""),
+    dict(id="velo_troncons_candidats", theme="Vélo", titre="Tronçons cyclables candidats à aménager",
+         description="Axes sans aménagement et chaînons manquants, classés séparément sur six critères (cas d'usage 2, "
+                     "04_velo_candidats.sql) : une aide à la décision, à valider sur le terrain.",
+         sources=["geovelo_amenagements_cyclables", "ign_bdtopo_troncon_route", "baac_accidents",
+                  "insee_rp2023_iris_population", "ign_bdtopo_batiment", "education_annuaire", "idfm_gares",
+                  "anct_qpv_2024", "region_reseau_velo_vif"], licence="ODBL",
+         attribution=f"Calcul du projet d'après Geovelo ({OSM}), IGN BD TOPO, ONISR, INSEE, Éducation nationale, "
+                     "IDFM, ANCT et Région Île-de-France", simplif=0.5,
+         # morceaux contigus fusionnés, le plus long en premier : la carte web place le repère (A1, C1…) en son milieu
+         sql="""SELECT c.id, left(c.id, 1) || c.rang AS repere, c.famille, c.rang,
+                       count(*) OVER (PARTITION BY c.famille) AS nb_famille, c.voie, c.nature,
+                       round(c.longueur_m) AS longueur_m, c.nb_chainons, c.gestionnaire,
+                       round(c.largeur_chaussee_m, 1) AS largeur_chaussee_m, round(c.reseau_km, 1) AS reseau_km,
+                       c.accidents_velo, c.habitants_300m, c.poles_300m, c.qpv, c.proche_vif, c.score,
+                       c.rang_poids_egaux, c.rang_securite, c.rang_sans_accidents, c.stable, q.nom AS quartier,
+                       ST_Collect(ARRAY(SELECT d.geom FROM ST_Dump(ST_LineMerge(c.geom)) d ORDER BY ST_Length(d.geom) DESC)) AS geom
+                FROM mobilite.ana_velo_candidat c LEFT JOIN ref.quartier q ON q.id = c.id_quartier
+                ORDER BY c.famille, c.rang"""),
     dict(id="zones_accumulation", theme="Vélo", titre="Zones d'accumulation d'accidents piéton ou vélo",
          description="Regroupements d'au moins 3 accidents à moins de 50 m les uns des autres (DBSCAN), 2021-2025. "
                      "Ce ne sont pas des zones d'accumulation réglementaires.",

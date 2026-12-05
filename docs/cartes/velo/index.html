@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vélo à Montreuil – carte interactive</title>
-<meta name="description" content="Aménagements cyclables, chaînons manquants, desserte des pôles et accidents de piétons et cyclistes à Montreuil (93). Projet personnel – démonstration.">
+<meta name="description" content="Aménagements cyclables, chaînons manquants, tronçons candidats à aménager, desserte des pôles et accidents de piétons et cyclistes à Montreuil (93). Projet personnel – démonstration.">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../vendor/maplibre-gl/maplibre-gl.css">
 <link rel="stylesheet" href="../../vendor/polices/polices.css">
@@ -28,6 +28,10 @@
     ["DOUBLE_SENS", "Double sens cyclable", "#E9A23B"], ["AUTRE", "Autre aménagement", "#A0A0A0"]];
   const fin = ["DOUBLE_SENS", "AUTRE"];
   const DESSERTE = [["Bonne", "#1B7837"], ["Partielle", "#F1A340"], ["Insuffisante", "#B2182B"]];
+  const CANDIDAT = "#1F6FB5"; // bleu : absent de la nomenclature des aménagements
+  const TETE = ["<=", ["get", "rang"], 5]; // cinq premiers de chaque famille
+  const RAYON = ["interpolate", ["linear"], ["zoom"], 11, 6, 13, 9, 15, 10]; // repères plus petits à petite échelle (vue d'ensemble, mobile)
+  const TEXTE = ["interpolate", ["linear"], ["zoom"], 11, 7, 13, 10, 15, 11];
 
   CarteWeb.demarrer({
     id: "velo",
@@ -35,10 +39,14 @@
     sousTitre: "Aménagements, continuités et accidents 2021-2025",
     theme: "#F0E68C",
     fond: "attenue",
-    dateDonnees: "Aménagements : extraction Geovelo du 03/11/2026 ; accidents : BAAC 2021-2025 ; calculs du projet au 30/11/2026.",
+    dateDonnees: "Aménagements : extraction Geovelo du 03/11/2026 ; accidents : BAAC 2021-2025 ; calculs du projet au 30/11/2026, " +
+      "tronçons candidats au 05/12/2026.",
     accueil: "<p>Cette carte présente le réseau cyclable de Montreuil et ses points faibles : les <strong>chaînons manquants</strong> " +
       "qui coupent la continuité du réseau structurant, la <strong>desserte cyclable</strong> des gares et des établissements scolaires, " +
       "et les <strong>accidents</strong> impliquant un piéton ou un cycliste entre 2021 et 2025.</p>" +
+      "<p>Les <strong>tronçons candidats</strong>, cerclés de bleu, sont classés pour une aide à la décision : A pour un axe " +
+      "sans aménagement, C pour un chaînon manquant. Six critères : continuité, accidents, habitants, écoles et gares, " +
+      "quartiers prioritaires, réseau Vélo Île-de-France. Le classement reste à valider sur le terrain.</p>" +
       "<p>Cliquez sur un objet pour afficher ses informations. Les outils en haut à droite affichent la légende, les couches, " +
       "la mesure et l'export d'une image.</p>",
     couches: [
@@ -95,6 +103,35 @@
         info: { titre: (p) => `Accident du ${S.date(p.date_accident)}`,
           champs: (p) => [["Heure", p.heure], ["Usagers vulnérables", p.usagers_vulnerables], ["Gravité", p.gravite], ["Luminosité", p.luminosite],
             ["Intersection", p.intersection], ["Quartier", p.quartier], ["Zone d'accumulation", p.zone_accumulation ? "n° " + p.zone_accumulation : null]] } },
+      { id: "velo_troncons_candidats", titre: "Tronçons candidats à aménager (aide à la décision)", points: true,
+        calques: [
+          // contour de part et d'autre de la voie (line-gap-width) : la chaussée et le tireté des chaînons restent visibles
+          { type: "line", layout: { "line-cap": "round", "line-join": "round" },
+            paint: { "line-color": CANDIDAT, "line-width": ["case", TETE, 3, 1.6],
+              "line-gap-width": ["interpolate", ["linear"], ["zoom"], 12, 3, 16, 9], "line-opacity": 0.9 } },
+          { type: "circle", source: "points", filter: TETE,
+            paint: { "circle-radius": RAYON, "circle-color": CANDIDAT, "circle-stroke-color": "#FFFFFF", "circle-stroke-width": 1.5 } },
+          { type: "circle", source: "points", filter: ["!", TETE], minzoom: 14.5,
+            paint: { "circle-radius": RAYON, "circle-color": CANDIDAT, "circle-stroke-color": "#FFFFFF", "circle-stroke-width": 1.5 } },
+          { type: "symbol", source: "points", filter: TETE,
+            layout: { "text-field": ["get", "repere"], "text-font": S.POLICE_CARTE, "text-size": TEXTE,
+              "text-allow-overlap": true, "text-ignore-placement": true },
+            paint: { "text-color": "#FFFFFF" } },
+          { type: "symbol", source: "points", filter: ["!", TETE], minzoom: 14.5,
+            layout: { "text-field": ["get", "repere"], "text-font": S.POLICE_CARTE, "text-size": TEXTE,
+              "text-allow-overlap": true, "text-ignore-placement": true },
+            paint: { "text-color": "#FFFFFF" } }],
+        legende: [{ forme: "ligne", couleur: CANDIDAT, epaisseur: 3, libelle: "Cinq premiers de chaque famille (A1 à A5, C1 à C5)" },
+          { forme: "ligne", couleur: CANDIDAT, epaisseur: 1.6, libelle: "Autres candidats (repère visible en zoomant)" },
+          { forme: "cercle", couleur: CANDIDAT, contour: "#FFFFFF", rayon: 7, libelle: "Repère : A axe sans aménagement, C chaînon manquant" }],
+        info: { titre: (p) => `${p.repere} · ${p.voie}`,
+          champs: (p) => [["Famille", p.famille], ["Rang", `${p.rang} sur ${p.nb_famille}, score ${p.score} sur 100`],
+            ["Classement", p.stable ? "stable avec les quatre jeux de poids" : "sensible au choix des poids"],
+            ["Longueur", n(p.longueur_m, 0, "m")], ["Gestionnaire probable", p.gestionnaire],
+            ["Accidents vélo à 20 m (2021-2025)", p.accidents_velo], ["Habitants à 300 m", n(p.habitants_300m, 0)],
+            ["Écoles et gares mal desservies à 300 m", p.poles_300m], ["Réseau structurant raccordé", n(p.reseau_km, 1, "km")],
+            ["À proximité", [p.qpv && "quartier prioritaire", p.proche_vif && "réseau Vélo Île-de-France"].filter(Boolean).join(", ") || null],
+            ["Quartier", p.quartier]] } },
       { id: "gares", titre: "Gares et stations",
         calques: [
           { type: "circle", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 12, 4, 16, 7], "circle-color": "#FFFFFF",

@@ -11,7 +11,8 @@ Fichiers GeoJSON (RFC 7946, EPSG:4326) servis par les cartes web, le tableau de 
 | `couches/quartiers.geojson` | Quartiers de Montreuil | 14 | Licence Ouverte 2.0 (Etalab) | Ville de Montreuil |
 | `couches/gares.geojson` | Gares et stations de métro | 12 | Licence Ouverte 2.0 (Etalab) | Île-de-France Mobilités |
 | `couches/amenagements_cyclables.geojson` | Aménagements cyclables | 1189 | Open Database License (ODbL) 1.0 | Geovelo, © les contributeurs d'OpenStreetMap |
-| `couches/chainons_manquants.geojson` | Chaînons manquants du réseau cyclable | 64 | Open Database License (ODbL) 1.0 | Calcul du projet d'après Geovelo et © les contributeurs d'OpenStreetMap |
+| `couches/chainons_manquants.geojson` | Chaînons manquants du réseau cyclable | 64 | Open Database License (ODbL) 1.0 | Calcul du projet d'après Geovelo (© les contributeurs d'OpenStreetMap) et IGN BD TOPO |
+| `couches/velo_troncons_candidats.geojson` | Tronçons cyclables candidats à aménager | 40 | Open Database License (ODbL) 1.0 | Calcul du projet d'après Geovelo (© les contributeurs d'OpenStreetMap), IGN BD TOPO, ONISR, INSEE, Éducation nationale, IDFM, ANCT et Région Île-de-France |
 | `couches/zones_accumulation.geojson` | Zones d'accumulation d'accidents piéton ou vélo | 25 | Licence Ouverte 2.0 (Etalab) | ONISR (BAAC), calcul du projet |
 | `couches/poles_desserte_cyclable.geojson` | Desserte cyclable des écoles, collèges, lycées et gares | 93 | Open Database License (ODbL) 1.0 | Éducation nationale, IDFM, Geovelo, Vélib', © les contributeurs d'OpenStreetMap |
 | `couches/espaces_verts.geojson` | Espaces verts publics | 206 | Licence Ouverte 2.0 (Etalab) | L'Institut Paris Region |

@@ -104,11 +104,11 @@ mise en page à partir d'un modèle). Styles : `cartes/styles/*.qml`. Projet : `
 
 | Page | Gabarit suivi | Contenu |
 |---|---|---|
-| `docs/cartes/velo/` | application cartographique de la Ville (fenêtre d'accueil, outils à droite) | aménagements cyclables, chaînons manquants, desserte des gares et des établissements scolaires, accidents et zones d'accumulation ; recherche d'adresse (Géoplateforme), mesure, export |
+| `docs/cartes/velo/` | application cartographique de la Ville (fenêtre d'accueil, outils à droite) | aménagements cyclables, chaînons manquants, tronçons candidats à aménager, desserte des gares et des établissements scolaires, accidents et zones d'accumulation ; recherche d'adresse (Géoplateforme), mesure, export |
 | `docs/cartes/fraicheur/` | idem | îlots de chaleur, espaces verts et accès à pied |
 | `docs/tableau-de-bord/` | tableau de bord sombre de l'intercommunalité | commune et 14 quartiers : chiffres clés, carte choroplèthe, graphiques, tableau, export CSV |
 | `docs/recit/` | récit cartographique en défilement | « Montreuil à hauteur de piéton » : cartes synchronisées au texte |
-| `docs/index.html` et pages Données | portail d'applications de l'intercommunalité | catalogue filtrable de 15 rendus, pages Méthode, Gabarits, Couches, Open data |
+| `docs/index.html` et pages Données | portail d'applications de l'intercommunalité | catalogue filtrable de 16 rendus, pages Méthode, Gabarits, Couches, Open data |
 
 - **Couleurs** : catégories et rampes validées par calcul (contraste, écart perceptuel, simulation des daltonismes)
   sur le fond réel de chaque rendu, pas à l'œil.
@@ -119,6 +119,8 @@ mise en page à partir d'un modèle). Styles : `cartes/styles/*.qml`. Projet : `
   `docs/assets/commun.js`), pas au centroïde, qui peut tomber hors d'un quartier en croissant.
 - **Export CSV du tableau de bord** : indicateurs réels uniquement. La voirie (**DONNÉES FICTIVES**) reste affichée
   et étiquetée, mais n'est pas exportée : un fichier réutilisé ne mélange jamais réel et simulé.
+- **Fiche au clic** : l'objet le plus petit l'emporte (point, puis ligne, puis surface), à rang égal celui du
+  dessus (`docs/assets/carte-web.js`). Un accident reste ainsi cliquable sous le contour d'un tronçon candidat.
 - Fond : Plan IGN v2 (Géoplateforme, Licence Ouverte 2.0). Bibliothèques et polices servies depuis `docs/vendor/`.
 
 ## Modèle graphique QGIS et projet QField

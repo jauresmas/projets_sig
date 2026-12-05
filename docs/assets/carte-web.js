@@ -452,7 +452,10 @@
     function infobulle(e) {
       const ids = calques.filter((k) => k.interactif && k.couche.visible && map.getLayer(k.spec.id)).map((k) => k.spec.id);
       if (!ids.length) return;
-      const f = map.queryRenderedFeatures(e.point, { layers: ids })[0];
+      // l'objet le plus petit l'emporte (point, puis ligne, puis surface), à rang égal celui du dessus : un accident
+      // reste cliquable sous le contour d'un tronçon
+      const rang = (x) => ({ Point: 0, MultiPoint: 0, LineString: 1, MultiLineString: 1 })[x.geometry.type] ?? 2;
+      const f = map.queryRenderedFeatures(e.point, { layers: ids }).reduce((m, x) => (!m || rang(x) < rang(m) ? x : m), null);
       if (!f) return;
       const c = calques.find((k) => k.spec.id === f.layer.id).couche;
       if (!c.info) return;

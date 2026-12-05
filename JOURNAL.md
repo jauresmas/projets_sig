@@ -1025,3 +1025,46 @@ Vérifications :
 Limite : les planches « gabarit d'origine | notre version » (`docs/img/planches/`) gardent l'ancienne image de la
 carte vélo. La source y est illisible à cette taille ; elles seront refaites au prochain passage complet de
 `10_captures_portail.py`.
+
+## Carte web vélo : tronçons candidats à aménager (05/12/2026)
+
+Les tronçons candidats n'existaient qu'en carte A4 et en diapositive. Ils sont ajoutés à la carte web « Le vélo à
+Montreuil », sur demande de l'utilisateur.
+
+- **Couche** `velo_troncons_candidats` (`02_export_web.py`) : 40 objets, 14 axes sans aménagement et 26 chaînons,
+  sous ODbL (dérivée d'OSM via Geovelo). Elle porte le repère (A1, C1…), le rang dans la famille, le score, la
+  robustesse et les six critères. Les morceaux contigus sont fusionnés (`ST_LineMerge`) et le plus long passe en
+  premier : la carte web place le repère en son milieu, comme la carte A4.
+- **Représentation** : contour bleu de part et d'autre de la voie (`line-gap-width`), pour garder visibles la
+  chaussée et le tireté des chaînons. Le bleu n'est pas utilisé par les aménagements. Les cinq premiers de chaque
+  famille ont un trait épais et un repère toujours visible ; les autres ont un trait fin et leur repère apparaît en
+  zoomant (zoom 14,5). La taille des repères suit le zoom, pour éviter les chevauchements en vue d'ensemble et sur
+  téléphone.
+- **Fiche** : 11 lignes au plus. La ligne « À proximité » (quartier prioritaire, réseau Vélo Île-de-France)
+  disparaît quand elle est vide. L'accueil de la carte explique les lettres A et C et rappelle que le classement est
+  à valider sur le terrain.
+- **Clic** : le contour recouvrait les accidents des mêmes rues, et un clic sur l'un d'eux ouvrait la fiche du
+  tronçon. Le moteur commun (`docs/assets/carte-web.js`) donne désormais la priorité au point, puis à la ligne, puis
+  à la surface. Sur la carte fraîcheur, rien ne change : elle n'a pas de points, et ses lignes cliquables étaient
+  déjà au-dessus de ses surfaces.
+- **Corrigé au passage** : dans le catalogue des couches, la source des chaînons manquants citait encore le réseau
+  piéton OSM. Elle cite désormais les tronçons de route BD TOPO, comme la carte A4 corrigée le même jour.
+- **Export rejoué** : les données du tableau de bord ne changent que par leur date de calcul (05/12/2026).
+- **Mis à jour** :
+  - page Couches web (17 couches, dont 7 sous ODbL) ;
+  - accueil et date des données de la carte ;
+  - fiche du portail ;
+  - README d'accueil et des rendus ;
+  - récit ;
+  - guide utilisateur : introduction et capture annotée, toujours sur 2 pages ;
+  - capture et vignette de la carte ;
+  - deck : diapositive 14 refaite avec la nouvelle capture. Le deck était ouvert dans PowerPoint : la génération a
+    attendu sa fermeture par l'utilisateur, et le fichier était identique à la version commitée (aucune retouche à
+    reporter).
+
+Vérifications (Chrome piloté par Playwright, ordinateur 1600 × 1000 et téléphone 390 × 844) :
+- aucune erreur JavaScript ;
+- fiches de A1 et C1 relues ;
+- légende et export PNG relus ;
+- même clic que le guide : fiche de l'accident, plus celle du tronçon ;
+- tests du site : 769 liens, 18 pages × 2 affichages, 0 échec ; récit : 45 chiffres sur 45.

@@ -146,7 +146,7 @@
    "licence": "Open Database License (ODbL) 1.0",
    "code_licence": "ODBL",
    "url_licence": "https://opendatacommons.org/licenses/odbl/1-0/",
-   "attribution": "Calcul du projet d'après Geovelo et © les contributeurs d'OpenStreetMap",
+   "attribution": "Calcul du projet d'après Geovelo (© les contributeurs d'OpenStreetMap) et IGN BD TOPO",
    "sources": [
     {
      "id": "geovelo_amenagements_cyclables",
@@ -157,17 +157,108 @@
      "date_telechargement": "2026-11-30"
     },
     {
-     "id": "osm_reseau_pieton",
-     "producteur": "OpenStreetMap (Overpass API)",
-     "jeu": "Réseau piéton routable (osmnx, network_type=walk)",
-     "url": "https://overpass-api.de/api/interpreter (osmnx graph_from_polygon, network_type=walk)",
-     "millesime": "Extraction OSM du 2026-11-30",
+     "id": "ign_bdtopo_troncon_route",
+     "producteur": "IGN",
+     "jeu": "Tronçons de route (BD TOPO)",
+     "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&REQUEST=GetCapabilities  (couche BDTOPO_V3:troncon_de_route)",
+     "millesime": "Édition en cours (flux LATEST) ; dernière modification d'objet : 2026-09-18",
      "date_telechargement": "2026-11-30"
     }
    ],
    "nb_objets": 64,
-   "octets": 24318,
-   "sha256": "b1f5a5b469d66d263ced04f8a2c3507685e1c909153d8ad8dce7aad71be365a0",
+   "octets": 24332,
+   "sha256": "28bba318ce7ba8c43bc67e60148ddfbc7f699173db209fa13b5640184eb475ba",
+   "fictif": false,
+   "mention": "Projet personnel – démonstration"
+  },
+  {
+   "id": "velo_troncons_candidats",
+   "fichier": "couches/velo_troncons_candidats.geojson",
+   "theme": "Vélo",
+   "titre": "Tronçons cyclables candidats à aménager",
+   "description": "Axes sans aménagement et chaînons manquants, classés séparément sur six critères (cas d'usage 2, 04_velo_candidats.sql) : une aide à la décision, à valider sur le terrain.",
+   "champs": null,
+   "licence": "Open Database License (ODbL) 1.0",
+   "code_licence": "ODBL",
+   "url_licence": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "attribution": "Calcul du projet d'après Geovelo (© les contributeurs d'OpenStreetMap), IGN BD TOPO, ONISR, INSEE, Éducation nationale, IDFM, ANCT et Région Île-de-France",
+   "sources": [
+    {
+     "id": "geovelo_amenagements_cyclables",
+     "producteur": "Geovelo (d'après OpenStreetMap)",
+     "jeu": "Aménagements cyclables (base nationale, schéma BNAC)",
+     "url": "https://static.data.gouv.fr/resources/amenagements-cyclables-france-metropolitaine/20261103-150259/france-20261103.geojson",
+     "millesime": "Extraction du 03/11/2026",
+     "date_telechargement": "2026-11-30"
+    },
+    {
+     "id": "ign_bdtopo_troncon_route",
+     "producteur": "IGN",
+     "jeu": "Tronçons de route (BD TOPO)",
+     "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&REQUEST=GetCapabilities  (couche BDTOPO_V3:troncon_de_route)",
+     "millesime": "Édition en cours (flux LATEST) ; dernière modification d'objet : 2026-09-18",
+     "date_telechargement": "2026-11-30"
+    },
+    {
+     "id": "baac_accidents",
+     "producteur": "Ministère de l'Intérieur (ONISR)",
+     "jeu": "Accidents corporels de la circulation (BAAC) 2021-2025",
+     "url": "https://static.data.gouv.fr/resources/bases-de-donnees-annuelles-des-accidents-corporels-de-la-circulation-routiere-annees-de-2005-a-2020/20221024-113743/carcteristiques-2021.csv; https://static.data.gouv.fr/resources/bases-de-donnees-annuelles-des-accidents-corporels-de-la-circulation-routiere-annees-de-2005-a-2020/20221024-113901/lieux-2021.csv … (20 fichiers, voir data/raw/baac_accidents)",
+     "millesime": "Accidents 2021-2025",
+     "date_telechargement": "2026-11-30"
+    },
+    {
+     "id": "insee_rp2023_iris_population",
+     "producteur": "INSEE",
+     "jeu": "Recensement 2023 : population par IRIS",
+     "url": "https://www.insee.fr/fr/statistiques/fichier/9054332/base_ic_population_2023_xlsx.zip",
+     "millesime": "Recensement 2023 (géographie au 1er janvier 2025)",
+     "date_telechargement": "2026-11-30"
+    },
+    {
+     "id": "ign_bdtopo_batiment",
+     "producteur": "IGN",
+     "jeu": "Bâtiments (BD TOPO)",
+     "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&REQUEST=GetCapabilities  (couche BDTOPO_V3:batiment)",
+     "millesime": "Édition en cours (flux LATEST) ; dernière modification d'objet : 2026-09-15",
+     "date_telechargement": "2026-11-30"
+    },
+    {
+     "id": "education_annuaire",
+     "producteur": "Ministère de l'Éducation nationale",
+     "jeu": "Annuaire de l'éducation (écoles, collèges, lycées)",
+     "url": "https://data.education.gouv.fr/explore/dataset/fr-en-annuaire-education/",
+     "millesime": "Mise à jour sur le portail : 2026-11-30",
+     "date_telechargement": "2026-11-30"
+    },
+    {
+     "id": "idfm_gares",
+     "producteur": "Île-de-France Mobilités",
+     "jeu": "Gares et stations du réseau ferré",
+     "url": "https://data.iledefrance-mobilites.fr/explore/dataset/emplacement-des-gares-idf/",
+     "millesime": "Mise à jour sur le portail : 2026-10-21",
+     "date_telechargement": "2026-11-30"
+    },
+    {
+     "id": "anct_qpv_2024",
+     "producteur": "ANCT",
+     "jeu": "Quartiers prioritaires de la politique de la ville 2024",
+     "url": "https://static.data.gouv.fr/resources/quartiers-prioritaires-de-la-politique-de-la-ville-qpv/20260115-205144/qpv-2024-gpkg.zip",
+     "millesime": "Géographie prioritaire 2024",
+     "date_telechargement": "2026-11-30"
+    },
+    {
+     "id": "region_reseau_velo_vif",
+     "producteur": "Région Île-de-France",
+     "jeu": "Réseau Vélo Île-de-France (VIF)",
+     "url": "https://data.iledefrance.fr/explore/dataset/reseau-vif-velo-ile-de-france/",
+     "millesime": "Mise à jour sur le portail : 2026-11-30",
+     "date_telechargement": "2026-11-30"
+    }
+   ],
+   "nb_objets": 40,
+   "octets": 29671,
+   "sha256": "23ac3d8d9352439baeaffd03ca6962266594ae986ca32c292da39407507b685e",
    "fictif": false,
    "mention": "Projet personnel – démonstration"
   },
