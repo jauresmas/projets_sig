@@ -35,7 +35,7 @@ GUIDE = DOCS / "guide"
 MENTION = "Projet personnel – démonstration"
 # Adresse du dépôt GitHub (Phase 7). Tant qu'elle est vide, les chemins du dépôt cités dans les procédures restent
 # du texte (balise <code>) au lieu de liens.
-DEPOT = "https://github.com/jauresmas/sig-portfolio-M"
+DEPOT = "https://github.com/jauresmas/projets_sig"
 
 # ----------------------------------------------------------------------------- 1. Markdown → HTML
 TITRES = {}  # fichier .md → titre (pour l'index)

@@ -1209,3 +1209,19 @@ version, mais GitHub Pages autorise les navigateurs à garder chaque fichier 10 
 nom. Les liens vers le script et la feuille de style portent désormais un numéro de version (`?v=2026-12-05`), repris
 par le script pour `donnees.json` : à changer à chaque mise à jour du tableau de bord (commentaire en tête de
 `tableau-de-bord.js`).
+
+## Dépôt renommé `projets_sig` (06/12/2026)
+
+Demande de l'utilisateur : remplacer « portfolio » par « projets_sig » dans l'adresse du site et dans le PDF.
+- Adresses : `https://jauresmas.github.io/projets_sig/` pour le site, `https://github.com/jauresmas/projets_sig`
+  pour le dépôt. Remplacées dans le README, le pied des pages Portail et Méthode, `12_procedures.py` (procédures
+  et guide régénérés) et `construire_presentation.py` (deck, plan, images et PDF régénérés). Les mentions
+  ci-dessus de `sig-portfolio-M` sont gardées : elles datent d'avant ce changement.
+- Fichiers de la présentation : `presentation/projets_sig_Montreuil_missions.pptx` et `.pdf` (anciennement
+  `portfolio_SIG_Montreuil_missions`).
+- GitHub ne redirige pas l'ancienne adresse du site après un renommage : tout PDF ou lien envoyé avant ce jour
+  pointe vers une page introuvable. Le dépôt lui-même est renommé par l'utilisateur sur GitHub (Settings →
+  General → Repository name), puis l'adresse du dépôt distant est mise à jour en local (`git remote set-url`).
+- Copies faites par l'utilisateur le 05/12 (`presentation/SIG_Montreuil_missions.pptx` et `.pdf`, non versionnées) :
+  contenu identique au deck généré (textes, notes, liens, images), donc rien à reporter dans le générateur. Elles
+  portent les anciennes adresses.

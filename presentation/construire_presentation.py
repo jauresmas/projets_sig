@@ -44,9 +44,9 @@ DOCS = RACINE / "docs"
 SORTIE = RACINE / "presentation"
 # Version par mission (traitements puis résultat) ; l'ancienne version de 16 diapositives portait le nom
 # portfolio_SIG_Montreuil.pptx.
-FICHIER = SORTIE / "portfolio_SIG_Montreuil_missions.pptx"
-SITE = "https://jauresmas.github.io/sig-portfolio-M/"
-DEPOT = "https://github.com/jauresmas/sig-portfolio-M"
+FICHIER = SORTIE / "projets_sig_Montreuil_missions.pptx"
+SITE = "https://jauresmas.github.io/projets_sig/"
+DEPOT = "https://github.com/jauresmas/projets_sig"
 MENTION = "Projet personnel – démonstration"
 FICTIF = "DONNÉES FICTIVES – démonstration"
 
