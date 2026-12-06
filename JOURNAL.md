@@ -1225,3 +1225,58 @@ Demande de l'utilisateur : remplacer « portfolio » par « projets_sig » dans 
 - Copies faites par l'utilisateur le 05/12 (`presentation/SIG_Montreuil_missions.pptx` et `.pdf`, non versionnées) :
   contenu identique au deck généré (textes, notes, liens, images), donc rien à reporter dans le générateur. Elles
   portent les anciennes adresses.
+
+## PDF à envoyer : sommaire cliquable et vérification des liens (06/12/2026)
+
+- Nom : `presentation/projets_sig_Montreuil.pdf`, choisi par l'utilisateur (renommage fait à la main), repris dans le
+  générateur (`PDF_ENVOI`).
+- Vérification de chaque lien du PDF, page par page : les 207 liens web sont bien posés sur leur bouton ou leur
+  flèche (rectangle du lien comparé à la forme du PowerPoint), et les 52 adresses distinctes répondent (code 200).
+- Défaut trouvé : en page 2, le pied de page annonce « chaque carte ouvre la mission correspondante », mais les six
+  cartes n'étaient pas cliquables. LibreOffice exporte les liens web, pas les sauts vers une autre diapositive.
+  `ajouter_sauts_pdf()` (dans `construire_presentation.py`, appelé par `--pdf`) les ajoute par mise à jour
+  incrémentale du PDF : une annotation de lien par carte, vers les pages 4, 6, 8, 10, 13 et 15. Rien n'est réécrit
+  dans le PDF de LibreOffice. Contrôles : table des objets relue (1 725 entrées, aucune décalée), pages rendues par
+  Poppler (Inkscape) sans erreur.
+- Limite : le clic n'a pas pu être essayé dans un lecteur PDF depuis la session (le navigateur intégré télécharge
+  les PDF au lieu de les afficher). À essayer une fois dans Edge, Chrome ou Acrobat.
+
+## QField : projet d'inventaire du stationnement vélo et guide de 4 pages (07/12/2026)
+
+Demande de l'utilisateur : ajouter au guide utilisateur la collecte de données avec QField, et un guide pour les
+stations vélo. Choix retenu avec l'utilisateur : un second projet QField, « Stationnement vélo », sur données réelles.
+
+- **Projet** `qfield/inventaire_stationnement_velo/`, construit par `qfield/creer_projet_stationnement_velo.py`
+  (lancé par `08_projet_qfield.py`, après celui des chaussées). Deux couches :
+  - référence en lecture seule : les 725 emplacements de la commune tels que les décrivent les sources (304 arceaux
+    de la Ville relevés du 18/08/2016 au 29/10/2019, 37 Vélobox sans nombre de places, 361 stationnements OSM,
+    23 stations Vélib'), une forme et une couleur par source ;
+  - inventaire vide au départ : rien n'est simulé, donc pas de mention « fictif » sur ce projet.
+- **Formulaire** : chaque relevé reprend source, identifiant, type et places de l'emplacement le plus proche
+  (`overlay_nearest`, 15 m), puis ce que l'agent constate : type (proposé d'après la source), places (0 à 300),
+  état (bon, abîmé, hors d'usage, disparu), couvert, occupation, photo, commentaire. Avertissements sans blocage :
+  aucun emplacement connu à 15 m, équipement disparu avec des places.
+- **Contrôles** : 23 sur 23 conformes ; ceux du projet des chaussées restent à 19 sur 19. Un contrôle échouait au
+  premier passage pour une raison de test, pas de projet : une valeur nulle relue sur une entité QGIS vaut `NULL`
+  et non `None` ; le test compare désormais la valeur calculée avant affectation.
+- **Licences** : la couche de référence mêle Licence Ouverte 2.0 (Ville) et ODbL (OSM, Vélib'). Elle est diffusée
+  sous ODbL ; le détail est écrit par `08_projet_qfield.py` dans `LISEZMOI_sources_et_licences.txt`, joint au projet.
+- **Portail** : projet zippé (`docs/telechargements/qfield_inventaire_stationnement_velo.zip`, 71 Ko, archive
+  reproductible), fiche du catalogue avec miniature, section « Inventaire du stationnement vélo » sur la page
+  Méthode, README de `qfield/` restructuré pour les deux projets.
+- **Guide utilisateur** : 4 pages au lieu de 2 (version 1.1). Page 3 : relevé de l'état des chaussées, étiqueté
+  DONNÉES FICTIVES – démonstration dans le titre, le texte et le pied de page. Page 4 : inventaire du stationnement
+  vélo. `12_procedures.py` attend désormais 4 pages (`PAGES_GUIDE`) et vérifie toujours qu'aucun contenu n'est coupé.
+- **Source des consignes** : la documentation officielle de QField (docs.qfield.org, pages « Digitize and edit » et
+  « Stockage », consultées le 07/12/2026). Ses libellés sont en anglais (*Open local file*, *Import from URL*,
+  *Lock to position*, *Compress and send project folder*) ; le guide les cite tels quels et le signale.
+  L'import par URL permet d'ouvrir le projet directement depuis le site, sans câble.
+- **Images** : les aperçus (format téléphone) et les captures du formulaire sont rendus par QGIS, pas par QField ;
+  les légendes du guide le disent.
+- **Au passage** : la planche 3 des gabarits et sa légende montraient encore l'ancien tableau de bord ; la page
+  « Couches web » affichait une empreinte périmée pour les tronçons candidats. Les deux sont à jour. Les autres
+  images régénérées qui ne différaient que par du bruit de rendu (moins de 0,7 % des pixels) sont restées à leur
+  version précédente.
+- **Limites** : aucun des deux projets n'a été ouvert sur un téléphone. Les sources du stationnement se recoupent
+  (Ville et OSM) sans dédoublonnage : l'agent fait un seul relevé, rattaché au plus proche. Le rapprochement entre
+  relevés et sources au retour n'est pas encore scripté.

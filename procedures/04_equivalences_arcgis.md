@@ -39,7 +39,7 @@ ECharts 5.6, Inkscape 1.4.
 | Network Analyst | pgRouting (`pgr_drivingDistance`, `pgr_dijkstra`) ; zone de desserte de QGIS | `scripts/04_analyses/04_velo.sql`, `05_espaces_verts.sql`, `06_sport.sql` ; modèle `zone_desserte_a_pied` | Pas de jeu de données réseau géré : le graphe (arcs, nœuds) est reconstruit par script |
 | Éditeur de métadonnées | Fiches ISO 19115 / 19139 générées depuis la base | `scripts/02_etl/metadonnees.py`, `docs/metadonnees/` | Générées, donc jamais en retard sur la base |
 | Data Interoperability, outils de conversion | GDAL / OGR (par pyogrio), requêtes HTTP en Python | `scripts/01_collecte/` | Lecture directe des services WFS, ArcGIS REST, Opendatasoft et Overpass |
-| **Field Maps, Survey123** | QField (formulaire de QGIS, hors ligne) | `qfield/releve_voirie_DONNEES_FICTIVES/` | Projet préparé et vérifié, pas testé sur le terrain. Synchronisation par QFieldCloud ou par câble (extension QFieldSync) |
+| **Field Maps, Survey123** | QField (formulaire de QGIS, hors ligne) | `qfield/releve_voirie_DONNEES_FICTIVES/`, `qfield/inventaire_stationnement_velo/` | Projet préparé et vérifié, pas testé sur le terrain. Synchronisation par QFieldCloud ou par câble (extension QFieldSync) |
 
 ## 3. Passer de l'un à l'autre
 

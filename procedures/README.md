@@ -12,7 +12,7 @@ cartes sans être géomaticiens.
 | [Procédure 02 – Contrôler la qualité](02_controle_qualite.md) | Chargé·e de projets SIG, référent métier | Les 25 contrôles de la base, la règle de statut, la lecture des résultats, la décision selon le statut, la liste de vérification avant publication |
 | [Fiche 03 – Gouvernance de la donnée](03_gouvernance.md) | Service, administrateur SIG | Rôles et qui fait quoi, cycle de vie, calendrier de rafraîchissement, conventions, droits d'accès, données personnelles |
 | [Fiche 04 – Équivalences ArcGIS ↔ open source](04_equivalences_arcgis.md) | Service, SIG mutualisé | Équivalent de chaque outil ArcGIS, où il est utilisé dans le dépôt, écarts et passerelles |
-| Guide utilisateur : `docs/guide/` et sa version PDF `docs/guide/guide_utilisateur.pdf` | Agents non géomaticiens | Deux pages : la carte « Le vélo à Montreuil » et le tableau de bord des quartiers |
+| Guide utilisateur : `docs/guide/` et sa version PDF `docs/guide/guide_utilisateur.pdf` | Agents non géomaticiens | Quatre pages : la carte « Le vélo à Montreuil », le tableau de bord des quartiers, puis deux relevés de terrain avec QField (état des chaussées, DONNÉES FICTIVES – démonstration ; inventaire du stationnement vélo) |
 
 ## Outils cités par les procédures
 

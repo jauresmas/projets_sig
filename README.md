@@ -37,7 +37,7 @@ Stockage et calculs en Lambert-93 (EPSG:2154), diffusion web en WGS 84.
 - les [couches web](https://jauresmas.github.io/projets_sig/couches/) ;
 - le [dictionnaire de données](https://jauresmas.github.io/projets_sig/donnees/dictionnaire.html) et les [métadonnées ISO 19139](https://jauresmas.github.io/projets_sig/metadonnees/) ;
 - le [rapport qualité](https://jauresmas.github.io/projets_sig/qualite/rapport_qualite.html) ;
-- la page [Méthode](https://jauresmas.github.io/projets_sig/methode/) : modèle QGIS contre-validé, projet QField de relevé terrain ;
+- la page [Méthode](https://jauresmas.github.io/projets_sig/methode/) : modèle QGIS contre-validé, deux projets QField de relevé terrain ;
 - les [procédures](https://jauresmas.github.io/projets_sig/procedures/) et le [guide utilisateur](https://jauresmas.github.io/projets_sig/guide/).
 
 ## Cas d'usage
@@ -60,7 +60,7 @@ du récit.
 | Base PostgreSQL 15 / PostGIS 3.5 : schémas thématiques, domaines de valeurs, contraintes | `db/`, `scripts/02_etl` | Géodatabase d'entreprise, domaines |
 | 25 contrôles qualité, rapport, anomalies localisées | `scripts/03_qualite` | Data Reviewer |
 | Analyses SQL et pgRouting, vérification indépendante | `scripts/04_analyses` | Network Analyst, géotraitement |
-| Cartes QGIS et atlas, pages web MapLibre GL et ECharts, modèle QGIS, projet QField | `scripts/05_rendus`, `cartes/`, `qgis/`, `qfield/`, `docs/` | ArcGIS Pro, Online, Dashboards, StoryMaps, Field Maps |
+| Cartes QGIS et atlas, pages web MapLibre GL et ECharts, modèle QGIS, deux projets QField | `scripts/05_rendus`, `cartes/`, `qgis/`, `qfield/`, `docs/` | ArcGIS Pro, Online, Dashboards, StoryMaps, Field Maps |
 | Procédures, gouvernance, guide utilisateur | `procedures/` | – |
 
 ```
@@ -70,7 +70,7 @@ du récit.
 ├── db/            structure de la base (DDL), domaines de valeurs, transformations
 ├── scripts/       00_references, 01_collecte, 02_etl, 03_qualite, 04_analyses, 05_rendus
 ├── qgis/          modèles graphiques (.model3)
-├── qfield/        projet de relevé terrain (DONNÉES FICTIVES – démonstration)
+├── qfield/        projets de relevé terrain : chaussées (DONNÉES FICTIVES – démonstration), stationnement vélo
 ├── cartes/        projet QGIS des cartes imprimées, modèles de mise en page, styles
 ├── procedures/    mise à jour, contrôle qualité, gouvernance, équivalences ArcGIS
 └── docs/          site publié par GitHub Pages

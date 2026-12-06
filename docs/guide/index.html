@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Guide utilisateur – carte interactive et tableau de bord</title>
-<meta name="description" content="Guide de 2 pages pour utiliser la carte interactive du vélo et le tableau de bord des quartiers de Montreuil, sans connaissance en SIG. Projet personnel – démonstration.">
+<title>Guide utilisateur – carte, tableau de bord et relevés QField</title>
+<meta name="description" content="Guide de 4 pages, sans connaissance en SIG : la carte interactive du vélo, le tableau de bord des quartiers de Montreuil, et deux relevés de terrain avec QField (état des chaussées, stationnement vélo). Projet personnel – démonstration.">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../vendor/polices/polices.css">
 <style>
@@ -37,6 +37,19 @@
   .recette ol { margin: 0; padding-left: 4.2mm; }
   .savoir { margin-top: 2.5mm; background: #F3F4F6; border-radius: 4px; padding: 2.2mm 3mm; }
   .savoir ul { margin: 0; padding-left: 4.2mm; }
+  .duo { display: grid; grid-template-columns: auto 1fr; gap: 5mm; align-items: start; margin: 0 0 1mm; }
+  .duo figure { margin: 0; }
+  .feuille .duo .telephone img { height: 88mm; max-height: none; width: auto; margin: 0; }
+  .feuille .duo .formulaire img { width: 100%; height: auto; max-height: 84mm; object-fit: contain; object-position: left top; margin: 0; }
+  .telephone figcaption { max-width: 52mm; }
+  header.titre h1 .fictif { font-size: 9pt; vertical-align: middle; margin-left: 2mm; }
+  ol.etapes { margin-bottom: 0.5mm; }
+  ol.depart li:nth-child(2) { grid-row: span 2; }
+  .feuille .duo.grand .telephone img { height: 100mm; }
+  .feuille .duo.grand .formulaire img { max-height: 98mm; }
+  .recette p { margin: 0; }
+  .adresse { display: block; font: 7.6pt/1.3 Consolas, "Courier New", monospace; overflow-wrap: anywhere; color: var(--encre-2); }
+  code { font: 8pt Consolas, "Courier New", monospace; }
   .fictif { background: var(--fictif); color: #1A1A1A; font-weight: 800; padding: 0 3px; border-radius: 2px; white-space: nowrap; }
   footer { margin-top: auto; padding-top: 1.6mm; border-top: 1px solid var(--trait); font-size: 7.6pt; color: var(--encre-2); }
   footer strong { color: var(--encre); }
@@ -53,7 +66,9 @@
     .feuille { width: auto; height: auto; margin: 12px; padding: 16px; overflow: visible; }
     header.titre { margin: -16px -16px 14px; padding: 16px; }
     header.titre h1 { font-size: 22px; }
-    ol.reperes, .recettes { grid-template-columns: 1fr; gap: 8px; }
+    ol.reperes, .recettes, .duo { grid-template-columns: 1fr; gap: 8px; }
+    .feuille .duo .telephone img { height: auto; width: 70%; max-width: 320px; }
+    .telephone figcaption { max-width: none; }
     .num { width: 22px; height: 22px; line-height: 22px; font-size: 13px; }
     ol.reperes li { grid-template-columns: 30px 1fr; }
     footer { font-size: 12px; }
@@ -63,13 +78,13 @@
 <body>
 <nav class="barre" aria-label="Liens du guide">
   <a href="../">← Portfolio SIG – Montreuil</a>
-  <a href="guide_utilisateur.pdf">Télécharger le guide en PDF (2 pages A4)</a>
+  <a href="guide_utilisateur.pdf">Télécharger le guide en PDF (4 pages A4)</a>
 </nav>
 
 <!-- ======================================================================= page 1 : carte interactive -->
 <article class="feuille" aria-labelledby="titre-carte">
   <header class="titre">
-    <span class="page">Page 1 / 2</span>
+    <span class="page">Page 1 / 4</span>
     <p>Guide utilisateur · Projet personnel – démonstration</p>
     <h1 id="titre-carte">La carte interactive « Le vélo à Montreuil »</h1>
   </header>
@@ -119,14 +134,14 @@
   <footer>
     <strong>Projet personnel – démonstration</strong> : ni la Ville de Montreuil ni Est Ensemble ne sont à l'origine de ces outils.
     Sources : Geovelo et contributeurs OpenStreetMap (ODbL), ONISR (BAAC), IGN (Plan IGN, BD TOPO), Île-de-France Mobilités,
-    Ville de Montreuil (Licence Ouverte 2.0). Guide version 1.0 du 01/12/2026. Contact : contact@example.org (adresse de démonstration).
+    Ville de Montreuil (Licence Ouverte 2.0). Guide version 1.1 du 07/12/2026. Contact : contact@example.org (adresse de démonstration).
   </footer>
 </article>
 
 <!-- ======================================================================= page 2 : tableau de bord -->
 <article class="feuille" aria-labelledby="titre-tdb">
   <header class="titre">
-    <span class="page">Page 2 / 2</span>
+    <span class="page">Page 2 / 4</span>
     <p>Guide utilisateur · Projet personnel – démonstration</p>
     <h1 id="titre-tdb">Le tableau de bord des quartiers</h1>
   </header>
@@ -176,7 +191,149 @@
   <footer>
     <strong>Projet personnel – démonstration</strong>. Sources : INSEE (recensement 2023), IGN, L'Institut Paris Region, ministère
     chargé des Sports (Data ES), ONISR (BAAC 2021-2025), Geovelo et contributeurs OpenStreetMap, Ville de Montreuil.
-    Licences : Licence Ouverte 2.0 et ODbL. Guide version 1.0 du 01/12/2026. Contact : contact@example.org (adresse de démonstration).
+    Licences : Licence Ouverte 2.0 et ODbL. Guide version 1.1 du 07/12/2026. Contact : contact@example.org (adresse de démonstration).
+  </footer>
+</article>
+<!-- ======================================================================= page 3 : QField, état des chaussées -->
+<article class="feuille" aria-labelledby="titre-qf-chaussee">
+  <header class="titre">
+    <span class="page">Page 3 / 4</span>
+    <p>Guide utilisateur · Collecte sur le terrain avec QField · Projet personnel – démonstration</p>
+    <h1 id="titre-qf-chaussee">Relever l'état des chaussées <span class="fictif">DONNÉES FICTIVES – démonstration</span></h1>
+  </header>
+  <p class="intro">QField est une application mobile libre construite sur QGIS (Android, iOS, Windows). Avec ce projet, l'agent note l'état
+    d'une chaussée depuis le trottoir : un point, une note de 1 à 5, la dégradation principale et une photo. Les 1 695 tronçons
+    de voie sont réels (Ville de Montreuil, d'après l'APUR). Les 12 relevés déjà présents sont des
+    <span class="fictif">DONNÉES FICTIVES – démonstration</span> : aucune donnée ouverte ne décrit l'état des chaussées de Montreuil.</p>
+  <div class="duo">
+    <figure class="telephone">
+      <img src="../img/qfield_apercu_carte.png" width="720" height="1280"
+           alt="Aperçu au format téléphone : tronçons de voie du centre-ville sur le plan de l'IGN et 12 relevés fictifs colorés selon l'état, du vert (1, très bon état) au rouge (5, très dégradé).">
+      <figcaption>La carte du projet, au format téléphone (aperçu rendu par QGIS).</figcaption>
+    </figure>
+    <figure class="formulaire">
+      <img src="../img/qfield_formulaire.png" width="600" height="560"
+           alt="Formulaire de relevé, onglet Relevé : mention DONNÉES FICTIVES, date et heure, agent, voie et numéro de tronçon remplis automatiquement, état de la chaussée, dégradation principale, case Mise en sécurité urgente.">
+      <figcaption>Le formulaire, onglet <em>Relevé</em> : la voie et le tronçon se remplissent seuls. Capture faite dans QGIS ;
+        QField affiche les mêmes champs, dans son propre style.</figcaption>
+    </figure>
+  </div>
+
+  <h2>Avant de partir</h2>
+  <ol class="reperes etapes depart">
+    <li><span class="num">1</span><span>Installer <strong>QField</strong> (Google Play, App Store ou qfield.org) sur le téléphone ou la tablette.</span></li>
+    <li><span class="num">2</span><span>Écran d'accueil : <em>Open local file</em>, bouton <strong>+</strong> en bas à droite, <em>Import from URL</em>, puis coller l'adresse :
+      <span class="adresse">jauresmas.github.io/projets_sig/telechargements/qfield_releve_voirie_DONNEES_FICTIVES.zip</span></span></li>
+    <li><span class="num">3</span><span>Ouvrir <strong>releve_voirie_DONNEES_FICTIVES</strong> dans la liste des projets. Sans réseau, copier le dossier du projet par câble dans <em>Imported Projects</em>.</span></li>
+  </ol>
+
+  <h2>Sur le terrain, pas à pas</h2>
+  <ol class="reperes etapes">
+    <li><span class="num">4</span><span>Ouvrir le menu latéral et toucher le <strong>crayon</strong> : QField passe en mode saisie. La barre du bas affiche la couche des relevés.</span></li>
+    <li><span class="num">5</span><span>Placer la <strong>croix</strong> du centre de l'écran sur la chaussée, puis toucher <strong>+</strong> en bas à droite. Pour poser le point sur sa position GPS : <em>Lock to position</em>, menu GNSS.</span></li>
+    <li><span class="num">6</span><span>Dans le formulaire, choisir l'<strong>état</strong> (obligatoire) et la dégradation. L'épingle à côté du champ <em>Agent</em> garde le nom pour les relevés suivants.</span></li>
+    <li><span class="num">7</span><span>Onglet <em>Photo et commentaire</em> : prendre la photo, ajouter un mot si besoin, puis enregistrer avec la <strong>coche&nbsp;✓</strong>.</span></li>
+  </ol>
+
+  <h2>Si le formulaire bloque ou avertit</h2>
+  <div class="recettes">
+    <section class="recette">
+      <h3>Le relevé ne s'enregistre pas</h3>
+      <p>Un champ obligatoire est vide : l'état de la chaussée ou l'agent. Le remplir, puis enregistrer.</p>
+    </section>
+    <section class="recette">
+      <h3>« Aucun tronçon à moins de 30 m »</h3>
+      <p>Le point est tombé dans une cour ou un cœur d'îlot. Le rapprocher de la chaussée ; l'enregistrement reste possible.</p>
+    </section>
+    <section class="recette">
+      <h3>Corriger un relevé</h3>
+      <p>Toucher le point, ouvrir sa fiche et modifier les valeurs. Pour le déplacer&nbsp;: mode saisie, puis <em>Edit Geometry</em>.</p>
+    </section>
+  </div>
+
+  <div class="savoir">
+    <ul>
+      <li><strong>Au retour</strong> : menu <strong>⋮</strong> du dossier du projet, <em>Compress and send project folder</em> (ou câble USB). À rendre :
+        <code>releve_etat_chaussee_DONNEES_FICTIVES.gpkg</code> et le dossier <code>DCIM</code> des photos.</li>
+      <li>Le plan de l'IGN s'affiche en ligne : sans réseau, les tronçons et les relevés restent visibles, sans le fond.</li>
+      <li>Les noms des boutons suivent la documentation de QField (docs.qfield.org), en anglais : l'application peut les afficher en français.
+        Projet contrôlé dans QGIS 3.34, pas encore essayé sur un téléphone.</li>
+    </ul>
+  </div>
+  <footer>
+    <strong>Projet personnel – démonstration</strong>. Sources : tronçons de voie, Ville de Montreuil d'après l'APUR ; Plan IGN v2
+    et limite communale, IGN (Licence Ouverte 2.0). Relevés : <span class="fictif">DONNÉES FICTIVES – démonstration</span>.
+    Guide version 1.1 du 07/12/2026. Contact : contact@example.org (adresse de démonstration).
+  </footer>
+</article>
+
+<!-- ======================================================================= page 4 : QField, stationnement vélo -->
+<article class="feuille" aria-labelledby="titre-qf-velo">
+  <header class="titre">
+    <span class="page">Page 4 / 4</span>
+    <p>Guide utilisateur · Collecte sur le terrain avec QField · Projet personnel – démonstration</p>
+    <h1 id="titre-qf-velo">Inventorier le stationnement vélo</h1>
+  </header>
+  <p class="intro">Arceaux, abris, Vélobox, stations Vélib' : le projet affiche les 725 emplacements que décrivent les sources
+    ouvertes (Ville de Montreuil, OpenStreetMap, Vélib' Métropole). Sur place, l'agent vérifie ce qui existe, compte les
+    places, note l'état et ajoute ce qui manque. Ce sont des données réelles, mais pas toujours à jour : les arceaux de la
+    Ville ont été relevés entre 2016 et 2019, et les sources se recoupent.</p>
+  <div class="duo grand">
+    <figure class="telephone">
+      <img src="../img/qfield_velo_apercu_carte.png" width="720" height="1280"
+           alt="Aperçu au format téléphone du centre de Montreuil : stationnements vélo selon les sources, carrés bleus pour les arceaux de la Ville, losanges rouges pour les Vélobox, ronds verts pour OpenStreetMap, triangles orange pour les stations Vélib'.">
+      <figcaption>La carte : un symbole par source. Le nombre de places s'affiche au zoom de la rue (aperçu rendu par QGIS).</figcaption>
+    </figure>
+    <figure class="formulaire">
+      <img src="../img/qfield_velo_formulaire.png" width="600" height="570"
+           alt="Formulaire d'un relevé : date, agent ; encadré Selon les sources rempli automatiquement (arceaux de la Ville n° 111, 6 places) ; encadré Constaté sur place avec type Arceaux, 4 places, état Abîmé, couvert, occupation Complet ou saturé.">
+      <figcaption>Le formulaire : en haut, ce que disent les sources (rempli seul) ; en bas, ce que l'agent constate.
+        Capture faite dans QGIS, sur un exemple non enregistré.</figcaption>
+    </figure>
+  </div>
+
+  <h2>Pas à pas</h2>
+  <ol class="reperes etapes">
+    <li><span class="num">1</span><span>Installer et ouvrir le projet comme en page 3 (repères 1 à 3), avec l'adresse :
+      <span class="adresse">jauresmas.github.io/projets_sig/telechargements/qfield_inventaire_stationnement_velo.zip</span></span></li>
+    <li><span class="num">2</span><span>Mode saisie avec le <strong>crayon</strong> ; la barre du bas affiche <em>Inventaire du stationnement vélo</em>.
+      Placer la <strong>croix</strong> sur l'équipement, puis <strong>+</strong>.</span></li>
+    <li><span class="num">3</span><span><strong>Selon les sources</strong> se remplit seul : source, n°, type, places. Vérifier qu'il s'agit bien de l'équipement devant soi.</span></li>
+    <li><span class="num">4</span><span><strong>Constaté sur place</strong> : corriger le type si besoin, compter les places, choisir l'état, cocher <em>Couvert</em>, noter l'occupation.</span></li>
+    <li><span class="num">5</span><span>Onglet <em>Photo et commentaire</em>, puis enregistrer avec la <strong>coche&nbsp;✓</strong>.</span></li>
+    <li><span class="num">6</span><span>Points de couleur sur la carte : vert en bon état, orange abîmé, rouge hors d'usage, croix noire disparu.</span></li>
+  </ol>
+
+  <h2>Les cas fréquents</h2>
+  <div class="recettes">
+    <section class="recette">
+      <h3>L'équipement a disparu</h3>
+      <p>Faire le relevé à l'endroit indiqué : état <em>Disparu</em>, 0 place. Le formulaire avertit si des places restent saisies.</p>
+    </section>
+    <section class="recette">
+      <h3>Un équipement absent des sources</h3>
+      <p>Le relever quand même. L'avertissement « aucun stationnement connu à moins de 15 m » est alors normal :
+        écrire « nouvel équipement » en commentaire.</p>
+    </section>
+    <section class="recette">
+      <h3>Deux symboles pour un seul équipement</h3>
+      <p>La Ville et OpenStreetMap décrivent souvent le même arceau. Un seul relevé suffit : il se rattache au plus proche.</p>
+    </section>
+  </div>
+
+  <div class="savoir">
+    <ul>
+      <li><strong>Au retour</strong> : comme en page 3. À rendre : <code>inventaire_stationnement_velo.gpkg</code> et le dossier <code>DCIM</code>.
+        Au bureau, chaque relevé est comparé à sa source : places en plus ou en moins, équipements disparus ou nouveaux.</li>
+      <li>La couche des sources est en lecture seule : sur le terrain, on n'écrit que dans l'inventaire, vide au départ.</li>
+      <li>Projet contrôlé dans QGIS 3.34, pas encore essayé sur un téléphone.</li>
+    </ul>
+  </div>
+  <footer>
+    <strong>Projet personnel – démonstration</strong>. Sources : arceaux et Vélobox, Ville de Montreuil (Licence Ouverte 2.0) ;
+    stationnement vélo, © contributeurs OpenStreetMap (ODbL) ; stations, Vélib' Métropole (ODbL) ; la couche combinée est
+    diffusée sous ODbL. Plan IGN v2, IGN (Licence Ouverte 2.0). Guide version 1.1 du 07/12/2026.
+    Contact : contact@example.org (adresse de démonstration).
   </footer>
 </article>
 </body>

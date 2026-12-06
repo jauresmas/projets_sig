@@ -19,7 +19,7 @@ démonstration », un nord et une échelle pour les cartes. Tout est produit par
 .venv\Scripts\python.exe scripts\05_rendus\04_finition.py                  # finition Inkscape, PDF et PNG (~45 s)
 .venv\Scripts\python.exe scripts\05_rendus\06_verifier_recit.py            # chiffres du récit = données publiées
 .venv\Scripts\python.exe scripts\05_rendus\07_modele_desserte.py           # modèle QGIS « zone de desserte » + contre-validation (~2 min)
-.venv\Scripts\python.exe scripts\05_rendus\08_projet_qfield.py             # projet QField (DONNÉES FICTIVES)
+.venv\Scripts\python.exe scripts\05_rendus\08_projet_qfield.py             # projets QField : chaussées (DONNÉES FICTIVES), stationnement vélo
 .venv\Scripts\python.exe scripts\05_rendus\09_pages_portail.py             # pages Couches et Open data, téléchargements
 .venv\Scripts\python.exe scripts\05_rendus\12_procedures.py                # pages des procédures, captures annotées, guide PDF (~20 s)
 .venv\Scripts\python.exe scripts\05_rendus\10_captures_portail.py          # captures, vignettes, planches (~3 min)
@@ -46,11 +46,11 @@ Le script QGIS tourne dans un profil temporaire : il n'ajoute ni connexion ni r�
 | `04_finition.py` | Reprise des SVG (équivalent scripté de la reprise sous Illustrator) : découpe au cadre, pastilles numérotées, encadré de lecture, métadonnées ; export PDF et PNG | `docs/cartes-imprimees/*.pdf`, `*.png` |
 | `06_verifier_recit.py` | Recalcule chaque chiffre cité dans le récit depuis les données publiées ; échoue si l'un manque | contrôle (code de sortie) |
 | `07_modele_desserte.py` | Exécute le modèle graphique QGIS « Zone de desserte à pied » (`qgis_process`) et le compare aux résultats pgRouting de la Phase 4 | `docs/analyses/contre_validation_desserte.json`, journal |
-| `08_projet_qfield.py` | Projet QField de relevé de l'état de la chaussée : référentiel, couche de relevés **DONNÉES FICTIVES**, formulaire, 19 contrôles automatiques | `qfield/`, `docs/img/qfield_*.png` |
-| `09_pages_portail.py` | Pages « Couches web » et « Open data » ; projet QField zippé et modèles `.model3` à télécharger ; `.nojekyll` | `docs/couches/index.html`, `docs/opendata/index.html`, `docs/telechargements/` |
+| `08_projet_qfield.py` | Deux projets QField. Relevé de l'état de la chaussée : référentiel, couche de relevés **DONNÉES FICTIVES**, formulaire, 19 contrôles automatiques. Inventaire du stationnement vélo : référence réelle (Ville, OSM, Vélib'), couche d'inventaire vide, formulaire, 23 contrôles automatiques | `qfield/`, `docs/img/qfield_*.png` |
+| `09_pages_portail.py` | Pages « Couches web » et « Open data » ; deux projets QField zippés et modèles `.model3` à télécharger ; `.nojekyll` | `docs/couches/index.html`, `docs/opendata/index.html`, `docs/telechargements/` |
 | `10_captures_portail.py` | Captures des pages web (Chrome piloté par Playwright), vignettes du catalogue, planches « gabarit d'origine \| notre version » ; `--pages a,b` ne refait que les captures de ces pages | `docs/img/captures/`, `docs/img/miniatures/`, `docs/img/planches/` (versions internes dans `references/`, non publiées) |
 | `11_tester_portail.py` | Tests du site : liens et ancres, erreurs JavaScript, ressources en erreur, mention, langue, débordement en mobile, catalogue du portail, dates écrites dans les pages comparées au catalogue des sources, casse exacte des chemins (GitHub Pages distingue majuscules et minuscules) | contrôle (code de sortie), journal |
-| `12_procedures.py` | Phase 6 : conversion de `procedures/*.md` en pages du portail ; captures annotées de la carte vélo et du tableau de bord (pastilles placées sur les éléments réels de la page) ; PDF du guide utilisateur, qui doit faire exactement 2 pages sans contenu coupé | `docs/procedures/`, `docs/img/guide/`, `docs/guide/guide_utilisateur.pdf` |
+| `12_procedures.py` | Phase 6 : conversion de `procedures/*.md` en pages du portail ; captures annotées de la carte vélo et du tableau de bord (pastilles placées sur les éléments réels de la page) ; PDF du guide utilisateur, qui doit faire exactement 4 pages sans contenu coupé | `docs/procedures/`, `docs/img/guide/`, `docs/guide/guide_utilisateur.pdf` |
 
 ## Cartes imprimées
 
@@ -124,7 +124,7 @@ mise en page à partir d'un modèle). Styles : `cartes/styles/*.qml`. Projet : `
   dessus (`docs/assets/carte-web.js`). Un accident reste ainsi cliquable sous le contour d'un tronçon candidat.
 - Fond : Plan IGN v2 (Géoplateforme, Licence Ouverte 2.0). Bibliothèques et polices servies depuis `docs/vendor/`.
 
-## Modèle graphique QGIS et projet QField
+## Modèle graphique QGIS et projets QField
 
 - **Modèle « Zone de desserte à pied »** (`qgis/modeles/`, détails dans `qgis/README.md`) : zone de service sur le
   réseau piéton, tampon, bâtiments desservis. Contre-validation avec pgRouting : 99,96 % d'accord à règle égale.
@@ -134,6 +134,10 @@ mise en page à partir d'un modèle). Styles : `cartes/styles/*.qml`. Projet : `
   **DONNÉES FICTIVES – démonstration** (12 relevés simulés). Formulaire à onglets, listes de valeurs, tronçon le plus
   proche renseigné automatiquement, photo, contraintes. Projet en EPSG:3857 pour l'affichage du fond, données
   stockées en Lambert-93. Non testé sur un terminal : contrôlé par 19 vérifications automatiques.
+- **Projet QField stationnement vélo** (`qfield/inventaire_stationnement_velo/`, mêmes principes) : les 725
+  emplacements connus des sources réelles (arceaux et Vélobox de la Ville, OpenStreetMap, Vélib') en référence, une
+  couche d'inventaire vide, rattachement automatique à l'emplacement le plus proche (15 m). Contrôlé par 23
+  vérifications automatiques ; non testé sur un terminal.
 - Les projets QGIS sont enregistrés **anonymisés** (aucun nom de compte) et en chemins relatifs, depuis un profil
   QGIS temporaire.
 

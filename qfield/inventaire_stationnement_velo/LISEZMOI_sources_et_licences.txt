@@ -1,0 +1,17 @@
+Inventaire du stationnement vélo – Montreuil (projet QField)
+Projet personnel – démonstration. Données réelles, à vérifier sur le terrain.
+
+reference_stationnement_velo.gpkg, couche stationnement_velo_reference (725 emplacements dans la commune) :
+- 304 arceaux, Ville de Montreuil, Licence Ouverte 2.0 (Etalab), relevés du 18/08/2016 au 29/10/2019 ;
+- 37 Vélobox, Ville de Montreuil, Licence Ouverte 2.0 (Etalab), nombre de places non renseigné ;
+- 361 stationnements vélo, © contributeurs OpenStreetMap, ODbL 1.0 ;
+- 23 stations, Vélib' Métropole, ODbL 1.0.
+Les sources se recoupent : un même emplacement peut figurer deux fois. La couche combinée contient des données sous ODbL : elle est diffusée sous ODbL 1.0 (https://opendatacommons.org/licenses/odbl/1-0/), avec les mentions ci-dessus.
+
+reference_stationnement_velo.gpkg, couche limite_commune : IGN Admin Express, Licence Ouverte 2.0.
+Fond de plan (en ligne) : Plan IGN v2, IGN, Licence Ouverte 2.0.
+
+inventaire_stationnement_velo.gpkg : couche de saisie vide au départ, et liste des types d'équipement.
+Les relevés saisis sur le terrain gardent la référence de l'emplacement le plus proche (15 m au plus).
+
+Fichiers produits par scripts/05_rendus/08_projet_qfield.py et qfield/creer_projet_stationnement_velo.py (dépôt https://github.com/jauresmas/projets_sig).

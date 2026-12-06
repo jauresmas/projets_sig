@@ -44,7 +44,7 @@
           <tr><td>2. Intégration</td><td>Base PostgreSQL/PostGIS <code>sig_M</code> : schémas thématiques, domaines de valeurs, métadonnées, journal d'exécution</td><td><code>scripts/02_etl</code></td><td>Géodatabase d'entreprise, domaines, ArcPy</td></tr>
           <tr><td>3. Qualité</td><td>Contrôles de géométrie, de topologie, de doublons et de complétude, consignés dans le schéma <code>qualite</code> (<a href="../qualite/rapport_qualite.html">rapport de la dernière exécution</a>)</td><td><code>scripts/03_qualite</code></td><td>Data Reviewer, règles d'attribut</td></tr>
           <tr><td>4. Analyses</td><td>Quatre cas d'usage en SQL et pgRouting, puis 55 contrôles indépendants des chiffres publiés</td><td><code>scripts/04_analyses</code></td><td>Network Analyst, outils de géotraitement</td></tr>
-          <tr><td>5. Rendus</td><td>Cartes QGIS et atlas, finition Inkscape, pages web MapLibre et ECharts, modèle QGIS, projet QField</td><td><code>scripts/05_rendus</code>, <code>qgis/</code>, <code>qfield/</code></td><td>ArcGIS Pro (mises en page, atlas), Dashboards, StoryMaps, Field Maps</td></tr>
+          <tr><td>5. Rendus</td><td>Cartes QGIS et atlas, finition Inkscape, pages web MapLibre et ECharts, modèle QGIS, deux projets QField</td><td><code>scripts/05_rendus</code>, <code>qgis/</code>, <code>qfield/</code></td><td>ArcGIS Pro (mises en page, atlas), Dashboards, StoryMaps, Field Maps</td></tr>
         </tbody>
       </table>
     </div>
@@ -161,6 +161,35 @@
     </div>
   </div>
 
+  <h2 class="titre-section" id="qfield-velo" style="font-size:24px">Inventaire du stationnement vélo avec QField</h2>
+  <div class="deux-colonnes">
+    <figure class="bloc">
+      <img src="../img/qfield_velo_apercu_carte.png" alt="Aperçu du projet QField : stationnements vélo du centre de Montreuil selon les sources, carrés bleus pour les arceaux de la Ville, losanges rouges pour les Vélobox, ronds verts pour OpenStreetMap, triangles orange pour les stations Vélib', fond Plan IGN" loading="lazy" style="max-height:640px;width:auto;display:block;margin:0 auto">
+      <figcaption>Aperçu au format téléphone, produit par script. Données réelles des sources, à vérifier sur le terrain.</figcaption>
+    </figure>
+    <div class="bloc">
+      <h3>Vérifier sur place ce que disent les sources</h3>
+      <p>Les sources ouvertes décrivent 725 emplacements de stationnement vélo dans la commune : 304 arceaux et 37 Vélobox de la Ville,
+        361 stationnements OpenStreetMap et 23 stations Vélib'. Elles se recoupent, et les arceaux de la Ville ont été relevés entre 2016 et 2019.
+        L'agent vérifie chaque emplacement sur place et ajoute ceux qui manquent. Ces données sont réelles : aucun relevé n'est simulé, la couche d'inventaire est vide au départ.</p>
+      <ul>
+        <li><strong>Deux couches.</strong> La référence (les quatre sources, une forme et une couleur par source) est en lecture seule et copiée sur l'appareil. L'inventaire est la seule couche modifiable, hors ligne.</li>
+        <li><strong>Rattachement automatique.</strong> Chaque relevé reprend la source, l'identifiant, le type et le nombre de places de l'emplacement le plus proche, dans un rayon de 15 m. Le type constaté est proposé d'après la source.</li>
+        <li><strong>Saisie guidée.</strong> Type d'équipement (domaine de la base, plus Vélib'), places constatées, état (bon, abîmé, hors d'usage, disparu), couvert, occupation, photo dans <code>DCIM/</code>.</li>
+        <li><strong>Contrôles.</strong> Agent, type, places et état obligatoires ; places entre 0 et 300. Deux avertissements : aucun emplacement connu à 15 m (nouvel équipement ?), équipement disparu avec des places saisies.</li>
+        <li><strong>Vérification.</strong> 23 contrôles automatiques sur 23 sont conformes, dont le rattachement sur un point de test et l'inventaire vide au départ.</li>
+      </ul>
+      <figure style="margin-top:10px">
+        <img src="../img/qfield_velo_formulaire.png" alt="Formulaire d'un relevé : date, agent ; encadré Selon les sources rempli automatiquement ; encadré Constaté sur place avec type, places, état, couvert et occupation" loading="lazy">
+        <figcaption>Le formulaire tel que QGIS le construit, sur un exemple non enregistré. QField affiche la même structure avec ses propres composants.</figcaption>
+      </figure>
+      <p style="margin-top:12px"><a class="bouton" href="../telechargements/qfield_inventaire_stationnement_velo.zip" download>Télécharger le projet QField (.zip)</a></p>
+      <p><strong>Licences.</strong> Arceaux et Vélobox : Ville de Montreuil, Licence Ouverte 2.0. Stationnement vélo : © contributeurs OpenStreetMap, ODbL. Stations : Vélib' Métropole, ODbL.
+        La couche de référence combinée est donc diffusée sous ODbL ; le détail figure dans le fichier <code>LISEZMOI_sources_et_licences.txt</code> du projet.</p>
+      <p><strong>Limite.</strong> Comme le projet des chaussées, il a été vérifié dans QGIS 3.34, pas encore sur un téléphone.</p>
+    </div>
+  </div>
+
   <h2 class="titre-section" id="controles" style="font-size:24px">Contrôle des chiffres publiés</h2>
   <div class="bloc">
     <p>Les cartes, le tableau de bord et les pages Données lisent leurs chiffres dans les fichiers produits par la chaîne de traitement.
@@ -171,7 +200,7 @@
       <li>les 55 contrôles des analyses (<a href="../analyses/verification.json">verification.json</a>) ;</li>
       <li>la vérification des 45 chiffres du récit ;</li>
       <li>la contre-validation du modèle QGIS (ci-dessus) ;</li>
-      <li>les 19 contrôles du projet QField.</li>
+      <li>les 19 contrôles du projet QField des chaussées et les 23 du projet QField du stationnement vélo.</li>
     </ul>
     <p>Les jeux simulés sont étiquetés « DONNÉES FICTIVES – démonstration » dans le nom du fichier, la légende et le titre.</p>
   </div>
@@ -186,8 +215,8 @@
         <a href="../qualite/rapport_qualite.html">rapport qualité</a> de la dernière exécution ;</li>
       <li><a href="../procedures/03_gouvernance.html">Fiche 03 – Gouvernance de la donnée</a> : rôles, cycle de vie, conventions ;</li>
       <li><a href="../procedures/04_equivalences_arcgis.html">Fiche 04 – Équivalences ArcGIS ↔ open source</a> ;</li>
-      <li><a href="../guide/">Guide utilisateur</a> de la carte vélo et du tableau de bord, pour un agent non géomaticien
-        (2 pages, <a href="../guide/guide_utilisateur.pdf">PDF</a>).</li>
+      <li><a href="../guide/">Guide utilisateur</a> pour un agent non géomaticien : la carte vélo, le tableau de bord et les deux
+        relevés de terrain avec QField (4 pages, <a href="../guide/guide_utilisateur.pdf">PDF</a>).</li>
     </ul>
     <p><a class="bouton bouton-secondaire" href="../procedures/">Toutes les procédures</a></p>
   </div>

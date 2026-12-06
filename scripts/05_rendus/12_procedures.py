@@ -7,7 +7,7 @@
    réels de la page, d'après leur position à l'écran → docs/img/guide/carte_velo.png et tableau_de_bord.png.
    Les numéros correspondent aux légendes de docs/guide/index.html.
 3. docs/guide/index.html → docs/guide/guide_utilisateur.pdf (A4, impression de Chrome). Le script échoue si le PDF
-   ne fait pas exactement 2 pages.
+   ne fait pas exactement 4 pages (carte, tableau de bord, deux relevés QField).
 
 Usage : .venv/Scripts/python.exe scripts/05_rendus/12_procedures.py
 Projet personnel – démonstration.
@@ -32,6 +32,7 @@ PROCEDURES = RACINE / "procedures"
 SORTIE_PROC = DOCS / "procedures"
 IMAGES = DOCS / "img" / "guide"
 GUIDE = DOCS / "guide"
+PAGES_GUIDE = 4  # carte vélo, tableau de bord, relevé des chaussées (QField), stationnement vélo (QField)
 MENTION = "Projet personnel – démonstration"
 # Adresse du dépôt GitHub (Phase 7). Tant qu'elle est vide, les chemins du dépôt cités dans les procédures restent
 # du texte (balise <code>) au lieu de liens.
@@ -416,11 +417,11 @@ def main() -> int:
     finally:
         srv.shutdown()
     print(f"guide : {pdf.relative_to(RACINE)} ({nb} pages, {pdf.stat().st_size / 1e6:.1f} Mo)")
-    statut = "OK" if nb == 2 else "ERREUR"
+    statut = "OK" if nb == PAGES_GUIDE else "ERREUR"
     etl.journaliser("05_rendus", "procédures, captures et guide utilisateur", t0, len(pages) + nb, statut,
-                    "" if nb == 2 else f"le guide fait {nb} pages au lieu de 2")
+                    "" if nb == PAGES_GUIDE else f"le guide fait {nb} pages au lieu de {PAGES_GUIDE}")
     etl.ecrire_journal()
-    return 0 if nb == 2 else 1
+    return 0 if nb == PAGES_GUIDE else 1
 
 
 if __name__ == "__main__":

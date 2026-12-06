@@ -198,10 +198,13 @@ def main() -> int:
     TELECHARGEMENTS.mkdir(exist_ok=True)
     o = zip_reproductible(RACINE / "qfield" / "releve_voirie_DONNEES_FICTIVES",
                           TELECHARGEMENTS / "qfield_releve_voirie_DONNEES_FICTIVES.zip")
+    v = zip_reproductible(RACINE / "qfield" / "inventaire_stationnement_velo",
+                          TELECHARGEMENTS / "qfield_inventaire_stationnement_velo.zip")
     for m in ("zone_desserte_a_pied.model3", "preparation_couche.model3"):
         shutil.copy2(RACINE / "qgis" / "modeles" / m, TELECHARGEMENTS / m)
     (DOCS / ".nojekyll").write_text("", encoding="utf-8")
-    print(f"pages : docs/couches/index.html, docs/opendata/index.html ; téléchargements : QField {taille(o)}, 2 modèles QGIS")
+    print(f"pages : docs/couches/index.html, docs/opendata/index.html ; téléchargements : QField chaussées {taille(o)}, "
+          f"QField stationnement vélo {taille(v)}, 2 modèles QGIS")
     return 0
 
 

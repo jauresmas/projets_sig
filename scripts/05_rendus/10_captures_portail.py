@@ -64,6 +64,7 @@ VIGNETTES = {
     "atlas-quartiers": (RACINE / "cartes" / "exports" / "atlas" / "quartier_05.png", "cover", "40% center"),
     "modele-desserte": (DOCS / "img" / "modele_zone_desserte.png", "contain", "center"),
     "qfield": (DOCS / "img" / "qfield_apercu_carte.png", "cover", "center 35%"),
+    "qfield-velo": (DOCS / "img" / "qfield_velo_apercu_carte.png", "cover", "center 40%"),
     "opendata": (CAPTURES / "opendata.jpg", "cover", "top left"),
     "couches": (CAPTURES / "couches.jpg", "cover", "top left"),
     "modele-donnees": (DOCS / "img" / "mcd_sig_M.png", "cover", "center"),

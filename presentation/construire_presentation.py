@@ -13,7 +13,7 @@ un clic), puis une diapositive « résultat » montre le rendu, avec un bouton q
 Usage :
     .venv/Scripts/python.exe presentation/construire_presentation.py          # PowerPoint + plan
     .venv/Scripts/python.exe presentation/construire_presentation.py --png    # + une image PNG 1920 × 1080 par diapositive
-    .venv/Scripts/python.exe presentation/construire_presentation.py --pdf    # + le PDF à envoyer (sans les notes)
+    .venv/Scripts/python.exe presentation/construire_presentation.py --pdf    # + le PDF à envoyer, projets_sig_Montreuil.pdf (sans les notes, sommaire cliquable)
 """
 from __future__ import annotations
 
@@ -45,6 +45,7 @@ SORTIE = RACINE / "presentation"
 # Version par mission (traitements puis résultat) ; l'ancienne version de 16 diapositives portait le nom
 # portfolio_SIG_Montreuil.pptx.
 FICHIER = SORTIE / "projets_sig_Montreuil_missions.pptx"
+PDF_ENVOI = SORTIE / "projets_sig_Montreuil.pdf"  # nom choisi par l'utilisateur pour la pièce jointe (06/12/2026)
 SITE = "https://jauresmas.github.io/projets_sig/"
 DEPOT = "https://github.com/jauresmas/projets_sig"
 MENTION = "Projet personnel – démonstration"
@@ -998,7 +999,7 @@ def construire(d: dict) -> tuple[Presentation, list[dict]]:
          u("procedures/03_gouvernance.html"), "Fiche de gouvernance"),
         ("Open data", [(f"Accidents piétons et cyclistes : {v('velo', 'accidents_mode_actif')} objets, CSV et GeoJSON, "
                         "sans donnée personnelle", {})], u("opendata/"), "Jeu open data"),
-        ("Accompagnement", [("Guide utilisateur de 2 pages ; procédures pas à pas pour l'assistance", {})],
+        ("Accompagnement", [("Guide utilisateur de 4 pages, dont deux relevés QField ; procédures pas à pas", {})],
          u("guide/guide_utilisateur.pdf"), "Guide (PDF)"),
     ]
     s = mission("Mission 6 · Gouverner et accompagner", "Une mise à jour que d'autres peuvent rejouer",
@@ -1009,7 +1010,7 @@ def construire(d: dict) -> tuple[Presentation, list[dict]]:
                 "neuf étapes que je regroupe ici en cinq. Je l'ai rejouée le 1er décembre : vous voyez les durées "
                 "mesurées. Une fiche de gouvernance dit qui produit, qui valide et à quel rythme chaque source est "
                 "rafraîchie. Le jeu open data ne contient aucune donnée personnelle. Et pour les collègues, un guide "
-                "de deux pages.", 35)
+                "de quatre pages : les cartes, le tableau de bord et deux relevés de terrain avec QField.", 35)
     chaine(s, etapes)
     for i, (titre, corps, lien, libelle) in enumerate(blocs):
         carte_cliquable(s, xs, 1.9 + i * 1.6, ws, 1.48, i + 1, titre, corps, lien, libelle_lien=libelle,
@@ -1192,6 +1193,108 @@ def exporter_png(pdf: Path, n: int) -> Path:
     return dossier
 
 
+def ajouter_sauts_pdf(pdf: Path, pptx: Path) -> int:
+    """Rend cliquables dans le PDF les renvois d'une diapositive à une autre (cartes du sommaire). LibreOffice exporte
+    les liens web des boutons, pas les sauts de diapositive.
+
+    Mise à jour incrémentale du PDF (norme ISO 32000, 7.5.6) : rien n'est réécrit, on ajoute à la fin une annotation
+    /Link par forme porteuse d'un saut, une nouvelle version de la page qui les porte, une table xref et un trailer
+    qui renvoie à l'ancien (/Prev). Le PDF de LibreOffice a une seule table xref classique, sans flux d'objets."""
+    b = pdf.read_bytes()
+    debut_xref = int(re.findall(rb"startxref\s+(\d+)", b)[-1])
+    entete = re.match(rb"xref\s+", b[debut_xref:])
+    if not entete:
+        raise RuntimeError("PDF inattendu : table xref compressée")
+    trailer = b[b.index(b"trailer", debut_xref):]
+    if b"/Prev" in trailer.split(b"startxref")[0]:
+        raise RuntimeError("PDF inattendu : déjà mis à jour")
+    # positions des objets, lues dans la table xref
+    positions, i = {}, debut_xref + entete.end()
+    while True:
+        m = re.match(rb"(\d+) (\d+)\s*\r?\n", b[i:])
+        if not m:
+            break
+        premier, nombre = int(m.group(1)), int(m.group(2))
+        i += m.end()
+        for k in range(nombre):
+            ligne = b[i:i + 20]
+            if ligne[17:18] == b"n":
+                positions[premier + k] = int(ligne[:10])
+            i += 20
+
+    def objet(n: int) -> bytes:
+        debut = positions[n]
+        return b[debut:b.index(b"endobj", debut)].split(b"obj", 1)[1].strip()
+
+    def ref(texte: bytes, cle: bytes) -> int:
+        return int(re.search(rb"/" + cle + rb"\s*(\d+) 0 R", texte).group(1))
+
+    # pages dans l'ordre de l'arbre /Pages
+    pages = []
+
+    def parcourir(n: int) -> None:
+        o = objet(n)
+        if re.search(rb"/Type\s*/Pages\b", o):
+            for k in re.findall(rb"(\d+) 0 R", re.search(rb"/Kids\s*\[(.*?)\]", o, re.S).group(1)):
+                parcourir(int(k))
+        else:
+            pages.append(n)
+
+    racine = ref(trailer, b"Root")
+    parcourir(ref(objet(racine), b"Pages"))
+    # sauts du PowerPoint : forme porteuse (hors formes contenues dans une autre vers la même cible)
+    prs = Presentation(str(pptx))
+    boite = re.search(rb"/MediaBox\s*\[\s*([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)\s*\]", objet(pages[0]))
+    largeur, hauteur = float(boite.group(3)), float(boite.group(4))
+    ech = largeur / (prs.slide_width / 12700)
+    sauts = {}
+    for k, diapo in enumerate(prs.slides):
+        formes = []
+        for sh in diapo.shapes:
+            try:
+                cible = sh.click_action.target_slide
+            except (AttributeError, KeyError, TypeError, ValueError):
+                continue
+            if cible is not None:
+                x0, y0 = sh.left / 12700, sh.top / 12700
+                formes.append(((x0, y0, x0 + sh.width / 12700, y0 + sh.height / 12700), prs.slides.index(cible)))
+        garde = [(r, c) for r, c in formes if not any(
+            c2 == c and r2 != r and r2[0] <= r[0] and r2[1] <= r[1] and r2[2] >= r[2] and r2[3] >= r[3]
+            for r2, c2 in formes)]
+        if garde:
+            sauts[k] = garde
+    if not sauts:
+        return 0
+    taille = int(re.search(rb"/Size\s+(\d+)", trailer).group(1))
+    sortie, nouveaux, n = bytearray(b if b.endswith(b"\n") else b + b"\n"), {}, taille
+    for k, liste in sauts.items():
+        refs = []
+        for (x0, y0, x1, y1), c in liste:
+            rect = f"{x0 * ech:.2f} {hauteur - y1 * ech:.2f} {x1 * ech:.2f} {hauteur - y0 * ech:.2f}"
+            nouveaux[n] = len(sortie)
+            sortie += (f"{n} 0 obj\n<</Type/Annot/Subtype/Link/Rect[{rect}]/Border[0 0 0]/F 4"
+                       f"/P {pages[k]} 0 R/Dest[{pages[c]} 0 R/Fit]>>\nendobj\n").encode()
+            refs.append(f"{n} 0 R")
+            n += 1
+        page = objet(pages[k])
+        if b"/Annots" in page:
+            raise RuntimeError(f"page {k + 1} : annotations déjà présentes")
+        nouveaux[pages[k]] = len(sortie)
+        sortie += f"{pages[k]} 0 obj\n".encode() + page[:page.rindex(b">>")] + \
+            f"/Annots[{' '.join(refs)}]>>\nendobj\n".encode()
+    xref = len(sortie)
+    sortie += b"xref\n"
+    for num in sorted(nouveaux):
+        sortie += f"{num} 1\n{nouveaux[num]:010d} 00000 n \n".encode()
+    info = re.search(rb"/Info\s*\d+ 0 R", trailer)
+    ids = re.search(rb"/ID\s*\[.*?\]", trailer, re.S)
+    sortie += (b"trailer\n<</Size " + str(n).encode() + b"/Root " + str(racine).encode() + b" 0 R"
+               + (info.group(0) if info else b"") + (ids.group(0) if ids else b"")
+               + b"/Prev " + str(debut_xref).encode() + b">>\nstartxref\n" + str(xref).encode() + b"\n%%EOF\n")
+    pdf.write_bytes(bytes(sortie))
+    return sum(len(v) for v in sauts.values())
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--png", action="store_true", help="exporter aussi une image PNG 1920 × 1080 par diapositive")
@@ -1208,8 +1311,9 @@ def main() -> int:
         with tempfile.TemporaryDirectory() as tmp:
             pdf = convertir_pdf(FICHIER, Path(tmp))
             if args.pdf:
-                shutil.copyfile(pdf, FICHIER.with_suffix(".pdf"))
-                print(FICHIER.with_suffix(".pdf").relative_to(RACINE), "(PDF sans les notes)")
+                shutil.copyfile(pdf, PDF_ENVOI)
+                sauts = ajouter_sauts_pdf(PDF_ENVOI, FICHIER)
+                print(PDF_ENVOI.relative_to(RACINE), f"(PDF sans les notes ; {sauts} renvois internes ajoutés)")
             if args.png:
                 print(exporter_png(pdf, len(plan)).relative_to(RACINE), "(PNG 1920 × 1080)")
     return 0
